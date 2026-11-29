@@ -231,14 +231,22 @@ async function resgatarAbandonados(minutosLimite = 30) {
   return { resgatados: candidatos.length, codigos: candidatos.map(c => c.codigo) };
 }
 
+// Quem conta é o banco, um status por consulta (`head: true` pede só o número,
+// nenhuma linha). A versão anterior trazia as linhas e contava aqui — e o
+// Supabase corta cada select em 1.000 linhas. Com a fila maior que isso, o
+// painel mostrava "1000 concluídas, 0 pendentes" havendo pendentes de verdade.
+const STATUS_DA_FILA = ['pendente', 'processando', 'concluido', 'erro'];
+
 async function contarFila() {
-  const { data, error } = await cliente()
-    .from('fila_detalhamento')
-    .select('status');
-  if (error) throw new Error(`contarFila: ${error.message}`);
-  const contagem = { pendente: 0, processando: 0, concluido: 0, erro: 0 };
-  (data || []).forEach(r => { contagem[r.status] = (contagem[r.status] || 0) + 1; });
-  return contagem;
+  const pares = await Promise.all(STATUS_DA_FILA.map(async (status) => {
+    const { count, error } = await cliente()
+      .from('fila_detalhamento')
+      .select('*', { count: 'exact', head: true })
+      .eq('status', status);
+    if (error) throw new Error(`contarFila (${status}): ${error.message}`);
+    return [status, count || 0];
+  }));
+  return Object.fromEntries(pares);
 }
 
 // ════════════════════════════════════════════════════════════════════════════
