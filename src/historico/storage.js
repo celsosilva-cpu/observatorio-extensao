@@ -329,6 +329,9 @@ async function buscarAcoesParaBI() {
   // Pagina em lotes de 1000 (o Supabase limita cada select a 1000 linhas).
   // Sem isso, com >1000 ações detalhadas o BI transform ignorava o excedente
   // (ex.: 2024 entrava só parcialmente no bi_acoes).
+  // A ordem fixa por código importa: sem ORDER BY o Postgres não garante a
+  // mesma sequência entre uma página e a seguinte, e uma ação poderia vir
+  // repetida numa página e faltar em outra.
   const passo = 1000;
   const todas = [];
   for (let de = 0; ; de += passo) {
@@ -336,6 +339,7 @@ async function buscarAcoesParaBI() {
       .from('acoes_historicas')
       .select('*')
       .eq('detalhes_coletados', true)
+      .order('codigo')
       .range(de, de + passo - 1);
     if (error) throw new Error(`buscarAcoesParaBI: ${error.message}`);
     todas.push(...(data || []));
