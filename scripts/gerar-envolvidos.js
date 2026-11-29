@@ -37,7 +37,7 @@ const fs = require('fs');
 const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
 const { normalizarNome } = require('../src/historico/coordenacao');
-const { lerBaseRH } = require('./gerar-coordenacao');
+const { carregarBaseRH } = require('../src/historico/base-rh');
 const { estimarSexo, PISO } = require('../src/historico/genero-prenome');
 
 const RAIZ = path.join(__dirname, '..');
@@ -88,9 +88,12 @@ async function gerar() {
 
   // Docente por último: quem tem os dois vínculos conta como docente, igual
   // ao gerar-coordenacao.js — as duas páginas precisam dizer a mesma coisa.
-  const rh = {};
-  Object.assign(rh, lerBaseRH('relatorio_consulta_servidor_TAE.xls', 'TAE'));
-  Object.assign(rh, lerBaseRH('relatorio_consulta_servidor_docente.xls', 'Docente'));
+  // Vem das planilhas do RH ou, na falta delas, da tabela rh_servidores (ver
+  // base-rh.js). Sem nenhuma das duas, este gerador para: o indicador é
+  // justamente o cruzamento com o registro funcional.
+  const base = await carregarBaseRH({ client });
+  if (base.aviso) console.warn('  aviso:', base.aviso);
+  const rh = base.rh;
 
   // Só a lista de EQUIPE: o público alvo é outro registro e responde a outra
   // pergunta (quem foi alcançado), não a esta (quem fez).
@@ -240,13 +243,13 @@ async function gerar() {
   if (vazou) throw new Error('ABORTADO: o agregado contém um nome do RH. Nenhum nome pode ser publicado.');
 
   fs.writeFileSync(SAIDA, JSON.stringify(saida) + '\n', 'utf8');
-  return { saida: SAIDA, porAno, rh: saida.rh, linhas: linhas.length };
+  return { saida: SAIDA, porAno, rh: saida.rh, linhas: linhas.length, origemRH: base.origem };
 }
 
 if (require.main === module) {
   gerar()
     .then((r) => {
-      console.log(`Registro funcional: ${r.rh.docentes} docentes · ${r.rh.taes} técnicos`);
+      console.log(`Registro funcional: ${r.rh.docentes} docentes · ${r.rh.taes} técnicos (lidos da ${r.origemRH})`);
       console.log(`Linhas de equipe lidas: ${r.linhas}`);
       Object.entries(r.porAno).sort().forEach(([ano, p]) => {
         const cob = p.acoesNoAno ? (p.acoesComLista / p.acoesNoAno * 100).toFixed(0) : 0;

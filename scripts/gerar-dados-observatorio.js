@@ -262,14 +262,20 @@ async function gerar() {
   // prenome cruzado com o Censo 2010. Quem não se encaixa em nenhum dos dois
   // vira "não classificado" e NUNCA é redistribuído — é o mesmo tratamento que
   // a página dá ao ano sem classificação por CPF.
+  // O registro funcional vem das planilhas do RH (máquina de quem opera) ou,
+  // na falta delas, da tabela rh_servidores (servidor) — ver base-rh.js.
   const rhSexo = {};
+  let baseRH = { origem: null, pessoas: 0, aviso: null };
   try {
-    const { lerBaseRH } = require('./gerar-coordenacao');
-    Object.assign(rhSexo, lerBaseRH('relatorio_consulta_servidor_TAE.xls', 'TAE'));
-    Object.assign(rhSexo, lerBaseRH('relatorio_consulta_servidor_docente.xls', 'Docente'));
+    const { carregarBaseRH } = require('../src/historico/base-rh');
+    const base = await carregarBaseRH({ client });
+    Object.assign(rhSexo, base.rh);
+    baseRH = { origem: base.origem, pessoas: base.pessoas, aviso: base.aviso };
+    if (base.aviso) console.warn('  aviso:', base.aviso);
   } catch (e) {
-    // Sem a planilha do RH o recorte não para: cai inteiro na estimativa, que
-    // é o que acontece de qualquer forma para discentes e externos.
+    // Sem o registro do RH o recorte não para: cai inteiro na estimativa, que
+    // é o que acontece de qualquer forma para discentes e externos. Quem chama
+    // decide se aceita publicar assim: `baseRH.origem` volta nulo.
     console.warn('  aviso: base do RH indisponível, o sexo da equipe sai todo estimado —', e.message);
   }
   const memoria = new Map();
@@ -830,7 +836,7 @@ async function gerar() {
   return { total: datasetAcoes.length, producao: datasetProducao.length,
     curric: curricAcoes.length, curricProducao: curricProducao.length,
     vinculosCurso: cursosUnicos.length, anos, anoPadrao, anoParcial, descartados,
-    saida: SAIDA, saidaCurric: SAIDA_CURRIC };
+    baseRH, saida: SAIDA, saidaCurric: SAIDA_CURRIC };
 }
 
 // Utilitários reaproveitados por outros geradores desta branch (gerar-relatorio-periodo.js,
@@ -842,6 +848,9 @@ if (require.main === module) {
   gerar()
     .then(r => {
       console.log(`Dataset: ${r.total} ações + ${r.producao} produtos (produção acadêmica) | anos ${r.anos.join(', ')} | padrão ${r.anoPadrao}${r.anoParcial ? ` | parcial ${r.anoParcial}` : ''}`);
+      console.log(r.baseRH.origem
+        ? `Registro funcional: ${r.baseRH.pessoas} servidores, lidos da ${r.baseRH.origem}`
+        : 'Registro funcional: INDISPONÍVEL — vínculo e sexo saíram só por estimativa. NÃO publique este resultado.');
       console.log(`Gravado em ${r.saida}`);
       console.log(`Curricularização: ${r.curric} ações + ${r.curricProducao} produtos | gravado em ${r.saidaCurric}`);
     })

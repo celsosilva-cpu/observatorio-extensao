@@ -171,7 +171,7 @@
     <section class="cartao" aria-labelledby="t-pub">
       <h2 id="t-pub">Publicar no site</h2>
       <p class="oque">Leva os dados da base para o site público.</p>
-      <div class="aviso nota" style="margin-top:0">Ainda não é possível publicar por aqui. A publicação continua sendo feita por quem mantém o sistema, porque depende de uma base do RH que este servidor não tem.</div>
+      <div class="aviso nota" style="margin-top:0">Ainda não é possível publicar por aqui. Falta a última etapa: a chave que permite a este servidor gravar no site. Até lá, a publicação continua sendo feita por quem mantém o sistema.</div>
     </section>
 
     <section class="cartao" aria-labelledby="t-reg">
@@ -210,6 +210,7 @@
     'usuario.desativado': 'Conta desativada',
     'usuario.reativado': 'Conta reativada',
     'convite.recusado': 'Convite recusado',
+    'rh.carregado': 'Registro do RH atualizado',
     'coleta.iniciar.pedido': 'Pediu para iniciar a coleta',
     'coleta.iniciar.iniciada': 'Coleta iniciada',
     'coleta.iniciar.recusada': 'Coleta não iniciada',
@@ -433,6 +434,7 @@
       const f = d.filtros;
       partes.push([f.ano, f.situacao, Array.isArray(f.tipos) ? f.tipos.join(', ').toLowerCase() : f.tipos].filter(Boolean).join(' · '));
     }
+    if (d.servidores) partes.push(`${d.servidores} servidores (${d.docentes} docentes, ${d.taes} técnicos)`);
     if (d.execucao_id) partes.push(`coleta nº ${d.execucao_id}`);
     if (d.motivo) partes.push(d.motivo);
     if ((acao === 'login.falhou' || acao === 'convite.recusado') && !d.conta) partes.push('login que não existe');
