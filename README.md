@@ -42,6 +42,46 @@ npm run dados
 Isso só **lê** o Supabase e reescreve os `.json`. Para coletar de verdade no
 SIGAA, os scripts `coletar-*.js` abrem o navegador e levam tempo.
 
+## O servidor de coleta (Railway)
+
+A coleta completa leva horas, e um notebook que dorme no meio mata a execução.
+Por isso existe `src/server.js`: um servidor pequeno que roda a coleta numa
+máquina que fica ligada e deixa disparar, acompanhar e retomar por HTTP.
+
+Ele **não serve o site** — o site é estático e mora no GitHub Pages.
+
+```
+npm start                 # sobe em http://localhost:3002
+```
+
+| Rota | O que faz |
+|---|---|
+| `GET /api/status` | o serviço está vivo? há coleta rodando? |
+| `GET /api/historico/status` | andamento da coleta e contadores da fila |
+| `POST /api/historico/executar` | inicia: descoberta → detalhamento → BI |
+| `POST /api/historico/retomar` | retoma a última execução parada |
+| `POST /api/historico/bi/exportar` | refaz a tabela do BI sem tocar no SIGAA |
+| `GET /api/historico/acoes` | consulta o que já foi coletado |
+
+As rotas `POST` exigem `Authorization: Bearer <API_TOKEN>`.
+
+### Criar o serviço no Railway
+
+1. No projeto do Railway: **New → GitHub Repo → `observatorio-extensao`**.
+   O `railway.json` já diz como construir (instala o Chromium do Playwright) e
+   como iniciar.
+2. Em **Variables**, preencher as de `.env.example`. As do Supabase e do SIGAA
+   são as mesmas do serviço da automação; o `API_TOKEN` deve ser um valor novo,
+   só deste serviço.
+3. Em **Settings → Networking**, gerar um domínio público.
+4. Conferir: `https://<domínio>/api/status` tem que responder `"ok": true`.
+
+### Depois de uma coleta, o site não se atualiza sozinho
+
+O servidor regenera os `.json` ao fim da coleta, mas no disco dele — que é
+apagado a cada reinício e não é o que o GitHub Pages publica. Para o site
+refletir a coleta: rodar `npm run dados` na sua máquina e dar push dos `.json`.
+
 ## Um robô por vez: a chave do SIGAA
 
 O SIGAA não aceita dois robôs da mesma conta mexendo nele ao mesmo tempo — a
