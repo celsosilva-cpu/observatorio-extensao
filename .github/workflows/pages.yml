@@ -1,0 +1,41 @@
+name: Publicar o site no GitHub Pages
+
+# Toda vez que algo dentro de site/observatorio/ chegar na main, o site público
+# é republicado. É só isso: não há build, não há servidor — o conteúdo da pasta
+# vira o site, do jeito que está.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/observatorio/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Se dois pushes acontecerem perto, o segundo espera o primeiro terminar em vez
+# de os dois publicarem ao mesmo tempo.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/observatorio
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

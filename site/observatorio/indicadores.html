@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-pagina="indicadores" data-escala="janela">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Indicadores Brasileiros de Extensão Universitária — Observatório</title>
+<meta name="description" content="Referencial IBEU/FORPROEX aplicado aos dados da UFRA: explore os 52 indicadores, o que medimos e o que não temos como medir." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ===== Página dos Indicadores Brasileiros de Extensão Universitária (IBEU)
+     — catálogo navegável (08/11/2026) =====
+     Reproduz o formato de catálogo navegável (busca + filtros + dimensão →
+     indicador → detalhe + ranking). Os tokens são os mesmos já corrigidos em
+     eventos.html: --muted a 5,36:1, piso tipográfico de 12px na camada de
+     ressalva. Nenhum número desta página é estimado. */
+  :root{
+    --green-900:#0C3B24; --green-800:#0F4E2F; --green-700:#135F39; --green-600:#1B7A48; --green-500:#22965A;
+    --green-300:#7CC59C; --green-100:#E2F1E8; --green-50:#F0F8F3;
+    --ink:#16201C; --slate:#3C4843; --muted:#48544F; --line:#E7ECEA; --line-2:#EEF2F0; --line-3:#DCE4E0;
+    --bg:#EEF2F0; --amber:#C9A227; --amber-ink:#624B15; --amber-bg:#FBF6EC; --amber-line:#EBDFC4; --amber-soft:#FDFBF5;
+    --shadow-sm:0 1px 2px rgba(12,40,28,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  /* TELA FLUÍDA (09/11/2026) — antes esta página era uma tela fixa de
+     1600×900 encolhida inteira para caber na janela, como as demais páginas
+     de painel. Cabia sempre, mas quase nunca em tamanho natural: numa tela
+     comum ela aparecia a 80% ou 95%, com o texto menor do que foi desenhado.
+     Encolher letra para caber é o oposto do que uma página de leitura quer.
+
+     Agora o quadro tem o tamanho da janela e nada é escalado — 100% sempre.
+     Dá certo porque as três colunas já nasceram com rolagem interna
+     (overflow-y nos .col-body e no .palco): quando sobra altura elas mostram
+     mais linhas, quando falta elas rolam. O que o leitor perde é ver tudo de
+     uma vez; o que ganha é ler no tamanho certo.
+
+     Na IMPRESSÃO o quadro volta a 1600×900, que é a geometria de slide que o
+     PDF espera — lá não há janela para acompanhar.
+
+     EM 10/11/2026 ISSO MUDOU PELA METADE. O quadro continua do tamanho da
+     janela — nada de encolher o desenho para caber. Mas "100%" não quer dizer
+     o mesmo em toda tela: num notebook com escala do Windows em 150%, o texto
+     de 16px sai a 24 pixels de tela, enquanto todas as demais páginas saem a
+     15,7. A página aparecia gigante ao lado das irmãs.
+
+     Então ela passou a carregar escala-painel.js no MODO JANELA
+     (data-escala="janela" na raiz): o zoom entra na raiz e o texto sai no
+     mesmo tamanho FÍSICO das outras, enquanto o quadro, que continua do
+     tamanho da janela, ganha mais ÁREA de desenho — mais linhas visíveis nas
+     três colunas em vez de letras maiores. É o oposto de encolher para caber.
+
+     No modo janela o menu lateral recebe --nav-s:1, porque a página já está
+     escalada pela raiz: escalar o menu de novo seria duas vezes. */
+  body{background:#0a1310;color:var(--ink);font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  button,input,select{font-family:inherit;}
+  .num{font-variant-numeric:tabular-nums;}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:auto;}
+  /* O mínimo existe para a grade de três colunas não se esmagar: abaixo
+     disso a janela rola em vez de quebrar o desenho. */
+  #report{width:100%;height:100%;min-width:1120px;min-height:560px;flex:none;position:relative;overflow:hidden;
+    background:radial-gradient(1200px 520px at 78% -8%, rgba(34,150,90,.07), transparent 60%), var(--bg);}
+  .page{position:absolute;inset:0;padding:18px 26px 16px;display:flex;flex-direction:column;gap:12px;}
+  @media print{
+    /* O zoom da raiz é inline, posto pelo escala-painel.js; sem o !important
+       ele acompanharia o papel e sairia um PDF encolhido. Na impressão o
+       quadro volta a ser slide, e slide não tem janela para acompanhar. */
+    :root{zoom:1 !important;width:auto !important;}
+    body{overflow:visible;display:block;background:#fff;}
+    #stage{position:static;overflow:visible;display:block;}
+    #report{width:1600px;height:900px;min-width:0;min-height:0;}
+    .sidenav,.nav-scrim{display:none !important;}
+  }
+
+  /* ---------- menu lateral (igual às demais páginas) ---------- */
+  .nav-scrim{position:fixed;inset:0;background:rgba(8,30,20,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .28s ease;z-index:40;}
+  .nav-scrim.open{opacity:1;visibility:visible;}
+  .sidenav{position:fixed;top:0;left:0;bottom:0;width:286px;z-index:50;background:linear-gradient(176deg,#0E4A2E 0%,#0a3a24 60%,#072c1c 100%);color:#fff;transform:scale(var(--nav-s,1)) translateX(-101%);transform-origin:top left;transition:transform .34s cubic-bezier(.4,0,.1,1);display:flex;flex-direction:column;box-shadow:26px 0 70px -30px rgba(0,0,0,.65);}
+  .sidenav.open{transform:scale(var(--nav-s,1)) translateX(0);}
+  .nav-head{display:flex;align-items:center;justify-content:space-between;padding:20px 18px 16px;}
+  .nav-brand{display:flex;align-items:center;gap:11px;}
+  .nav-logo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;border:1px solid rgba(255,255,255,.16);}
+  .nav-title{font-size:15px;font-weight:700;line-height:1.05;}
+  .nav-sub{font-size:10.5px;color:rgba(255,255,255,.62);font-weight:500;margin-top:2px;}
+  .nav-close{width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:transparent;color:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  .nav-close svg.ic{width:17px;height:17px;}
+  .nav-list{flex:1;padding:4px 12px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;}
+  .nav-cap{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(255,255,255,.42);font-weight:700;padding:15px 10px 6px;}
+  .nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:rgba(255,255,255,.84);font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;}
+  .nav-item svg.ic{width:18px;height:18px;flex:none;color:rgba(255,255,255,.68);}
+  .nav-item:hover{background:rgba(255,255,255,.09);color:#fff;}
+  .nav-item.active{background:rgba(255,255,255,.15);color:#fff;}
+  .nav-item.active svg.ic{color:#8FE3B4;}
+  .nav-item .soon{margin-left:auto;font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.58);background:rgba(255,255,255,.1);padding:2px 7px;border-radius:20px;opacity:0;}
+  .nav-item:hover .soon{opacity:1;}
+  .nav-foot{padding:13px 16px;border-top:1px solid rgba(255,255,255,.1);}
+  .nav-user{display:flex;align-items:center;gap:11px;}
+  .nav-ava{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;}
+  .nu-name{font-size:13px;font-weight:700;}
+  .nu-role{font-size:10.5px;color:rgba(255,255,255,.62);}
+
+  /* ---------- cabeçalho ---------- */
+  .topo{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex:none;}
+  .topo .esq{display:flex;align-items:flex-start;gap:14px;min-width:0;}
+  .menu-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;margin-top:2px;}
+  .menu-btn:hover{background:var(--green-50);}
+  h1{font-size:26px;font-weight:700;letter-spacing:-.8px;color:var(--green-900);line-height:1.05;}
+  .sub{font-size:13.5px;color:var(--slate);font-weight:500;margin-top:4px;}
+  .sub b{color:var(--green-800);font-weight:600;}
+  .selo{display:flex;align-items:stretch;gap:0;background:var(--green-50);border:1px solid #CFE5D8;border-radius:14px;overflow:hidden;flex:none;}
+  .selo .s{display:flex;align-items:center;gap:9px;padding:8px 15px;}
+  .selo .s + .s{border-left:1px solid #CFE5D8;}
+  .selo svg.ic{width:19px;height:19px;color:var(--green-600);flex:none;}
+  .selo .n{font-size:19px;font-weight:700;color:var(--green-900);line-height:1;letter-spacing:-.5px;}
+  .selo .l{font-size:12.5px;font-weight:500;color:var(--slate);margin-top:3px;}
+  /* o primeiro selo abre o painel de cobertura e lacunas: ele é justamente o
+     número que o painel detalha, então não precisa de botão na barra. */
+  .selo .abre{cursor:pointer;}
+  .selo .abre:hover{background:#E4F1EA;}
+  .selo .abre .l{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;}
+
+  /* ---------- barra de controles ---------- */
+  /* Dois trabalhos distintos, e a barra mostra isso: a ESQUERDA acha um
+     indicador (busca + situação); depois do traço, a DIREITA escolhe o ano dos
+     números. O ano nunca muda a lista — por isso não se parece com um filtro. */
+  .ctl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.05fr) 1px minmax(0,.85fr) auto auto auto;gap:10px;align-items:end;flex:none;}
+  .ctl .sep{width:1px;height:32px;background:var(--line-3);align-self:center;}
+  .campo.ref{background:var(--green-50);border-color:#CFE5D8;}
+  .campo.ref label{color:var(--green-800);}
+  .campo.ref .seta{color:var(--green-700);}
+  .campo{position:relative;background:#fff;border:1px solid var(--line);border-radius:11px;padding:6px 13px 5px;height:50px;display:flex;flex-direction:column;justify-content:center;}
+  .campo:focus-within{border-color:var(--green-500);box-shadow:0 0 0 3px rgba(34,150,90,.13);}
+  .campo label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:1px;}
+  .campo select,.campo input{width:100%;border:none;outline:none;background:transparent;font-size:14.5px;font-weight:600;color:var(--ink);padding:0;}
+  .campo select{cursor:pointer;appearance:none;padding-right:18px;}
+  .campo .seta{position:absolute;right:13px;bottom:16px;width:15px;height:15px;color:var(--slate);pointer-events:none;}
+  .busca{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:0 14px;height:50px;}
+  .busca:focus-within{border-color:var(--green-500);box-shadow:0 0 0 3px rgba(34,150,90,.13);}
+  .busca svg.ic{width:17px;height:17px;color:var(--muted);flex:none;}
+  .busca input{flex:1;border:none;outline:none;font-size:14.5px;font-weight:500;color:var(--ink);background:transparent;}
+  .busca input::placeholder{color:var(--muted);font-weight:500;}
+  .btn-txt{display:flex;align-items:center;gap:7px;height:50px;padding:0 14px;background:transparent;border:none;color:var(--slate);font-size:14px;font-weight:600;cursor:pointer;border-radius:10px;}
+  .btn-txt:hover{background:#fff;color:var(--green-700);}
+  .btn-txt svg.ic{width:15px;height:15px;}
+  .btn-exp{display:flex;align-items:center;gap:8px;height:50px;padding:0 18px;background:#fff;border:1.5px solid var(--green-500);border-radius:11px;color:var(--green-700);font-size:14px;font-weight:600;cursor:pointer;}
+  .btn-exp:hover{background:var(--green-50);}
+  .btn-exp svg.ic{width:15px;height:15px;}
+
+  /* ---------- grade de três colunas ---------- */
+  .grade{display:grid;grid-template-columns:272px 330px minmax(0,1fr);gap:14px;flex:1;min-height:0;}
+  .col{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+  .col-head{display:flex;align-items:center;gap:11px;padding:13px 16px 11px;border-bottom:1px solid var(--line-2);flex:none;}
+  .col-head svg.ic{width:18px;height:18px;color:var(--green-600);flex:none;}
+  .col-head .t{font-size:12.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--green-800);}
+  .col-head .d{font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px;}
+  .col-body{padding:9px;display:flex;flex-direction:column;gap:5px;flex:1;min-height:0;overflow-y:auto;}
+
+  .dim{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;cursor:pointer;border:1px solid transparent;}
+  .dim:hover{background:var(--green-50);}
+  .dim .box{width:17px;height:17px;border-radius:5px;border:1.6px solid #8CA69A;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;}
+  .dim .box svg{width:11px;height:11px;color:#fff;opacity:0;}
+  .dim .nm{flex:1;font-size:14px;font-weight:600;color:var(--ink);line-height:1.25;}
+  .dim .qt{font-size:13px;font-weight:700;color:var(--muted);background:#F2F5F3;border-radius:7px;padding:2px 8px;}
+  .dim.on{background:var(--green-800);border-color:var(--green-800);}
+  .dim.on .nm{color:#fff;}
+  .dim.on .qt{color:#fff;background:rgba(0,0,0,.20);}
+  .dim.on .box{background:var(--green-500);border-color:var(--green-300);}
+  .dim.on .box svg{opacity:1;}
+
+  .ind{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:12px;border:1px solid var(--line);cursor:pointer;background:#fff;}
+  .ind:hover{border-color:var(--green-300);background:var(--green-50);}
+  .ind.on{border-color:var(--green-600);background:var(--green-50);box-shadow:inset 3px 0 0 var(--green-600);}
+  .ind .cod{font-size:12.5px;font-weight:700;letter-spacing:.4px;color:var(--green-800);background:var(--green-100);border-radius:7px;padding:4px 8px;flex:none;}
+  .ind.on .cod{color:#fff;background:var(--green-700);}
+  .ind .nm{flex:1;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.3;min-width:0;}
+  .ind .nm .est{display:inline-block;margin-top:6px;}
+  .ind .ch{width:15px;height:15px;color:#6E807A;flex:none;}
+  .ind.vago{cursor:default;border-style:dashed;border-color:#DCE4E0;background:#FBFCFB;}
+  .ind.vago:hover{background:#FBFCFB;}
+  .ind.vago .nm{color:var(--muted);font-weight:500;}
+
+  /* estados de medição */
+  .est{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:4px 9px;white-space:nowrap;flex:none;}
+  .est.medido{color:var(--green-800);background:var(--green-50);border:1px solid #C9E3D3;}
+  .est.sem{color:var(--muted);background:#F4F6F5;border:1px solid var(--line);}
+  .est.nao{color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);}
+  .est.semdados{color:var(--muted);background:#F4F6F5;border:1px solid var(--line-3);}
+  /* botão da régua: é uma LENTE, não um filtro — por isso tem estado ligado
+     visível e fica separado dos demais controles. */
+  .btn-regua{display:flex;align-items:center;gap:8px;height:50px;padding:0 15px;background:#fff;border:1.5px solid var(--line-3);border-radius:11px;color:var(--slate);font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;}
+  .btn-regua:hover{border-color:var(--green-300);color:var(--green-700);}
+  .btn-regua svg.ic{width:15px;height:15px;}
+  .btn-regua.on{background:var(--green-800);border-color:var(--green-800);color:#fff;}
+  .btn-regua.on svg.ic{color:#8FE3B4;}
+
+  /* ---------- palco ---------- */
+  /* O gap e o respiro de baixo foram de 8/16 para 6/10: são os oito pixels
+     que faltavam para a coluna fechar sem barra de rolagem em tela curta.
+     Sair do espaçamento é melhor que sair do desenho ou do texto. */
+  .palco{padding:14px 18px 10px;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;overflow-y:auto;}
+  .pa-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;}
+  .pa-tit{display:flex;align-items:center;gap:13px;flex-wrap:wrap;}
+  .pa-cod{font-size:14.5px;font-weight:700;letter-spacing:.5px;color:#fff;background:var(--green-700);border-radius:9px;padding:7px 12px;}
+  .pa-tit h2{font-size:20px;font-weight:700;color:var(--green-900);letter-spacing:-.5px;line-height:1.15;}
+  /* O selo de dimensão saiu do cabeçalho em 09/11/2026: a dimensão do
+     indicador aberto já está dita DUAS vezes à esquerda — marcada na coluna
+     de dimensões e escrita no cabeçalho da coluna de indicadores. A terceira
+     vez custava a altura que fazia a coluna do resultado rolar. */
+  .abas{display:flex;background:#F2F5F3;border-radius:10px;padding:3px;flex:none;}
+  .abas button{font-size:13.5px;font-weight:600;color:var(--slate);background:transparent;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap;}
+  .abas button.on{color:#fff;background:var(--green-700);font-weight:700;}
+
+  .res{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;}
+  .bloco{background:var(--green-50);border:1px solid #CFE5D8;border-radius:14px;padding:13px 17px;}
+  .bloco .bt{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--green-800);}
+  .bloco .bt svg.ic{width:16px;height:16px;}
+  .bignum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:9px;}
+  .bignum .v{font-size:40px;font-weight:700;letter-spacing:-1.5px;line-height:.92;color:var(--green-900);}
+  .bignum .u{font-size:14px;font-weight:500;color:var(--slate);max-width:150px;line-height:1.3;}
+  .bloco .cap{font-size:13px;color:var(--muted);font-weight:500;margin-top:8px;}
+  .bloco.evo{background:#fff;border-color:var(--line);}
+  .bloco.evo .v{font-size:31px;color:var(--green-700);}
+  .bloco.evo .v.neg{color:#9C3B2E;}
+  .bloco.evo .v.mudo{color:var(--muted);}
+  .mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .mini > div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 15px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+  .mini .n{font-size:19px;font-weight:700;color:var(--green-900);letter-spacing:-.5px;}
+  .mini .l{font-size:13.5px;color:var(--slate);font-weight:500;}
+  /* o denominador do RUS8 escrito como conta: 182 cursos + 390 eventos = 572 */
+  .mini .soma{gap:0;justify-content:space-between;}
+  .mini .soma > span{display:flex;align-items:baseline;gap:6px;}
+  .mini .soma .l{font-size:12.5px;}
+  .mini .soma .op{font-size:15px;font-weight:600;color:var(--muted);padding:0 2px;}
+  .mini .soma .tot{color:var(--green-700);}
+
+  /* O gráfico é a peça elástica da coluna. Todo o resto tem altura própria
+     (título, números, faixa, fonte); se o gráfico também fosse rígido, bastava
+     faltar um punhado de pixels para a coluna inteira ganhar barra de
+     rolagem — em 09/11/2026 faltavam TRÊS. Agora ele cresce quando sobra
+     altura e encolhe quando falta, mantendo a proporção (o viewBox cuida
+     disso), e a coluna não rola mais por causa dele. */
+  /* O gráfico ocupa a LARGURA toda e a altura sai da proporção — era assim
+     antes e volta a ser. Em 09/11/2026 tentei fazê-lo elástico na vertical
+     para a coluna nunca rolar: funcionou em tela curta, mas numa tela larga
+     e baixa o preserveAspectRatio encolhia a figura pelos DOIS lados, e o
+     gráfico aparecia pequeno no meio de um quadro vazio. Altura elástica
+     não serve a um desenho que tem proporção fixa. */
+  .graf{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px 8px;flex:none;}
+  .graf .gt{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--green-800);}
+  .graf .gt span{font-weight:500;color:var(--muted);}
+  .graf .gt svg.ic{width:16px;height:16px;}
+  #serie{width:100%;height:auto;display:block;margin-top:6px;}
+
+  .ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;flex:none;}
+  .ficha > div{padding:10px 14px 13px;}
+  .ficha.so-fonte{grid-template-columns:1fr;}
+  .ficha.so-fonte > div{display:flex;align-items:baseline;gap:10px;padding:9px 14px;}
+  .ficha.so-fonte .ft{margin-bottom:0;flex:none;}
+  .ficha > div + div{border-left:1px solid var(--line-2);}
+  .ficha .ft{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--green-800);margin-bottom:4px;}
+  .ficha .ft svg.ic{width:14px;height:14px;}
+  .ficha .fv{font-size:13px;color:var(--slate);font-weight:500;line-height:1.45;}
+  .ficha .fv b{color:var(--ink);font-weight:600;}
+
+  .metodo{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:12px;padding:10px 15px;font-size:13.5px;line-height:1.5;color:var(--slate);font-weight:500;}
+  .metodo h3{font-size:13.5px;font-weight:700;color:var(--amber-ink);margin-bottom:4px;letter-spacing:.2px;}
+  .metodo + .metodo{margin-top:0;}
+  .metodo b{color:var(--ink);font-weight:600;}
+  .metodo.alerta{background:#FDF4F2;border-color:#F0CFC8;}
+  .metodo.alerta h3{color:#8A3327;}
+
+  /* ---------- abertura por categoria (RUS12) ---------- */
+  .cats{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 14px 10px;}
+  .cats .ct{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--green-800);margin-bottom:7px;}
+  .cats .ct svg.ic{width:15px;height:15px;}
+  .cats .ct span{font-weight:500;color:var(--muted);}
+  .cats .lista{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;}
+  .cb{display:grid;grid-template-columns:minmax(0,1fr) 66px 30px;align-items:center;gap:8px;}
+  .cb .nm{font-size:12px;font-weight:500;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cb .bar{height:6px;border-radius:3px;background:#EDF3EF;overflow:hidden;}
+  .cb .bar i{display:block;height:100%;border-radius:3px;background:var(--green-600);}
+  .cb .n{font-size:12.5px;font-weight:700;color:var(--green-900);text-align:right;}
+  .cats .rod{font-size:11.5px;color:var(--muted);font-weight:500;margin-top:8px;line-height:1.4;}
+
+  /* ---------- painel de procedência (nível da página) ---------- */
+  .sobre{display:flex;flex-direction:column;gap:11px;}
+  .cober{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+  .cv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 13px 10px;}
+  .cv .n{font-size:21px;font-weight:700;letter-spacing:-.6px;color:var(--green-900);line-height:1;}
+  .cv .l{font-size:12px;font-weight:500;color:var(--slate);margin-top:3px;line-height:1.3;}
+  .cv .bar{height:5px;border-radius:3px;background:#EDF3EF;margin-top:7px;overflow:hidden;}
+  .cv .bar i{display:block;height:100%;border-radius:3px;}
+  .falta{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .falta th{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--green-800);background:var(--green-50);text-align:left;padding:7px 11px;border-bottom:1px solid var(--line);}
+  .falta td{font-size:12.5px;font-weight:500;color:var(--slate);padding:8px 11px;border-top:1px solid var(--line-2);line-height:1.45;vertical-align:top;}
+  .falta td.cod{font-weight:700;color:var(--green-800);white-space:nowrap;}
+  .falta td b{color:var(--ink);font-weight:600;}
+  .tag-f{font-size:11px;font-weight:700;letter-spacing:.4px;border-radius:20px;padding:3px 8px;white-space:nowrap;display:inline-block;}
+  .tag-f.quase{color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);}
+  .tag-f.doc{color:var(--green-800);background:var(--green-50);border:1px solid #C9E3D3;}
+  .tag-f.fora{color:#8A3327;background:#FDF4F2;border:1px solid #F0CFC8;}
+  .metodo ul{margin:7px 0 0 17px;}
+  .metodo li{margin-top:5px;}
+
+  .vazio{background:#fff;border:1px dashed var(--line-3);border-radius:14px;padding:28px 24px;text-align:center;}
+  .vazio .t{font-size:16px;font-weight:700;color:var(--green-900);}
+  .vazio p{font-size:13.5px;color:var(--slate);font-weight:500;line-height:1.55;margin-top:8px;max-width:62ch;margin-left:auto;margin-right:auto;}
+
+  /* ---------- ranking: uma linha só ----------
+     Antes eram 5 cartões com nome por extenso; 4 deles repetiam, palavra por
+     palavra, a coluna do meio. Sobrou o que só a faixa diz: a ordem do Delphi,
+     o estado de cada um e o PA07, que é de outra dimensão. A altura que isso
+     devolveu foi para o tamanho do texto da página. */
+  .rank{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 16px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-sm);flex:none;}
+  .rank svg.ic{width:21px;height:21px;color:var(--amber);flex:none;}
+  .rank .rt{flex:none;}
+  .rank .rt .t{font-size:13.5px;font-weight:700;color:var(--green-900);letter-spacing:-.2px;line-height:1.1;}
+  .rank .rt .d{font-size:12px;color:var(--muted);font-weight:500;margin-top:2px;}
+  .rank .rt .d b{color:var(--amber-ink);font-weight:700;}
+  .rank-cards{display:flex;align-items:center;gap:8px;flex:1;min-width:0;flex-wrap:wrap;}
+  /* A faixa mostra cinco de 52 e cada um leva para a ficha dele. Sem uma
+     saída no fim, quem clicou num deles só volta ao conjunto desfazendo
+     filtro por filtro. O botão limpa tudo de uma vez — dimensão, situação,
+     busca e a régua do Norte — e apaga quando já não há o que limpar. */
+  .rank-todos{display:flex;align-items:center;gap:7px;flex:none;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--green-700);background:#fff;border:1.5px solid var(--green-500);border-radius:9px;padding:7px 13px;cursor:pointer;white-space:nowrap;}
+  .rank-todos:hover{background:var(--green-50);}
+  .rank-todos svg{width:14px;height:14px;}
+  .rank-todos.off{color:var(--muted);border-color:var(--line-3);border-style:dashed;cursor:default;}
+  .rank-todos.off:hover{background:#fff;}
+  .rc{background:#F4F7F5;border:1px solid var(--line);border-radius:9px;padding:5px 10px;display:flex;align-items:baseline;gap:7px;cursor:pointer;white-space:nowrap;}
+  .rc:hover{border-color:var(--green-300);background:var(--green-50);}
+  .rc .pos{font-size:12px;font-weight:700;color:var(--green-800);flex:none;}
+  .rc .cod{font-size:13px;font-weight:700;color:var(--green-800);}
+  .rc .sit{font-size:12px;font-weight:500;color:var(--slate);}
+  /* o que não medimos recua — em peso e cor, nunca abaixo do piso de contraste */
+  .rc.fraco{background:#FAFBFA;}
+  .rc.fraco:hover{background:#F4F7F5;border-color:var(--line-3);}
+  .rc.fraco .pos,.rc.fraco .cod,.rc.fraco .sit{color:var(--muted);}
+  .rc.fraco .cod{font-weight:600;}
+
+  .carga{display:none;align-items:center;gap:10px;padding:40px 0;justify-content:center;font-size:14px;font-weight:600;color:var(--slate);}
+  body.carregando .carga{display:flex;}
+  body.carregando .grade,body.carregando .rank{display:none;}
+  .spin{width:15px;height:15px;border-radius:50%;border:2px solid var(--green-100);border-top-color:var(--green-600);animation:gira .8s linear infinite;}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .erro{display:none;background:#FDF4F2;border:1px solid #F0CFC8;border-radius:14px;padding:20px 24px;color:#6E2C21;}
+  body.falhou .erro{display:block;}
+  body.falhou .grade,body.falhou .rank,body.falhou .ctl{display:none;}
+  .erro .t{font-size:16px;font-weight:700;margin-bottom:6px;}
+  .erro p{font-size:13.5px;line-height:1.55;font-weight:500;}
+  /* ---------- marca da PROEX no topo do menu (08/11/2026) ----------
+     Versão NEGATIVA oficial (toda branca), do design system da PROEX — não é
+     recolorização nossa: o manual proíbe contorno, distorção e recomposição do
+     símbolo, e a área livre mínima é a altura do "X". Por isso o logotipo
+     vertical entra inteiro e centrado, com folga nas laterais, em vez de
+     recortado em símbolo + palavra. */
+  .nav-head{display:block;position:relative;padding:18px 18px 14px;}
+  .nav-brand{display:flex;flex-direction:column;align-items:center;gap:0;}
+  .nav-marca{width:136px;height:auto;display:block;}
+  .nav-prod{margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);width:100%;text-align:center;}
+  .nav-prod .nav-title{font-size:14px;font-weight:700;letter-spacing:.2px;line-height:1.2;}
+  .nav-close{position:absolute;top:12px;right:12px;}
+  .nav-inst{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.3;}
+  .nav-inst span{display:block;font-size:10.5px;font-weight:500;color:rgba(255,255,255,.55);margin-top:3px;}
+  /* contraste do menu alinhado ao da página (08/11/2026): as legendas de grupo
+     estavam em 3,16:1 sobre o verde, abaixo do mínimo da norma. */
+  .nav-cap{color:rgba(255,255,255,.80);font-size:11px;}
+  .nav-inst span{color:rgba(255,255,255,.80);font-size:11px;}
+  /* ---------- menu: produto em cima, assinatura embaixo (08/11/2026) ----------
+     O topo do menu e onde a pessoa se orienta: ele diz ONDE ELA ESTA. A marca
+     da PROEX e quem publica — assinatura institucional, que vai no rodape. De
+     quebra, o logotipo vertical ocupava 208px dos 900 da tela la em cima.
+     A regua dourada de 4px e o recurso de marca do design system ("a marca
+     aparece pela cor e pela regua, nao por ornamento"). */
+  .nav-head{display:block;position:relative;padding:20px 18px 14px;}
+  .nav-brand{display:block;}
+  .nav-prod{display:block;}
+  .nav-prod span{display:block;font-size:21px;font-weight:800;letter-spacing:-.6px;line-height:1.08;color:#fff;}
+  .nav-prod .ac{color:#8FE3B4;}
+  .nav-prod .regua{width:34px;height:4px;border-radius:2px;background:#C8A038;margin-top:11px;}
+  .nav-close{position:absolute;top:16px;right:14px;}
+
+  .nav-foot{padding:11px 18px 13px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:7px;}
+  .nav-marca{width:78px;height:auto;display:block;}  /* 15/11/2026: era 180px, depois 130px — a assinatura pedia menos peso no rodapé do menu */
+  .nav-inst{font-size:11px;font-weight:500;color:rgba(255,255,255,.80);line-height:1.35;text-align:center;}
+</style>
+<!-- O desenho de celular e tablet mora num arquivo so: responsivo.css.
+     Entra DEPOIS do <style> da pagina de proposito: em empate de
+     especificidade, quem vem depois vence, e assim ele nao precisa de
+     !important em cada linha para corrigir o desenho de tela grande. -->
+<link rel="stylesheet" href="responsivo.css" />
+</head>
+<body>
+<div id="stage">
+<div id="report">
+
+<div class="nav-scrim" id="navScrim"></div>
+<aside class="sidenav" id="sidenav">
+  <div class="nav-head">
+    <div class="nav-brand">
+      <div class="nav-prod"><span>Observatório</span><span class="ac">da Extensão</span><span class="regua" aria-hidden="true"></span></div>
+    </div>
+    <button class="nav-close" id="navClose" aria-label="Fechar menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <nav class="nav-list">
+    <div class="nav-cap">Painéis</div>
+    <a class="nav-item" href="index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Visão Geral</span></a>
+    <a class="nav-item" href="produtos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Produtos</span></a>
+    <a class="nav-item active" href="indicadores.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span>Indicadores Brasileiros</span></a>
+    <a class="nav-item" href="curricularizacao.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"/><path d="m16 12 2 2 4-4"/><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344"/></svg><span>Curricularização</span></a>
+    <a class="nav-item" href="publicos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>Quem Faz e Para Quem</span></a>
+    <a class="nav-item" href="ods.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>ODS · Agenda 2030</span></a>
+    <div class="nav-cap">Modalidades</div>
+    <a class="nav-item" href="programas.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span>Programas</span></a>
+    <a class="nav-item" href="projetos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></svg><span>Projetos</span></a>
+    <a class="nav-item" href="cursos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>Cursos</span></a>
+    <a class="nav-item" href="eventos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span>Eventos</span></a>
+    <a class="nav-item" href="servicos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Prestação de Serviços</span></a>
+    <div class="nav-cap">Gestão</div>
+    <a class="nav-item" href="relatorios.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Relatórios</span></a>
+    <a class="nav-item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg><span>Configurações</span><span class="soon">Em breve</span></a>
+  </nav>
+  <div class="nav-foot"><img class="nav-marca" src="logo-proex-branco-horizontal.svg" width="773" height="259" alt="PROEX — Pró-Reitoria de Extensão da UFRA" /><div class="nav-inst">Universidade Federal Rural da Amazônia</div></div>
+</aside>
+
+<div class="page">
+
+  <div class="topo">
+    <div class="esq">
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4E2F" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <div>
+        <h1>Indicadores Brasileiros de Extensão Universitária</h1>
+        <div class="sub">A régua do FORPROEX, de 2017 — os 52 indicadores do <b>IBEU</b> aplicados aos dados da UFRA: o que eles sustentam, e o que não sustentam.</div>
+      </div>
+    </div>
+    <div class="selo">
+      <div class="s abre" id="selo-cob" role="button" tabindex="0" title="Ver a cobertura da régua, as lacunas e de onde vêm os números"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m6.08 9.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/><path d="m6.08 14.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/></svg><div><div class="n num" id="selo-n">52</div><div class="l" id="selo-l">indicadores</div></div></div>
+      <div class="s"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><div><div class="n num">5</div><div class="l">dimensões</div></div></div>
+      <div class="s"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg><div><div class="n">IBEU</div><div class="l">referência · 2017</div></div></div>
+    </div>
+  </div>
+
+  <div class="ctl">
+    <div class="busca">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="f-busca" type="search" placeholder="Buscar por código, nome ou palavra-chave" aria-label="Buscar indicador" />
+    </div>
+    <div class="campo"><label for="f-sit">Situação da medição</label><select id="f-sit"></select><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+    <span class="sep" aria-hidden="true"></span>
+    <div class="campo ref"><label for="f-ano">Ano de referência</label><select id="f-ano"></select><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+    <button class="btn-regua" id="btn-norte" title="Os 17 indicadores que o Forproex Norte pactuou em 2019, dos 52 do IBEU — a régua que vale para a nossa região."><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m6.08 14.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/></svg><span id="rot-norte">R\u00e9gua do Norte</span></button>
+    <button class="btn-txt" id="btn-limpar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Limpar</button>
+    <button class="btn-exp" id="btn-export"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Imprimir / PDF</button>
+  </div>
+
+  <div class="carga"><span class="spin"></span>Carregando os indicadores…</div>
+
+  <div class="erro">
+    <div class="t">Não foi possível carregar a base</div>
+    <p>A página não está vazia — ela não conseguiu ler <code>dados.json</code>. Nenhum número abaixo deve ser considerado.</p>
+    <p id="erro-detalhe" style="margin-top:6px;opacity:.75"></p>
+  </div>
+
+  <div class="grade">
+    <div class="col">
+      <div class="col-head">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m6.08 14.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/></svg>
+        <div><div class="t">Dimensões</div><div class="d">IBEU / FORPROEX</div></div>
+      </div>
+      <div class="col-body" id="dims"></div>
+    </div>
+
+    <div class="col">
+      <div class="col-head">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg>
+        <div><div class="t">Indicadores</div><div class="d" id="ind-sub">—</div></div>
+      </div>
+      <div class="col-body" id="inds"></div>
+    </div>
+
+    <div class="col palco" id="palco"></div>
+  </div>
+
+  <div class="rank">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+    <div class="rt" title="Ordem de importância definida por painel Delphi na pesquisa do IBEU / FORPROEX. A faixa mostra as cinco primeiras; o botão abre as dez com nota."><div class="t">Ranking do IBEU</div></div>
+    <div class="rank-cards" id="rank"></div>
+    <button class="rank-todos" id="btn-rank" type="button">Ver o ranking<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h7v7"/></svg></button>
+    <button class="rank-todos" id="btn-todos" type="button">Ver os 52<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </div>
+
+</div>
+
+</div>
+</div>
+
+<script src="escala-painel.js"></script>
+<script src="regioes.js"></script>
+<script src="ibeu.js"></script>
+<script>
+  /* ═══════════════════ catálogo ═══════════════════
+     As cinco dimensões e as contagens (13+8+9+13+9 = 52) são a estrutura do
+     IBEU. Os indicadores LISTADOS são só os que já catalogamos: 7 medidos e 1
+     declaradamente não mensurável. O resto aparece como lacuna explícita —
+     inventar nome de indicador oficial seria pior que mostrar o buraco. */
+  const DIMENSOES = [
+    {id:'PG',   nome:'Política de Gestão',            total:13},
+    {id:'INFRA',nome:'Infraestrutura',                total:8},
+    {id:'PA',   nome:'Plano Acadêmico',               total:9},
+    {id:'RUS',  nome:'Relação Universidade–Sociedade',total:13},
+    {id:'PROD', nome:'Produção Acadêmica',            total:9},
+  ];
+
+  const CATALOGO = [
+    {cod:'RUS3', k:'rus3', dim:'RUS', casas:1, unidade:'%', estado:'medido',
+     nome:'Envolvimento de profissionais externos',
+     objetivo:'Medir quanto a extensão é feita com gente de fora da universidade, e não só sobre ela.',
+     formula:'Ações com ao menos um membro externo na equipe ÷ total de ações.',
+     fonte:'SIGAA · membros cadastrados na equipe da ação',
+     base:(r)=>`${fmt(r.rus3.n)} de ${fmt(r.total)} ações têm pessoa externa na equipe`,
+     metodo:'Conta quem está cadastrado como <b>membro da equipe</b> com vínculo externo à UFRA. Não conta o público atendido — conta quem ajudou a fazer.'},
+
+    {cod:'RUS7', k:'rus7', dim:'RUS', casas:0, unidade:'pessoas por programa ou projeto', estado:'medido',
+     nome:'Público alcançado por programas e projetos',
+     objetivo:'Identificar o alcance dos programas e projetos de extensão junto à comunidade externa.',
+     formula:'Nº total de pessoas atendidas por programas e projetos no ano ÷ nº total de programas e projetos apoiados no ano.',
+     fonte:'SIGAA · campo <b>Público Real Atingido</b> da tela do programa ou projeto, informado pela coordenação no relatório parcial ou final',
+     base:(r)=> r.rus7.valor==null ? 'nenhum programa ou projeto do ano informou o público atingido'
+       : `${fmt(r.rus7.pessoas)} pessoas em ${fmt(r.rus7.informaram)} dos ${fmt(r.rus7.total)} programas e projetos — os que informaram o público · mediana de ${fmt(Math.round(r.rus7.mediana))}`,
+     metodo:(r)=>'O IBEU pede <b>pessoas atendidas</b>, não lista de participantes — e programa e projeto não emitem certificado, logo não têm lista. O número vem do campo <b>Público Real Atingido</b>, que a coordenação preenche no relatório parcial ou final. É dado <b>declarado</b>, como o do RUS9; difere do RUS8, que é verificado por CPF.<br><br><b>Adaptação declarada:</b> a fórmula divide por <i>todos</i> os programas e projetos do ano; aqui o denominador são só os que <b>informaram</b> o público. Quem não informou fica fora da conta, e não como zero — senão “não preencheu” viraria “não atendeu ninguém”.'
+       + (r.rus7.valor!=null ? ` Dividindo pelos ${fmt(r.rus7.total)}, ao pé da letra, o resultado seria <b>${fmt(r.rus7.sobreTodos,1)}</b>.` : '')
+       + '<br><br>Até 16/11/2026 esta página dava o indicador como não mensurável, porque lia a fórmula como “participações registradas”. O texto original do IBEU não pede isso.',
+     alerta:(r)=>'<b>A média engana; leia junto com a mediana.</b> '
+       + (r.rus7.valor!=null ? `A maior ação do ano informou <b>${fmt(r.rus7.maior)}</b> pessoas — ${fmt(r.rus7.maior/r.rus7.pessoas*100)}% de todo o público —, e a mediana é de <b>${fmt(Math.round(r.rus7.mediana))}</b>. ` : '')
+       + 'Os números costumam ser redondos (50, 100, 200): medem a ordem de grandeza, não uma contagem.<br><br><b>É parcial.</b> '
+       + (r.rus7.valor!=null ? `Informaram o público ${fmt(r.rus7.projetos.informaram)} dos ${fmt(r.rus7.projetos.total)} projetos e ${fmt(r.rus7.programas.informaram)} dos ${fmt(r.rus7.programas.total)} programas. ` : '')
+       + 'Em ação ainda em execução, o número é o público até o último relatório.<br><br>O campo não separa quem é de fora da universidade, e o objetivo do indicador fala em comunidade externa. Não some este número ao do RUS8: aqui é declarado, lá é verificado.'},
+
+    {cod:'RUS11', dim:'RUS', estado:'nao', unidade:'professores por curso',
+     nome:'Professores da rede pública atendidos por cursos de formação continuada',
+     objetivo:'Avaliar o alcance da extensão na formação continuada de professores da educação básica.',
+     formula:'Nº de professores da rede pública atendidos ÷ nº total de cursos de extensão ofertados.',
+     fonte:'<b>Não há.</b> O público-alvo do SIGAA não separa professor da rede básica de docente da UFRA.',
+     porque:'O numerador pede <b>professores da rede pública</b>, e a categoria mais próxima que temos — "Professores e Docentes" — mistura o professor da escola municipal com o docente da própria UFRA. Contar os dois juntos inflaria o indicador; separar exigiria o vínculo de cada participante, que a lista de certificação não traz.<br><br>O <b>PARFOR não resolve</b>: na UFRA ele é programa de graduação (licenciatura), não de extensão — não há uma única ação com PARFOR no título em toda a base, e ele também não entraria no denominador, que é "cursos de extensão ofertados".<br><br>O que existe são <b>24 ações</b> com "professor" ou "formação continuada" no título, como o Curso de Robótica Educacional para Professores da Rede Básica (CR062-2025). Dá para contar as ações; não as pessoas, que é o que o indicador pede.'},
+    {cod:'PA3', dim:'PA', estado:'nao', unidade:'%',
+     nome:'Articulação extensão – ensino',
+     objetivo:'Identificar a percentagem de programas e projetos de extensão articulados com o ensino.',
+     formula:'(Nº de programas e projetos integrados com o ensino ÷ nº total de programas e projetos de extensão no ano) × 100.',
+     fonte:'Não há. O SIGAA registra a ação ligada a turma de graduação, que mede curricularização — não integração com o ensino.',
+     porque:'O indicador pede programas e projetos <b>integrados com o ensino</b>, e o manual não diz o que conta como integrado. O SIGAA tem um registro próximo — a ação ligada a uma <b>turma de graduação</b>, como parte da carga horária dela —, mas ele responde a <b>outra pergunta</b>: diz se a ação conta carga horária para o estudante (curricularização), não se foi desenhada junto com uma disciplina. Usá-lo como “integração com o ensino” mediria a nossa leitura, não a UFRA, e o número confundia mais do que informava.<br><br>Por isso o Observatório <b>não mede este indicador</b> (decisão de 16/11/2026). O número de programas e projetos ligados a turma continua visível, com o nome que tem, nas páginas Programas e Projetos.'},
+    {cod:'PA4', dim:'PA', estado:'nao', unidade:'%',
+     nome:'Articulação extensão – pesquisa',
+     objetivo:'Avaliar a integração entre as ações de extensão e as atividades de pesquisa.',
+     formula:'(Programas e projetos integrados com a pesquisa ÷ total de programas e projetos no ano) × 100.',
+     fonte:'<b>Não há.</b> O cadastro da ação no SIGAA não tem campo que declare integração com pesquisa.',
+     porque:'Mesma ausência do PA3, do outro lado do tripé: <b>nenhum campo do cadastro liga a ação de extensão a um projeto de pesquisa</b>. A ligação até existe na vida real — há projetos que nascem de uma pesquisa e a devolvem à comunidade —, mas ela não é declarada em lugar nenhum que a coleta alcance. Medir isso exigiria cruzar com o módulo de pesquisa do SIGAA por coordenador e período, o que produziria coincidência, não articulação declarada.'},
+
+    {cod:'RUS8', k:'rus8', dim:'RUS', casas:1, unidade:'pessoas por ação', estado:'medido',
+     nome:'Público alcançado por cursos e eventos',
+     objetivo:'Identificar o alcance das ações de extensão por meio de cursos e eventos.',
+     formula:'Participações registradas ÷ nº de cursos e eventos considerados.',
+     fonte:'SIGAA · listas de participantes, conferidas por CPF',
+     base:(r)=>`${fmt(r.rus8.participacoes)} participações em ${fmt(r.rus8.cursosEventos)} cursos e eventos`,
+     metodo:'O IBEU aceita o público <b>declarado</b> pelo coordenador da ação. Aqui o número é <b>verificado por CPF</b> na lista de participantes — medida mais exigente que a norma nacional, e por isso não comparável diretamente com o de outras universidades.',
+     alerta:'A série cai de 2023 para 2024 e estaciona. Boa parte disso é <b>medição, não mobilização</b>: a proporção de ações com lista de participantes caiu de 75% para cerca de 50% no mesmo intervalo.'},
+
+    {cod:'RUS10', k:'rus10', dim:'RUS', casas:1, unidade:'%', estado:'medido',
+     nome:'Ações de extensão dirigidas às escolas públicas',
+     objetivo:'Medir a articulação da universidade com a educação básica pública.',
+     formula:'Ações que declaram escola pública como público-alvo ÷ total de ações.',
+     fonte:'SIGAA · público-alvo declarado na proposta da ação',
+     base:(r)=>`${fmt(r.rus10.n)} de ${fmt(r.total)} ações declaram esse público`,
+     metodo:'Público-alvo declarado na proposta e classificado por palavras-chave. Mede <b>intenção registrada</b>, não presença conferida: a ação disse que ia atender escola pública.'},
+
+    {cod:'RUS12', k:'rus12', dim:'RUS', casas:1, unidade:'%', estado:'medido',
+     nome:'Inclusão de população vulnerável nas ações extensionistas',
+     objetivo:'Medir o alcance social das ações junto a populações em situação de vulnerabilidade.',
+     formula:'Ações que declaram ao menos uma das nove categorias ÷ total de ações.',
+     fonte:'SIGAA · público-alvo declarado na proposta da ação',
+     base:(r)=>`${fmt(r.rus12.n)} de ${fmt(r.total)} ações alcançam ao menos uma das nove categorias`,
+     metodo:'Lista <b>fechada</b> de nove categorias, ancorada nos <b>Grupos Populacionais Tradicionais e Específicos do Cadastro Único</b> (campo 2.07): quilombolas, indígenas, ribeirinhos e extrativistas, comunidades tradicionais, pescadores, agricultura familiar e assentados, vulnerabilidade social por renda, pessoas com deficiência (LBI) e idosos (área prioritária da Política Nacional de Extensão). O CadÚnico pressupõe baixa renda, então ninguém entra só pelo rótulo. <b>Produtores rurais genéricos e pecuaristas ficam de fora</b> — só conta agricultura familiar declarada. Faixa etária e gênero também não entram: não definem vulnerabilidade social por si. Nossa régua é mais estreita que a leitura ampla do FORPLAD usada por outras IES, que chega a 45%.'},
+
+    {cod:'RUS13', k:'rus13', dim:'RUS', casas:1, unidade:'%', estado:'medido',
+     nome:'Municípios atendidos por ações extensionistas',
+     objetivo:'Medir a capilaridade territorial da extensão.',
+     formula:'Municípios do Pará com ao menos uma ação ÷ 144 municípios do estado.',
+     fonte:'SIGAA · município de realização<br>Denominador: <b>144 municípios do Pará (IBGE)</b>',
+     base:(r)=>`${fmt(r.rus13.n)} municípios do Pará, de ${fmt(r.rus13.de)}`,
+     metodo:'Município de <b>realização</b> registrado no SIGAA — onde a ação aconteceu, não de onde vieram as pessoas. O denominador são os 144 municípios do estado.'},
+
+    {cod:'PG10', k:'pg10', dim:'PG', casas:1, unidade:'%', estado:'medido',
+     nome:'Taxa de conclusão de ações de extensão',
+     objetivo:'Medir quanto do que é registrado chega efetivamente ao fim.',
+     formula:'Ações concluídas ÷ ações com situação registrada.',
+     fonte:'SIGAA · situação registrada da ação',
+     base:(r)=>`${fmt(r.pg10.concluidas)} de ${fmt(r.pg10.comSituacao)} ações com situação registrada`,
+     metodo:'Para virar indicador de gestão, precisaria comparar com as ações <b>propostas</b> no ano, inclusive as que nunca saíram do papel — dado que a coleta ainda não alcança.',
+     alerta:'<b>Este número não mede desempenho.</b> Nossa base é formada por ações já detalhadas no SIGAA, que são justamente as encerradas. O resultado é alto por construção, não por mérito.'},
+
+    {cod:'Prod1', k:'prod1', dim:'PROD', casas:1, unidade:'ações / 100 alunos', estado:'medido',
+     nome:'Ações de extensão por 100 alunos de graduação',
+     objetivo:'Relacionar o volume de extensão ao tamanho da graduação.',
+     formula:'Total de ações ÷ estudantes de graduação ativos × 100.',
+     fonte:'SIGAA · total de ações<br>Denominador: <b>estudantes de graduação ativos</b>',
+     base:(r,m)=>m?`${fmt(r.total)} ações para ${fmt(m.valor)} estudantes ativos`:'sem contagem de estudantes ativos para o ano',
+     metodo:(r,m)=>m?`O IBEU escreve "matriculados"; o Observatório lê como <b>estudantes de graduação ativos</b> no ano (decisão de 15/11/2026), o mesmo denominador do PA6. Fonte: ${esc(m.fonte||'—')}.`
+       :'O indicador só existe quando há a contagem de estudantes de graduação ativos do ano. Sem denominador, mostramos um traço — não medir é diferente de medir e dar zero. A matrícula do 1º semestre, que os Relatórios de Gestão publicam para 2021–2024, é outra medida (7 a 8 mil contra 12 mil ativos) e não entra, para a série não ganhar um salto falso.'},
+    {cod:'PG1', k:'pg1', dim:'PG', binario:true, unidade:'sim ou não', estado:'medido',
+     nome:'Importância estratégica da extensão universitária',
+     objetivo:'Avaliar a presença da extensão na definição da missão institucional da IPES (caracterizar sua importância ao nível estratégico).',
+     formula:'Não se aplica — a unidade de medida do IBEU é sim ou não.',
+     fonte:'<b>PDI 2025–2030</b> · norteadores estratégicos e Objetivo Estratégico 23',
+     metodo:'Este indicador não sai de dado coletado: a unidade de medida no documento do IBEU é <b>sim ou não</b>. A resposta fica guardada em <code>institucional.json</code> com a evidência ao lado, e <b>vale até ser revista</b>.<br><br>A resposta aqui sai de <b>fonte primária</b>: o próprio PDI, aprovado com consulta pública. Não é declaração de uma unidade sobre si mesma.<br><br><b>Leia a ressalva antes do SIM.</b> A extensão não está na frase da missão nem na da visão — está nos valores e nos objetivos estratégicos. Quem ler só a missão da UFRA não fica sabendo que ela faz extensão.'},
+    {cod:'PG2', k:'pg2', dim:'PG', binario:true, unidade:'sim ou não', estado:'medido',
+     nome:'Estrutura organizacional de suporte a extensão universitária',
+     objetivo:'Identificar na IPES a existência de órgãos definidores de políticas de extensão, responsáveis pela implementação de normas e regulamentações.',
+     formula:'Não se aplica — a unidade de medida do IBEU é sim ou não.',
+     fonte:'<b>PDI 2025–2030</b>, seção 6.4 · Estatuto, Regimento Geral e resoluções citadas',
+     metodo:'Este indicador não sai de dado coletado: a unidade de medida no documento do IBEU é <b>sim ou não</b>. A resposta fica guardada em <code>institucional.json</code> com a evidência ao lado, e <b>vale até ser revista</b>.<br><br><b>É um dos 17 pactuados pelo FORPROEX Norte.</b> A resposta vem com as normas nomeadas, uma a uma, porque é o que torna a evidência conferível por terceiros: estatuto, regimento geral, resolução do CONSEPE, regimento interno da PROEX e a portaria da COMEXI.'},
+    {cod:'PG8', k:'pg8', dim:'PG', binario:true, unidade:'sim ou não', estado:'medido',
+     nome:'Garantia da qualidade na extensão',
+     objetivo:'Identificar a existência de procedimentos formais e sistematizados para avaliação e aprovação de propostas, acompanhamento da execução e resultados de ações de extensão.',
+     formula:'Não se aplica — a unidade de medida do IBEU é sim ou não.',
+     fonte:'<b>PDI 2025–2030</b>, seção 6.4.2 · Módulo de Extensão do SIGAA',
+     metodo:'Este indicador não sai de dado coletado: a unidade de medida no documento do IBEU é <b>sim ou não</b>. A resposta fica guardada em <code>institucional.json</code> com a evidência ao lado, e <b>vale até ser revista</b>.<br><br><b>É um dos 17 pactuados pelo FORPROEX Norte.</b> A pergunta tem três partes: aprovar proposta, acompanhar execução e avaliar resultado. As duas primeiras têm fluxo único e obrigatório no SIGAA. A terceira o próprio PDI promete para o futuro — e enquanto ela não vier, o que existe é controle de trâmite.'},
+    {cod:'PG11', k:'pg11', dim:'PG', casas:2, unidade:'%', estado:'medido',
+     nome:'Recursos do orçamento anual público voltado para extensão',
+     objetivo:'Identificar o percentual de recursos aprovados no orçamento ordinário da IPES destinados exclusivamente a extensão.',
+     formula:'(Orçamento anual destinado exclusivamente a extensão ÷ orçamento total da IPES no ano) × 100.',
+     fonte:'Relatório de Gestão da UFRA · orçamento publicado do ano<br>Numerador: <b>Edital PIBEX</b>, no Relatório Anual da PROEX',
+     base:(r)=> r.pg11.valor!=null
+       ? `R$ ${fmt(r.pg11.n)} de extensão em R$ ${fmt(r.pg11.de)} de orçamento · piso`
+       : r.pg11.de ? `orçamento do ano registrado (R$ ${fmt(r.pg11.de)}), mas sem gasto apontável como só de extensão`
+       : 'sem orçamento registrado para o ano',
+     metodo:'O SIGAA não serve aqui: o campo de valor financeiro da proposta está preenchido em <b>7 das 3.660 ações</b> de toda a base. O número vem de fora — do orçamento publicado no Relatório de Gestão e do edital de bolsas da PROEX.<br><br><b>O denominador</b> é a dotação atualizada do ano. Em 2025, dos R$ 369,7 milhões, 79,6% é folha de pagamento e 0,6% é investimento. O custeio inteiro são R$ 73,1 milhões, e 61% dele é o contrato de funcionamento — limpeza, vigilância, energia, manutenção predial.<br><br><b>O numerador</b> é o edital de bolsas do ano: número de bolsas × valor mensal × 12 meses. Em 2025, 62 bolsas de R$ 700 = R$ 520.800. O ciclo vai de agosto a julho, então atravessa dois exercícios — o edital é do ano, o desembolso não é todo dele. E o dinheiro sai <b>de dentro da própria 20GK</b>: a PROEX declara o PI M20GKQ21FXN-PROEX como fonte das bolsas.<br><br><b>2021 e 2022 ficam com traço, e não com zero.</b> Em 2021 falta o orçamento total, que está no Relatório de Gestão daquele ano, ainda não lido. Em 2022 falta o valor da bolsa: o unitário era R$ 400 até 2021 e R$ 700 a partir de 2023, e nenhuma fonte diz em que edital a mudança caiu. Não medir é diferente de medir e dar zero.<br><br><b>A série da 20GK conta uma história sozinha</b>, somando dotação atualizada: R$ 1.561.455 em 2021, R$ 1.263.297 em 2022, <b>R$ 507.407 em 2023</b> — um terço do que era dois anos antes, e a LOA daquele ano ainda previa R$ 1.146.938 — e R$ 2.370.526 em 2025. Despencou e voltou multiplicada por quase cinco, sobre uma base minúscula. 2024 falta porque o relatório daquele ano não traz tabela de execução.',
+     alerta:'<b>Este número é um piso — e o piso é quase todo o chão que existe.</b> Não há no orçamento da UFRA nenhuma dotação de extensão. A atividade-fim inteira — graduação, pós-graduação, pesquisa e extensão — divide a ação 20GK, que em 2025 foi de <b>R$ 2.370.526</b>, 0,64% do orçamento da universidade. Nenhum documento publicado abre essa ação por finalidade: quanto dela foi para extensão é desconhecido.<br><br>Enquanto não abrir, o valor real é igual ou maior que este, nunca menor. <b>Não é limite do SIGAA nem da nossa coleta: é limite do que a universidade publica.</b>'},
+    {cod:'PG9', k:'pg9', dim:'PG', casas:1, unidade:'%', estado:'medido',
+     nome:'Taxa de aprovação de propostas de extensão em editais externos',
+     objetivo:'Avaliar a capacidade institucional de captar financiamento externo para programas e projetos de extensão.',
+     formula:'(Programas e projetos com financiamento externo ÷ total de programas e projetos no ano) × 100.',
+     fonte:'SIGAA · campo <b>Fonte de Financiamento</b> da proposta',
+     base:(r)=> r.pg9.valor==null ? 'sem programas ou projetos no ano'
+       : `${fmt(r.pg9.n)} de ${fmt(r.pg9.de)} programas e projetos declaram financiamento externo`,
+     metodo:'Toda ação cadastrada no SIGAA foi, antes, uma proposta submetida — é esse o denominador. O numerador são as que declaram <b>Fonte de Financiamento: externo</b> (sozinho ou somado ao interno).<br><br>O recorte de <b>programas e projetos</b> é da fórmula do IBEU, não nosso: curso e evento ficam fora deste indicador.<br><br>O campo é <b>categoria, não valor</b>, e está preenchido em 100% da base — nenhum nulo em 2.987 ações. É o que torna este o único dos cinco indicadores financeiros do IBEU que a base sustenta: os outros quatro pedem orçamento em reais, e o campo de valor do SIGAA está preenchido em 7 ações.'},
+    {cod:'PG4', k:'pg4', dim:'PG', binario:true, unidade:'sim ou não', estado:'medido',
+     nome:'Valorização da prática extensionista como critério de promoção na carreira',
+     objetivo:'Avaliar se a atuação em extensão é considerada na progressão funcional dos servidores.',
+     formula:'Não se aplica — a unidade de medida do IBEU é sim ou não.',
+     fonte:'Resposta institucional da PROEX, registrada no Observatório',
+     metodo:'Este indicador não sai de dado coletado: a unidade de medida no documento do IBEU é <b>sim ou não</b>. A resposta é institucional, fica guardada em <code>institucional.json</code> com a evidência ao lado, e <b>vale até ser revista</b>.<br><br><b>É um dos 17 pactuados pelo FORPROEX Norte.</b> A pergunta tem peso: diz se coordenar extensão conta na mesma moeda que publicar artigo ou ministrar disciplina, na hora da progressão.'},
+    {cod:'RUS5', k:'rus5', dim:'RUS', binario:true, unidade:'modalidades de mídia', estado:'medido',
+     nome:'Meios de comunicação com a sociedade',
+     objetivo:'Identificar os meios pelos quais a instituição se comunica com a sociedade.',
+     formula:'Não se aplica — o IBEU pede a relação das modalidades de mídia, não um número.',
+     fonte:'Resposta institucional da PROEX, registrada no Observatório',
+     metodo:'Este indicador não sai de dado coletado: a unidade de medida no documento do IBEU é <b>sim ou não</b>. A resposta é institucional, fica guardada em <code>institucional.json</code> com a evidência ao lado, e <b>vale até ser revista</b>.<br><br>Aqui a unidade não é bem sim ou não: o documento do IBEU pede a <b>relação</b> dos canais. O SIM significa que a relação existe, e ela está na evidência.'},
+    {cod:'PA2', k:'pa2', dim:'PA', casas:1, unidade:'%', estado:'medido',
+     nome:'Nível de inclusão da extensão nos currículos',
+     objetivo:'Identificar o nível de inclusão da extensão nos currículos dos cursos de graduação.',
+     formula:'(Cursos de graduação com extensão incorporada no currículo ÷ total de cursos de graduação) × 100.',
+     fonte:'<b>Quadro da PROEX</b> · levantamento dos PPCs 2023, curso por curso e campus por campus',
+     base:(r)=> r.pa2.valor==null ? 'quadro dos PPCs indisponível'
+       : `${fmt(r.pa2.n)} de ${fmt(r.pa2.de)} cursos têm carga de extensão na matriz · ${fmt(r.pa2.noPiso)} chegam aos 10%`,
+     metodo:'<b>Incorporada</b> aqui é ter carga horária de extensão prevista na matriz — qualquer carga, não necessariamente os 10% da Res. CNE/CES nº 7/2018. É o que a fórmula do IBEU pede. Quantos chegam ao piso é outra pergunta, e por isso vai junto na linha de cima.<br><br>Numerador e denominador saem do <b>mesmo quadro</b>. Medir um lado aqui e o outro no Relatório de Gestão daria uma razão entre contagens que não se definem igual: o relatório conta curso por nome, o quadro conta <b>curso por campus</b> — Agronomia aparece em cinco campi, e são cinco matrizes diferentes, cada uma com a sua carga.',
+     alerta:'<b>Este número não é série.</b> O quadro é uma foto dos PPCs de 2023; ele não muda com o ano escolhido no filtro, e o valor repetido em todos os anos está certo.<br><br>O denominador são os <b>44 pares curso+campus</b> com PPC 2023 levantados pela PROEX — 21 nomes distintos de curso. O Relatório de Gestão 2024 fala em 47 cursos presenciais, e a própria divisão dele soma 45. Qual contagem vale para o IBEU é combinação a fazer com a PROEN; enquanto não for feita, a conta aqui fecha consigo mesma.'},
+    {cod:'PA6', k:'pa6', dim:'PA', casas:1, unidade:'%', estado:'medido',
+     nome:'Proporção de estudantes de graduação envolvidos em extensão',
+     objetivo:'Avaliar o nível de participação de estudantes em ações de extensão universitária e o consequente empenho institucional.',
+     formula:'(Estudantes de graduação presencial envolvidos em ações de extensão ÷ total de estudantes de graduação presencial) × 100.',
+     fonte:'SIGAA · lista de equipe de cada ação, cruzada com a <b>ficha do discente</b><br>Denominador: <b>estudantes ativos</b> no Relatório de Gestão',
+     base:(r)=> r.pa6.valor==null ? 'sem lista de equipe, sem ficha conferida ou sem total de estudantes para o ano'
+       : `${fmt(r.pa6.n)} estudantes de graduação distintos nas equipes, com a ficha conferida, de ${fmt(r.pa6.de)} estudantes ativos`,
+     metodo:'Conta <b>pessoas distintas</b>, não participações: quem esteve em cinco ações conta uma vez no ano. Entram todas as modalidades — curso, evento, programa, projeto e prestação de serviço.<br><br>Só entra quem esteve na <b>equipe executora</b> e teve a <b>ficha de discente de graduação conferida</b> no SIGAA. Ficam de fora o ouvinte e o expositor (a tela de equipe mistura plateia com execução), o estudante de pós-graduação e o servidor anotado como discente por engano. É o mesmo número da página <b>Quem Faz e Para Quem</b>: até 16/11/2026 este indicador contava o rótulo “discente” da lista, e as duas páginas respondiam à mesma pergunta com números diferentes.<br><br>O denominador são os <b>estudantes ativos</b>, não os matriculados. Matrícula é a foto de um semestre e o numerador é do ano inteiro; dividir um pelo outro inflaria o resultado. A adaptação é nossa e está declarada aqui.',
+     alerta:(r)=>'<b>A pessoa é identificada pelo nome.</b> A lista de equipe do SIGAA não traz CPF nem matrícula, então dois homônimos viram uma pessoa e a mesma pessoa grafada diferente vira duas. É estimativa, e erra nos dois sentidos.<br><br><b>É um piso.</b> '
+       + (r.pa6.rotulados!=null ? `A lista de equipe do ano rotula <b>${fmt(r.pa6.rotulados)}</b> pessoas como “discente”, contando ouvintes e expositores. ` : '')
+       + (r.pa6.semFicha!=null ? `Das que estavam na equipe executora, <b>${fmt(r.pa6.semFicha)}</b> não tiveram a ficha localizada e <b>${fmt(r.pa6.pos)}</b> são de pós-graduação: ficam fora do numerador. ` : '')
+       + 'No ano em andamento as fichas são conferidas depois das ações, e o número sobe conforme a conferência avança.<br><br>A ficha não separa presencial de EaD — e a fórmula pede presencial. Para descontar a EaD faltaria um número que só a PROEN tem.<br><br>É a equipe, não o público: quem foi atendido por uma ação está noutro registro e responde outra pergunta.'},
+    {cod:'PA8', k:'pa8', dim:'PA', casas:1, unidade:'%', estado:'medido',
+     nome:'Participação de docentes na extensão',
+     objetivo:'Avaliar o nível de participação de docentes do quadro permanente em programas e projetos de extensão.',
+     formula:'(Docentes do quadro permanente envolvidos em programas e projetos de extensão ÷ total de docentes do quadro permanente) × 100.',
+     fonte:'SIGAA · equipe e coordenação de cada ação<br>Cruzada com o <b>registro funcional da UFRA</b>',
+     base:(r)=> r.pa8.valor==null ? 'sem cruzamento disponível para o ano'
+       : (r.pa8.medida==='equipe'
+          ? `${fmt(r.pa8.n)} docentes na equipe de programa ou projeto, de ${fmt(r.pa8.de)} no quadro`
+          : `${fmt(r.pa8.n)} docentes coordenaram programa ou projeto, de ${fmt(r.pa8.de)} no quadro · piso, só quem coordena`),
+     metodo:'Conta <b>pessoas distintas</b>, não ações: quem coordenou dez programas conta uma vez. O vínculo vem do cruzamento com o registro funcional da UFRA — é ele que diz quem é docente e quem é técnico. O recorte de <b>programas e projetos</b> é da fórmula do IBEU, não nosso: curso e evento ficam fora deste indicador.<br><br>O cruzamento não acha todo mundo. Quem coordenou e já saiu da UFRA não está mais no registro funcional, e fica de fora dos dois lados da conta.',
+     alerta:(r)=> r.pa8.medida==='equipe'
+       ? '<b>Estar na equipe é um ato cadastral.</b> O número conta quem está registrado na tabela “Membro de equipe organizadora” do programa ou projeto — que é também o registro que dá direito a certificado. Ele não prova trabalho efetivo, prova vínculo formal com a ação.<br><br>O vínculo docente é <b>verificado no registro funcional da UFRA</b>, não aceito do rótulo do SIGAA. Em 2025 o SIGAA rotulou 279 pessoas como docentes na equipe; 266 casaram com o quadro. As 13 restantes podem ser docentes de outra instituição, quem já saiu da UFRA, ou nome grafado diferente — e ficam fora dos dois lados da conta.'
+       : '<b>Este número é um piso, não a medida cheia.</b> A fórmula do IBEU fala de docentes <i>envolvidos</i>, e envolvido é mais do que quem coordena. Para este ano a lista de participantes da equipe ainda não foi coletada, então o indicador mostra só quem coordena. <b>Não é limite do SIGAA: é limite da nossa coleta, e tem conserto.</b>'},
+    {cod:'PA9', k:'pa9', dim:'PA', casas:1, unidade:'%', estado:'medido',
+     nome:'Participação de técnicos-administrativos na extensão',
+     objetivo:'Avaliar o nível de participação de técnico-administrativos do quadro permanente em ações de extensão.',
+     formula:'(Técnico-administrativos extensionistas ÷ total de técnico-administrativos da instituição) × 100.',
+     fonte:'SIGAA · equipe e coordenação de cada ação<br>Cruzada com o <b>registro funcional da UFRA</b>',
+     base:(r)=> r.pa9.valor==null ? 'sem cruzamento disponível para o ano'
+       : (r.pa9.medida==='equipe'
+          ? `${fmt(r.pa9.n)} técnicos na equipe de ações de extensão, de ${fmt(r.pa9.de)} no quadro`
+          : `${fmt(r.pa9.n)} técnicos coordenaram ação de extensão, de ${fmt(r.pa9.de)} no quadro · piso, só quem coordena`),
+     metodo:'Conta <b>pessoas distintas</b>, não ações. Diferente do PA8, a fórmula deste não recorta modalidade: entra quem coordenou qualquer ação — curso, evento, programa, projeto ou prestação de serviço. O vínculo vem do cruzamento com o registro funcional da UFRA.<br><br>O denominador é o quadro de técnico-administrativos da <b>universidade inteira</b>, não o da PROEX. É o que a fórmula pede, e faz sentido: a pergunta é quanto do corpo técnico da instituição faz extensão.<br><br><b>Este indicador mudou de patamar em 09/11/2026</b>, e não foi a UFRA que mudou. Até então a nossa coleta só guardava o nome de quem <i>coordena</i>, e o indicador mostrava um piso — 4,52% em 2025. Com a varredura da lista de equipe concluída (97% a 98% das ações de cada ano), passou a contar quem está na equipe: 22,40% no mesmo ano. Eram 23 técnicos visíveis; são 114. Os outros 91 sempre estiveram na tela do SIGAA.',
+     alerta:(r)=> r.pa9.medida==='equipe'
+       ? '<b>Estar na equipe é um ato cadastral.</b> O número conta quem está registrado na tabela “Membro de equipe organizadora” da ação — o mesmo registro que dá direito a certificado. Não prova trabalho efetivo; prova vínculo formal.<br><br>O vínculo de técnico é <b>verificado no registro funcional da UFRA</b>, não aceito do rótulo do SIGAA: quem o sistema chama de técnico mas não casa com o quadro fica de fora dos dois lados da conta.<br><br>A cobertura não é total. Faltam de 2% a 3% das ações de cada ano, quase todas prestações de serviço que o SIGAA não devolve na busca por código. O valor real é igual ou um pouco maior que este.'
+       : '<b>Este número é um piso.</b> Só entra quem <i>coordena</i>, porque para este ano a lista de equipe ainda não foi coletada. Técnico que atua na equipe sem coordenar não aparece aqui, e nem por isso deixou de fazer extensão — o nome dele está na tela do SIGAA, só não está na nossa coleta.'},
+    {cod:'Infra1', k:'infra1', dim:'INFRA', casas:1, unidade:'m² por servidor', estado:'medido',
+     nome:'Disponibilidade de espaço físico adequado para órgãos/setores de gestão da extensão',
+     objetivo:'Avaliar a adequabilidade dos espaços físicos disponibilizados pelas IPES para atividades administrativas da pró-reitoria de extensão (ou equivalente).',
+     formula:'Área administrativa da pró-reitoria em metros quadrados ÷ nº de servidores da pró-reitoria.',
+     fonte:'Relatórios Anuais de Atividades da PROEX<br>Quadro 1 (área física) e Quadro 2 (pessoal)',
+     base:(r)=> r.infra1.valor==null
+       ? 'sem quadro de pessoal publicado para este ano'
+       : `${fmt(r.infra1.areaAdm,2)} m² de área administrativa para ${fmt(r.infra1.servidores)} servidores lotados`,
+     metodo:'A área sai do <b>Quadro 1</b> do relatório anual da PROEX, somada linha por linha: salão principal, copa, salas da Pró-reitoria, da DDE e da DEXT, ITES e as duas salas da DEC. Ficam fora ginásio, quadra externa, salas de ginástica e piscina — são estrutura de apoio às ações, não área de gestão, e é a de gestão que este indicador pede.<br><br>O denominador conta <b>todos os servidores lotados, docentes incluídos</b>, porque é o que a fórmula do IBEU diz. Os afastados aparecem declarados ao lado, nunca descontados: descontar faria o número mudar sem que a estrutura tivesse mudado.',
+     alerta:'<b>O total impresso no Quadro 1 está errado — e não é este o número que usamos.</b> O quadro declara 2.161,80 m² em 11 espaços, mas são 13 espaços, e a soma só fecha nesse valor se a Quadra Externa, de 1.248 m², ficar fora da conta. Por isso somamos as linhas, uma a uma. A diferença vale igual nos relatórios de 2023, 2024 e 2025.'},
+    {cod:'Infra2', k:'infra2', dim:'INFRA', casas:1, unidade:'ações por técnico', estado:'medido',
+     nome:'Estrutura de pessoal nos órgãos/setores de gestão da extensão',
+     objetivo:'Avaliar a proporcionalidade das ações de extensão em relação ao quantitativo de servidores (técnico-administrativos) permanentes na(s) unidade de gestão da extensão universitária.',
+     formula:'Nº anual de ações de extensão ÷ nº de servidores técnico-administrativos da extensão.',
+     fonte:'SIGAA · ações do ano<br>Denominador: <b>Quadro 2 do relatório anual da PROEX</b>',
+     base:(r)=> r.infra2.valor==null
+       ? 'sem quadro de pessoal publicado para este ano'
+       : `${fmt(r.infra2.total)} ações para ${fmt(r.infra2.taes)} técnico-administrativos`,
+     metodo:'O numerador são as ações do ano na nossa base. O denominador são os técnico-administrativos lotados na PROEX, contados <b>nome por nome</b> no Quadro 2 do relatório anual — que publica cargo, classe e situação de cada um.<br><br><b>Docente fica fora do denominador</b>, e isso é da fórmula, não nossa escolha: o IBEU pede servidor técnico-administrativo. Docente coordena ação; processar, conferir e certificar ação é trabalho de técnico. Estagiário e terceirizado também ficam fora: o indicador pede quadro permanente.',
+     alerta:'<b>A série começa em 2023</b>, primeiro ano em que a PROEX publicou o quadro nominal com cargo e situação. 2021 e 2022 aparecem com traço: o relatório do período 2017–2021 traz uma lista de nomes, mas sem as colunas que permitiriam separar técnico de terceirizado — e um denominador estimado numa página de indicadores vira fato citado.<br><br>O numerador depende do que está registrado no SIGAA. Ação executada e não cadastrada não entra aqui, nem na carga de trabalho que este número descreve.'},
+    {cod:'Infra3', k:'infra3', dim:'INFRA', binario:true, unidade:'sim ou não', estado:'medido',
+     nome:'Disponibilidade de equipamentos* adequados para eventos culturais',
+     objetivo:'Avaliar a disponibilidade de espaços culturais com infraestrutura adequada (teatros, salas de exposição, cinemateca etc).',
+     formula:'Não se aplica — a unidade de medida do IBEU é sim ou não.',
+     fonte:'Resposta institucional da PROEX, registrada no Observatório',
+     metodo:'Este indicador não sai de dado coletado: a unidade de medida no documento do IBEU é <b>sim ou não</b>. A resposta é institucional, fica guardada em <code>institucional.json</code> com a evidência ao lado, e <b>vale até ser revista</b> — não é série anual, porque infraestrutura não muda de ano em ano como um número de ações.'},
+    {cod:'Infra4', k:'infra4', dim:'INFRA', binario:true, unidade:'sim ou não', estado:'medido',
+     nome:'Disponibilidade de espaços esportivos adequados',
+     objetivo:'Avaliar a disponibilidade de espaços esportivos com infraestrutura adequada (ginásios, quadras de exporte, etc).',
+     formula:'Não se aplica — a unidade de medida do IBEU é sim ou não.',
+     fonte:'Resposta institucional da PROEX, registrada no Observatório',
+     metodo:'Este indicador não sai de dado coletado: a unidade de medida no documento do IBEU é <b>sim ou não</b>. A resposta é institucional, fica guardada em <code>institucional.json</code> com a evidência ao lado, e <b>vale até ser revista</b> — não é série anual, porque infraestrutura não muda de ano em ano como um número de ações.'},
+    {cod:'Infra5', k:'infra5', dim:'INFRA', binario:true, unidade:'sim ou não', estado:'medido',
+     nome:'Disponibilidade de espaços adequados de apoio ao empreendedorismo',
+     objetivo:'Avaliar a disponibilidade de espaços de apoio ao empreendedorismo com infraestrutura adequada (incubadoras, escritórios de apoio, etc).',
+     formula:'Não se aplica — a unidade de medida do IBEU é sim ou não.',
+     fonte:'Resposta institucional da PROEX, registrada no Observatório',
+     metodo:'Este indicador não sai de dado coletado: a unidade de medida no documento do IBEU é <b>sim ou não</b>. A resposta é institucional, fica guardada em <code>institucional.json</code> com a evidência ao lado, e <b>vale até ser revista</b> — não é série anual, porque infraestrutura não muda de ano em ano como um número de ações.'},
+    {cod:'Infra7', k:'infra7', dim:'INFRA', binario:true, unidade:'sim ou não', estado:'medido',
+     nome:'Acesso e transparência das ações extensão',
+     objetivo:'Identificar a existência de bases de dados e de ações de extensão disponíveis para consulta pública.',
+     formula:'Não se aplica — a unidade de medida do IBEU é sim ou não.',
+     fonte:'Resposta institucional da PROEX, registrada no Observatório',
+     metodo:'Este indicador não sai de dado coletado: a unidade de medida no documento do IBEU é <b>sim ou não</b>. A resposta é institucional, fica guardada em <code>institucional.json</code> com a evidência ao lado, e <b>vale até ser revista</b> — não é série anual, porque infraestrutura não muda de ano em ano como um número de ações.'},
+    {cod:'Infra8', k:'infra8', dim:'INFRA', binario:true, unidade:'sim ou não', estado:'medido',
+     nome:'Sistemas informatizados de apoio a extensão',
+     objetivo:'Identificar a existência de infraestrutura de sistemas de informação com a finalidade de apoiar a extensão: inscrição, acompanhamento e controle, prestação de contas das ações.',
+     formula:'Não se aplica — a unidade de medida do IBEU é sim ou não.',
+     fonte:'Resposta institucional da PROEX, registrada no Observatório',
+     metodo:'Este indicador não sai de dado coletado: a unidade de medida no documento do IBEU é <b>sim ou não</b>. A resposta é institucional, fica guardada em <code>institucional.json</code> com a evidência ao lado, e <b>vale até ser revista</b> — não é série anual, porque infraestrutura não muda de ano em ano como um número de ações.'},
+    {cod:'PG3', k:'pg3', dim:'PG', casas:1, unidade:'alunos por programa ou projeto', estado:'medido',
+     nome:'Institucionalização de programas e projetos',
+     objetivo:'Avaliar o nível de oferta aos alunos matriculados na instituição (em regime presencial) de programas e projetos institucionalizados',
+     formula:'Nº de alunos de graduação presencial matriculados no ano / Nº de programas e projetos institucionalizados',
+     fonte:'SIGAA · programas e projetos registrados<br>Numerador: <b>estudantes de graduação ativos</b>',
+     base:(r)=>r.pg3.matriculados?`${fmt(r.pg3.matriculados)} estudantes ativos para ${fmt(r.pg3.programasProjetos)} programas e projetos`:'sem contagem de estudantes ativos para o ano',
+     metodo:'<b>Institucionalizado</b>, aqui, é <b>registrado no SIGAA</b> — que é o universo desta base; só entra programa ou projeto concluído ou em execução. Prestação de serviço não entra: o indicador fala de programas e projetos. O IBEU escreve "matriculados"; o Observatório lê como <b>estudantes de graduação ativos</b> no ano (decisão de 15/11/2026) — o mesmo denominador do Prod1 e do PA6.',
+     alerta:'Só há contagem de estudantes ativos para 2025 (Relatório de Gestão) e 2026 (SIGAA). Os anos anteriores mostram traço: a matrícula do 1º semestre que os relatórios publicam é outra medida, e misturar as duas criaria um salto falso na série.'},
+
+    {cod:'RUS9', k:'rus9', dim:'RUS', casas:0, unidade:'pessoas no ano', estado:'medido',
+     nome:'Público alcançado por prestação de serviço',
+     objetivo:'Identificar o alcance das ações de extensão (prestação de serviço) junto à comunidade externa',
+     formula:'Nº total anual de pessoas física e/ou jurídicas atendidas por prestação de serviço',
+     fonte:'SIGAA · público declarado na proposta da ação',
+     base:(r)=>`${fmt(r.rus9.declararam)} das ${fmt(r.rus9.acoes)} prestações declararam público`,
+     metodo:'Aqui o número é o público <b>declarado</b> na proposta, não a lista de participantes: prestação de serviço não emite certificado, logo não tem lista. O IBEU aceita o declarado — é assim que ele define o RUS08 também. Difere do nosso RUS08, que é verificado por CPF.',
+     alerta:'Das ações do ano, <b>menos da metade declarou público</b>. Nas que vêm com zero não dá para distinguir “não atendeu ninguém” de “não preencheu” — então este número é <b>piso</b>, não total.'},
+
+    {cod:'Prod2', k:'prod2', dim:'PROD', casas:0, unidade:'materiais no ano', estado:'medido',
+     nome:'Materiais para instrumentalização da extensão',
+     objetivo:'Identificar a produção de materiais para orientação e apoio ao desenvolvimento das ações de extensão: livros, manuais, cartilhas, outros.',
+     formula:'Não se aplica',
+     fonte:'SIGAA · produtos registrados, pelo tipo declarado',
+     base:(r)=>Object.entries(r.prod2.porTipo||{}).sort((a,b)=>b[1]-a[1]).map(([t,n])=>fmt(n)+' '+t.toLowerCase()).join(' · ')||'nenhum material registrado no ano',
+     metodo:'Conta os produtos cujo tipo no SIGAA é <b>cartilha, manual, facículo ou jogo educativo</b> — material de apoio à extensão. Ficam de fora revista e jornal (veículos de comunicação), relatório técnico, aplicativo e “outros”. <i>Facículo</i> é como o SIGAA grafa; casamos com a fonte, não com a ortografia. A série é fina em 2022 e 2023 — 6 produtos registrados em cada ano, contra 72 em 2025. A subida é <b>de registro, não falha de coleta</b>: o código do produto é numerado em sequência por ano, e o maior código de cada ano bate com o que o painel tem (PD006 em 2022 e em 2023, PD027 em 2024) — correção de 15/11/2026.'},
+
+    {cod:'Prod3', k:'prod3', dim:'PROD', casas:1, unidade:'por 100 ações', estado:'medido',
+     nome:'Livros ou capítulos com base em resultados da extensão',
+     objetivo:'Identificar a produção de livros ou capítulos produzidos a partir de resultados das ações de extensão.',
+     formula:'Nº total de livros ou capítulos publicados com base em extensão no ano / Nº total de programas e projetos apoiados',
+     fonte:'SIGAA · produtos do tipo livro e eBook',
+     base:(r)=>`${fmt(r.prod3.n)} de ${fmt(r.total)} ações`,
+     metodo:'A fórmula oficial é publicação ÷ ações; mostramos por 100 ações, para o número ser legível. A série é fina em 2022 e 2023 — 6 produtos registrados em cada ano, contra 72 em 2025. A subida é <b>de registro, não falha de coleta</b>: o código do produto é numerado em sequência por ano, e o maior código de cada ano bate com o que o painel tem (PD006 em 2022 e em 2023, PD027 em 2024) — correção de 15/11/2026.',
+     alerta:'<b>Leia antes de citar.</b> Um registro desse tipo no SIGAA é produto de extensão <b>autodeclarado pelo coordenador</b> — não necessariamente uma publicação com revisão por pares, que é o que o IBEU pede. O número é o que a fonte produz; a equivalência com a produção científica formal ainda não foi conferida.'},
+
+    {cod:'Prod4', k:'prod4', dim:'PROD', casas:1, unidade:'por 100 ações', estado:'medido',
+     nome:'Artigos em periódicos com base em resultados da extensão',
+     objetivo:'Identificar a produção de artigos produzidos a partir de resultados das ações de extensão.',
+     formula:'Nº total artigos-resumos publicados como resultado das ações de extensão / Nº total de programas e projetos apoiados',
+     fonte:'SIGAA · produtos do tipo artigo',
+     base:(r)=>`${fmt(r.prod4.n)} de ${fmt(r.total)} ações`,
+     metodo:'A fórmula oficial é publicação ÷ ações; mostramos por 100 ações. A série é fina em 2022 e 2023 — 6 produtos registrados em cada ano, contra 72 em 2025. A subida é <b>de registro, não falha de coleta</b>: o código do produto é numerado em sequência por ano, e o maior código de cada ano bate com o que o painel tem (PD006 em 2022 e em 2023, PD027 em 2024) — correção de 15/11/2026.',
+     alerta:'<b>Leia antes de citar.</b> Um registro desse tipo no SIGAA é produto de extensão <b>autodeclarado pelo coordenador</b> — não necessariamente uma publicação com revisão por pares, que é o que o IBEU pede. O número é o que a fonte produz; a equivalência com a produção científica formal ainda não foi conferida.'},
+
+    {cod:'Prod5', k:'prod5', dim:'PROD', casas:1, unidade:'por 100 ações', estado:'medido',
+     nome:'Comunicações em eventos com base em resultados da extensão',
+     objetivo:'Identificar a apresentação de trabalhos em eventos (congressos, seminários, colóquios etc) a partir de resultados das ações de extensão.',
+     formula:'Nº total comunicações apresentadas como resultado das ações de extensão / Nº total de programas e projetos apoiados',
+     fonte:'SIGAA · produtos do tipo comunicação',
+     base:(r)=>`${fmt(r.prod5.n)} de ${fmt(r.total)} ações`,
+     metodo:'A fórmula oficial é comunicações ÷ ações; mostramos por 100 ações. A série é fina em 2022 e 2023 — 6 produtos registrados em cada ano, contra 72 em 2025. A subida é <b>de registro, não falha de coleta</b>: o código do produto é numerado em sequência por ano, e o maior código de cada ano bate com o que o painel tem (PD006 em 2022 e em 2023, PD027 em 2024) — correção de 15/11/2026.',
+     alerta:'<b>Leia antes de citar.</b> Um registro desse tipo no SIGAA é produto de extensão <b>autodeclarado pelo coordenador</b> — não necessariamente uma publicação com revisão por pares, que é o que o IBEU pede. O número é o que a fonte produz; a equivalência com a produção científica formal ainda não foi conferida.'},
+
+    {cod:'Prod6', k:'prod6', dim:'PROD', casas:1, unidade:'por 100 ações', estado:'medido',
+     nome:'Produções audiovisuais',
+     objetivo:'Identificar o número de novas produções áudios-visuais geradas a partir de resultados da extensão.',
+     formula:'Nº total de produções audiovisuais como resultado das ações de extensão / Nº total de programas e projetos apoiados',
+     fonte:'SIGAA · produtos audiovisuais, de rádio e de TV',
+     base:(r)=>`${fmt(r.prod6.n)} de ${fmt(r.total)} ações`,
+     metodo:'Conta vídeo, audiovisual “outros”, programa de rádio e programa de TV. O tipo declarado no SIGAA já é o que o indicador pede — aqui não há a ambiguidade que afeta artigos e comunicações. A série é fina em 2022 e 2023 — 6 produtos registrados em cada ano, contra 72 em 2025. A subida é <b>de registro, não falha de coleta</b>: o código do produto é numerado em sequência por ano, e o maior código de cada ano bate com o que o painel tem (PD006 em 2022 e em 2023, PD027 em 2024) — correção de 15/11/2026.'},
+  ];
+
+  // Ranking Delphi do IBEU. Os códigos vêm da publicação; os nomes de RUS7 e
+  // PA7 ainda não foram conferidos linha a linha no documento original.
+  // Os 14 documentais / 12 "falta pouco" / 19 fora de alcance saíram daqui em
+  // 08/11/2026: eram números herdados, sem fonte registrada. Com as 52 fichas
+  // transcritas, a repartição passou a ser derivada da unidade de medida de
+  // cada indicador no documento do IBEU (ver painelSobre).
+  const IBEU_TOTAL = 52;
+
+  // O que ainda não medimos, com o motivo. Um indicador ausente COM motivo
+  // declarado informa mais do que um número inventado.
+  const FALTA = [
+    ['PA7','Bolsas de extensão no apoio ao estudante','fora','O campo de bolsas existe no banco mas está vazio em <b>todas</b> as ações coletadas — sem exceção, em qualquer ano.'],
+    ['PG12·PG13','Recursos captados, em reais','fora','O SIGAA tem campo de valor financeiro e ele está preenchido em <b>7 das 3.660 ações</b> — com 0,06 e 100,05 entre os sete. O orçamento da UFRA já entrou na base (ver PG11), mas ele não separa extensão nem distingue o que foi <i>captado fora</i> do que foi alocado dentro. Esses dois dependem da PROPLADI ou da PROAF.'],
+
+  ];
+
+  /* ═══════════ OS QUE AINDA NÃO CALCULAMOS ═══════════
+     Transcritos do Relatório Final do GT IBEU (FORPROEX), ficha por ficha:
+     nome, objetivo, unidade e fórmula são os do documento, não paráfrase
+     nossa. Com eles a página deixa de ter um buraco mudo de 44 — cada um
+     aparece com o que o indicador pede, mesmo sem termos o número.
+     `documental: true` marca os que se respondem com SIM/NÃO ou com uma
+     descrição, e não com dado coletado — derivado da unidade de medida
+     oficial, não arbitrado por nós.
+     Fonte arquivada em docs/fontes-ibeu/ (relatório + transcrição em JSON). */
+  const SEM_DADOS = [
+    {cod:'PG1', dim:'PG', estado:'semdados', documental:true,
+     nome:'Importância estratégica da extensão universitária',
+     unidade:'sim ou não',
+     objetivo:'Avaliar a presença da extensão na definição da missão institucional da IPES (caracterizar sua importância ao nível estratégico).',
+     formula:'Não se aplica'},
+    {cod:'PG2', dim:'PG', estado:'semdados', documental:true,
+     nome:'Estrutura organizacional de suporte a extensão universitária',
+     unidade:'sim ou não',
+     objetivo:'Identificar na IPES a existência de órgãos definidores de políticas de extensão, responsáveis pela implementação de normas e regulamentações.',
+     formula:'Não se aplica'},
+    {cod:'PG3', dim:'PG', estado:'semdados', documental:false,
+     nome:'Institucionalização de programas e projetos de extensão',
+     unidade:'alunos/programas e projetos',
+     objetivo:'Avaliar o nível de oferta aos alunos matriculados na instituição (em regime presencial) de programas e projetos institucionalizados',
+     formula:'Nº de alunos de graduação presencial matriculados no ano / Nº de programas e projetos institucionalizados'},
+    {cod:'PG4', dim:'PG', estado:'semdados', documental:true,
+     nome:'Valorização da prática extensionista como critério de promoção na carreira',
+     unidade:'sim ou não',
+     objetivo:'Avaliar a incorporação de critérios de promoção funcional associados ao envolvimento em ações de extensão no Plano de Carreira dos Servidores.',
+     formula:'Não se aplica'},
+    {cod:'PG5', dim:'PG', estado:'semdados', documental:false,
+     nome:'Formação em gestão da extensão para servidores dos órgãos/setores responsáveis pela extensão',
+     unidade:'horas de treinamento/servidor',
+     objetivo:'Avaliar a proporcionalidade do número de horas de treinamento em gestão da extensão universitária disponibilizada anualmente aos servidores (incluindo gestores)',
+     formula:'Nº de servidores da extensão capacitados no ano/ nº total de servidores da extensão'},
+    {cod:'PG6', dim:'PG', estado:'semdados', documental:false,
+     nome:'Participação dos servidores da extensão em eventos da área',
+     unidade:'eventos/servidor',
+     objetivo:'Avaliar a proporcionalidade do número de eventos e congressos de extensão universitária com a participação de servidores da extensão (incluindo gestores)',
+     formula:'Nº de participações ativas em eventos/ número total de servidores.'},
+    {cod:'PG7', dim:'PG', estado:'semdados', documental:false,
+     nome:'Capacitação em extensão promovida ou apoiada pela pró-reitoria (ou equivalente) aberta à comunidade acadêmica',
+     unidade:'participantes/eventos',
+     objetivo:'Avaliar a participação em treinamentos em extensão de docentes, técnicos e alunos de modo a despertar o interesse pela prática extensionista',
+     formula:'Nº de participantes capacitados no ano / nº total de eventos promovidos por ano'},
+    {cod:'PG8', dim:'PG', estado:'semdados', documental:true,
+     nome:'Garantia da qualidade na extensão',
+     unidade:'sim ou não',
+     objetivo:'Identificar a existência de procedimentos formais e sistematizados para avaliação e aprovação de propostas, acompanhamento da execução e resultados de ações de extensão.',
+     formula:'Não se aplica'},
+    {cod:'PG9', dim:'PG', estado:'semdados', documental:false,
+     nome:'Taxa de aprovação de propostas de extensão em editais externos',
+     unidade:'%',
+     objetivo:'Avaliar o percentual de projetos e programas submetidos e aprovados em editais externos',
+     formula:'(Nº total de propostas de programas e projetos de extensão aprovados com financiamento/ Nº total de propostas de programas e projetos de extensão submetidos) x 100'},
+    {cod:'PG11', dim:'PG', estado:'semdados', documental:false,
+     nome:'Recursos do orçamento anual público voltado para extensão',
+     unidade:'%',
+     objetivo:'Identificar o percentual de recursos aprovados no orçamento ordinário da IPES destinados exclusivamente a extensão.',
+     formula:'(Orçamento anual destinado exclusivamente a extensão / Orçamento total da IPES no ano) x100'},
+    {cod:'PG12', dim:'PG', estado:'semdados', documental:false,
+     nome:'Recursos da extensão captados via edital público externo',
+     unidade:'%',
+     objetivo:'Avaliar a capacidade institucional para captação externa de recursos via editais governamentais, fundos, outros.',
+     formula:'(Orçamento de captação externa para extensão no ano / orçamento total da extensão no ano) x 100'},
+    {cod:'PG13', dim:'PG', estado:'semdados', documental:false,
+     nome:'Recursos da extensão captados via prestação de serviços acadêmicos especializados',
+     unidade:'Quantitativa',
+     objetivo:'Avaliar a capacidade institucional para captação externa de recursos via prestação de serviços.',
+     formula:'Total de recurso captado no ano'},
+    {cod:'Infra1', dim:'INFRA', estado:'semdados', documental:false,
+     nome:'Disponibilidade de espaço físico adequado para órgãos/setores de gestão da extensão',
+     unidade:'área/servidor',
+     objetivo:'Avaliar a adequabilidade dos espaços físicos disponibilizados pelas IPES para atividades administrativas da pró-reitoria de extensão (ou equivalente).',
+     formula:'Área administrativa da pró-reitoria (ou equivalente) em metros quadrados / Nº de servidores da pró-reitoria (ou equivalente)'},
+    {cod:'Infra2', dim:'INFRA', estado:'semdados', documental:false,
+     nome:'Estrutura de pessoal nos órgãos/setores de gestão da extensão',
+     unidade:'ações extensionistas / servidor',
+     objetivo:'Avaliar a proporcionalidade das ações de extensão em relação ao quantitativo de servidores (técnico-administrativos) permanentes na(s) unidade de gestão da extensão universitária.',
+     formula:'Nº anual de ações de extensão aprovadas / Nº de servidores técnico-administrativos da extensão em todas as unidades de apoio a extensão'},
+    {cod:'Infra3', dim:'INFRA', estado:'semdados', documental:true,
+     nome:'Disponibilidade de equipamentos* adequados para eventos culturais',
+     unidade:'sim ou não',
+     objetivo:'Avaliar a disponibilidade de espaços culturais com infraestrutura adequada (teatros, salas de exposição, cinemateca etc).',
+     formula:'Não se aplica (*) Refere-se a mmultimídia, instrumentos musicais, de teatro e outros equipamentos necessários a realização de eventos diversos.'},
+    {cod:'Infra4', dim:'INFRA', estado:'semdados', documental:true,
+     nome:'Disponibilidade de espaços esportivos adequados',
+     unidade:'sim ou não',
+     objetivo:'Avaliar a disponibilidade de espaços esportivos com infraestrutura adequada (ginásios, quadras de exporte, etc).',
+     formula:'Não se aplica'},
+    {cod:'Infra5', dim:'INFRA', estado:'semdados', documental:true,
+     nome:'Disponibilidade de espaços adequados de apoio ao empreendedorismo',
+     unidade:'sim ou não',
+     objetivo:'Avaliar a disponibilidade de espaços de apoio ao empreendedorismo com infraestrutura adequada (incubadoras, escritórios de apoio, etc).',
+     formula:'Não se aplica'},
+    {cod:'Infra6', dim:'INFRA', estado:'semdados', documental:false,
+     nome:'Logística de transporte de apoio à extensão',
+     unidade:'%',
+     objetivo:'Avaliar a capacidade de atendimento de demandas de transporte para as ações de extensão',
+     formula:'(Nº de solicitações de transporte para ações de extensão atendidas / Nº total de solicitações de transporte para ações de extensão) x 100'},
+    {cod:'Infra7', dim:'INFRA', estado:'semdados', documental:true,
+     nome:'Acesso e transparência das ações extensão',
+     unidade:'sim ou não',
+     objetivo:'Identificar a existência de bases de dados e de ações de extensão disponíveis para consulta pública.',
+     formula:'Não se aplica'},
+    {cod:'Infra8', dim:'INFRA', estado:'semdados', documental:true,
+     nome:'Sistemas informatizados de apoio a extensão',
+     unidade:'sim ou não',
+     objetivo:'Identificar a existência de infraestrutura de sistemas de informação com a finalidade de apoiar a extensão: inscrição, acompanhamento e controle, prestação de contas das ações.',
+     formula:'Não se aplica'},
+    {cod:'PA1', dim:'PA', estado:'semdados', documental:true,
+     nome:'Regulamentação de critérios para inclusão da extensão nos currículos',
+     unidade:'sim ou não',
+     objetivo:'Identificar a existência de regulamentação para inclusão da extensão nos currículos dos cursos de graduação.',
+     formula:'Não se aplica'},
+    {cod:'PA3', dim:'PA', estado:'semdados', documental:false,
+     nome:'Articulação extensão – ensino',
+     unidade:'%',
+     objetivo:'Identificar a percentagem de programas e projetos de extensão articulados com o ensino.',
+     formula:'(Nº de programas e projetos integrados com o ensino / Nº total de programas e projetos de extensão no ano) x 100'},
+    {cod:'PA4', dim:'PA', estado:'semdados', documental:false,
+     nome:'Articulação extensão – pesquisa',
+     unidade:'%',
+     objetivo:'Identificar a percentagem de programas e projetos de extensão articulados com a pesquisa.',
+     formula:'(Nº de programas e projetos integrados com a pesquisa / Nº total de programas e projetos de extensão no ano) x 100'},
+    {cod:'PA5', dim:'PA', estado:'semdados', documental:true,
+     nome:'Contribuições da extensão para o ensino e a pesquisa',
+     unidade:'sim ou não',
+     objetivo:'Avaliar contribuições geradas a partir da relação dialógica universidade e demais setores da sociedade, materializadas em: novas linhas e grupos de pesquisa implantados, mudanças curriculares,novas metodologias, outras.',
+     formula:'Não se aplica'},
+    {cod:'PA7', dim:'PA', estado:'semdados', documental:false,
+     nome:'Participação geral da extensão no apoio ao estudante',
+     unidade:'%',
+     objetivo:'Avaliar o quantitativo de bolsas de extensão em relação ao total de bolsas concedidas para alunos de graduação, exceto as bolsas de assistência estudantil.',
+     formula:'(Nº anual de bolsas de extensão para alunos de graduação / Nº total anual de bolsas para alunos de graduação excluindo assistência estudantil) x 100'},
+    {cod:'PA8', dim:'PA', estado:'semdados', documental:false,
+     nome:'Participação de docentes na extensão',
+     unidade:'%',
+     objetivo:'Avaliar o nível de participação direta (coordenação e/ou execução) de professores em ações de extensão universitária.',
+     formula:'(Nº de docentes do quadro permanente da IPES envolvidos em programas e projetos de extensão / Nº total de docentes do quadro permanente da IPES) x 100'},
+    {cod:'PA9', dim:'PA', estado:'semdados', documental:false,
+     nome:'Participação de técnicos-administrativos na extensão',
+     unidade:'%',
+     objetivo:'Avaliar o nível de participação direta (coordenação e/ou execução) de técnicos-administrativos na extensão',
+     formula:'(Nº de técnicos-administrativos extensionistas/ Nº total técnicos/administrativos da IPES) x 100'},
+    {cod:'RUS1', dim:'RUS', estado:'semdados', documental:true,
+     nome:'Representação da sociedade na IPES',
+     unidade:'sim ou não',
+     objetivo:'Identificar a participação de representantes da sociedade civil nas instâncias deliberativas da instituição (conselhos, câmaras, comissões e outros).',
+     formula:'Não se aplica'},
+    {cod:'RUS2', dim:'RUS', estado:'semdados', documental:false,
+     nome:'Parcerias interinstitucionais',
+     unidade:'parcerias/ações',
+     objetivo:'Identificar a proporção de convênios, contratos e acordos de cooperação com organizações do setor público, privado e movimentos sociais organizados, em relação ao total de ações de extensão desenvolvidas.',
+     formula:'Nº de convênios, contratos e acordos firmados / Nº total de ações de extensão'},
+    {cod:'RUS4', dim:'RUS', estado:'semdados', documental:false,
+     nome:'Representação oficial da IPES junto à sociedade civil',
+     unidade:'%',
+     objetivo:'Avaliar o nível de representação da IPES em entidades da sociedade civil (conselhos, outros)',
+     formula:'(Nº de docentes e técnicos em representações da sociedade civil / Nº total de docentes e técnicos de carreira da IPES) x 100'},
+    {cod:'RUS5', dim:'RUS', estado:'semdados', documental:true,
+     nome:'Meios de comunicação com a sociedade',
+     unidade:'resposta descritiva',
+     objetivo:'Avaliar a diversidade das mídias institucionais utilizadas na comunicação: sites, redes sociais, jornais, rádios, tv, outras.',
+     formula:'Não se aplica'},
+    {cod:'RUS6', dim:'RUS', estado:'semdados', documental:true,
+     nome:'Alcance da Prestação de Contas à Sociedade',
+     unidade:'resposta descritiva',
+     objetivo:'Identificar os mecanismos utilizados para prestar contas à sociedade dos recursos recebidos, atividades desenvolvidas e resultados alcançados',
+     formula:'Não se aplica'},
+    {cod:'RUS9', dim:'RUS', estado:'semdados', documental:false,
+     nome:'Público alcançado por atividades de prestação de serviço',
+     unidade:'Quantitativa',
+     objetivo:'Identificar o alcance das ações de extensão (prestação de serviço) junto à comunidade externa',
+     formula:'Nº total anual de pessoas física e/ou jurídicas atendidas por prestação de serviço'},
+    {cod:'RUS11', dim:'RUS', estado:'semdados', documental:false,
+     nome:'Professores da rede pública atendidos por cursos de formação continuada',
+     unidade:'professor/curso',
+     objetivo:'Avaliar o grau de compromisso da IPES com o ensino público.',
+     formula:'Nº de professores da rede pública atendidos / Nº total de cursos de extensão ofertados'},
+    {cod:'Prod2', dim:'PROD', estado:'semdados', documental:true,
+     nome:'Produção de materiais para instrumentalização da extensão',
+     unidade:'resposta descritiva',
+     objetivo:'Identificar a produção de materiais para orientação e apoio ao desenvolvimento das ações de extensão: livros, manuais, cartilhas, outros.',
+     formula:'Não se aplica'},
+    {cod:'Prod3', dim:'PROD', estado:'semdados', documental:false,
+     nome:'Produção de livros ou capítulos com base em resultados da extensão',
+     unidade:'publicação/ações',
+     objetivo:'Identificar a produção de livros ou capítulos produzidos a partir de resultados das ações de extensão.',
+     formula:'Nº total de livros ou capítulos publicados com base em extensão no ano / Nº total de programas e projetos apoiados'},
+    {cod:'Prod4', dim:'PROD', estado:'semdados', documental:false,
+     nome:'Publicação de artigos em periódicos com base em resultados da extensão',
+     unidade:'publicação/ações',
+     objetivo:'Identificar a produção de artigos produzidos a partir de resultados das ações de extensão.',
+     formula:'Nº total artigos-resumos publicados como resultado das ações de extensão / Nº total de programas e projetos apoiados'},
+    {cod:'Prod5', dim:'PROD', estado:'semdados', documental:false,
+     nome:'Comunicações em eventos com base em resultados da extensão',
+     unidade:'comunicações/ações',
+     objetivo:'Identificar a apresentação de trabalhos em eventos (congressos, seminários, colóquios etc) a partir de resultados das ações de extensão.',
+     formula:'Nº total comunicações apresentadas como resultado das ações de extensão / Nº total de programas e projetos apoiados'},
+    {cod:'Prod6', dim:'PROD', estado:'semdados', documental:false,
+     nome:'Produções audiovisuais',
+     unidade:'produções/ações',
+     objetivo:'Identificar o número de novas produções áudios-visuais geradas a partir de resultados da extensão.',
+     formula:'Nº total de produções audiovisuais como resultado das ações de extensão / Nº total de programas e projetos apoiados'},
+    {cod:'Prod7', dim:'PROD', estado:'semdados', documental:false,
+     nome:'Produções artísticas (exposições, espetáculos, outros)',
+     unidade:'produções/ações',
+     objetivo:'Identificar o número de produções artísticas produzidas e lançadas a partir de resultados da extensão.',
+     formula:'Nº total de produções artísticas como resultado das ações de extensão / Nº total de programas e projetos apoiados'},
+    {cod:'Prod8', dim:'PROD', estado:'semdados', documental:false,
+     nome:'Empreendimentos graduados em incubadoras',
+     unidade:'empresas/ações',
+     objetivo:'Identificar o número de novas empresas egressas de incubadoras da IPES lançadas no mercado.',
+     formula:'Nº total de empresas graduadas no ano'},
+    {cod:'Prod9', dim:'PROD', estado:'semdados', documental:false,
+     nome:'Cooperativas populares graduadas em incubadoras',
+     unidade:'cooperativas populares',
+     objetivo:'Identificar o número de novas cooperativas populares egressas da Incubadoras de Cooperativas Populares da IPES.',
+     formula:'Número total de cooperativas populares graduadas no ano 3.4 Indicadores alinhados considerando a Visão de Cadeia de Valor A visão de Cadeia de Valor de Porter (1999) descreve as atividades de uma'},
+  ];
+
+  // A ordem oficial dos 52, para a lista sair na sequência do documento.
+  const ORDEM_IBEU = ['PG1','PG2','PG3','PG4','PG5','PG6','PG7','PG8','PG9','PG10','PG11','PG12','PG13','Infra1','Infra2','Infra3','Infra4','Infra5','Infra6','Infra7','Infra8','PA1','PA2','PA3','PA4','PA5','PA6','PA7','PA8','PA9','RUS1','RUS2','RUS3','RUS4','RUS5','RUS6','RUS7','RUS8','RUS9','RUS10','RUS11','RUS12','RUS13','Prod1','Prod2','Prod3','Prod4','Prod5','Prod6','Prod7','Prod8','Prod9'];
+  /* ═══════════ A RÉGUA DO FORPROEX NORTE ═══════════
+     Em dezembro de 2019 a Regional Norte escolheu 17 dos 52 para curricularização
+     e acreditação — e os dez melhor avaliados do país inteiro estão todos dentro
+     dela. A UFRA sentou na mesa que discutiu os parâmetros (I Forproex Norte,
+     UFPA, 12/2018), com Eduardo do Valle Lima.
+     Esta régua permite o que a dos 52 não permite: LISTAR TODOS. Os nomes dos
+     17 estão transcritos; dos 52, só 25.
+     Fonte: notícias da UFT (09/12/2019) e da RENEX (16/12/2019), as duas fora do
+     ar e recuperadas do arquivo da web — cópias em docs/fontes-ibeu/.
+     Levantamento completo em docs/levantamento-ibeu-outras-universidades.md. */
+  const NORTE = ['PG8','PG2','PG4','PG11','Infra2','Infra8','RUS7','RUS8','RUS10','RUS12','PA7','PA8','PA1','PA9','Prod1','Prod4','Prod5'];
+  const NORTE_TOTAIS = {PG:4, INFRA:2, RUS:4, PA:4, PROD:3};
+
+  // Tabela 12 do Relatório de Pesquisa do IBEU: os dez indicadores melhor
+  // avaliados, com a nota média (escala 1 a 5) do painel Delphi — 110 respostas
+  // válidas de profissionais de instituições do FORPROEX. São os únicos dez com
+  // nota publicada: o relatório não divulga a pontuação dos outros 42, então
+  // não existe ranking nacional completo para mostrar, e não inventamos um.
+  //
+  // A nota NÃO aparece mais na tela (10/11/2026). Ela continua aqui porque é o
+  // que define a ordem, mas um "4,70" ao lado de RUS7 era lido como nota DA
+  // UFRA naquele indicador, quando é a média que o país deu à IMPORTÂNCIA dele.
+  // Fonte arquivada em docs/fontes-ibeu/ibeu-relatorio-pesquisa-2017.pdf.
+  const TOP10 = [
+    {cod:'RUS7',  nota:4.70}, {cod:'RUS8', nota:4.64}, {cod:'RUS10', nota:4.63},
+    {cod:'RUS12', nota:4.62}, {cod:'PA7',  nota:4.61}, {cod:'PG8',   nota:4.61},
+    {cod:'Prod1', nota:4.58}, {cod:'PA8',  nota:4.57}, {cod:'PG2',   nota:4.57},
+    {cod:'PG11',  nota:4.56},
+  ];
+  const RANKING = TOP10.slice(0,5).map(x=>x.cod);
+  const NOMES_FORA = {'PA7':'Apoio ao estudante na extensão'};
+
+  // A situação é o eixo que esta página existe para expor. A dimensão saiu da
+  // barra porque a coluna da esquerda já a seleciona, com contador; e a unidade
+  // de medida saiu porque ninguém procura indicador pela unidade.
+  const SITUACOES = [
+    {v:'',       nome:'Todas as situações'},
+    {v:'medido', nome:'Medidos'},
+    {v:'nao',    nome:'Não mensuráveis'},
+    {v:'semdados', nome:'Ainda sem número'},
+  ];
+
+  /* ═══════════════════ utilidades ═══════════════════ */
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const fmt = (v,c) => v==null ? '—' : Number(v).toLocaleString('pt-BR',{minimumFractionDigits:c||0,maximumFractionDigits:c||0});
+  // Reais em formato curto, para os cartões de apoio: 2.370.526 vira
+  // "R$ 2,37 mi". A legenda completa fica na linha de base, onde cabe.
+  const rs = v => v==null ? '—'
+    : v>=1e6 ? 'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi'
+    : 'R$ '+(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil';
+  const semAcento = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+  let DADOS=null, INST=null, COORD=null, ENVOL=null, CURR=null, PERF=null;
+  let estado = { busca:'', dim:'RUS', sit:'', ano:null, sel:'RUS8', aba:'resultado', sobre:false, norte:false, ranking:false };
+
+  const CACHE={};
+  function resultado(ano){
+    if(!CACHE[ano]){
+      const A = DADOS.acoes.filter(x=>x.ano===ano);
+      const m = matricula(ano);
+      const P = (DADOS.producao||[]).filter(x=>x.ano===ano);
+      // Equipe e área da PROEX: denominadores do Infra1 e do Infra2. A equipe
+      // é por ano (o quadro de pessoal muda); a área não, é a mesma nos três
+      // relatórios. Ano sem quadro publicado passa null e o indicador mostra
+      // traço — nunca o número de outro ano.
+      const eq = (INST&&INST.proexEquipe&&INST.proexEquipe[ano]) || null;
+      const ar = (INST&&INST.proexArea&&INST.proexArea.administrativa) || null;
+      // Quem coordena, cruzado com o registro funcional: numeradores do PA8 e
+      // do PA9. O denominador é o quadro permanente inteiro da UFRA.
+      const co = (COORD&&COORD.porAno&&COORD.porAno[ano]&&COORD.porAno[ano].extensionistas) || null;
+      const qu = (COORD&&COORD.rh) || null;
+      // Lista de participantes da equipe do ano, quando já coletada: é ela que troca o
+      // PA8 e o PA9 de piso para medida cheia.
+      const en = (ENVOL&&ENVOL.porAno&&ENVOL.porAno[ano]) || null;
+      // Denominador do PA6: estudantes ATIVOS, nao matriculados. Sao conceitos
+      // diferentes, e o institucional.json guarda os dois separados de proposito.
+      const at = (INST&&INST.estudantesAtivos&&INST.estudantesAtivos[ano]) || null;
+      // Numerador do PA6 (16/11/2026): estudantes de graduacao com a ficha de
+      // discente conferida, nas equipes executoras de todas as modalidades — a
+      // mesma entrada que a pagina Quem Faz e Para Quem usa. Ano sem ficha
+      // mostra traco: o rotulo "discente" da lista nao serve de reserva.
+      const fi = (PERF&&PERF.todas&&PERF.todas.anos&&PERF.todas.anos[ano]) || null;
+      // O quadro dos 44 PPCs 2023, que sustenta o PA2. Nao e por ano.
+      const cr = (CURR&&CURR.creditacao) || null;
+      // Orçamento do ano: denominador do PG11. Só existe para os anos cujo
+      // Relatório de Gestão já foi lido — ano sem orçamento mostra traço.
+      const orc = (INST&&INST.orcamento&&INST.orcamento[ano]) || null;
+      // Edital de bolsas do ano: numerador do PG11.
+      const pbx = (INST&&INST.pibex&&INST.pibex[ano]) || null;
+      CACHE[ano] = calcularIBEU(A,{publicos:DADOS.publicos,MUN_CANON,MUN_RI,matriculados:m?m.valor:null,producao:P,respostas:(INST&&INST.ibeuRespostas)||{},equipe:eq,areaAdm:ar,coordenacao:co,quadroUFRA:qu,envolvidos:en,orcamento:orc,pibex:pbx,ativos:at?at.valor:null,creditacao:cr,fichas:fi});
+    }
+    return CACHE[ano];
+  }
+  // "MATRICULADOS" = ESTUDANTES ATIVOS (decisão de 15/11/2026). O IBEU escreve
+  // "matriculados"; o Observatório lê como os estudantes de graduação com
+  // vínculo ativo no ano — o mesmo denominador do PA6 e dos cartões de Eventos,
+  // Cursos e Programas. Antes, o PG3 e o Prod1 usavam a matrícula do 1º
+  // semestre (7 a 8 mil), que é outra medida, e em 2025 nem havia número oficial
+  // (7.200 era provisório). Ano sem contagem de ativos mostra traço: misturar as
+  // duas medidas criaria um salto falso na série.
+  const matricula = ano => {
+    const a = (INST&&INST.estudantesAtivos&&INST.estudantesAtivos[ano]) || null;
+    return a ? Object.assign({ referencia: 'estudantes ativos' }, a) : null;
+  };
+  // O catálogo agora são os 52: os que calculamos, com toda a ficha própria,
+  // mais os 44 transcritos do relatório do IBEU. A ordem é a do documento.
+  // Dedupe por código, com o CATALOGO na frente: assim que um indicador ganha
+  // ficha própria e cálculo, ele sai sozinho da lista dos só-transcritos.
+  const TODOS = (() => {
+    const vistos = new Set(), fora = [];
+    CATALOGO.concat(SEM_DADOS).forEach(c => { if(!vistos.has(c.cod)){ vistos.add(c.cod); fora.push(c); } });
+    return fora.sort((a,b)=> ORDEM_IBEU.indexOf(a.cod) - ORDEM_IBEU.indexOf(b.cod));
+  })();
+  const porCod = c => TODOS.find(x=>x.cod===c);
+  const dimDe = id => DIMENSOES.find(d=>d.id===id);
+  function valorDe(c, ano){
+    if(!c.k) return null;
+    const ind = resultado(ano)[c.k];
+    return ind ? ind.valor : null;
+  }
+  function serieDe(c){
+    return DADOS.anos.map(a=>({ano:a, v:valorDe(c,a)}));
+  }
+
+  /* ═══════════════════ listas ═══════════════════ */
+  function casaBusca(c){
+    const q = semAcento(estado.busca).trim();
+    if(!q) return true;
+    return semAcento(c.cod+' '+c.nome+' '+(c.objetivo||'')).includes(q);
+  }
+  // A régua do Norte é um RECORTE: a página continua a mesma, só com menos
+  // itens. Os indicadores saem na ordem da pactuação, e aparecem só os que já
+  // catalogamos — os outros continuam contando no total de cada dimensão.
+  function catalogoAtivo(){
+    if(!estado.norte) return TODOS;
+    return NORTE.map(porCod).filter(Boolean);
+  }
+  function indicadoresVisiveis(){
+    return catalogoAtivo().filter(c =>
+      (!estado.dim || c.dim===estado.dim) &&
+      (!estado.sit || c.estado===estado.sit) &&
+      casaBusca(c));
+  }
+  const totalDaDimensao = d => estado.norte ? (NORTE_TOTAIS[d.id]||0) : d.total;
+
+  function renderDims(){
+    const cont = $('dims');
+    cont.innerHTML = DIMENSOES.map(d=>{
+      const n = catalogoAtivo().filter(c=>c.dim===d.id && c.estado==='medido').length;
+      const tot = totalDaDimensao(d);
+      return `<div class="dim${estado.dim===d.id?' on':''}" data-d="${d.id}" role="button" tabindex="0">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="nm">${esc(d.nome)}<br><span style="font-size:12.5px;font-weight:500;opacity:.8">${n} de ${tot} com número</span></span>
+        <span class="qt num">${tot}</span>
+      </div>`;
+    }).join('');
+    cont.querySelectorAll('.dim').forEach(el=>{
+      const ir = ()=>{ const d=el.dataset.d; estado.dim = (estado.dim===d?'':d); const v=indicadoresVisiveis(); estado.sel = v.length?v[0].cod:null; render(); };
+      el.addEventListener('click', ir);
+      el.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); ir(); } });
+    });
+  }
+
+  function renderInds(){
+    const lista = indicadoresVisiveis(), cont = $('inds');
+    const d = dimDe(estado.dim);
+    $('ind-sub').textContent = estado.dim ? (d?d.nome:'') : 'todas as dimensões';
+    if(!lista.length){
+      cont.innerHTML = `<div class="ind vago"><span class="nm">${estado.norte&&estado.dim&&!estado.busca&&!estado.sit
+        ? 'Nenhum indicador desta dimensão na régua do Norte foi catalogado ainda — o contador ao lado mostra quantos ela pede.'
+        : 'Nenhum indicador catalogado com esses filtros.'}</span></div>`;
+      return;
+    }
+    cont.innerHTML = lista.map(c=>`
+      <div class="ind${estado.sel===c.cod?' on':''}" data-c="${c.cod}" role="button" tabindex="0">
+        <span class="cod">${esc(c.cod.toUpperCase())}</span>
+        <span class="nm">${esc(c.nome)}${c.estado==='nao'?'<br><span class="est nao">não mensurável</span>':''}${c.estado==='semdados'?'<br><span class="est semdados">'+(c.documental?'resposta institucional':'sem dado')+'</span>':''}</span>
+        <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </div>`).join('');
+    cont.querySelectorAll('.ind[data-c]').forEach(el=>{
+      const ir = ()=>{ estado.sel = el.dataset.c; estado.aba='resultado'; render(); };
+      el.addEventListener('click', ir);
+      el.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); ir(); } });
+    });
+  }
+
+  /* ═══════════════════ gráfico de série ═══════════════════ */
+  function renderSerie(pts, casas, unidade){
+    const W=900,H=192,padL=22,padR=24,top=26,base=134;
+    const vis = pts.filter(p=>p.v!=null);
+    if(vis.length<2) return `<div style="font-size:13.5px;color:var(--muted);font-weight:500;padding:22px 2px">Série indisponível: ${vis.length} ano com resultado.</div>`;
+    const vals = vis.map(p=>p.v);
+    let lo=Math.min(...vals), hi=Math.max(...vals);
+    // folga maior em cima: o rótulo do ponto mais alto fica 16px acima dele e
+    // precisa caber dentro do quadro sem encostar na linha de topo.
+    const folga=(hi-lo)||Math.max(1,hi*.2); lo=Math.max(0,lo-folga*.45); hi=hi+folga*.9;
+    const n=pts.length, passo=(W-padL-padR)/Math.max(1,n-1);
+    const x=i=>padL+passo*i, y=v=>base-((v-lo)/(hi-lo))*(base-top);
+    let s='';
+    // Sem eixo numérico: TODOS os pontos já trazem o próprio valor escrito. Um
+    // eixo repetiria a mesma informação e era justamente ele que encostava no
+    // rótulo do primeiro ponto. Ficam só as linhas-guia, para ler o formato.
+    const ticks=4;
+    for(let t=0;t<=ticks;t++){
+      const yy=y(lo+(hi-lo)*t/ticks);
+      s+=`<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W-padR}" y2="${yy.toFixed(1)}" stroke="${t?'#F0F4F2':'#DCE4E0'}" stroke-width="${t?1:1.6}"/>`;
+    }
+    const pontos = pts.map((p,i)=>p.v==null?null:[x(i),y(p.v)]).filter(Boolean);
+    const linha = pontos.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    s+=`<polygon points="${linha} ${pontos[pontos.length-1][0].toFixed(1)},${base} ${pontos[0][0].toFixed(1)},${base}" fill="rgba(27,122,72,.10)"/>`;
+    s+=`<polyline points="${linha}" fill="none" stroke="#15683E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    pts.forEach((p,i)=>{
+      // "parcial" vai em linha própria: na mesma linha do ano ele estourava a
+      // borda direita do quadro, porque o último ponto encosta em W-padR.
+      s+=`<text x="${x(i).toFixed(1)}" y="${base+28}" text-anchor="middle" font-size="16" font-weight="${p.ano===estado.ano?700:600}" fill="${p.ano===estado.ano?'#0C3B24':'#48544F'}">${p.ano}</text>`;
+      if(p.ano===DADOS.anoParcial)
+        s+=`<text x="${x(i).toFixed(1)}" y="${base+44}" text-anchor="middle" font-size="12" font-weight="600" fill="#624B15">parcial</text>`;
+      if(p.v==null) return;
+      const atual=p.ano===estado.ano;
+      s+=`<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${atual?7.5:5.5}" fill="${atual?'#15683E':'#fff'}" stroke="#15683E" stroke-width="2.6"><title>${p.ano}: ${fmt(p.v,casas)} ${esc(unidade)}</title></circle>`;
+      s+=`<text x="${x(i).toFixed(1)}" y="${(y(p.v)-16).toFixed(1)}" text-anchor="middle" font-size="${atual?18:16}" font-weight="700" fill="#0F4E2F">${fmt(p.v,casas)}</text>`;
+    });
+    return `<svg id="serie" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
+  }
+
+  /* ═══════════════════ procedência (nível da página) ═══════════════════ */
+  // Os dez melhor avaliados do país, com o que a UFRA tem em cada um. A ordem
+  // é a nacional, não a nossa: a pergunta que esta tela responde é "dos que o
+  // país considera mais importantes, onde estamos?".
+  //
+  // NÃO há aqui ordenação por desempenho, e isso é decisão, não falta: ordenar
+  // os indicadores do melhor para o pior exigiria uma régua que não existe —
+  // as unidades são incomparáveis entre si, o IBEU não fixa patamar e não há
+  // valor publicado de outra instituição para comparar.
+  function painelRanking(){
+    const ano = estado.ano;
+    const linhas = TOP10.map((r,i)=>{
+      const c = porCod(r.cod);
+      const nome = c ? c.nome : (NOMES_FORA[r.cod]||'—');
+      const dim = c ? (dimDe(c.dim)||{}).nome||'' : '';
+      let celula;
+      if(!c){ celula = '<span class="tag-f fora">fora do cat\u00e1logo</span>'; }
+      else if(c.estado==='nao'){ celula = '<span class="tag-f fora">n\u00e3o mensur\u00e1vel na fonte</span>'; }
+      else if(c.estado!=='medido'){ celula = '<span class="tag-f quase">ainda sem n\u00famero</span>'; }
+      else {
+        const v = valorDe(c, ano);
+        celula = v==null ? '<span class="tag-f quase">sem n\u00famero neste ano</span>'
+          : typeof v==='string' ? `<b>${esc(v)}</b>`
+          : `<b class="num">${fmt(v,c.casas)}</b> <span style="color:var(--muted)">${esc(c.unidade||'')}</span>`;
+      }
+      return `<tr data-c="${esc(r.cod)}" style="cursor:pointer">
+        <td class="num" style="font-weight:800;color:var(--green-800)">${i+1}º</td>
+        <td class="cod">${esc(r.cod.toUpperCase())}</td>
+        <td>${esc(nome)}<div style="color:var(--muted);font-size:11.5px">${esc(dim)}</div></td>
+        <td>${celula}</td></tr>`;
+    }).join('');
+    const temos = TOP10.filter(r=>{ const c=porCod(r.cod); return c && c.estado==='medido'; }).length;
+    return `<div class="sobre">
+      <div class="pa-head">
+        <div class="pa-tit"><span class="pa-cod">10</span><h2>Os mais importantes do país</h2></div>
+        <div class="abas"><button data-volta="1">← Voltar ao indicador</button></div>
+      </div>
+      <div class="metodo" style="padding:9px 14px"><b>${temos} dos 10 têm resposta na UFRA.</b> A ordem é a da pesquisa nacional do IBEU: 110 profissionais de instituições do FORPROEX pontuaram cada indicador de 1 a 5 por painel Delphi, e a média de cada um define esta ordem. <b>Só estes dez têm pontuação publicada</b> — o relatório não divulga a dos outros 42, então não existe ranking completo, e não inventamos um.</div>
+      <table class="falta">
+        <thead><tr><th style="width:52px">Ordem</th><th style="width:96px">Código</th><th style="width:42%">Indicador</th><th>Na UFRA em ${esc(ano)}</th></tr></thead>
+        <tbody>${linhas}</tbody>
+      </table>
+      <div class="metodo" style="padding:9px 14px">Os valores da coluna da direita mudam com o ano escolhido no filtro. Clique em qualquer linha para abrir a ficha do indicador. <b>Não há ordenação por desempenho</b>: as unidades não se comparam entre si, o IBEU padroniza como medir e não fixa patamar a atingir, e nenhuma instituição publicou valores com os quais nos medir.</div>
+    </div>`;
+  }
+
+  function painelSobre(){
+    // A repartição deixou de ser herdada: desde que transcrevemos as 52 fichas,
+    // ela sai da UNIDADE DE MEDIDA de cada indicador no documento do IBEU. Os
+    // que o documento mede com "sim ou não" (ou com uma descrição) são resposta
+    // institucional; os demais pedem dado.
+    const medidos = TODOS.filter(c=>c.estado==='medido').length;
+    const naoMens = TODOS.filter(c=>c.estado==='nao').length;
+    const docs = TODOS.filter(c=>c.estado==='semdados' && c.documental).length;
+    const pedemDado = TODOS.filter(c=>c.estado==='semdados' && !c.documental).length;
+    const FAT = [
+      {n:medidos,   l:'medidos — têm resposta',           cor:'#135F39'},
+      {n:docs,      l:'resposta institucional (sim/não)', cor:'#7CC59C'},
+      {n:pedemDado, l:'pedem dado que não reunimos',      cor:'#C9A227'},
+      {n:naoMens,   l:'não mensuráveis na fonte',         cor:'#8A3327'},
+    ];
+    return `<div class="sobre">
+      <div class="pa-head">
+        <div class="pa-tit"><span class="pa-cod">52</span><h2>Procedência e lacunas</h2></div>
+        <div class="abas"><button data-volta="1">← Voltar ao indicador</button></div>
+      </div>
+
+      <div class="cober">${FAT.map(f=>`<div class="cv"><div class="n num">${f.n}</div><div class="l">${f.l}</div>
+        <div class="bar"><i style="width:${(f.n/IBEU_TOTAL*100).toFixed(1)}%;background:${f.cor}"></i></div></div>`).join('')}</div>
+      <div class="metodo" style="padding:9px 14px"><b>${medidos}+${docs}+${pedemDado}+${naoMens}=${IBEU_TOTAL}.</b> Desde 08/11/2026 as 52 fichas estão transcritas do relatório do GT IBEU, e <b>esta divisão sai da unidade de medida de cada uma</b> — não é mais estimativa nossa. Os ${docs} de resposta institucional não dependem de coleta: dependem de a PROEX registrar.</div>
+
+      <table class="falta">
+        <thead><tr><th style="width:96px">Código</th><th style="width:25%">Indicador</th><th style="width:118px">Situação</th><th>O que falta</th></tr></thead>
+        <tbody>${FALTA.map(([c,n,t,d])=>`<tr><td class="cod">${esc(c)}</td><td>${esc(n)}</td>
+          <td><span class="tag-f ${t}">${t==='quase'?'falta pouco':t==='doc'?'documental':'fora de alcance'}</span></td>
+          <td>${d}</td></tr>`).join('')}</tbody>
+      </table>
+      <div class="metodo" style="padding:9px 14px">A tabela detalha ${FALTA.length} entradas das ${docs+pedemDado+naoMens} pendências — um indicador ausente com motivo declarado informa mais do que um número inventado. As outras aparecem na lista ao centro, cada uma com o objetivo e a fórmula que o IBEU pede.</div>
+
+      <div class="metodo">
+        <h3>Como estes números são produzidos</h3>
+        <b>De onde vem cada número.</b> Os indicadores de extensão saem das ${fmt(DADOS.acoes.length)} ações que coletamos do SIGAA, ação por ação. Os números de graduação (alunos matriculados, cursos) vêm dos Relatórios de Gestão da UFRA e estão guardados à parte, cada um com sua página de origem.
+        <ul>
+          <li><b>Participações não são pessoas.</b> Quem foi a cinco eventos conta cinco vezes. Por isso o RUS08 mede pessoas por ação, nunca pessoas no ano.</li>
+          <li><b>Matrícula sempre do primeiro semestre.</b> A matrícula cai do 1º para o 2º semestre, então misturar os dois criaria variação falsa.</li>
+          <li><b>Sem denominador, o indicador não aparece.</b> Mostramos um traço, nunca zero — não medir é diferente de medir e dar zero.</li>
+          <li><b>Vulnerabilidade tem lista fechada e com fonte</b>, declarada na ficha do RUS12: os Grupos Populacionais Tradicionais e Específicos do Cadastro Único. Até 08/11/2026 a lista era escolha nossa, sem fonte citada.</li>
+          <li><b>O IBEU padroniza como medir; não fixa patamar a atingir.</b> Não há meta contra a qual comparar — a referência é a própria série da UFRA.</li>
+          <li><b>Só os ${medidos} indicadores medidos têm resposta.</b> Os outros ${docs+pedemDado+naoMens} aparecem com a ficha oficial — objetivo, unidade e fórmula — e um traço no lugar do número. A ficha existe; o número é que falta.</li>
+        </ul>
+        <div style="margin-top:9px;color:var(--muted)">Fonte da extensão: SIGAA, coleta própria. Fonte da graduação: Relatórios de Gestão / PROEN. Atualizado em ${esc(DADOS.atualizado||'—')}.</div>
+      </div>
+    </div>`;
+  }
+
+  /* ═══════════════════ palco ═══════════════════ */
+  function palcoVazio(msg){
+    return `<div class="vazio"><div class="t">Nenhum indicador selecionado</div><p>${esc(msg)}</p></div>`;
+  }
+
+  // Indicador transcrito do IBEU que ainda não calculamos. A tela mostra o que
+  // o indicador PEDE — objetivo, unidade e fórmula oficiais —, que é o que
+  // permite alguém conferir se temos como responder. O texto do "por quê" sai
+  // da própria unidade de medida do documento, não de juízo nosso.
+  function palcoSemDados(c){
+    const d = dimDe(c.dim);
+    const porque = c.documental
+      ? 'A unidade de medida no documento do IBEU é <b>sim ou não</b> (ou uma descrição). Este indicador não sai de dado coletado: é uma <b>resposta institucional</b>, que cabe à PROEX registrar.'
+      : 'A fórmula oficial pede dados que o Observatório ainda não reúne. Enquanto não reunir, a página mostra um traço — <b>não medir é diferente de medir e dar zero</b>.';
+    return `<div class="pa-head">
+        <div>
+          <div class="pa-tit"><span class="pa-cod" style="background:var(--slate)">${esc(c.cod.toUpperCase())}</span><h2>${esc(c.nome)}</h2></div>
+        </div>
+      </div>
+      <div class="bloco" style="background:#F7F9F8;border-color:var(--line-3)">
+        <div class="bt" style="color:var(--slate)">Ainda sem número</div>
+        <div class="bignum"><span class="v" style="color:var(--muted)">—</span>
+          <span class="u">${esc(c.unidade)}</span>
+          <span class="est semdados">${c.documental?'resposta institucional':'sem dado'}</span></div>
+        <div class="cap">Transcrito da publicação oficial do IBEU — o indicador existe, o número é que falta.</div>
+      </div>
+      <div class="metodo"><h3>Por que ainda não há número</h3>${porque}</div>
+      <div class="ficha">
+        <div><div class="ft">Objetivo</div><div class="fv">${esc(c.objetivo)}</div></div>
+        <div><div class="ft">Unidade</div><div class="fv"><b>${esc(c.unidade)}</b></div></div>
+        <div><div class="ft">Fórmula de cálculo</div><div class="fv">${esc(c.formula)}</div></div>
+        <div><div class="ft">Fonte da ficha</div><div class="fv">Relatório Final do GT IBEU / FORPROEX<br><b>Dados:</b> ainda não calculado aqui</div></div>
+      </div>`;
+  }
+
+  // A ficha de quatro células é a mesma em qualquer tipo de indicador, e
+  // mora na ABA "Ficha metodológica". Na aba do resultado ela aparecia de
+  // novo, inteira, repetindo objetivo, unidade e fórmula a um clique de
+  // distância de onde já estavam — e gastando a altura que faz esta página
+  // ter de encolher para caber na tela. Lá ficou só a fonte dos dados, que
+  // é a única das quatro que se lê junto com o número: diz de onde ele veio.
+  const IC_FONTE = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>';
+  function fonteDe(c){ return `
+      <div class="ficha so-fonte">
+        <div><div class="ft">${IC_FONTE}Fonte dos dados</div><div class="fv">${c.fonte||'SIGAA · Módulo de Extensão'}</div></div>
+      </div>`; }
+
+  function fichaDe(c){ return `
+      <div class="ficha">
+        <div><div class="ft"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Objetivo</div><div class="fv">${esc(c.objetivo||'—')}</div></div>
+        <div><div class="ft"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>Unidade</div><div class="fv"><b>${esc(c.unidade||'—')}</b></div></div>
+        <div><div class="ft"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg>Fórmula de cálculo</div><div class="fv">${esc(c.formula||'—')}</div></div>
+        <div><div class="ft"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>Fonte dos dados</div><div class="fv">${c.fonte||'SIGAA · Módulo de Extensão'}</div></div>
+      </div>`; }
+
+  // Indicador de resposta institucional: não tem número nem série. A tela
+  // mostra a resposta, a evidência e quem respondeu — que é o que permite
+  // conferir. Sem resposta registrada mostra traço, nunca "NÃO".
+  function palcoBinario(c, ind){
+    const d = dimDe(c.dim);
+    const cor = ind.valor == null ? 'var(--muted)' : (ind.valor === 'SIM' ? 'var(--green-700)' : '#8A3327');
+    const cabeca = `<div class="pa-head">
+        <div>
+          <div class="pa-tit"><span class="pa-cod">${esc(c.cod.toUpperCase())}</span><h2>${esc(c.nome)}</h2></div>
+        </div>
+        <div class="abas">
+          <button data-a="resultado" class="${estado.aba==='resultado'?'on':''}">Resposta</button>
+          <button data-a="ficha" class="${estado.aba==='ficha'?'on':''}">Ficha metodológica</button>
+        </div>
+      </div>`;
+    if(estado.aba === 'ficha')
+      return cabeca + fichaDe(c) + `<div class="metodo"><h3>Como medimos, e com que limite</h3>${c.metodo}</div>`;
+    return cabeca + `
+      <div class="bloco">
+        <div class="bt">Resposta institucional</div>
+        <div class="bignum"><span class="v" style="color:${cor}">${ind.valor==null?'—':ind.valor}</span>
+          <span class="u">${ind.valor==null?'ainda não respondido':(ind.quemRespondeu&&!/PROEX/i.test(ind.quemRespondeu)?'resposta documental':'resposta da PROEX')}</span></div>
+        <div class="cap">${ind.registradoEm
+          ? 'Registrada em '+esc(ind.registradoEm.split('-').reverse().join('/'))+' por '+esc(ind.quemRespondeu||'—')+'.'
+          : 'Nenhuma resposta registrada — e <b>não respondido é diferente de não</b>.'}</div>
+      </div>
+      ${ind.evidencia ? `<div class="metodo"><h3>Evidência</h3>${esc(ind.evidencia)}${ind.link?' <a href="'+esc(ind.link)+'" target="_blank" rel="noopener" style="color:var(--green-700);font-weight:600">Ver no site da PROEX</a>.':''}</div>` : ''}
+      ${ind.nota ? `<div class="metodo alerta"><h3>Ressalva</h3>${esc(ind.nota)}</div>` : ''}
+      ` + fonteDe(c);
+  }
+
+  function renderPalco(){
+    const el = $('palco');
+    if(estado.ranking){
+      el.innerHTML = painelRanking();
+      el.querySelector('[data-volta]').addEventListener('click',()=>{ estado.ranking=false; renderPalco(); });
+      el.querySelectorAll('tbody tr[data-c]').forEach(tr=>tr.addEventListener('click',()=>{
+        const c = porCod(tr.dataset.c); if(!c) return;
+        estado.ranking=false; estado.dim=c.dim; estado.sel=c.cod; estado.aba='resultado';
+        estado.busca=''; $('f-busca').value=''; estado.sit=''; estado.norte=false; render();
+      }));
+      return;
+    }
+    if(estado.sobre){
+      el.innerHTML = painelSobre();
+      el.querySelector('[data-volta]').addEventListener('click',()=>{ estado.sobre=false; renderPalco(); });
+      return;
+    }
+    const c = porCod(estado.sel);
+    if(c && c.binario){ el.innerHTML = palcoBinario(c, resultado(estado.ano)[c.k]); ligarAbas(el); return; }
+    if(c && c.estado==='semdados'){ el.innerHTML = palcoSemDados(c); return; }
+    if(!c){ el.innerHTML = palcoVazio('Escolha uma dimensão à esquerda e um indicador na lista do meio.'); return; }
+    const d = dimDe(c.dim), ano = estado.ano;
+
+    const cabeca = `
+      <div class="pa-head">
+        <div>
+          <div class="pa-tit"><span class="pa-cod">${esc(c.cod.toUpperCase())}</span><h2>${esc(c.nome)}</h2></div>
+        </div>
+        <div class="abas">
+          <button data-a="resultado" class="${estado.aba==='resultado'?'on':''}">Resultado UFRA</button>
+          <button data-a="ficha" class="${estado.aba==='ficha'?'on':''}">Ficha metodológica</button>
+        </div>
+      </div>`;
+
+    const ficha = fichaDe(c);   // aba "Ficha metodológica"
+    const fonte = fonteDe(c);   // aba "Resultado UFRA" — só de onde veio o dado
+
+    if(estado.aba==='ficha'){
+      const m = matricula(ano);
+      const met = typeof c.metodo==='function' ? c.metodo(resultado(ano), m) : (c.metodo||c.porque||'');
+      el.innerHTML = cabeca + ficha
+        + (met?`<div class="metodo"><h3>Como medimos, e com que limite</h3>${met}</div>`:'')
+        + (()=>{ // alerta pode ser texto fixo OU função do resultado: indicador que
+                 // troca de régua conforme o dado disponível precisa trocar de
+                 // ressalva junto, senão a página mente sobre o próprio número.
+                 const al = typeof c.alerta==='function' ? c.alerta(resultado(ano)) : c.alerta;
+                 return al?`<div class="metodo alerta"><h3>Leia antes de citar</h3>${al}</div>`:''; })();
+      ligarAbas(el); return;
+    }
+
+    // ---- aba Resultado
+    if(c.estado==='nao'){
+      el.innerHTML = cabeca
+        + `<div class="bloco" style="background:var(--amber-bg);border-color:var(--amber-line)">
+             <div class="bt" style="color:var(--amber-ink)">Sem resultado possível</div>
+             <div class="bignum"><span class="v" style="color:var(--amber-ink)">—</span><span class="u">${esc(c.unidade)}</span><span class="est nao">não mensurável</span></div>
+             <div class="cap">Não é coleta pendente: a fonte não produz o dado.</div>
+           </div>`
+        + `<div class="metodo"><h3>Por que não dá para calcular</h3>${c.porque}</div>`
+        + fonte;
+      ligarAbas(el); return;
+    }
+
+    const r = resultado(ano), ind = r[c.k], m = matricula(ano);
+    const v = ind ? ind.valor : null;
+    const pts = serieDe(c);
+    const i = pts.findIndex(p=>p.ano===ano), ant = i>0 ? pts[i-1] : null;
+    const delta = (v!=null && ant && ant.v!=null && ant.v!==0) ? (v-ant.v)/ant.v*100 : null;
+    const base = typeof c.base==='function' ? c.base(r,m) : '';
+    const parcial = ano === DADOS.anoParcial;
+
+    // A faixa .mini decompõe numerador e denominador — "11.203 participações"
+    // e "135 cursos + 437 eventos = 572". O resumo logo acima do número dizia a
+    // mesma coisa em palavras, com menos detalhe: "11.203 participações em 572
+    // cursos e eventos". Onde a faixa existe, o resumo é eco — e eco custa a
+    // altura que faz a coluna ganhar barra de rolagem. Então ele só aparece
+    // quando não há faixa; o aviso de ano em andamento sobrevive aos dois casos.
+    const mini = ''
+      + (c.cod==='RUS13' && ind ? `<div class="mini">
+            <div><span class="n num">${fmt(ind.n)}</span><span class="l">municípios do Pará alcançados em ${esc(ano)}</span></div>
+            <div><span class="n num">${fmt(ind.de)}</span><span class="l">municípios no estado — o denominador</span></div>
+          </div>` : '')
+      + (c.cod==='RUS8' && ind ? `<div class="mini">
+            <div><span class="n num">${fmt(ind.participacoes)}</span><span class="l">participações registradas</span></div>
+            <div class="soma">
+              <span><span class="n num">${fmt(ind.cursos)}</span><span class="l">cursos</span></span>
+              <span class="op">+</span>
+              <span><span class="n num">${fmt(ind.eventos)}</span><span class="l">eventos</span></span>
+              <span class="op">=</span>
+              <span><span class="n num tot">${fmt(ind.cursosEventos)}</span><span class="l">no denominador</span></span>
+            </div>
+          </div>` : '')
+      + (c.cod==='PA8' && ind && ind.valor!=null ? (ind.medida==='equipe'
+          ? `<div class="mini">
+            <div><span class="n num">${fmt(ind.de)}</span><span class="l">docentes no quadro permanente da UFRA — o denominador</span></div>
+            <div><span class="n num">${fmt(ind.coordenam)}</span><span class="l">destes coordenam o programa ou projeto; os demais estão na equipe</span></div>
+          </div>`
+          : `<div class="mini">
+            <div><span class="n num">${fmt(ind.de)}</span><span class="l">docentes no quadro permanente da UFRA — o denominador</span></div>
+            <div><span class="n num">${fmt(ind.emQualquerAcao)}</span><span class="l">docentes coordenam alguma ação, contando curso e evento (fora da fórmula)</span></div>
+          </div>`) : '')
+      + (c.cod==='PG11' && ind && ind.compartilhado ? `<div class="mini">
+            <div><span class="n num">${rs(ind.compartilhado)}</span><span class="l">na ação 20GK, dividida com graduação, pós e pesquisa</span></div>
+            ${ind.n!=null ? `<div><span class="n num">${rs(ind.n)}</span><span class="l">em bolsas do PIBEX — ${fmt(ind.bolsas)} de R$ ${fmt(ind.valorMensal)}, por 12 meses</span></div>` : `<div><span class="n num">—</span><span class="l">nenhuma fonte diz quanto custou o edital PIBEX deste ano</span></div>`}
+          </div>` : '')
+      + (c.cod==='PA9' && ind && ind.valor!=null ? `<div class="mini">
+            <div><span class="n num">${fmt(ind.de)}</span><span class="l">técnico-administrativos no quadro da UFRA — o denominador</span></div>
+            <div><span class="n num">${fmt(ind.emPP)}</span><span class="l">deles coordenam programa ou projeto</span></div>
+          </div>` : '')
+      + (c.cod==='Infra1' && ind && ind.valor!=null ? `<div class="mini">
+            <div><span class="n num">${fmt(ind.areaAdm,2)}</span><span class="l">m² de área administrativa (Quadro 1, somado linha por linha)</span></div>
+            <div class="soma">
+              <span><span class="n num">${fmt(ind.docentes)}</span><span class="l">docentes</span></span>
+              <span class="op">+</span>
+              <span><span class="n num">${fmt(ind.taes)}</span><span class="l">técnicos</span></span>
+              <span class="op">=</span>
+              <span><span class="n num tot">${fmt(ind.servidores)}</span><span class="l">servidores lotados${ind.afastados?' · '+fmt(ind.afastados)+' afastados':''}</span></span>
+            </div>
+          </div>` : '')
+      + (c.cod==='Infra2' && ind && ind.valor!=null ? `<div class="mini">
+            <div><span class="n num">${fmt(ind.total)}</span><span class="l">ações de extensão em ${esc(ano)}</span></div>
+            <div><span class="n num">${fmt(ind.taes)}</span><span class="l">técnico-administrativos lotados${ind.afastados?`, ${fmt(ind.afastados)} deles afastados`:''}</span></div>
+          </div>` : '')
+      ;
+    const catsHtml = '' + (c.cod==='RUS12' && ind ? (()=>{
+            const cats = Object.entries(ind.porCategoria||{}).sort((a,b)=>b[1]-a[1]);
+            const mx = cats.length ? cats[0][1] : 0;
+            if(!cats.length) return `<div class="cats"><div class="ct">Por categoria, em ${esc(ano)}</div>
+              <div class="rod">Nenhuma ação de ${esc(ano)} declara público em vulnerabilidade. <b>Zero aqui é ausência de declaração na proposta, não ausência de atendimento.</b></div></div>`;
+            return `<div class="cats">
+              <div class="bt ct"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="13" y="6" width="3" height="11" rx="1"/></svg>Por categoria, em ${esc(ano)} <span>ações</span></div>
+              <div class="lista">${cats.map(([n,v])=>`<div class="cb"><span class="nm" title="${esc(n)}">${esc(n)}</span>
+                <span class="bar"><i style="width:${mx?(v/mx*100).toFixed(1):0}%"></i></span><span class="n num">${fmt(v)}</span></div>`).join('')}</div>
+              <div class="rod">Uma ação pode atender mais de uma categoria, por isso a soma das barras passa do número de ações.</div></div>`;
+          })() : '');
+    const aviso = parcial ? '<b style="color:var(--amber-ink)">ano ainda em andamento</b>' : '';
+    // Indicador que NÃO é série (o PA2 sai de uma foto dos PPCs 2023): sem
+    // gráfico e sem variação anual. Uma linha reta em seis anos faria o
+    // leitor ler estabilidade onde há uma medição só, repetida.
+    const semSerie = !!(ind && ind.serie === false);
+    const capResumo = mini
+      ? (aviso ? `<div class="cap">${aviso}</div>` : '')
+      : `<div class="cap">${esc(base||'—')}${aviso?' · '+aviso:''}</div>`;
+
+    el.innerHTML = cabeca
+      + `<div class="res">
+          <div class="bloco">
+            <div class="bt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="13" y="6" width="3" height="11" rx="1"/></svg>Resultado da UFRA (${esc(ano)})</div>
+            <div class="bignum">
+              <span class="v num">${v==null?'—':fmt(v,c.casas)}</span>
+              <span class="u">${esc(c.unidade)}</span>
+              <span class="est ${v==null?'sem':'medido'}">${v==null?(ind&&ind.n==null&&ind.de!=null?'sem numerador':'sem denominador'):'medido'}</span>
+            </div>
+            ${capResumo}
+          </div>
+          <div class="bloco evo">
+            <div class="bt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>${semSerie?'Medição única':'Evolução anual'}</div>
+            <div class="bignum"><span class="v num ${semSerie||delta==null?'mudo':(delta<0?'neg':'')}">${semSerie?'—':(delta==null?'—':(delta>=0?'+':'−')+fmt(Math.abs(delta),1)+'%')}</span></div>
+            <div class="cap">${semSerie?'não é série: vale para todos os anos do filtro':(ant?`em relação a ${esc(ant.ano)}`:'sem ano anterior para comparar')}${!semSerie&&parcial&&ant?' · <b style="color:var(--amber-ink)">ano ainda em curso</b>':''}</div>
+          </div>
+        </div>`
+      + catsHtml
+      + mini
+      + (semSerie ? '' : `<div class="graf">
+          <div class="gt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>Evolução do indicador na UFRA <span>(série medida, ${esc(DADOS.anos[0])}–${esc(DADOS.anos[DADOS.anos.length-1])})</span></div>
+          ${renderSerie(pts, c.casas, c.unidade)}
+        </div>`)
+      + fonte
+      ;
+    ligarAbas(el);
+  }
+
+  function ligarAbas(el){
+    el.querySelectorAll('.abas button').forEach(b=>b.addEventListener('click',()=>{ estado.aba=b.dataset.a; renderPalco(); }));
+  }
+
+  /* ═══════════════════ ranking e rodapé ═══════════════════ */
+  function renderRanking(){
+    $('rank').innerHTML = RANKING.map((cod,i)=>{
+      const c = porCod(cod);
+      const nome = c ? c.nome : (NOMES_FORA[cod]||'—');
+      const sit = !c ? 'sem catálogo'
+                : c.estado==='nao' ? 'não mensurável'
+                : c.estado==='semdados' ? 'ainda sem número'
+                : 'medido';
+      const fraco = (!c || c.estado!=='medido') ? ' fraco' : '';
+      // o nome completo sai do cartão (a coluna do meio já o mostra) e fica no
+      // título do elemento, para o PA07, que é de outra dimensão
+      return `<div class="rc${fraco}" data-c="${esc(cod)}" title="${esc(nome)}"><span class="pos num">${i+1}º</span><span class="cod">${esc(cod.toUpperCase())}</span><span class="sit">${esc(sit)}</span></div>`;
+    }).join('');
+    $('rank').querySelectorAll('.rc').forEach(el=>el.addEventListener('click',()=>{
+      const c = porCod(el.dataset.c); if(!c) return;
+      estado.dim = c.dim; estado.sel = c.cod; estado.aba='resultado'; estado.busca=''; $('f-busca').value=''; estado.sit=''; render();
+    }));
+  }
+
+  /* ═══════════════════ render + filtros ═══════════════════ */
+  // O contador de cada situação é calculado sobre o que os OUTROS controles já
+  // deixaram passar (dimensão + busca). Oferecer "Medidos (7)" e entregar 5
+  // seria pior que não contar.
+  function renderSit(){
+    const base = catalogoAtivo().filter(c => (!estado.dim || c.dim===estado.dim) && casaBusca(c));
+    $('f-sit').innerHTML = SITUACOES.map(st=>{
+      const n = st.v ? base.filter(c=>c.estado===st.v).length : base.length;
+      return `<option value="${st.v}">${esc(st.nome)} (${n})</option>`;
+    }).join('');
+    $('f-sit').value = estado.sit;
+  }
+
+  // Mostrando tudo = sem dimensão, sem situação, sem busca e sem a régua do
+  // Norte. É o estado em que "Ver os 52" não tem o que fazer.
+  const mostrandoTudo = () => !estado.dim && !estado.sit && !estado.busca && !estado.norte;
+
+  function render(){
+    $('btn-todos').classList.toggle('off', mostrandoTudo());
+    $('btn-norte').classList.toggle('on', estado.norte);
+    $('rot-norte').textContent = estado.norte ? 'Régua do Norte · 17' : 'Régua do Norte';
+    $('selo-n').textContent = estado.norte ? '17' : '52';
+    $('selo-l').textContent = estado.norte ? 'pactuados no Norte' : 'indicadores';
+    renderDims(); renderInds(); renderPalco(); renderRanking(); renderSit();
+    $('f-ano').value = estado.ano;
+  }
+
+  function montarFiltros(){
+    $('btn-todos').addEventListener('click', () => {
+      if (mostrandoTudo()) return;
+      estado.dim = ''; estado.sit = ''; estado.busca = ''; estado.norte = false;
+      $('f-busca').value = ''; $('f-sit').value = '';
+      const v = indicadoresVisiveis();
+      estado.sel = v.length ? v[0].cod : null;
+      estado.aba = 'resultado';
+      render();
+      const lista = $('inds'); if (lista) lista.scrollTop = 0;
+    });
+    $('f-ano').innerHTML = DADOS.anos.map(a=>`<option value="${a}">${a}${a===DADOS.anoParcial?' · parcial':''}</option>`).join('');
+    $('f-sit').addEventListener('change',e=>{ estado.sit=e.target.value; const v=indicadoresVisiveis(); estado.sel=v.length?v[0].cod:null; render(); });
+    $('f-ano').addEventListener('change',e=>{ estado.ano=e.target.value; render(); });
+    $('f-busca').addEventListener('input',e=>{ estado.busca=e.target.value; const v=indicadoresVisiveis(); if(!v.some(c=>c.cod===estado.sel)) estado.sel=v.length?v[0].cod:null; render(); });
+    $('btn-limpar').addEventListener('click',()=>{ estado={...estado, busca:'', dim:'', sit:'', sel:CATALOGO[0].cod, aba:'resultado'}; $('f-busca').value=''; render(); });
+    $('btn-norte').addEventListener('click',()=>{
+      estado.norte = !estado.norte;
+      estado.dim = ''; estado.sit = ''; estado.sobre = false; estado.ranking = false;
+      const v = indicadoresVisiveis();
+      if(!v.some(c=>c.cod===estado.sel)) estado.sel = v.length ? v[0].cod : null;
+      render();
+    });
+    $('btn-rank').addEventListener('click',()=>{ estado.ranking = !estado.ranking; estado.sobre = false; renderPalco(); });
+    const abrirCobertura = ()=>{ estado.sobre = !estado.sobre; estado.ranking = false; renderPalco(); };
+    $('selo-cob').addEventListener('click', abrirCobertura);
+    $('selo-cob').addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abrirCobertura(); } });
+    $('btn-export').addEventListener('click',()=>window.print());
+  }
+
+  (function(){
+    const nav=$('sidenav'), scrim=$('navScrim');
+    const abrir=v=>{ nav.classList.toggle('open',v); scrim.classList.toggle('open',v); };
+    $('menuBtn').addEventListener('click',()=>abrir(!nav.classList.contains('open')));
+    $('navClose').addEventListener('click',()=>abrir(false));
+    scrim.addEventListener('click',()=>abrir(false));
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') abrir(false); });
+  })();
+
+  // Esta página não escala: o quadro tem o tamanho da janela (ver o comentário
+  // de #report, no topo). As outras páginas de painel seguem com
+  // escala-painel.js e a tela fixa de 1600×900.
+
+  (async function(){
+    document.body.classList.add('carregando');
+    try{
+      const [d,i,c,e,cu,pf] = await Promise.all([
+        fetch('dados.json',{cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status+' em dados.json'); return r.json(); }),
+        fetch('institucional.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+        fetch('coordenacao.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+        fetch('envolvidos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+        fetch('curricularizacao.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+        fetch('perfil-equipes.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+      ]);
+      if(!d || !Array.isArray(d.acoes) || !Array.isArray(d.anos) || !d.anos.length) throw new Error('dados.json sem a lista de ações ou de anos');
+      DADOS=d; INST=i; COORD=c; ENVOL=e; CURR=cu; PERF=pf;
+      estado.ano = d.anoPadrao || d.anos[d.anos.length-1];
+      montarFiltros();
+      document.body.classList.remove('carregando');
+      render();
+    }catch(e){
+      document.body.classList.remove('carregando');
+      document.body.classList.add('falhou');
+      $('erro-detalhe').textContent = 'Detalhe técnico: ' + (e && e.message ? e.message : e);
+    }
+  })();
+</script>
+</body>
+</html>

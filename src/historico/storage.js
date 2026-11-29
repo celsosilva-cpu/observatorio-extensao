@@ -1,0 +1,402 @@
+const { createClient } = require('@supabase/supabase-js');
+const ws = require('ws');
+const { fetchResiliente } = require('./fetch-resiliente');
+
+let _cliente = null;
+
+function cliente() {
+  if (!_cliente) {
+    const url = process.env.SUPABASE_URL;
+    const key = process.env.SUPABASE_KEY;
+    if (!url || !key) throw new Error('SUPABASE_URL e SUPABASE_KEY são obrigatórias no .env');
+    // Em Node < 22 (caso do Railway com Node 18), o supabase-js não tem WebSocket
+    // nativo. Injetamos o pacote `ws` como transport realtime para evitar erro.
+    // Um soluço de rede de poucos minutos derrubou duas execuções seguidas do
+    // detalhamento (18/08/2026). O supabase-js aceita fetch customizado, então
+    // a tolerância a falha transitória entra aqui, de uma vez, para todas as
+    // chamadas — em vez de espalhar retry por cada função deste arquivo.
+    _cliente = createClient(url, key, {
+      realtime: { transport: ws },
+      global: { fetch: fetchResiliente },
+    });
+  }
+  return _cliente;
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// AÇÕES HISTÓRICAS
+// Chave de negócio: 'codigo' (PD010-2026, EV136-2026)
+// Chave técnica do SIGAA: 'sigaa_id' (nullable, descoberto no detalhamento)
+// ════════════════════════════════════════════════════════════════════════════
+
+async function upsertAcao(acao) {
+  const { error } = await cliente()
+    .from('acoes_historicas')
+    .upsert(
+      { ...acao, ultima_atualizacao_em: new Date().toISOString() },
+      { onConflict: 'codigo' }
+    );
+  if (error) throw new Error(`upsertAcao: ${error.message}`);
+}
+
+async function upsertAcoes(acoes) {
+  if (!acoes.length) return;
+  const agora = new Date().toISOString();
+  // Dedup por codigo: a planilha do SIGAA às vezes lista o mesmo código 2x
+  // (ex.: 2024). Sem dedup, o upsert falha ("ON CONFLICT DO UPDATE command
+  // cannot affect row a second time"). Mantém a última ocorrência de cada código.
+  const porCodigo = new Map();
+  for (const a of acoes) porCodigo.set(a.codigo, { ...a, ultima_atualizacao_em: agora });
+  const rows = [...porCodigo.values()];
+  const { error } = await cliente()
+    .from('acoes_historicas')
+    .upsert(rows, { onConflict: 'codigo' });
+  if (error) throw new Error(`upsertAcoes: ${error.message}`);
+}
+
+async function buscarAcaoPorCodigo(codigo) {
+  const { data, error } = await cliente()
+    .from('acoes_historicas')
+    .select('*')
+    .eq('codigo', codigo)
+    .maybeSingle();
+  if (error) throw new Error(`buscarAcaoPorCodigo: ${error.message}`);
+  return data;
+}
+
+// Retorna os CÓDIGOS das ações que batem com o filtro (ano/situacao/tipos).
+// Usado para detalhamento ESCOPADO (atualizar só o grupo filtrado).
+// situacao/ano vazios ou "TODOS" não restringem.
+async function buscarCodigosPorFiltro({ ano, situacao, tipos } = {}) {
+  let q = cliente().from('acoes_historicas').select('codigo');
+  if (ano && ano !== 'TODOS') q = q.eq('ano', ano);
+  if (situacao && situacao !== 'TODOS') q = q.eq('situacao', situacao);
+  const tiposArr = Array.isArray(tipos) ? tipos : (tipos ? [tipos] : []);
+  if (tiposArr.length) q = q.in('tipo', tiposArr);
+  const { data, error } = await q;
+  if (error) throw new Error(`buscarCodigosPorFiltro: ${error.message}`);
+  return (data || []).map((r) => r.codigo);
+}
+
+// Códigos das ações de certos tipos que AINDA não foram detalhadas.
+// Serve para retomar uma coleta grande de onde parou: a cada execução sobra só
+// o que falta, sem recoletar o que já está na base (ao contrário do
+// detalhamento escopado por filtro, que força recoleta).
+// Pagina em lotes de 1000 — o Supabase corta cada select nesse limite.
+async function buscarCodigosNaoDetalhados({ tipos = [], anos = [] } = {}) {
+  const passo = 1000;
+  const codigos = [];
+  for (let de = 0; ; de += passo) {
+    let q = cliente()
+      .from('acoes_historicas')
+      .select('codigo')
+      .eq('detalhes_coletados', false);
+    if (tipos.length) q = q.in('tipo', tipos);
+    if (anos.length)  q = q.in('ano', anos);
+    const { data, error } = await q.order('codigo').range(de, de + passo - 1);
+    if (error) throw new Error(`buscarCodigosNaoDetalhados: ${error.message}`);
+    codigos.push(...(data || []).map((r) => r.codigo));
+    if (!data || data.length < passo) break;
+  }
+  return codigos;
+}
+
+async function listarAcoes({ pagina = 1, porPagina = 50, ano, situacao, tipo } = {}) {
+  let q = cliente().from('acoes_historicas').select('*', { count: 'exact' });
+  if (ano)      q = q.eq('ano', ano);
+  if (situacao) q = q.eq('situacao', situacao);
+  if (tipo)     q = q.eq('tipo', tipo);
+  q = q.order('ano', { ascending: false })
+       .order('codigo', { ascending: false })
+       .range((pagina - 1) * porPagina, pagina * porPagina - 1);
+  const { data, count, error } = await q;
+  if (error) throw new Error(`listarAcoes: ${error.message}`);
+  return { acoes: data, total: count };
+}
+
+async function atualizarDetalhes(codigo, detalhes, hash, camposExtras = {}) {
+  const { error } = await cliente()
+    .from('acoes_historicas')
+    .update({
+      detalhes,
+      hash_detalhes: hash,
+      detalhes_coletados: true,
+      detalhes_coletados_em: new Date().toISOString(),
+      ultima_atualizacao_em: new Date().toISOString(),
+      ...camposExtras,                   // permite atualizar sigaa_id, situacao, etc.
+    })
+    .eq('codigo', codigo);
+  if (error) throw new Error(`atualizarDetalhes: ${error.message}`);
+}
+
+// Marca como coletada sem reescrever os detalhes. Usado quando o hash não
+// mudou (dados idênticos) mas precisamos garantir detalhes_coletados=true —
+// ex.: a descoberta zera essa flag e o BI dependeria dela para incluir a ação.
+async function marcarColetado(codigo) {
+  const { error } = await cliente()
+    .from('acoes_historicas')
+    .update({ detalhes_coletados: true, detalhes_coletados_em: new Date().toISOString() })
+    .eq('codigo', codigo);
+  if (error) throw new Error(`marcarColetado: ${error.message}`);
+}
+
+async function buscarHashAtual(codigo) {
+  const { data, error } = await cliente()
+    .from('acoes_historicas')
+    .select('hash_detalhes')
+    .eq('codigo', codigo)
+    .maybeSingle();
+  if (error) throw new Error(`buscarHashAtual: ${error.message}`);
+  return data?.hash_detalhes ?? null;
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// FILA DE DETALHAMENTO (chave = código institucional)
+// ════════════════════════════════════════════════════════════════════════════
+
+async function adicionarNaFila(codigos) {
+  if (!codigos.length) return;
+  const rows = codigos.map(c => ({ codigo: c, status: 'pendente', tentativas: 0 }));
+  const { error } = await cliente()
+    .from('fila_detalhamento')
+    .upsert(rows, { onConflict: 'codigo', ignoreDuplicates: true });
+  if (error) throw new Error(`adicionarNaFila: ${error.message}`);
+}
+
+async function buscarPendentes(limite = 100) {
+  const { data, error } = await cliente()
+    .from('fila_detalhamento')
+    .select('*')
+    .in('status', ['pendente', 'erro'])
+    .lt('tentativas', 3)
+    .order('criado_em')
+    .limit(limite);
+  if (error) throw new Error(`buscarPendentes: ${error.message}`);
+  return data;
+}
+
+async function marcarProcessando(codigo) {
+  const { error } = await cliente()
+    .from('fila_detalhamento')
+    .update({ status: 'processando', atualizado_em: new Date().toISOString() })
+    .eq('codigo', codigo);
+  if (error) throw new Error(`marcarProcessando: ${error.message}`);
+}
+
+async function marcarConcluido(codigo) {
+  const { error } = await cliente()
+    .from('fila_detalhamento')
+    .update({ status: 'concluido', atualizado_em: new Date().toISOString() })
+    .eq('codigo', codigo);
+  if (error) throw new Error(`marcarConcluido: ${error.message}`);
+}
+
+async function marcarErro(codigo, mensagem, tentativasAtuais = 0) {
+  const { error } = await cliente()
+    .from('fila_detalhamento')
+    .update({
+      status: 'erro',
+      ultimo_erro: mensagem,
+      tentativas: tentativasAtuais + 1,
+      atualizado_em: new Date().toISOString(),
+    })
+    .eq('codigo', codigo);
+  if (error) throw new Error(`marcarErro: ${error.message}`);
+}
+
+async function resgatarAbandonados(minutosLimite = 30) {
+  const cutoff = new Date(Date.now() - minutosLimite * 60_000).toISOString();
+  const { data: candidatos, error: erroLer } = await cliente()
+    .from('fila_detalhamento')
+    .select('codigo, tentativas')
+    .eq('status', 'processando')
+    .lt('atualizado_em', cutoff);
+  if (erroLer) throw new Error(`resgatarAbandonados (leitura): ${erroLer.message}`);
+  if (!candidatos || candidatos.length === 0) return { resgatados: 0, codigos: [] };
+
+  const agora = new Date().toISOString();
+  const mensagem = `Resgatado pelo recovery: estava em 'processando' ha mais de ${minutosLimite} minutos sem progresso`;
+  const rows = candidatos.map(c => ({
+    codigo: c.codigo,
+    status: 'erro',
+    tentativas: (c.tentativas || 0) + 1,
+    ultimo_erro: mensagem,
+    atualizado_em: agora,
+  }));
+  const { error: erroAtualizar } = await cliente()
+    .from('fila_detalhamento')
+    .upsert(rows, { onConflict: 'codigo' });
+  if (erroAtualizar) throw new Error(`resgatarAbandonados (atualizacao): ${erroAtualizar.message}`);
+
+  return { resgatados: candidatos.length, codigos: candidatos.map(c => c.codigo) };
+}
+
+async function contarFila() {
+  const { data, error } = await cliente()
+    .from('fila_detalhamento')
+    .select('status');
+  if (error) throw new Error(`contarFila: ${error.message}`);
+  const contagem = { pendente: 0, processando: 0, concluido: 0, erro: 0 };
+  (data || []).forEach(r => { contagem[r.status] = (contagem[r.status] || 0) + 1; });
+  return contagem;
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// EXECUÇÕES DE COLETA
+// ════════════════════════════════════════════════════════════════════════════
+
+async function criarExecucao(tipo, filtros) {
+  const { data, error } = await cliente()
+    .from('execucoes_coleta')
+    .insert({ tipo, filtros, status: 'executando' })
+    .select('id')
+    .single();
+  if (error) throw new Error(`criarExecucao: ${error.message}`);
+  return data.id;
+}
+
+async function atualizarExecucao(id, campos) {
+  const { error } = await cliente()
+    .from('execucoes_coleta')
+    .update(campos)
+    .eq('id', id);
+  if (error) throw new Error(`atualizarExecucao: ${error.message}`);
+}
+
+async function finalizarExecucao(id, status, totais) {
+  const { error } = await cliente()
+    .from('execucoes_coleta')
+    .update({ status, finalizado_em: new Date().toISOString(), ...totais })
+    .eq('id', id);
+  if (error) throw new Error(`finalizarExecucao: ${error.message}`);
+}
+
+async function salvarCheckpoint(id, checkpoint) {
+  await atualizarExecucao(id, { ultimo_checkpoint: checkpoint });
+}
+
+async function listarExecucoes(limite = 20) {
+  const { data, error } = await cliente()
+    .from('execucoes_coleta')
+    .select('*')
+    .order('iniciado_em', { ascending: false })
+    .limit(limite);
+  if (error) throw new Error(`listarExecucoes: ${error.message}`);
+  return data;
+}
+
+async function buscarUltimaExecucaoPausada() {
+  const { data, error } = await cliente()
+    .from('execucoes_coleta')
+    .select('*')
+    .in('status', ['erro', 'pausado'])
+    .order('iniciado_em', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw new Error(`buscarUltimaExecucaoPausada: ${error.message}`);
+  return data;
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// BI
+// ════════════════════════════════════════════════════════════════════════════
+
+async function upsertBiAcao(row) {
+  const { error } = await cliente()
+    .from('bi_acoes')
+    .upsert({ ...row, exportado_em: new Date().toISOString() }, { onConflict: 'codigo' });
+  if (error) throw new Error(`upsertBiAcao: ${error.message}`);
+}
+
+async function buscarAcoesParaBI() {
+  // Pagina em lotes de 1000 (o Supabase limita cada select a 1000 linhas).
+  // Sem isso, com >1000 ações detalhadas o BI transform ignorava o excedente
+  // (ex.: 2024 entrava só parcialmente no bi_acoes).
+  const passo = 1000;
+  const todas = [];
+  for (let de = 0; ; de += passo) {
+    const { data, error } = await cliente()
+      .from('acoes_historicas')
+      .select('*')
+      .eq('detalhes_coletados', true)
+      .range(de, de + passo - 1);
+    if (error) throw new Error(`buscarAcoesParaBI: ${error.message}`);
+    todas.push(...(data || []));
+    if (!data || data.length < passo) break;
+  }
+  return todas;
+}
+
+async function salvarBiAcoesAuxiliares(codigo, odsList, municipiosList) {
+  const supabase = cliente();
+  const agora = new Date().toISOString();
+
+  // 1) Limpa registros antigos
+  const { error: errorDelOds } = await supabase
+    .from('bi_acoes_ods')
+    .delete()
+    .eq('codigo', codigo);
+  if (errorDelOds) throw new Error(`salvarBiAcoesAuxiliares (del ODS): ${errorDelOds.message}`);
+
+  const { error: errorDelMun } = await supabase
+    .from('bi_acoes_municipios')
+    .delete()
+    .eq('codigo', codigo);
+  if (errorDelMun) throw new Error(`salvarBiAcoesAuxiliares (del Mun): ${errorDelMun.message}`);
+
+  // 2) Insere novos ODS se houver
+  if (odsList && odsList.length > 0) {
+    const rowsOds = odsList.map(o => ({ codigo, ods: o, exportado_em: agora }));
+    const { error: errorInsOds } = await supabase
+      .from('bi_acoes_ods')
+      .insert(rowsOds);
+    if (errorInsOds) throw new Error(`salvarBiAcoesAuxiliares (ins ODS): ${errorInsOds.message}`);
+  }
+
+  // 3) Insere novos Municípios se houver
+  if (municipiosList && municipiosList.length > 0) {
+    const rowsMun = municipiosList.map(m => ({
+      codigo,
+      municipio: m.municipio || m.nome || m,
+      estado: m.estado || null,
+      bairro: m.bairro || null,
+      espaco: m.espaco || null,
+      exportado_em: agora
+    }));
+    const { error: errorInsMun } = await supabase
+      .from('bi_acoes_municipios')
+      .insert(rowsMun);
+    if (errorInsMun) throw new Error(`salvarBiAcoesAuxiliares (ins Mun): ${errorInsMun.message}`);
+  }
+}
+
+module.exports = {
+  upsertAcao,
+  upsertAcoes,
+  buscarAcaoPorCodigo,
+  buscarCodigosPorFiltro,
+  buscarCodigosNaoDetalhados,
+  listarAcoes,
+  atualizarDetalhes,
+  marcarColetado,
+  buscarHashAtual,
+
+  adicionarNaFila,
+  buscarPendentes,
+  marcarProcessando,
+  marcarConcluido,
+  marcarErro,
+  resgatarAbandonados,
+  contarFila,
+
+  criarExecucao,
+  atualizarExecucao,
+  finalizarExecucao,
+  salvarCheckpoint,
+  listarExecucoes,
+  buscarUltimaExecucaoPausada,
+
+  upsertBiAcao,
+  buscarAcoesParaBI,
+  salvarBiAcoesAuxiliares,
+};

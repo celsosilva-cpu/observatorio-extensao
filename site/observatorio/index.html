@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-pagina="index">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Observatório da Extensão — Visão Executiva</title>
+<meta name="description" content="Observatório da Extensão — Universidade Federal Rural da Amazônia (UFRA), Pró-Reitoria de Extensão. Painel público de ações de extensão." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root{
+    --green-900:#0C3B24; --green-800:#0F4E2F; --green-700:#15683E; --green-600:#1B7A48;
+    --green-500:#22965A; --green-300:#7CC59C; --green-100:#E2F1E8; --green-50:#F0F8F3;
+    --ink:#16201C; --slate:#566761; --muted:#8B9A93; --line:#E7ECEA; --line-2:#EEF2F0;
+    --bg:#EEF2F0; --card:#FFFFFF; --amber-bg:#FBF6EC; --amber-line:#EBDFC4; --amber-ink:#8A6A1E;
+    --shadow-sm:0 1px 2px rgba(12,40,28,.05);
+    --shadow-md:0 2px 4px rgba(12,40,28,.05), 0 18px 36px -22px rgba(12,40,28,.18);
+    --radius:16px; --radius-sm:11px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    background:#0a1310;
+    font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
+  #report{
+    width:1600px;height:900px;
+    background:radial-gradient(1200px 520px at 78% -8%, rgba(34,150,90,.07), transparent 60%), var(--bg);
+    flex:none;
+    padding:26px 30px 24px;
+    display:flex;flex-direction:column;gap:18px;
+    position:relative;
+    overflow:hidden;
+  }
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;}
+
+  /* ---------- HEADER ---------- */
+  header.topbar{display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:16px;}
+  .bar{width:6px;height:44px;border-radius:4px;flex:none;background:linear-gradient(180deg,var(--green-600),var(--green-800));}
+  .brand-txt h1{font-size:21px;font-weight:700;letter-spacing:-.3px;color:var(--green-900);line-height:1.1;}
+  .brand-txt .sub{display:flex;align-items:center;gap:8px;margin-top:3px;}
+  .brand-txt .sub span{font-size:12.5px;color:var(--slate);font-weight:500;}
+  .head-meta{display:flex;align-items:center;gap:10px;}
+  .meta-chip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 13px;box-shadow:var(--shadow-sm);}
+  .meta-chip i{width:15px;height:15px;color:var(--green-600);}
+  .meta-chip .k{font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);font-weight:600;}
+  .meta-chip .v{font-size:12.5px;color:var(--ink);font-weight:600;}
+  .badge-parcial{display:none;align-items:center;gap:6px;background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber-ink);border-radius:10px;padding:8px 12px;font-size:11.5px;font-weight:600;}
+  .badge-parcial i{width:14px;height:14px;}
+  .btn-export{display:flex;align-items:center;gap:8px;background:transparent;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:10px;padding:8px 15px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .15s;}
+  .btn-export:hover{background:var(--green-50);}
+  .btn-export i{width:15px;height:15px;}
+
+  /* ---------- MENU BUTTON + SIDE DRAWER ---------- */
+  .menu-btn{width:42px;height:42px;border-radius:11px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--green-800);flex:none;transition:background .15s,border-color .15s;padding:0;}
+  .menu-btn:hover{background:var(--green-50);border-color:var(--green-300);}
+  .menu-btn i{width:20px;height:20px;}
+  .nav-scrim{position:absolute;inset:0;background:rgba(8,30,20,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .28s ease;z-index:40;}
+  .nav-scrim.open{opacity:1;visibility:visible;}
+  .sidenav{position:absolute;top:0;left:0;bottom:0;width:286px;z-index:50;background:linear-gradient(176deg,#0E4A2E 0%,#0a3a24 60%,#072c1c 100%);color:#fff;transform:translateX(-101%);transition:transform .34s cubic-bezier(.4,0,.1,1);display:flex;flex-direction:column;box-shadow:26px 0 70px -30px rgba(0,0,0,.65);}
+  .sidenav.open{transform:translateX(0);}
+  .sidenav::after{content:"";position:absolute;right:-50px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(124,197,156,.18),transparent 65%);pointer-events:none;}
+  .nav-head{display:flex;align-items:center;justify-content:space-between;padding:20px 18px 16px;position:relative;}
+  .nav-brand{display:flex;align-items:center;gap:11px;}
+  .nav-logo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;letter-spacing:.5px;border:1px solid rgba(255,255,255,.16);}
+  .nav-title{font-size:15px;font-weight:700;line-height:1.05;}
+  .nav-sub{font-size:10.5px;color:rgba(255,255,255,.6);font-weight:500;margin-top:2px;letter-spacing:.2px;}
+  .nav-close{width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:transparent;color:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;padding:0;}
+  .nav-close:hover{background:rgba(255,255,255,.12);}
+  .nav-close i{width:17px;height:17px;}
+  .nav-list{flex:1;padding:4px 12px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;}
+  .nav-cap{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:700;padding:15px 10px 6px;}
+  .nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:rgba(255,255,255,.82);font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s,color .15s;position:relative;}
+  .nav-item i{width:18px;height:18px;flex:none;color:rgba(255,255,255,.66);transition:color .15s;}
+  .nav-item:hover{background:rgba(255,255,255,.09);color:#fff;}
+  .nav-item:hover i{color:#fff;}
+  .nav-item.active{background:rgba(255,255,255,.15);color:#fff;}
+  .nav-item.active i{color:#8FE3B4;}
+  .nav-item.active::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:#8FE3B4;}
+  .nav-item .soon{margin-left:auto;font-size:9px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.55);background:rgba(255,255,255,.1);padding:2px 7px;border-radius:20px;opacity:0;transition:opacity .15s;}
+  .nav-item:hover .soon{opacity:1;}
+  .nav-foot{padding:13px 16px;border-top:1px solid rgba(255,255,255,.1);}
+  .nav-user{display:flex;align-items:center;gap:11px;}
+  .nav-ava{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;flex:none;}
+  .nu-name{font-size:13px;font-weight:700;line-height:1.1;}
+  .nu-role{font-size:10.5px;color:rgba(255,255,255,.6);margin-top:1px;}
+
+  /* ---------- FILTER BAR ---------- */
+  .filters{display:grid;grid-template-columns:repeat(5,1fr);align-items:start;gap:12px;}
+  .slicer{position:relative;display:flex;align-items:center;gap:10px;background:#F4F8F6;border:1px solid #D7E1DC;border-radius:11px;padding:10px 14px;cursor:pointer;transition:border-color .15s, box-shadow .15s, background .15s;box-shadow:var(--shadow-sm);user-select:none;}
+  .slicer:hover{border-color:var(--green-300);background:#fff;box-shadow:0 2px 8px rgba(12,40,28,.09);}
+  .slicer.active{background:#fff;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(34,150,90,.12);}
+  .slicer .s-k{font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);font-weight:600;line-height:1;}
+  .slicer .s-v{font-size:13px;color:var(--ink);font-weight:600;line-height:1.1;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .slicer .s-txt{flex:1;min-width:0;}
+  .slicer i.chev{width:16px;height:16px;color:var(--slate);flex:none;transition:transform .15s;}
+  .slicer.active i.chev{color:var(--green-600);}
+  .slicer.open i.chev{transform:rotate(180deg);}
+  .slicer-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow-md);z-index:60;max-height:260px;overflow:auto;padding:6px;display:none;}
+  .slicer-menu.open{display:block;}
+  .slicer-opt{padding:8px 10px;border-radius:8px;font-size:13px;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.2;}
+  .slicer-opt:hover{background:var(--green-50);}
+  .slicer-opt.sel{background:var(--green-50);color:var(--green-800);font-weight:600;}
+  .slicer-opt i{width:14px;height:14px;color:var(--green-600);opacity:0;flex:none;}
+  .slicer-opt.sel i{opacity:1;}
+  .slicer-opt .tag{font-size:10px;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:5px;padding:1px 5px;font-weight:600;}
+
+  /* ---------- KPI BAND ---------- */
+  /* 4 colunas de cartões desde 07/11/2026 (Prestação de Serviços ganhou o seu).
+     O 1.4fr do cartão grande não é estético: abaixo de ~380px o "Indicador
+     principal" e o selo de cobertura quebram em duas linhas. */
+  .band{display:grid;grid-template-columns:1.4fr repeat(5,1fr);grid-template-rows:1fr 1fr;gap:13px;flex:none;}
+  /* A fileira de baixo tem 3 KPIs para as 4 colunas de cima. Em vez de dar duas
+     colunas a um deles (o que deixava um card com o dobro da largura dos
+     outros), ela vira uma faixa própria que ocupa as 4 colunas e reparte o
+     espaço em três partes iguais. Assim as duas fileiras terminam alinhadas
+     nas bordas, com cartões uniformes dentro de cada uma. */
+  .kpi-row{grid-column:span 5;display:grid;grid-template-columns:repeat(3,1fr);gap:13px;min-height:0;}
+  .kpi-hero{grid-row:1 / 3;background:linear-gradient(150deg,var(--green-700) 0%,var(--green-800) 58%,var(--green-900) 100%);border-radius:var(--radius);padding:16px 20px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px -20px rgba(12,59,36,.6);}
+  .kpi-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(124,197,156,.22),transparent 65%);pointer-events:none;}
+  /* Com 4 colunas de cartões o card grande encolheu. Se o selo não couber ao
+     lado do rótulo, ele desce inteiro para a linha de baixo — melhor do que
+     partir "Base 100,0% coletada" no meio. */
+  .kpi-hero .h-top{display:flex;align-items:center;justify-content:space-between;position:relative;flex-wrap:wrap;gap:6px;}
+  .kpi-hero .h-eyebrow{font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:rgba(255,255,255,.7);}
+  .kpi-hero .h-trust{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:rgba(255,255,255,.92);background:rgba(255,255,255,.13);padding:5px 11px;border-radius:20px;white-space:nowrap;}
+  .kpi-hero .h-trust i{width:13px;height:13px;}
+  .kpi-hero .h-mid{position:relative;}
+  .kpi-hero .h-numwrap{display:flex;align-items:baseline;gap:12px;}
+  .kpi-hero .h-num{font-size:68px;font-weight:700;letter-spacing:-2px;line-height:.9;}
+  .kpi-hero .h-delta{display:inline-flex;align-items:center;gap:5px;background:rgba(146,222,178,.2);color:#BDEBD0;font-weight:700;font-size:14px;padding:4px 10px;border-radius:9px;}
+  .kpi-hero .h-delta i{width:15px;height:15px;}
+  .kpi-hero .h-lab{font-size:16px;font-weight:600;margin-top:8px;}
+  .kpi-hero .h-sub{font-weight:500;font-size:12.5px;color:rgba(255,255,255,.66);margin-top:3px;}
+  .kpi-hero .h-foot{position:relative;display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.7);padding-top:11px;border-top:1px solid rgba(255,255,255,.14);}
+  .kpi-hero .hf-line{display:flex;align-items:center;gap:8px;}
+  .kpi-hero .h-foot i{width:14px;height:14px;flex:none;}
+  /* A linha da produção é a nota de rodapé do número, não um segundo número:
+     fica mais apagada de propósito para ninguém somar as duas. */
+  .kpi-hero .hf-prod{color:rgba(255,255,255,.55);font-weight:500;}
+  .kpi-hero .hf-prod .num{font-weight:700;color:rgba(255,255,255,.8);}
+
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 15px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:center;position:relative;}
+  .mini .m-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;}
+  .mini .m-ic{width:32px;height:32px;border-radius:9px;background:var(--green-50);display:flex;align-items:center;justify-content:center;flex:none;}
+  .mini .m-ic i{width:17px;height:17px;color:var(--green-600);}
+  .mini .m-share{font-size:12px;font-weight:700;color:var(--green-600);background:var(--green-50);padding:3px 9px;border-radius:7px;}
+  .mini .m-num{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1;color:var(--green-900);}
+  .mini .m-lab{font-size:14px;color:var(--slate);font-weight:600;line-height:1.2;margin-top:6px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
+  .mini .m-meta{font-size:12px;color:var(--muted);font-weight:500;}
+  .mini.mod{background:linear-gradient(180deg,#FBFDFB,#fff);}
+  .mini.mod::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:3px;background:var(--green-500);}
+  .mini.mod .m-bar{height:4px;border-radius:3px;background:var(--green-50);overflow:hidden;margin-top:10px;}
+  .mini.mod .m-bar span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green-500),var(--green-700));transition:width .35s ease;}
+
+  /* ---------- CHARTS ---------- */
+  /* MESMO grid da faixa de KPIs (.band) → campus e mapa caem nas mesmas colunas
+     dos KPIs de cima (alinhamento garantido por construção). */
+  .charts{display:grid;grid-template-columns:1.18fr 1fr 1fr 1fr;gap:13px;flex:1;min-height:0;}
+  .charts-left{grid-column:1 / 3;display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:13px;min-height:0;}
+  .left-col{display:grid;grid-template-rows:1.6fr 1fr;gap:14px;min-height:0;}
+  /* coluna do meio: card ÚNICO "Agenda 2030" (fusão de 17/17 + ODS mais frequentes) */
+  .mid-stack{display:flex;flex-direction:column;min-height:0;}
+  .areacard .bars{margin-top:10px;}
+
+  .geo{padding-bottom:16px;}
+  .geo-body{display:grid;grid-template-columns:1fr 150px;gap:16px;margin-top:8px;flex:1;min-height:0;align-items:center;}
+  .paramap{width:100%;height:100%;max-height:100%;display:block;}
+  .paramap path{stroke:#fff;stroke-width:2.4;stroke-linejoin:round;transition:opacity .15s;}
+  .geo-rank{display:flex;flex-direction:column;gap:6px;justify-content:center;}
+  .geo-rank .gr{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-2);}
+  .geo-rank .gr:last-child{border-bottom:none;}
+  .geo-rank .gr .rk{font-size:12px;font-weight:700;color:var(--green-600);font-variant-numeric:tabular-nums;}
+  .geo-rank .gr .nm{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .geo-rank .gr .vl{font-size:14px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;text-align:right;}
+  .geo-rank .gr-cap{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px;}
+  .geo-legend{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--muted);font-weight:600;}
+  /* Regiões × Municípios (15/11/2026), o mesmo seletor das páginas de modalidade */
+  .geo-ctrl{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+  .seg-terr{display:flex;gap:2px;background:#F0F4F2;border-radius:9px;padding:3px;flex:none;}
+  .seg-terr button{font:inherit;font-size:11.5px;font-weight:600;color:var(--slate);background:transparent;border:none;border-radius:7px;padding:5px 11px;cursor:pointer;white-space:nowrap;}
+  .seg-terr button.on{background:#fff;color:var(--green-800);font-weight:700;box-shadow:var(--shadow-sm);}
+  #paramap path.mun{stroke:#fff;stroke-width:.6;}
+  .geo-legend .lg-bar{width:70px;height:7px;border-radius:4px;background:linear-gradient(90deg,#E2F1E8,#9CCFB4,#46A472,#2A8A5C,#0F4E2F);}
+
+  /* card ÚNICO Agenda 2030 (cabeçalho com roda pequena + KPI como subtítulo) */
+  .agenda-card{flex:1;padding:15px 17px;min-height:0;background:linear-gradient(180deg,#FBFDFB,#fff);}
+  .ag-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+  .ag-titles{min-width:0;}
+  .ag-sub{font-size:10.5px;color:var(--muted);font-weight:500;line-height:1.35;margin-top:5px;}
+  .ag-sub b{color:var(--green-800);font-weight:700;}
+  .ag-wheel{width:50px;height:50px;flex:none;display:block;}
+  .ods-eyebrow{display:flex;align-items:center;gap:5px;font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--green-700);font-weight:700;}
+  .ods-eyebrow i{width:13px;height:13px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-md);padding:18px 20px;display:flex;flex-direction:column;min-height:0;}
+  .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+  .card-head .ttl{font-size:15.5px;font-weight:700;color:var(--green-900);letter-spacing:-.2px;}
+  .card-head .desc{font-size:12px;color:var(--slate);margin-top:2px;font-weight:500;}
+  .card-head i.hint{width:16px;height:16px;color:var(--muted);}
+  .empty{font-size:13px;color:var(--muted);font-weight:500;padding:18px 0;}
+
+  .bars{display:flex;flex-direction:column;gap:0;margin-top:14px;flex:1;justify-content:space-between;}
+  .bar-row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:16px;}
+  .bar-row .lab{font-size:14px;font-weight:600;color:var(--ink);line-height:1.15;}
+  .bar-row .track{height:21px;background:var(--green-50);border-radius:11px;position:relative;overflow:hidden;}
+  .bar-row .fill{height:100%;border-radius:11px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;min-width:42px;transition:width .35s ease;}
+  .bar-row .fill .val{font-size:13px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;}
+
+  /* ranking ODS — fundido no card Agenda 2030: nome completo + microbarra proporcional */
+  /* As 5 linhas têm de caber sem barra de rolagem. Em 07/11/2026 sobravam 14px
+     (263 de conteúdo para 249 de quadro, igual em 1366, 1600 e 1920) e a barra
+     aparecia. O padding e o gap de cada linha foram apertados em 4px, o que dá
+     20px de folga. O overflow fica como rede de segurança: se um dia o conteúdo
+     crescer de novo, é melhor rolar do que cortar a última linha sem avisar. */
+  .ods-rank{display:flex;flex-direction:column;gap:0;margin-top:8px;flex:1;justify-content:space-between;min-height:0;overflow-y:auto;}
+  .or-row{display:flex;flex-direction:column;gap:3px;padding:3px 0;border-bottom:1px solid var(--line-2);}
+  .or-row:last-child{border-bottom:none;}
+  .or-head{display:flex;align-items:center;gap:8px;overflow:hidden;}
+  .or-badge{width:21px;height:21px;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;flex:none;}
+  .or-name{font-size:11.5px;font-weight:600;color:var(--ink);white-space:nowrap;}
+  .or-barline{display:flex;align-items:center;gap:9px;}
+  .or-bar{flex:1;height:6px;background:var(--green-50);border-radius:4px;overflow:hidden;min-width:16px;}
+  .or-fill{height:100%;border-radius:4px;background:#0A5F38;transition:width .4s ease;}
+  .or-val{font-size:12.5px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;flex:none;min-width:28px;text-align:right;}
+
+  /* card Distribuição por Campus (barras horizontais minimalistas) */
+  .campus-bars{display:flex;flex-direction:column;gap:0;margin-top:14px;flex:1;justify-content:space-between;min-height:0;}
+  .cp-row{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:14px;}
+  .cp-name{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;}
+  .cp-track{height:18px;background:var(--green-50);border-radius:9px;overflow:hidden;}
+  .cp-fill{height:100%;border-radius:9px;background:#0A5F38;min-width:4px;transition:width .4s ease;}
+  .cp-val{font-size:13.5px;font-weight:700;color:#111;font-variant-numeric:tabular-nums;text-align:right;min-width:32px;}
+
+  .peak{display:flex;align-items:center;gap:7px;background:var(--green-50);border:1px solid var(--line-2);border-radius:8px;padding:6px 11px;font-size:12px;color:var(--green-700);font-weight:600;}
+  .peak i{width:15px;height:15px;}
+  .peak b{color:var(--green-900);font-weight:700;}
+  .spark-wrap{position:relative;flex:1 1 auto;min-height:40px;margin-top:8px;}
+  .spark{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .trendcard{display:flex;flex-direction:column;padding-top:16px;padding-bottom:13px;}
+  .trendcard .desc{margin-top:1px;}
+  .trendcard .card-head{margin-bottom:0;}
+  .trend-axis{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--muted);font-weight:500;}
+
+  .cov-strip{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 18px;box-shadow:var(--shadow-sm);flex:none;}
+  .cov-strip .cs-left{display:flex;align-items:center;gap:12px;}
+  .cov-strip .cs-left>i{width:17px;height:17px;color:var(--green-600);}
+  .cov-strip .cs-lab{font-size:12px;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.4px;}
+  .cov-strip .cs-pct{font-size:15px;font-weight:700;color:var(--green-800);}
+  .cov-strip .cs-bar{width:160px;height:8px;background:var(--green-50);border-radius:5px;overflow:hidden;}
+  .cov-strip .cs-fill{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green-500),var(--green-700));border-radius:5px;transition:width .35s ease;}
+  .cov-strip .cs-meta{font-size:12px;color:var(--muted);font-weight:500;}
+  .cov-strip .cs-right{display:flex;align-items:center;gap:8px;}
+  .cov-strip .cs-right i{width:15px;height:15px;color:var(--green-600);flex:none;}
+  .cov-strip .cs-right span{font-size:12px;color:var(--slate);line-height:1.3;font-weight:500;}
+  .cs-reset{display:none;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);color:var(--slate);border-radius:9px;padding:6px 12px;font-size:11.5px;font-weight:600;font-family:inherit;cursor:pointer;}
+  .cs-reset:hover{border-color:var(--green-300);color:var(--green-700);}
+  .cs-reset i{width:13px;height:13px;}
+  /* ---------- marca da PROEX no topo do menu (08/11/2026) ----------
+     Versão NEGATIVA oficial (toda branca), do design system da PROEX — não é
+     recolorização nossa: o manual proíbe contorno, distorção e recomposição do
+     símbolo, e a área livre mínima é a altura do "X". Por isso o logotipo
+     vertical entra inteiro e centrado, com folga nas laterais, em vez de
+     recortado em símbolo + palavra. */
+  .nav-head{display:block;position:relative;padding:18px 18px 14px;}
+  .nav-brand{display:flex;flex-direction:column;align-items:center;gap:0;}
+  .nav-marca{width:136px;height:auto;display:block;}
+  .nav-prod{margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);width:100%;text-align:center;}
+  .nav-prod .nav-title{font-size:14px;font-weight:700;letter-spacing:.2px;line-height:1.2;}
+  .nav-close{position:absolute;top:12px;right:12px;}
+  .nav-inst{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.3;}
+  .nav-inst span{display:block;font-size:10.5px;font-weight:500;color:rgba(255,255,255,.55);margin-top:3px;}
+  /* contraste do menu alinhado ao da página (08/11/2026): as legendas de grupo
+     estavam em 3,16:1 sobre o verde, abaixo do mínimo da norma. */
+  .nav-cap{color:rgba(255,255,255,.80);font-size:11px;}
+  .nav-inst span{color:rgba(255,255,255,.80);font-size:11px;}
+  /* ---------- menu: produto em cima, assinatura embaixo (08/11/2026) ----------
+     O topo do menu e onde a pessoa se orienta: ele diz ONDE ELA ESTA. A marca
+     da PROEX e quem publica — assinatura institucional, que vai no rodape. De
+     quebra, o logotipo vertical ocupava 208px dos 900 da tela la em cima.
+     A regua dourada de 4px e o recurso de marca do design system ("a marca
+     aparece pela cor e pela regua, nao por ornamento"). */
+  .nav-head{display:block;position:relative;padding:20px 18px 14px;}
+  .nav-brand{display:block;}
+  .nav-prod{display:block;}
+  .nav-prod span{display:block;font-size:21px;font-weight:800;letter-spacing:-.6px;line-height:1.08;color:#fff;}
+  .nav-prod .ac{color:#8FE3B4;}
+  .nav-prod .regua{width:34px;height:4px;border-radius:2px;background:#C8A038;margin-top:11px;}
+  .nav-close{position:absolute;top:16px;right:14px;}
+
+  .nav-foot{padding:11px 18px 13px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:7px;}
+  .nav-marca{width:78px;height:auto;display:block;}  /* 15/11/2026: era 180px, depois 130px — a assinatura pedia menos peso no rodapé do menu */
+  .nav-inst{font-size:11px;font-weight:500;color:rgba(255,255,255,.80);line-height:1.35;text-align:center;}
+</style>
+<!-- O desenho de celular e tablet mora num arquivo so: responsivo.css.
+     Entra DEPOIS do <style> da pagina de proposito: em empate de
+     especificidade, quem vem depois vence, e assim ele nao precisa de
+     !important em cada linha para corrigir o desenho de tela grande. -->
+<link rel="stylesheet" href="responsivo.css" />
+</head>
+<body>
+<div id="stage">
+  <div id="report">
+
+    <!-- SIDE NAV (drawer) -->
+    <div class="nav-scrim" id="navScrim"></div>
+    <aside class="sidenav" id="sidenav">
+      <div class="nav-head">
+        <div class="nav-brand">
+      <div class="nav-prod"><span>Observatório</span><span class="ac">da Extensão</span><span class="regua" aria-hidden="true"></span></div>
+    </div>
+    <button class="nav-close" id="navClose" aria-label="Fechar menu"><i data-lucide="x"></i></button>
+      </div>
+      <nav class="nav-list">
+        <div class="nav-cap">Painéis</div>
+        <a class="nav-item active" href="index.html"><i data-lucide="layout-dashboard"></i><span>Visão Geral</span></a>
+        <a class="nav-item" href="produtos.html"><i data-lucide="package"></i><span>Produtos</span></a>
+        <a class="nav-item" href="indicadores.html"><i data-lucide="gauge"></i><span>Indicadores Brasileiros</span></a>
+        <a class="nav-item" href="curricularizacao.html"><i data-lucide="book-open-check"></i><span>Curricularização</span></a>
+        <a class="nav-item" href="publicos.html"><i data-lucide="users"></i><span>Quem Faz e Para Quem</span></a>
+        <a class="nav-item" href="ods.html"><i data-lucide="target"></i><span>ODS · Agenda 2030</span></a>
+        <div class="nav-cap">Modalidades</div>
+        <a class="nav-item" href="programas.html"><i data-lucide="layers"></i><span>Programas</span></a>
+        <a class="nav-item" href="projetos.html"><i data-lucide="folder-kanban"></i><span>Projetos</span></a>
+        <a class="nav-item" href="cursos.html"><i data-lucide="graduation-cap"></i><span>Cursos</span></a>
+        <a class="nav-item" href="eventos.html"><i data-lucide="mic"></i><span>Eventos</span></a>
+        <a class="nav-item" href="servicos.html"><i data-lucide="wrench"></i><span>Prestação de Serviços</span></a>
+        <div class="nav-cap">Gestão</div>
+        <a class="nav-item" href="relatorios.html"><i data-lucide="file-text"></i><span>Relatórios</span></a>
+        <a class="nav-item"><i data-lucide="settings"></i><span>Configurações</span><span class="soon">Em breve</span></a>
+      </nav>
+      <div class="nav-foot"><img class="nav-marca" src="logo-proex-branco-horizontal.svg" width="773" height="259" alt="PROEX — Pró-Reitoria de Extensão da UFRA" /><div class="nav-inst">Universidade Federal Rural da Amazônia</div></div>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><i data-lucide="menu"></i></button>
+        <div class="bar"></div>
+        <div class="brand-txt">
+          <h1>Observatório da Extensão</h1>
+          <div class="sub"><span>Universidade Federal Rural da Amazônia — Pró-Reitoria de Extensão</span></div>
+        </div>
+      </div>
+      <div class="head-meta">
+        <div class="badge-parcial" id="badge-parcial"><i data-lucide="loader"></i><span>Ano em andamento</span></div>
+        <div class="meta-chip"><i data-lucide="database"></i><div><div class="k">Fonte</div><div class="v">SIGAA</div></div></div>
+        <div class="meta-chip"><i data-lucide="refresh-cw"></i><div><div class="k">Atualizado</div><div class="v num" id="meta-atualizado">—</div></div></div>
+        <button class="btn-export" id="btn-export"><i data-lucide="download"></i>Exportar</button>
+      </div>
+    </header>
+
+    <!-- FILTERS -->
+    <div class="filters">
+      <div class="slicer active" id="slicer-ano">
+        <div class="s-txt"><div class="s-k">Ano</div><div class="s-v num" id="f-ano">—</div></div>
+        <i data-lucide="chevron-down" class="chev"></i>
+        <div class="slicer-menu" id="menu-ano"></div>
+      </div>
+      <div class="slicer" id="slicer-tipo">
+        <div class="s-txt"><div class="s-k">Tipo de Ação</div><div class="s-v" id="f-tipo">Todos</div></div>
+        <i data-lucide="chevron-down" class="chev"></i>
+        <div class="slicer-menu" id="menu-tipo"></div>
+      </div>
+      <div class="slicer" id="slicer-area">
+        <div class="s-txt"><div class="s-k">Área Temática</div><div class="s-v" id="f-area">Todas</div></div>
+        <i data-lucide="chevron-down" class="chev"></i>
+        <div class="slicer-menu" id="menu-area"></div>
+      </div>
+      <div class="slicer" id="slicer-ods">
+        <div class="s-txt"><div class="s-k">ODS</div><div class="s-v" id="f-ods">Todos</div></div>
+        <i data-lucide="chevron-down" class="chev"></i>
+        <div class="slicer-menu" id="menu-ods"></div>
+      </div>
+      <div class="slicer" id="slicer-campus">
+        <div class="s-txt"><div class="s-k">Campus</div><div class="s-v" id="f-campus">Todos</div></div>
+        <i data-lucide="chevron-down" class="chev"></i>
+        <div class="slicer-menu" id="menu-campus"></div>
+      </div>
+    </div>
+
+    <!-- KPI BAND -->
+    <section class="band">
+      <div class="kpi-hero">
+        <div class="h-top">
+          <span class="h-eyebrow">Indicador principal</span>
+          <div class="h-trust"><i data-lucide="shield-check"></i><span id="hero-trust">—</span></div>
+        </div>
+        <div class="h-mid">
+          <div class="h-numwrap">
+            <div class="h-num num" id="hero-num">—</div>
+            <div class="h-delta" id="hero-delta" style="display:none"><i data-lucide="trending-up" id="hero-delta-ic"></i><span class="num" id="hero-delta-val">—</span></div>
+          </div>
+          <div class="h-lab">Ações de Extensão</div>
+          <div class="h-sub" id="hero-sub">—</div>
+        </div>
+        <!-- Duas linhas desde 07/11/2026: o número de cima passou a contar só
+             as CINCO modalidades de ação, e os produtos precisavam continuar
+             à vista — o FORPROEX manda registrá-los e relatá-los, só não
+             contá-los como ação. O lugar honesto é aqui, encostado no número
+             de onde saíram, e não escondido em outra página.
+             A segunda linha nomeia a CATEGORIA em vez de dizer onde ela fica:
+             "decorrente" já diz que o produto vem da ação e não é a ação, e o
+             contraste com "Ações de Extensão" acima avisa que os dois números
+             não se somam. É o termo do documento de conceitos e do código, de
+             modo que painel e relato falem a mesma língua. -->
+
+        <div class="h-foot">
+          <div class="hf-line"><i data-lucide="git-merge"></i>As cinco modalidades de ação de extensão</div>
+          <div class="hf-line hf-prod"><i data-lucide="package"></i><span>Produção acadêmica decorrente · <span class="num" id="hero-prod">—</span> <span id="hero-prod-lab">registros</span></span></div>
+        </div>
+      </div>
+
+      <!-- Quatro cartões, na ordem institucional: o programa é guarda-chuva de
+           projetos, que por sua vez geram eventos. A ordem NÃO é por volume —
+           programa tem o menor número e a maior hierarquia.
+           Desde 07/11/2026 os cinco cartões são as CINCO modalidades inteiras
+           — os selos de % somam 100%. Produto saiu daqui porque deixou de ser
+           ação de extensão (FORPROEX 2007; art. 8º da Res. CNE/CES 7/2018) e
+           passou a ser contado no rodapé do cartão principal, à parte.
+           O rodapé mostra quantas estão EM EXECUÇÃO: programa, projeto e
+           prestação duram anos e não terminam dentro do ciclo. -->
+      <div class="mini mod">
+        <div class="m-top"><span class="m-ic" style="background:#E3F1E9"><i data-lucide="boxes"></i></span><span class="m-share num" id="mod-programa-share">—</span></div>
+        <div class="m-num num" id="mod-programa-num">—</div>
+        <div class="m-lab">Programas <span class="m-meta" id="mod-programa-meta"></span></div>
+        <div class="m-bar"><span id="mod-programa-bar" style="width:0%"></span></div>
+      </div>
+      <div class="mini mod">
+        <div class="m-top"><span class="m-ic" style="background:#E3F1E9"><i data-lucide="folder-kanban"></i></span><span class="m-share num" id="mod-projeto-share">—</span></div>
+        <div class="m-num num" id="mod-projeto-num">—</div>
+        <div class="m-lab">Projetos <span class="m-meta" id="mod-projeto-meta"></span></div>
+        <div class="m-bar"><span id="mod-projeto-bar" style="width:0%"></span></div>
+      </div>
+      <div class="mini mod">
+        <div class="m-top"><span class="m-ic" style="background:#E3F1E9"><i data-lucide="calendar-days"></i></span><span class="m-share num" id="mod-evento-share">—</span></div>
+        <div class="m-num num" id="mod-evento-num">—</div>
+        <div class="m-lab"><span id="mod-evento-rot">Eventos</span> <span class="m-meta" id="mod-evento-meta"></span></div>
+        <div class="m-bar"><span id="mod-evento-bar" style="width:0%"></span></div>
+      </div>
+      <div class="mini mod">
+        <div class="m-top"><span class="m-ic" style="background:#E3F1E9"><i data-lucide="book-open-check"></i></span><span class="m-share num" id="mod-curso-share">—</span></div>
+        <div class="m-num num" id="mod-curso-num">—</div>
+        <div class="m-lab"><span id="mod-curso-rot">Cursos</span> <span class="m-meta" id="mod-curso-meta"></span></div>
+        <div class="m-bar"><span id="mod-curso-bar" style="width:0%"></span></div>
+      </div>
+      <div class="mini mod">
+        <div class="m-top"><span class="m-ic" style="background:#E3F1E9"><i data-lucide="wrench"></i></span><span class="m-share num" id="mod-prestacao-share">—</span></div>
+        <div class="m-num num" id="mod-prestacao-num">—</div>
+        <div class="m-lab"><span id="mod-prestacao-rot">Prestação de Serviço</span> <span class="m-meta" id="mod-prestacao-meta"></span></div>
+        <div class="m-bar"><span id="mod-prestacao-bar" style="width:0%"></span></div>
+      </div>
+
+      <div class="kpi-row">
+      <div class="mini">
+        <div class="m-top"><span class="m-ic"><i data-lucide="award"></i></span></div>
+        <div class="m-num num" id="kpi-cert">—</div>
+        <div class="m-lab">Certificados Emitidos <span class="m-meta" id="kpi-cert-meta"></span></div>
+      </div>
+      <div class="mini">
+        <div class="m-top"><span class="m-ic"><i data-lucide="users"></i></span></div>
+        <div class="m-num num" id="kpi-part-ext">—</div>
+        <div class="m-lab">Participantes Externos <span class="m-meta" id="kpi-part-ext-meta"></span></div>
+      </div>
+      <div class="mini">
+        <div class="m-top"><span class="m-ic"><i data-lucide="map-pin"></i></span></div>
+        <div class="m-num num" id="kpi-municipios">—</div>
+        <div class="m-lab">Municípios <span class="m-meta" id="kpi-municipios-meta"></span></div>
+      </div>
+      </div>
+    </section>
+
+    <!-- CHARTS -->
+    <section class="charts">
+      <div class="charts-left">
+      <div class="left-col">
+        <div class="card areacard">
+          <div class="card-head">
+            <div>
+              <div class="ttl">Ações por Área Temática</div>
+              <div class="desc">Top 4 eixos temáticos com maior número de ações</div>
+            </div>
+            <i data-lucide="bar-chart-3" class="hint"></i>
+          </div>
+          <div class="bars" id="bars"></div>
+        </div>
+
+        <div class="card trendcard">
+          <div class="card-head">
+            <div>
+              <div class="ttl">Evolução das Ações</div>
+              <div class="desc">Distribuição mês a mês</div>
+            </div>
+            <div class="peak" id="peak" style="display:none"><i data-lucide="trending-up"></i><span>Pico em <b id="peak-mes">—</b></span></div>
+          </div>
+          <div class="spark-wrap"><svg class="spark" id="spark" viewBox="0 0 560 120" preserveAspectRatio="none"></svg></div>
+          <div class="trend-axis">
+            <span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span><span>Out</span><span>Nov</span><span>Dez</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mid-stack">
+        <div class="card agenda-card">
+          <div class="ag-head">
+            <div class="ag-titles">
+              <div class="ods-eyebrow"><i data-lucide="target"></i>Agenda 2030</div>
+              <div class="ag-sub"><b class="num" id="ods-num">—</b> de 17 Objetivos Contemplados nas ações do filtro</div>
+            </div>
+            <img class="ag-wheel" src="ods-wheel.png" alt="Roda dos 17 Objetivos de Desenvolvimento Sustentável da ONU" loading="lazy" />
+          </div>
+          <div class="ods-rank" id="odsRank"></div>
+        </div>
+      </div>
+      </div>
+
+      <div class="card campuscard">
+        <div class="card-head">
+          <div>
+            <div class="ttl">Distribuição por Campus</div>
+            <div class="desc">Volume de ações em cada unidade acadêmica</div>
+          </div>
+          <i data-lucide="building-2" class="hint"></i>
+        </div>
+        <div class="campus-bars" id="campusBars"></div>
+      </div>
+
+      <div class="card geo">
+        <div class="card-head">
+          <div>
+            <div class="ttl" id="geo-tt">Ações por Região de Integração</div>
+            <div class="desc" id="geo-desc">Território paraense · 12 RIs</div>
+          </div>
+          <div class="geo-ctrl">
+            <div class="seg-terr" id="seg-terr">
+              <button type="button" class="on" data-modo="ri">Regiões</button>
+              <button type="button" data-modo="mun">Municípios</button>
+            </div>
+            <div class="geo-legend"><span>Menos</span><i class="lg-bar"></i><span>Mais</span></div>
+          </div>
+        </div>
+        <div class="geo-body">
+          <svg class="paramap" id="paramap" viewBox="35 35 1060 850" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="geo-rank" id="geoRank"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COVERAGE STRIP -->
+    <div class="cov-strip">
+      <div class="cs-left">
+        <i data-lucide="shield-check"></i>
+        <span class="cs-lab">Cobertura da coleta</span>
+        <span class="cs-pct num" id="cov-pct">—</span>
+        <span class="cs-bar"><span class="cs-fill" id="cov-fill"></span></span>
+        <span class="cs-meta num" id="cov-meta">—</span>
+      </div>
+      <div class="cs-right">
+        <button class="cs-reset" id="btn-reset"><i data-lucide="rotate-ccw"></i>Limpar filtros</button>
+        <i data-lucide="calendar-check"></i>
+        <span id="cs-periodo">—</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="regioes.js"></script>
+<script src="mapa-ri.js"></script>
+<script src="mapa-municipios.js"></script>
+<script src="escala-painel.js"></script>
+<script>
+  lucide.createIcons();
+
+  // menu lateral (gaveta) — abrir/fechar com persistência
+  (function(){
+    const nav = document.getElementById('sidenav');
+    const scrim = document.getElementById('navScrim');
+    const open = v => {
+      nav.classList.toggle('open', v);
+      scrim.classList.toggle('open', v);
+      try{ localStorage.setItem('oe_nav_open', v ? '1' : '0'); }catch(e){}
+    };
+    document.getElementById('menuBtn').addEventListener('click', () => open(!nav.classList.contains('open')));
+    document.getElementById('navClose').addEventListener('click', () => open(false));
+    scrim.addEventListener('click', () => open(false));
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') open(false); });
+    try{ if(localStorage.getItem('oe_nav_open') === '1') open(true); }catch(e){}
+  })();
+
+  // ===== LÓGICA DE DADOS =====
+  const AREA_CORES = ['#157046','#2A8A5C','#46A472','#74BE96','#9CCFB4'];
+  // escala monocromática verde por posição no ranking (escuro = maior volume → claro = menor)
+  const CAMPUS_CORES = ['#0F5F38','#1E7D4C','#2E9461','#4DAA7B','#7BC29B','#A8D7BE'];
+  const MESES_ABREV = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const TOTAL_MUN_PARA = 144;
+
+  // Rótulo de cada modalidade do SIGAA, num lugar só: lêem daqui o filtro
+  // "Tipo de Ação", o resumo dos filtros e o cartão de Cursos e Eventos.
+  // A ordem é a dos cartões — institucional, não por volume.
+  // Produto NÃO está aqui desde 07/11/2026: deixou de ser ação de extensão
+  // (FORPROEX 2007 e art. 8º da Res. CNE/CES 7/2018 enumeram cinco tipos, e
+  // produto fica em capítulo à parte). Ele sai de `DADOS.acoes` lá no gerador,
+  // então nem apareceria no filtro — a lista aqui só não pode prometer o que
+  // os dados não têm.
+  const ROTULO_TIPO = {
+    'PROGRAMA': 'Programas',
+    'PROJETO':  'Projetos',
+    'EVENTO':   'Eventos',
+    'CURSO':    'Cursos',
+    'PRESTAÇÃO DE SERVIÇOS': 'Prestação de Serviços',
+  };
+
+  const FALLBACK = { atualizado:'—', anos:['2025'], anoPadrao:'2025', anoParcial:null,
+    cobertura:{'2025':{coletadas:0,descoberto:0}}, acoes:[] };
+
+  let DADOS = FALLBACK;
+  let filtros = { ano:null, tipo:null, area:null, ods:null, campus:null };
+
+  const $ = id => document.getElementById(id);
+  const setText = (id,v) => { const el=$(id); if(el) el.textContent=v; };
+  const pctBR = n => n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+  const fmtMil = v => v>=1000
+    ? (v/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' mil'
+    : v.toLocaleString('pt-BR');
+
+  function calcular(){
+    const ano = filtros.ano;
+    const filt = DADOS.acoes.filter(a=>a.ano===ano &&
+      (!filtros.tipo || a.tipo===filtros.tipo) &&
+      (!filtros.area || a.area===filtros.area) &&
+      (!filtros.ods  || a.ods.includes(filtros.ods)) &&
+      (!filtros.campus || a.campus===filtros.campus));
+
+    const total = filt.length;
+    const cont = t => filt.filter(a=>a.tipo===t).length;
+    const publico = filt.reduce((s,a)=>s+(a.pub||0),0);
+    const cert = filt.reduce((s,a)=>s+(a.cert||0),0);
+    const temDisc = DADOS.acoes.some(a=>a.disc!=null);
+    const discentes = filt.reduce((s,a)=>s+(a.disc||0),0);
+    const municipios = new Set(filt.flatMap(a=>a.mun)).size;
+
+    // municípios paraenses (distritos contam como Belém) e ações por RI
+    const munPara = new Set();
+    const porRI = {};
+    const porMun = {};
+    filt.forEach(a=>{
+      const risAcao = new Set();
+      const munsAcao = new Set();
+      (a.mun||[]).forEach(m=>{
+        const c = MUN_CANON[m] || m;
+        const ri = MUN_RI[c];
+        if (ri){ munPara.add(c); risAcao.add(ri); munsAcao.add(c); }
+      });
+      risAcao.forEach(ri=>{ porRI[ri]=(porRI[ri]||0)+1; });
+      munsAcao.forEach(m=>{ porMun[m]=(porMun[m]||0)+1; });
+    });
+
+    const odsNums = new Set(filt.flatMap(a=>a.ods).map(o=>parseInt(o)).filter(n=>n>=1&&n<=17));
+
+    // frequência por ODS (uma ação conta em cada ODS que contempla) → Top 8
+    const porOds = {};
+    filt.forEach(a=>a.ods.forEach(o=>{ const n=parseInt(o); if(n>=1&&n<=17) porOds[o]=(porOds[o]||0)+1; }));
+    const odsTop = Object.entries(porOds)
+      .map(([label,count])=>({ num:parseInt(label), name:label.replace(/^\d+\s*-\s*/,''), count }))
+      .sort((a,b)=>b.count-a.count).slice(0,8);
+
+    const porArea = {};
+    filt.forEach(a=>{ porArea[a.area]=(porArea[a.area]||0)+1; });
+    const areaTop = Object.entries(porArea).sort((x,y)=>y[1]-x[1]).slice(0,4);
+    const areaMax = areaTop.length?areaTop[0][1]:1;
+    const areaEixoMax = Math.max(10, Math.ceil((areaMax*1.035)/10)*10);
+
+    // distribuição por campus (6 campi fixos, ordem decrescente)
+    const CAMPI = ['Belém','Tomé-Açu','Capanema','Parauapebas','Capitão Poço','Paragominas'];
+    const porCampus = {}; CAMPI.forEach(c=>porCampus[c]=0);
+    filt.forEach(a=>{ if(a.campus!=null) porCampus[a.campus]=(porCampus[a.campus]||0)+1; });
+    const campusTop = Object.entries(porCampus).sort((x,y)=>y[1]-x[1]);
+    const campusMax = campusTop.length?campusTop[0][1]:1;
+
+    const meses = new Array(12).fill(0);
+    filt.forEach(a=>{ if(a.mes!=null) meses[a.mes]++; });
+    const picoVal = Math.max(...meses);
+    const picoMes = picoVal>0 ? meses.indexOf(picoVal) : null;
+
+    const c = DADOS.cobertura[ano] || {coletadas:0,descoberto:0};
+    const covPct = c.descoberto ? (c.coletadas/c.descoberto*100) : 0;
+
+    const anoPrev = String(Number(ano)-1);
+    let delta = null;
+    if (DADOS.anos.includes(anoPrev)){
+      const passa = a=>(!filtros.tipo || a.tipo===filtros.tipo) &&
+        (!filtros.area || a.area===filtros.area) &&
+        (!filtros.ods  || a.ods.includes(filtros.ods)) &&
+        (!filtros.campus || a.campus===filtros.campus);
+      const prevFilt = DADOS.acoes.filter(a=>a.ano===anoPrev && passa(a));
+
+      // Ciclo em andamento → comparar "mesmo período": jan até o último mês
+      // COMPLETO na data da sincronização (coleta em jul → compara jan–jun).
+      // Evita cotejar um mês pela metade contra o mesmo mês já fechado do ano
+      // anterior. Anos consolidados seguem comparando o ano inteiro.
+      let cur = total, base = prevFilt.length, periodo = null;
+      if (ano === DADOS.anoParcial){
+        const snap = DADOS.geradoEm ? new Date(DADOS.geradoEm) : new Date();
+        const corte = Math.max(0, snap.getMonth() - 1); // índice do último mês completo
+        const noPeriodo = a => a.mes!=null && a.mes<=corte;
+        cur  = filt.filter(noPeriodo).length;
+        base = prevFilt.filter(noPeriodo).length;
+        periodo = 'jan–'+MESES_ABREV[corte];
+      }
+      if (base>0){
+        const dv=(cur-base)/base*100;
+        delta = { pct:(dv>=0?'+':'')+dv.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%',
+          pos:dv>=0, prev:base, anoPrev, periodo };
+      }
+    }
+
+    // participantes classificados (CCEP): soma das ações do filtro
+    const partExt   = filt.reduce((s,a)=>s+(a.partExt  ||0),0);
+    const partDoc   = filt.reduce((s,a)=>s+(a.partDoc  ||0),0);
+    const partDis   = filt.reduce((s,a)=>s+(a.partDis  ||0),0);
+    const partServ  = filt.reduce((s,a)=>s+(a.partServ ||0),0);
+    const partTotal = partExt+partDoc+partDis+partServ;
+
+    // Um cartão por modalidade do SIGAA, na ordem institucional (o programa é
+    // guarda-chuva do projeto, que gera eventos e cursos) — não por volume.
+    // `exec` é quanto daquela modalidade ainda está EM EXECUÇÃO: programa,
+    // projeto e prestação duram anos, e o painel não pode somá-las como se já
+    // tivessem acontecido.
+    // Cada entrada é [slug do cartão, modalidades que ele soma, rótulo].
+    // "Cursos e Eventos" é um cartão só. Se o filtro "Tipo de Ação" isolar um
+    // dos dois, ele passa a mostrar apenas aquele e o rótulo acompanha — o
+    // número se corrige sozinho (`filt` já respeita o filtro, então a parcela
+    // da outra modalidade vira zero), mas o nome precisaria mentir.
+    const EM_EXECUCAO_NO_CORRENTE = ['programa', 'projeto'];
+    // Os mesmos recortes de `filt`, sem a trava do ano — para achar a ação
+    // cadastrada em outro ano que ainda está em execução neste.
+    const noRecorte = a=>(!filtros.tipo || a.tipo===filtros.tipo) &&
+      (!filtros.area || a.area===filtros.area) &&
+      (!filtros.ods  || (a.ods||[]).includes(filtros.ods)) &&
+      (!filtros.campus || a.campus===filtros.campus);
+    const vigenciaCruza = (vig, y) => !!(vig && vig[0] && vig[1]) && vig[0] <= y+'-12-31' && vig[1] >= y+'-01-01';
+    const porModalidade = [
+      ['programa',  ['PROGRAMA'],              'Programas'],
+      ['projeto',   ['PROJETO'],               'Projetos'],
+      ['evento',    ['EVENTO'],                'Eventos'],
+      ['curso',     ['CURSO'],                 'Cursos'],
+      // Com 5 cartões (~230px cada) o nome por extenso só cabe em uma linha se
+      // vier sozinho — com a nota ao lado ele quebrava em 2 ou 3 linhas e
+      // derrubava os gráficos de baixo. E a nota dizia pouco aqui: 1 em
+      // execução de 31. Decisão de 07/11/2026.
+      ['prestacao', ['PRESTAÇÃO DE SERVIÇOS'], 'Prestação de Serviço', false],
+      // [slug do cartão, modalidades que soma, rótulo, mostra "em execução"?]
+    ].map(([slug, tipos, rotulo, mostraExec = true]) => {
+      const da = filt.filter(a=>tipos.includes(a.tipo));
+      const isolado = tipos.length > 1 && filtros.tipo && tipos.includes(filtros.tipo);
+      // NO ANO CORRENTE, programa e projeto contam os EM EXECUÇÃO (pedido de
+      // 16/11/2026): vigência cruzando o ano, cadastrados em qualquer ano. É a
+      // mesma regra das páginas Programas e Projetos (`cruzaAno`, programas.js)
+      // — o programa dura em média cinco anos, e o cadastro do ano sozinho
+      // mostrava 6 onde há 25 em andamento. Os cadastrados no ano vão na linha
+      // de baixo. Ano fechado segue contando pelo cadastro, como o resto do painel.
+      const modoExec = EM_EXECUCAO_NO_CORRENTE.includes(slug) && ano === DADOS.anoParcial;
+      const emExec = modoExec
+        ? DADOS.acoes.filter(a=>tipos.includes(a.tipo) && noRecorte(a) && vigenciaCruza(a.vig, ano))
+        : null;
+      return {
+        slug, tipos, n: modoExec ? emExec.length : da.length,
+        rotulo: isolado ? ROTULO_TIPO[filtros.tipo] : rotulo,
+        // `exec` segue sendo o número real; `mostraExec` é só se o cartão o exibe.
+        exec: da.filter(a=>/EXECU/i.test(a.sit||'')).length,
+        mostraExec,
+        modoExec, cadastrados: da.length,
+      };
+    });
+    // Produção acadêmica decorrente — fora do total, lida de `DADOS.producao`.
+    // Não passa pelos filtros de tipo/área/ODS porque não é ação; acompanha só
+    // o ano, que é o recorte do painel inteiro.
+    const producao = (DADOS.producao || []).filter(a => a.ano === ano).length;
+
+    return { ano, total, producao,
+      porModalidade,
+      publico, cert, temDisc, discentes, municipios, munPara:munPara.size, porRI, porMun, odsNums, odsTop,
+      areaTop, areaEixoMax, campusTop, campusMax, meses, picoMes, covPct, c, delta,
+      partExt, partDoc, partDis, partServ, partTotal };
+  }
+
+  function drawSpark(meses, picoMes){
+    const W=560,H=120,padX=8,padTop=12,padBot=14;
+    const max=Math.max(...meses), min=Math.min(...meses);
+    const range=(max-min)||1;
+    const xs=i=> padX + (i/(meses.length-1))*(W-padX*2);
+    const ys=v=> padTop + (1-(v-min)/range)*(H-padTop-padBot);
+    let line='';
+    meses.forEach((v,i)=>{ line+=(i?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1)+' '; });
+    const area = line+'L'+xs(meses.length-1).toFixed(1)+' '+(H-padBot)+' L'+xs(0).toFixed(1)+' '+(H-padBot)+' Z';
+    let extra='';
+    if (picoMes!=null){
+      extra = '<line x1="'+xs(picoMes).toFixed(1)+'" y1="'+ys(meses[picoMes]).toFixed(1)+'" x2="'+xs(picoMes).toFixed(1)+'" y2="'+(H-padBot)+'" stroke="#15683E" stroke-width="1" stroke-dasharray="3 3" opacity="0.35"/>'+
+        '<circle cx="'+xs(picoMes).toFixed(1)+'" cy="'+ys(meses[picoMes]).toFixed(1)+'" r="4.5" fill="#0F4E2F" stroke="#fff" stroke-width="2"/>';
+    }
+    $('spark').innerHTML = '<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">'+
+      '<stop offset="0%" stop-color="#22965A" stop-opacity="0.20"/>'+
+      '<stop offset="100%" stop-color="#22965A" stop-opacity="0"/></linearGradient></defs>'+
+      '<path d="'+area+'" fill="url(#sg)"/>'+
+      '<path d="'+line+'" fill="none" stroke="#15683E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'+extra;
+  }
+
+  function render(){
+    const d = calcular();
+    const parcial = (d.ano === DADOS.anoParcial);
+
+    setText('meta-atualizado', DADOS.atualizado);
+    setText('hero-num', d.total.toLocaleString('pt-BR'));
+    setText('hero-trust', 'Base '+pctBR(d.covPct)+' coletada');
+
+    const delta=$('hero-delta');
+    let sub = 'Ciclo '+d.ano+(parcial?' (em andamento)':'');
+    if (d.delta){
+      delta.style.display='';
+      setText('hero-delta-val', d.delta.pct);
+      sub += d.delta.periodo
+        ? ' · vs. '+d.delta.prev+' no mesmo período de '+d.delta.anoPrev+' ('+d.delta.periodo+')'
+        : ' · vs. '+d.delta.prev+' em '+d.delta.anoPrev;
+      if (d.delta.pos){ delta.style.background='rgba(146,222,178,.2)'; delta.style.color='#BDEBD0'; $('hero-delta-ic').setAttribute('data-lucide','trending-up'); }
+      else { delta.style.background='rgba(255,255,255,.13)'; delta.style.color='#F1C7C2'; $('hero-delta-ic').setAttribute('data-lucide','trending-down'); }
+    } else { delta.style.display='none'; }
+    setText('hero-sub', sub);
+    setText('hero-prod', d.producao.toLocaleString('pt-BR'));
+    setText('hero-prod-lab', d.producao === 1 ? 'registro' : 'registros');
+
+    // Só desenha a modalidade que TEM cartão no HTML: hoje programa, projeto e
+    // evento. Trocar quais aparecem é mexer só nos três blocos .mini.mod lá em
+    // cima — este laço acompanha sozinho.
+    d.porModalidade.forEach(m=>{
+      const bar = $('mod-'+m.slug+'-bar');
+      if (!bar) return;
+      // A barra acompanha a fatia do TOTAL (mesma conta do selo de %), então
+      // uma modalidade pequena fica mesmo com um traço curto — é o que ela é.
+      // No ano corrente, programa e projeto mostram os EM EXECUÇÃO, que vêm de
+      // vários anos de cadastro: a fatia do total do ano deixa de fazer sentido
+      // (25 em execução ÷ 499 cadastradas não é fatia de nada). O selo passa a
+      // dizer o que o número é, e a barra mostra quanto dele foi cadastrado no ano.
+      const pct = m.modoExec ? (m.n ? Math.round(m.cadastrados/m.n*100) : 0)
+        : (d.total ? Math.round(m.n/d.total*100) : 0);
+      setText('mod-'+m.slug+'-num', m.n.toLocaleString('pt-BR'));
+      setText('mod-'+m.slug+'-share', m.modoExec ? 'em execução' : pct+'%');
+      setText('mod-'+m.slug+'-meta', m.modoExec
+        ? m.cadastrados.toLocaleString('pt-BR')+(m.cadastrados===1?' cadastrado em ':' cadastrados em ')+d.ano
+        : (m.mostraExec && m.exec) ? m.exec.toLocaleString('pt-BR')+' em execução' : '');
+      setText('mod-'+m.slug+'-rot', m.rotulo);
+      bar.style.width = pct+'%';
+    });
+
+    setText('kpi-cert', fmtMil(d.cert));
+    setText('kpi-cert-meta', d.cert ? 'participantes + equipe' : '');
+    setText('kpi-municipios', d.municipios);
+    setText('kpi-municipios-meta', d.munPara ? Math.round(d.munPara/TOTAL_MUN_PARA*100)+'% do Pará' : '');
+    setText('kpi-part-ext', d.partTotal ? fmtMil(d.partExt) : '—');
+    // "do total" em vez de "dos participantes": com 4 cartões em cima, este
+    // KPI ficou com uma coluna só (~276px) e o rótulo longo quebrava em duas
+    // linhas, empurrando a faixa inteira para baixo.
+    setText('kpi-part-ext-meta', d.partTotal ? Math.round(d.partExt/d.partTotal*100)+'% do total' : '');
+
+    const barsEl=$('bars'); barsEl.innerHTML='';
+    if (!d.areaTop.length){ barsEl.innerHTML='<div class="empty">Sem ações para os filtros selecionados.</div>'; }
+    else d.areaTop.forEach(([nome,val],i)=>{
+      const row=document.createElement('div'); row.className='bar-row';
+      row.innerHTML='<div class="lab">'+nome+'</div><div class="track"><div class="fill" style="width:'+(val/d.areaEixoMax*100).toFixed(1)+'%;background:'+(AREA_CORES[i]||AREA_CORES[4])+'"><span class="val">'+val+'</span></div></div>';
+      barsEl.appendChild(row);
+    });
+
+    if (d.picoMes!=null){ $('peak').style.display='flex'; setText('peak-mes', MESES_ABREV[d.picoMes]); }
+    else { $('peak').style.display='none'; }
+    drawSpark(d.meses, d.picoMes);
+
+    setText('ods-num', d.odsNums.size);
+    // roda dos ODS = imagem oficial estática (site/observatorio/ods-wheel.png)
+
+    const orEl=$('odsRank'); orEl.innerHTML='';
+    if(!d.odsTop.length){ orEl.innerHTML='<div class="empty">Sem ações para os filtros selecionados.</div>'; }
+    else {
+      const maxOds = d.odsTop[0].count || 1;
+      d.odsTop.slice(0,5).forEach(o=>{
+        const pct = (o.count/maxOds*100).toFixed(1);
+        const row=document.createElement('div'); row.className='or-row';
+        row.innerHTML='<div class="or-head"><span class="or-badge" style="background:'+ODS_CORES[o.num-1]+'">'+o.num+'</span>'+
+          '<span class="or-name" title="ODS '+o.num+' · '+o.name+'">'+o.name+'</span></div>'+
+          '<div class="or-barline"><div class="or-bar"><div class="or-fill" style="width:'+pct+'%"></div></div>'+
+          '<span class="or-val num">'+o.count+'</span></div>';
+        orEl.appendChild(row);
+      });
+    }
+
+    const cbEl=$('campusBars'); cbEl.innerHTML='';
+    if(!d.campusTop.length){ cbEl.innerHTML='<div class="empty">Sem ações.</div>'; }
+    else d.campusTop.forEach(([nome,val],i)=>{
+      const pct = d.campusMax ? (val/d.campusMax*100) : 0;
+      const cor = CAMPUS_CORES[i] || CAMPUS_CORES[CAMPUS_CORES.length-1];
+      const row=document.createElement('div'); row.className='cp-row';
+      row.innerHTML='<span class="cp-name">'+nome+'</span>'+
+        '<div class="cp-track"><div class="cp-fill" style="width:'+pct.toFixed(1)+'%;background:'+cor+'"></div></div>'+
+        '<span class="cp-val num">'+val+'</span>';
+      cbEl.appendChild(row);
+    });
+
+    renderMapa(d.porRI, d.porMun);
+
+    setText('cov-pct', pctBR(d.covPct));
+    setText('cov-meta', d.c.coletadas+' / '+d.c.descoberto+' ações detalhadas no SIGAA');
+    $('cov-fill').style.width = Math.round(d.covPct)+'%';
+    setText('cs-periodo', (parcial ? 'Ciclo '+d.ano+' em andamento' : 'Período consolidado: jan–dez '+d.ano)
+      +' · última sincronização '+DADOS.atualizado);
+
+    $('badge-parcial').style.display = parcial ? 'flex' : 'none';
+    $('slicer-tipo').classList.toggle('active', !!filtros.tipo);
+    $('slicer-area').classList.toggle('active', !!filtros.area);
+    $('slicer-ods').classList.toggle('active', !!filtros.ods);
+    $('slicer-campus').classList.toggle('active', !!filtros.campus);
+    $('btn-reset').style.display = (filtros.tipo||filtros.area||filtros.ods||filtros.campus) ? 'flex' : 'none';
+
+    if (window.lucide) lucide.createIcons();
+  }
+
+  // ---------- dropdowns ----------
+  function fecharMenus(exceto){
+    ['ano','tipo','area','ods','campus'].forEach(k=>{
+      if (k===exceto) return;
+      $('menu-'+k).classList.remove('open');
+      $('slicer-'+k).classList.remove('open');
+    });
+  }
+  function montarMenu(chave, opcoes, valorAtual, onPick){
+    const menu=$('menu-'+chave); menu.innerHTML='';
+    opcoes.forEach(op=>{
+      const el=document.createElement('div');
+      el.className='slicer-opt'+(op.value===valorAtual?' sel':'');
+      el.innerHTML='<span>'+op.label+(op.tag?' <span class="tag">'+op.tag+'</span>':'')+'</span><i data-lucide="check"></i>';
+      el.addEventListener('click',(e)=>{ e.stopPropagation(); onPick(op.value); fecharMenus(); });
+      menu.appendChild(el);
+    });
+    if (window.lucide) lucide.createIcons();
+  }
+  function ligarSlicer(chave, getOpcoes, getValor, onPick){
+    const slicer=$('slicer-'+chave), menu=$('menu-'+chave);
+    slicer.addEventListener('click',(e)=>{
+      if (e.target.closest('.slicer-menu')) return;
+      const abrir = !menu.classList.contains('open');
+      fecharMenus();
+      if (abrir){ montarMenu(chave, getOpcoes(), getValor(), (v)=>{ onPick(v); aplicar(); }); menu.classList.add('open'); slicer.classList.add('open'); }
+    });
+  }
+  function aplicar(){ render(); refreshLabels(); }
+
+  function opcoesAno(){ return DADOS.anos.map(a=>({ label:a, value:a, tag:(a===DADOS.anoParcial?'parcial':null) })); }
+  function opcoesTipo(){ return [{label:'Todos',value:null}].concat(Object.keys(ROTULO_TIPO).map(v=>({label:ROTULO_TIPO[v], value:v}))); }
+  function opcoesArea(){
+    const set=[...new Set(DADOS.acoes.map(a=>a.area))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+    return [{label:'Todas',value:null}].concat(set.map(a=>({label:a,value:a})));
+  }
+  function opcoesOds(){
+    const set=[...new Set(DADOS.acoes.flatMap(a=>a.ods))].sort((a,b)=>(parseInt(a)||99)-(parseInt(b)||99));
+    return [{label:'Todos',value:null}].concat(set.map(o=>({label:o,value:o})));
+  }
+  function opcoesCampus(){
+    const set=[...new Set(DADOS.acoes.map(a=>a.campus))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+    return [{label:'Todos',value:null}].concat(set.map(c=>({label:'Campus '+c,value:c})));
+  }
+  function refreshLabels(){
+    setText('f-ano', filtros.ano + (filtros.ano===DADOS.anoParcial?' (parcial)':''));
+    setText('f-tipo', filtros.tipo ? ROTULO_TIPO[filtros.tipo] : 'Todos');
+    setText('f-area', filtros.area || 'Todas');
+    setText('f-ods', filtros.ods || 'Todos');
+    setText('f-campus', filtros.campus || 'Todos');
+  }
+
+  function init(dados){
+    DADOS = dados;
+    filtros = { ano: DADOS.anoPadrao || DADOS.anos[DADOS.anos.length-1], tipo:null, area:null, ods:null, campus:null };
+
+    ligarSlicer('ano',    opcoesAno,    ()=>filtros.ano,    (v)=>{ filtros.ano=v; });
+    ligarSlicer('tipo',   opcoesTipo,   ()=>filtros.tipo,   (v)=>{ filtros.tipo=v; });
+    ligarSlicer('area',   opcoesArea,   ()=>filtros.area,   (v)=>{ filtros.area=v; });
+    ligarSlicer('ods',    opcoesOds,    ()=>filtros.ods,    (v)=>{ filtros.ods=v; });
+    ligarSlicer('campus', opcoesCampus, ()=>filtros.campus, (v)=>{ filtros.campus=v; });
+
+    document.addEventListener('click',(e)=>{ if(!e.target.closest('.slicer')) fecharMenus(); });
+    $('btn-export').addEventListener('click', ()=>window.print());
+    $('btn-reset').addEventListener('click', ()=>{ filtros.tipo=null; filtros.area=null; filtros.ods=null; filtros.campus=null; aplicar(); });
+
+    refreshLabels();
+    render();
+  }
+
+  (async function(){
+    let dados=FALLBACK;
+    try{ const r=await fetch('dados.json',{cache:'no-store'}); if(r.ok) dados=await r.json(); }catch(e){}
+    init(dados);
+  })();
+
+  // ===== RODA ODS =====
+  // Cores oficiais dos 17 ODS (ONU). Gomos dos ODS ausentes no filtro ficam esmaecidos.
+  const ODS_CORES = ['#E5243B','#DDA63A','#4C9F38','#C5192D','#FF3A21','#26BDE2','#FCC30B',
+    '#A21942','#FD6925','#DD1367','#FD9D24','#BF8B2E','#3F7E44','#0A97D9','#56C02B','#00689D','#19486A'];
+
+  // ===== MAPA POR REGIÃO DE INTEGRAÇÃO =====
+  // Contornos REAIS das 12 RIs (gerados do IBGE em site/observatorio/mapa-ri.js).
+  // Escala relativa ao maior valor do filtro atual (faixas fixas apagariam o mapa ao filtrar)
+  function geoColor(v, max){
+    if (!v || !max) return '#EAF1ED';                 // 0 ações = cinza-esverdeado neutro
+    // Escala LOGARÍTMICA: a capital concentra muito volume; no linear o interior
+    // (sul/oeste) ficava quase branco. O log levanta os valores baixos e dá cor
+    // visível a todas as regiões com ações — o mapa deixa de parecer "vazio".
+    const r = Math.log(v + 1) / Math.log(max + 1);
+    if (r>=.92) return '#0F4E2F';
+    if (r>=.78) return '#1C7346';
+    if (r>=.62) return '#2A8A5C';
+    if (r>=.46) return '#46A472';
+    if (r>=.28) return '#74BE96';
+    return '#A9D4BC';
+  }
+
+  if (typeof MAPA_RI !== 'undefined') $('paramap').setAttribute('viewBox', MAPA_RI.viewBox);
+
+  // Regiões × Municípios (15/11/2026): o mesmo seletor das páginas de modalidade.
+  // Uma ação conta uma vez em cada município (e em cada região) onde acontece.
+  let geoModo = 'ri', geoUltimo = null;
+  const tituloMun = (m) => String(m).toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (x, a, b) => a + b.toUpperCase()).replace(/ (Do|Da|De|Dos|Das|E) /g, (x) => x.toLowerCase());
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('#seg-terr button');
+    if (!b) return;
+    geoModo = b.dataset.modo;
+    [...b.parentElement.children].forEach(x => x.classList.toggle('on', x === b));
+    if (geoUltimo) renderMapa(geoUltimo[0], geoUltimo[1]);
+  });
+  function renderMapa(porRI, porMun){
+    geoUltimo = [porRI, porMun || {}];
+    const mun = geoModo === 'mun' && typeof MAPA_MUNICIPIOS !== 'undefined';
+    const MAPA = mun ? MAPA_MUNICIPIOS : (typeof MAPA_RI !== 'undefined' ? MAPA_RI : null);
+    if (!MAPA) return;
+    const dados = mun ? (porMun || {}) : porRI;
+    $('paramap').setAttribute('viewBox', MAPA.viewBox);
+    const max = Math.max(0, ...Object.values(dados));
+    let paths='';
+    Object.entries(MAPA.paths).forEach(([name,dPath])=>{
+      const v = dados[name] || 0;
+      const nome = mun ? tituloMun(name) : name;
+      paths += '<path'+(mun?' class="mun"':'')+' d="'+dPath+'" fill="'+geoColor(v,max)+'" fill-rule="evenodd"><title>'+nome+': '+v+' '+(v===1?'ação':'ações')+'</title></path>';
+    });
+    $('paramap').innerHTML = paths;
+    const nMun = Object.keys(porMun || {}).length;
+    setText('geo-tt', mun ? 'Ações por município' : 'Ações por Região de Integração');
+    setText('geo-desc', mun ? nMun + ' de 144 municípios paraenses' : 'Território paraense · 12 RIs');
+
+    const rankEl=$('geoRank');
+    rankEl.innerHTML = '<div class="gr-cap">Top 5 ' + (mun ? 'municípios' : 'regiões') + '</div>';
+    const top = Object.entries(dados).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,v]) => [mun ? tituloMun(n) : n, v]);
+    if (!top.length){ rankEl.innerHTML += '<div class="empty">Sem dados de território.</div>'; return; }
+    top.forEach(([name,val],i)=>{
+      const el=document.createElement('div'); el.className='gr';
+      el.innerHTML='<span class="rk num">'+(i+1)+'</span><span class="nm">'+name+'</span><span class="vl num">'+val+'</span>';
+      rankEl.appendChild(el);
+    });
+  }
+
+  // escala para caber — altura fixa 900; largura acompanha a proporção da tela
+  // (1500–2100 px) para preencher sem faixas pretas nem distorção.
+  // A escala da tela fixa mora em escala-painel.js (carregado acima), que é o
+  // único lugar onde essa conta existe — inclusive o piso abaixo do qual a
+  // página para de encolher e passa a rolar.
+</script>
+</body>
+</html>

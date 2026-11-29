@@ -1,0 +1,21 @@
+{
+  "name": "observatorio-extensao",
+  "version": "1.0.0",
+  "description": "Observatório da Extensão da UFRA — coleta no SIGAA, base histórica no Supabase e site público",
+  "private": true,
+  "scripts": {
+    "site": "node scripts/servir-observatorio.js",
+    "dados": "node scripts/gerar-dados-observatorio.js",
+    "conferir": "node scripts/conferir-observatorio.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.106.1",
+    "dotenv": "^16.6.1",
+    "playwright": "^1.60.0",
+    "ws": "^8.21.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "topojson-client": "^3.1.0"
+  }
+}

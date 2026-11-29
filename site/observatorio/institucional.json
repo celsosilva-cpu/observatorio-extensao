@@ -1,0 +1,458 @@
+{
+  "_leia_primeiro": "Dados INSTITUCIONAIS (ensino de graduação) que o Observatório não coleta do SIGAA — vêm dos Relatórios de Gestão da UFRA. Servem de DENOMINADOR para os indicadores do IBEU/FORPROEX (ex.: ações de extensão por 100 alunos). Cada valor carrega seu 'status': confirmado = lido no relatório oficial; a-confirmar = lido, mas falta esclarecer o critério; ilustrativo = NÚMERO PROVISÓRIO, não publicar como real. A página marca visualmente tudo que não for 'confirmado'.",
+  "fonte": "Relatórios de Gestão da UFRA · Pró-Reitoria de Ensino (PROEN)",
+  "atualizado": "08 nov 2026",
+  "criterio": "Para manter a série comparável, usa-se sempre a matrícula do PRIMEIRO semestre do ano (X.1). A matrícula cai do 1º para o 2º semestre (em 2020: 7.803 → 6.657), então misturar semestres criaria variação falsa.",
+  "matriculados": {
+    "2020": {
+      "valor": 7803,
+      "referencia": "2020.1",
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2021, p. 84 (tabela por campus)",
+      "nota": "2020.2 = 6.657. Ano não publicado no painel (coleta de extensão incompleta).",
+      "porCampus": {
+        "Belém": 3076,
+        "Capanema": 1041,
+        "Capitão Poço": 900,
+        "Parauapebas": 979,
+        "Paragominas": 850,
+        "Tomé-Açu": 957
+      }
+    },
+    "2021": {
+      "valor": 7244,
+      "referencia": "2021.1",
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2021, p. 84 (tabela por campus)",
+      "porCampus": {
+        "Belém": 2868,
+        "Capanema": 905,
+        "Capitão Poço": 804,
+        "Parauapebas": 900,
+        "Paragominas": 892,
+        "Tomé-Açu": 875
+      }
+    },
+    "2022": {
+      "valor": 6479,
+      "referencia": "2022.1",
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2022, p. 53 (tabela por campus)",
+      "nota": "O relatório anuncia 'Matriculados: 13.827', que é a SOMA de 2021.2 (7.348) com 2022.1 (6.479). Usar 13.827 como nº de alunos dobraria o denominador. Pendente de confirmação com a PROEN se os 13.827 são pessoas distintas.",
+      "porCampus": {
+        "Belém": 2805,
+        "Capanema": 757,
+        "Capitão Poço": 550,
+        "Parauapebas": 818,
+        "Paragominas": 772,
+        "Tomé-Açu": 777
+      }
+    },
+    "2023": {
+      "valor": 7923,
+      "referencia": "ano (semestre não declarado)",
+      "status": "a-confirmar",
+      "fonte": "Relatório de Gestão 2023, p. 51 (infográfico 'Matriculados')",
+      "nota": "Número único, sem indicação de semestre. Pela ordem de grandeza parece ser de um semestre — confirmar com a PROEN."
+    },
+    "2024": {
+      "valor": 7019,
+      "referencia": "ano (semestre não declarado)",
+      "status": "a-confirmar",
+      "fonte": "Relatório de Gestão 2024, p. 54 (infográfico 'Matriculados')",
+      "nota": "Mesma ressalva de 2023. E há uma segunda: o MESMO relatório, na Mensagem da Reitora (p. 4), fala em 8.049 estudantes de graduação — 1.030 a mais que o infográfico da p. 54. Confirmar com a PROEN qual das duas é matrícula no semestre."
+    },
+    "2025": {
+      "valor": 7200,
+      "referencia": "estimativa",
+      "status": "ilustrativo",
+      "fonte": "PROVISÓRIO — média dos anos confirmados (7.244 · 6.479 · 7.923 · 7.019 = 7.166), arredondada",
+      "nota": "O Relatório de Gestão 2025 traz 'Estudantes ativos na graduação: 12.220', que é OUTRA medida (vínculos ativos, não matrícula efetiva no semestre) e não entra nesta série. Solicitado à PROEN o nº de matriculados de 2025 no mesmo critério de 2023/2024."
+    }
+  },
+  "estudantesAtivos": {
+    "2025": {
+      "valor": 12220,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2025, p. 54 (tabela 'Indicadores do Ensino de Graduação')",
+      "nota": "Conceito diferente de 'matriculados': conta vínculos ativos. Guardado à parte justamente para não contaminar a série de matrícula. Só vira série quando houver o equivalente dos outros anos. DECISÃO 12/11/2026: este é o denominador dos indicadores de eventos 2 (oferta por estudante) e 3 (estudantes nas equipes). O IBEU escreve \"matriculados\", que é uma foto de UM semestre, mas o numerador daqueles indicadores é do ANO inteiro — dividir gente do ano por gente de meio ano infla o resultado. DECISÃO 15/11/2026: vale também para o PA6 do IBEU (proporção de estudantes de graduação envolvidos em extensão) — mesma razão, e o numerador de lá, discentes distintos na equipe das ações, também é do ano inteiro. A adaptação está declarada no balãozinho de cada cartão. Anos sem este número mostram \"—\"."
+    },
+    "2026": {
+      "valor": 12584,
+      "status": "confirmado",
+      "fonte": "SIGAA — Consulta Geral de Discente, extraída em 12/11/2026 (arquivo não versionado: traz nome e e-mail de cada estudante)",
+      "nota": "12.603 linhas, todas com status ATIVO; 12.584 matrículas distintas (18 matrículas vinham repetidas, mesma pessoa e mesmo curso). 26 cursos. É contagem de PESSOA, não de vínculo. Serve de aferição para os 12.220 de 2025, que vieram do Relatório de Gestão: mesma ordem de grandeza, confirmando que 'ativos' é uma medida estável de ~12 mil, enquanto 'matriculados' por semestre fica em ~7 mil. MEDIDA DE HOMONÍMIA: entre as 12.584 pessoas há 12.573 nomes distintos — 11 pessoas, 0,09%, perderiam identidade se o nome fosse usado como chave. É o erro da estimativa do indicador 3, agora medido e não mais suposto."
+    }
+  },
+  "cursosGraduacao": {
+    "2022": {
+      "presenciais": 42,
+      "ead": 1,
+      "licenciaturas": 8,
+      "bacharelados": 34,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2022, p. 53",
+      "nota": "8 + 34 = 42: fecha."
+    },
+    "2023": {
+      "presenciais": 45,
+      "ead": 1,
+      "licenciaturas": 9,
+      "bacharelados": 36,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2023, p. 51",
+      "nota": "9 + 36 = 45: fecha."
+    },
+    "2024": {
+      "presenciais": 47,
+      "ead": 1,
+      "licenciaturas": 9,
+      "bacharelados": 36,
+      "status": "a-confirmar",
+      "fonte": "Relatório de Gestão 2024, p. 54",
+      "nota": "O texto diz 47 cursos, mas a divisão declarada soma 45 (9 + 36). Confirmar com a PROEN qual está certo."
+    },
+    "2025": {
+      "presenciais": 44,
+      "ead": 2,
+      "licenciaturas": null,
+      "bacharelados": null,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2025, p. 54"
+    }
+  },
+  "ingressantes": {
+    "2022": {
+      "valor": 2286,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2022"
+    },
+    "2023": {
+      "valor": 2234,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2023"
+    },
+    "2024": {
+      "valor": 2341,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2024"
+    },
+    "2025": {
+      "valor": 2286,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2025",
+      "nota": "O mesmo relatório traz 2.376 'registrados no sistema acadêmico' — duas contagens para o mesmo ano."
+    }
+  },
+  "conclusoes": {
+    "2022": {
+      "valor": 883,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2022 ('Graduados')"
+    },
+    "2023": {
+      "valor": 1103,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2023 ('Graduados')"
+    },
+    "2024": {
+      "valor": 1335,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2024 ('Graduados')"
+    },
+    "2025": {
+      "valor": 1158,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2025 ('Integralizações de curso')"
+    }
+  },
+  "_proex_leia_primeiro": "Estrutura da PRÓPRIA PROEX — área administrativa e quadro de pessoal. Não vem do SIGAA nem da PROEN: vem dos Relatórios Anuais de Atividades da PROEX, que publicam o Quadro 1 (infraestrutura física) e o Quadro 2 (lista nominal de servidores, com cargo, classe e status). São os denominadores dos indicadores Infra1 e Infra2 do IBEU.",
+  "proexArea": {
+    "administrativa": 283.05,
+    "status": "confirmado",
+    "fonte": "Relatório Anual de Atividades 2025 da PROEX, Quadro 1 (fonte declarada no próprio quadro: Diretoria de Projetos e Obras / Prefeitura Universitária da UFRA, Campus Belém). O mesmo quadro, com os mesmos valores, está nos relatórios de 2024 e 2023.",
+    "composicao": {
+      "Salão Principal": 96.18,
+      "Copa": 10,
+      "Sala Pró-reitoria": 21.78,
+      "Sala DDE": 11.47,
+      "Sala DEXT": 17.1,
+      "ITES": 32.52,
+      "Salas da DEC (2)": 94
+    },
+    "nota": "São as linhas administrativas do Quadro 1, somadas uma a uma: 96,18 + 10 + 21,78 + 11,47 + 17,10 + 32,52 + 94 = 283,05. Ficam de fora os espaços de prática esportiva (ginásio 873, quadra externa 1.248, salas de ginástica 96,23 e 108,22, piscina 801,30): são estrutura de apoio às ações, não área administrativa — e é a área administrativa que o Infra1 pede.",
+    "ressalva": "O Total impresso no Quadro 1 — 2.161,80 m² em 11 espaços — não fecha: são 13 espaços, e a soma só dá 2.161,80 se a Quadra Externa (1.248 m²) ficar fora da conta. Por isso usamos as linhas, nunca o total. Vale igual nos três relatórios. As etiquetas também mudam sem que o espaço mude: os 32,52 m² que 2025 chama de ITES aparecem como 'Sala de Arquivo' em 2023, e os 94 m² como 'Sala da DAC'. A metragem administrativa é a mesma nos três anos."
+  },
+  "proexEquipe": {
+    "2023": {
+      "servidores": 13,
+      "docentes": 2,
+      "taes": 11,
+      "afastados": 4,
+      "status": "confirmado",
+      "fonte": "Relatório Anual de Atividades 2023 da PROEX, Quadro 02 — 'Servidores lotados na PROEX', lista nominal de 13 nomes",
+      "nota": "Os 4 afastados são todos técnico-administrativos. Este quadro não lista estagiários nem terceirizados."
+    },
+    "2024": {
+      "servidores": 14,
+      "docentes": 2,
+      "taes": 12,
+      "afastados": 2,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão 2024 da PROEX, Quadro 2 — lista nominal de 14 servidores",
+      "nota": "O quadro traz ainda 2 estagiários e 2 terceirizados, que ficam fora: o indicador pede servidor permanente."
+    },
+    "2025": {
+      "servidores": 14,
+      "docentes": 2,
+      "taes": 12,
+      "afastados": 2,
+      "status": "confirmado",
+      "fonte": "Relatório Anual de Atividades 2025 da PROEX, Quadro 2 — lista nominal de 14 servidores",
+      "nota": "O quadro traz ainda 2 estagiários e 1 terceirizado, que ficam fora: o indicador pede servidor permanente."
+    }
+  },
+  "_orcamento_leia_primeiro": "DINHEIRO. O SIGAA não registra valor: o campo financeiro da proposta está preenchido em 7 das 3.660 ações de toda a base. Então o orçamento vem de fora — do Relatório de Gestão da UFRA e dos editais da PROEX. 'extensaoExclusiva' é o que se consegue apontar como SÓ de extensão; 'acao20GK' é a dotação de fomento à atividade-fim, que a extensão divide com graduação, pós-graduação e pesquisa e que nenhum documento publicado abre por finalidade.",
+  "orcamento": {
+    "2021": {
+      "acao20GK": 1561455,
+      "acao20GKEmpenhado": 1560848.92,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão da UFRA 2022, p. 105, tabela “Evolução de Execução Orçamentária das Ações Temáticas da UFRA – 2021 e 2022” (fonte declarada: DEORC/DFC/PROAF)",
+      "nota": "Só a ação 20GK. O orçamento TOTAL de 2021 não foi lido — está no Relatório de Gestão de 2021, que ainda não entrou nesta base. Sem total não há denominador, então o PG11 de 2021 fica sem resultado; o cartão da 20GK aparece assim mesmo, porque é a série que interessa."
+    },
+    "2022": {
+      "total": 272096176,
+      "dotacaoInicial": 269093240,
+      "empenhado": 276560927.46,
+      "destaqueRecebido": 7589124.09,
+      "acao20GK": 1263297,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão da UFRA 2022, p. 100, tabela “Execução Orçamentária da UFRA - ano 2022” (fonte declarada: PROAF). LOA nº 14.303/2022.",
+      "nota": "A tabela é completa e fecha linha a linha, mas o percentual de execução que o texto anuncia (93,79%) NÃO sai dela: empenhado sobre dotação atualizada dá 101,6%, e sobre dotação mais destaques dá 98,9%. Em 2023 a mesma conta fecha; aqui não. Outra divergência interna: a 20GK aparece como R$ 1.263.197,00 empenhados na tabela do ano e R$ 1.263.297,00 no comparativo da p. 105 — R$ 100 de diferença.",
+      "semNumeradorPorque": "Nenhuma fonte informa o valor em reais das bolsas PIBEX de 2022 — há quantidade, não valor. Sem numerador, o PG11 de 2022 mostra traço.",
+      "composicao": {
+        "pessoalEEncargos": 220660862,
+        "outrasDespesasCorrentes": 47597278,
+        "investimentos": 3838036,
+        "a20RK_funcionamento": 31707134,
+        "a212B_beneficiosServidores": 7833378,
+        "a4002_assistenciaEstudantil": 4724620,
+        "a2004_saudeServidores": 1833849,
+        "a20GK_ensinoPesquisaPosExtensao": 1263297,
+        "a4572_capacitacaoServidores": 185000,
+        "a8282_infraestrutura": 2179966
+      }
+    },
+    "2023": {
+      "total": 299954552,
+      "dotacaoInicial": 271222865,
+      "empenhado": 301038722.7,
+      "destaqueRecebido": 5462406.36,
+      "acao20GK": 507407,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão da UFRA 2023, p. 98, tabela “Execução Orçamentária da UFRA - ano 2023” (fonte declarada: PROAF)",
+      "nota": "A melhor das três tabelas de orçamento: completa por ação, com dotação inicial, atualizada, destaque recebido e empenhado, e com a conta fechando — os 98,6% de execução que o texto anuncia conferem (301.038.722,70 sobre 305.416.958,36). O empenhado supera a dotação atualizada porque entram R$ 5.462.406,36 de destaques recebidos. O campo total usa a dotação ATUALIZADA, para ficar no mesmo critério de 2025.",
+      "composicao": {
+        "pessoalEEncargos": 240655449,
+        "outrasDespesasCorrentes": 55323827,
+        "investimentos": 3975276,
+        "a20RK_funcionamento": 38164930,
+        "a212B_beneficiosServidores": 9585590,
+        "a4002_assistenciaEstudantil": 5253884,
+        "a2004_saudeServidores": 1656998,
+        "a20GK_ensinoPesquisaPosExtensao": 507407,
+        "a4572_capacitacaoServidores": 100000,
+        "a8282_infraestrutura": 2975276
+      }
+    },
+    "2024": {
+      "total": 310803556,
+      "custeioOrcamentario": 53501463,
+      "capital": 8524166,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão da UFRA 2024, p. 13, quadro Modelo de Negócios (fonte declarada no próprio quadro: PROEX/PROEN/PROPED/PROAES)",
+      "nota": "Só a dotação. O Relatório de Gestão 2024 NÃO traz tabela de execução orçamentária: o capítulo contábil tem 4 páginas e só apresenta Restos a Pagar, percentuais de balanço patrimonial sem valores, e um Balanço Financeiro de R$ 396.090.635,07 de ingressos — que é outra medida, pois inclui transferências financeiras (81,36% do total). Nenhuma ação orçamentária aparece aberta. Os campos custeioOrcamentario e capital vêm do mesmo quadro, mas o recorte não casa com o de 2025: não compare os dois. CUIDADO TAMBÉM COM O TOTAL: o rótulo “Orçamento tesouro” desse quadro significa coisas diferentes em cada ano — em 2023 é a LOA sancionada (dotação inicial) e em 2025 é a dotação atualizada. Para 2024 não dá para saber qual dos dois, porque não há tabela de execução que permita conferir."
+    },
+    "2025": {
+      "total": 369715400,
+      "empenhado": 367155255.49,
+      "acao20GK": 2370526,
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão da UFRA 2025, p. 90, Tabela 01 (fonte declarada no próprio quadro: Tesouro Gerencial / DFC, 2026). Numerador da extensão: Edital PIBEX nº 01/2025-PROEX/UFRA.",
+      "nota": "A tabela-resumo da p. 89 do MESMO relatório traz outros valores de execução (pessoal R$ 293.850.000 e custeio R$ 72.300.000, ambos redondos e com asterisco sem nota de rodapé; investimentos R$ 2.105.097 = 91%). Vale a tabela da p. 90, que é a do Tesouro Gerencial e fecha linha a linha: pessoal 292.479.731,85 · custeio 72.370.598,35 · investimentos 2.304.925,26, que são 99,99% e não 91%.",
+      "composicao": {
+        "pessoalEEncargos": 294238623,
+        "outrasDespesasCorrentes": 73171680,
+        "investimentos": 2305097,
+        "a20RK_funcionamento": 44981217,
+        "a212B_beneficiosServidores": 15551781,
+        "a4002_assistenciaEstudantil": 7208694,
+        "a2004_saudeServidores": 2944818,
+        "a20GK_ensinoPesquisaPosExtensao": 2370526,
+        "a4572_capacitacaoServidores": 69490,
+        "a21GS_internacionalizacao": 21000,
+        "a21D7_educacaoADistancia": 0
+      }
+    }
+  },
+  "_pibex_leia_primeiro": "Programa Institucional de Bolsas de Extensão, criado pela Resolução nº 480, de 03/06/2019. É o único gasto que o conjunto dos documentos oficiais permite apontar como exclusivamente de extensão. O ciclo do edital atravessa dois exercícios (agosto a julho), então o total do edital não é o desembolso do ano civil.",
+  "pibex": {
+    "_leia": "total = o que o edital do ano compromete em bolsas (nº de bolsas × valor mensal × 12 meses). O ciclo vai de agosto a julho, então atravessa dois exercícios. Os recursos saem da ação orçamentária 20GK (PI M20GKQ21FXN-PROEX), declarado no Relatório Anual de Atividades 2024 da PROEX.",
+    "2021": {
+      "bolsas": 87,
+      "valorMensal": 400,
+      "editais": 1,
+      "distribuicao": {
+        "ampla": 68,
+        "acaoAfirmativa": 19,
+        "pcd": 0
+      },
+      "status": "confirmado",
+      "fonte": "Relatório de Gestão da PROEX 2017–2021 (Edital PROEX/DDE nº 01/2021: 80 bolsas de R$ 400,00, vigência abr/2021 a mar/2022); quantidade do ano pela tabela de editais do Relatório Anual 2025 da PROEX",
+      "nota": "Sem total em reais, de propósito. O edital ofertou 80 bolsas de ampla concorrência e o ano fechou com 87 concedidas, por reenquadramento de bolsas de estágio — multiplicar 87 × 400 × 12 seria conta nossa, não número de fonte."
+    },
+    "2022": {
+      "bolsas": 79,
+      "ofertadas": 100,
+      "preenchidas": 77,
+      "editais": 3,
+      "distribuicao": {
+        "ampla": 59,
+        "acaoAfirmativa": 20,
+        "pcd": 0
+      },
+      "status": "confirmado",
+      "fonte": "Relatório Anual de Atividades 2024 da PROEX, série de bolsas PIBEX (“uma leve redução em 2022 (79 bolsas)”); Relatório Anual 2025, tabela de editais",
+      "nota": "VALE 79. O Relatório de Gestão da UFRA 2022 (p. 70) diz 100 ofertadas e 77 preenchidas; a PROEX, que opera o programa, contabiliza 79 no ano, e é o número adotado aqui. Sem valor em reais em nenhuma fonte: o unitário era R$ 400,00 até 2021 e R$ 700,00 a partir de 2023, e nada diz em que edital a mudança caiu."
+    },
+    "2023": {
+      "bolsas": 29,
+      "preenchidas": 28,
+      "editais": 3,
+      "valorMensal": 700,
+      "meses": 12,
+      "total": 243600,
+      "ciclo": "01/08/2023 a 31/07/2024",
+      "distribuicao": {
+        "ampla": 14,
+        "acaoAfirmativa": 15,
+        "pcd": 0
+      },
+      "status": "confirmado",
+      "fonte": "Relatório Anual de Atividades 2025 da PROEX, tabela de editais PIBEX; confirmado pelo Relatório de Gestão da UFRA 2023, p. 64",
+      "nota": "Foi o piso da série: 29 bolsas contra 87 em 2021, e uma delas não foi preenchida. O total de R$ 243.600 é CALCULADO (29 × 700 × 12): o relatório dá o unitário e a vigência, não a soma. É a mesma fórmula que a PROEX publica em 2024 e em 2025, e nesses dois anos ela fecha com o total declarado."
+    },
+    "2024": {
+      "bolsas": 60,
+      "editais": 1,
+      "valorMensal": 700,
+      "meses": 12,
+      "total": 504000,
+      "ciclo": "01/08/2024 a 31/07/2025",
+      "distribuicao": {
+        "ampla": 33,
+        "acaoAfirmativa": 27,
+        "pcd": 0
+      },
+      "status": "confirmado",
+      "fonte": "Relatório Anual de Atividades 2025 da PROEX, tabela de editais PIBEX; quantidade confirmada pelo Relatório de Gestão da UFRA 2024, p. 71",
+      "nota": "Total de R$ 504.000 DECLARADO pela PROEX, que também registra a origem do dinheiro: ação 20GK, PI M20GKQ21FXN-PROEX. O edital distribuiu 30 ampla e 30 afirmativa; a execução fechou em 33 e 27. E o RIG 2024 mostra “1 edital / 33 bolsas ofertadas / 27 bolsas afirmativas”: o 33 é ampla concorrência, não o total — lido de fora, o rótulo sugere que foram 33 bolsas no ano."
+    },
+    "2025": {
+      "bolsas": 62,
+      "valorMensal": 700,
+      "meses": 12,
+      "total": 520800,
+      "ciclo": "01/08/2025 a 31/07/2026",
+      "distribuicao": {
+        "ampla": 35,
+        "acaoAfirmativa": 24,
+        "pcd": 3
+      },
+      "status": "confirmado",
+      "fonte": "Edital PIBEX nº 01/2025-PROEX/UFRA, transcrito no Relatório Anual de Atividades 2025 da PROEX",
+      "nota": "O edital ofertou 56 bolsas; o total subiu para 62 por incremento posterior. 2025 segue abaixo de 2021 (87) e 2022 (79)."
+    }
+  },
+  "_ibeu_leia_primeiro": "Respostas INSTITUCIONAIS aos indicadores do IBEU cuja unidade de medida é 'sim ou não'. Não saem do SIGAA nem de coleta: são registradas pela unidade responsável, com a evidência ao lado. Cada resposta vale até ser revista — não é série anual, porque infraestrutura não muda de ano em ano como um número de ações.",
+  "ibeuRespostas": {
+    "PG1": {
+      "resposta": true,
+      "registradoEm": "2026-11-09",
+      "quemRespondeu": "Observatório, lendo o PDI 2025–2030",
+      "evidencia": "A extensão é valor institucional da UFRA — “Indissociabilidade entre Ensino, Pesquisa e Extensão”, aprovado por 93,68% na consulta pública 01/2024 — e é objeto do Objetivo Estratégico 23 do PDI 2025–2030, “Aumentar a interação com a sociedade e mercado por meio de ações de ensino, pesquisa e extensão”, cuja meta 02 tem a PROEX como unidade responsável.",
+      "nota": "SIM com ressalva, e a ressalva importa. A extensão NÃO aparece na frase da missão (“Formar profissionais com habilidades técnicas e valores humanos, desenvolvendo e disseminando conhecimento, tecnologia e inovação que promovam o desenvolvimento sustentável da Amazônia”) nem na da visão. Está nos valores e nos objetivos estratégicos. Dos 25 objetivos, nenhum traz a palavra extensão no título. E entre os 18 valores, o da indissociabilidade foi o que teve MAIOR discordância na consulta pública (6,32%). Ou seja: presença real, de segunda linha."
+    },
+    "PG2": {
+      "resposta": true,
+      "registradoEm": "2026-11-09",
+      "quemRespondeu": "Observatório, lendo o PDI 2025–2030",
+      "evidencia": "Estatuto da UFRA, Art. 54; Regimento Geral, Art. 43, inciso IV, que atribui à PROEX a formulação e implementação das políticas e programas de extensão; Resolução nº 248/2015–CONSEPE, que embasa as ações de extensão; Regimento Interno da PROEX (Resolução nº 302/2019–CONSAD); e a Comissão de Extensão Integrada (COMEXI), instituída pela Portaria nº 1282/2024, de 04/09/2024.",
+      "nota": "A COMEXI é de caráter CONSULTIVO (Res. 302/2019–CONSAD, Art. 8º) e existe para articular a PROEX com campi e institutos, não para deliberar sobre propostas. A estrutura existe; o poder de decisão segue concentrado na PROEX."
+    },
+    "PG8": {
+      "resposta": true,
+      "registradoEm": "2026-11-09",
+      "quemRespondeu": "Observatório, lendo o PDI 2025–2030",
+      "evidencia": "PDI 2025–2030, seção 6.4.2: “O Módulo de Extensão da PROEX, vinculado ao SIGAA, é uma importante ferramenta para registros, acompanhamento e controle sistematizado das ações de extensão na UFRA. A submissão, o registro de relatórios e demais procedimentos atinentes às ações de extensão passaram a ser realizados, exclusivamente, no módulo.”",
+      "nota": "O fluxo de submeter, aprovar e prestar contas existe e é único — tudo no SIGAA. Já a AVALIAÇÃO DE RESULTADOS ainda é promessa: o PDI diz que “será formatado um programa de acompanhamento e avaliação, em que será definido de que forma será monitorado, os prazos para a coleta de indicadores e para revisões anuais das metas”. Verbo no futuro. Enquanto esse programa não existir, o que há é controle de trâmite, não garantia de qualidade."
+    },
+    "Infra3": {
+      "resposta": false,
+      "registradoEm": "2026-11-08",
+      "quemRespondeu": "PROEX",
+      "evidencia": "A UFRA não dispõe de espaços culturais com a infraestrutura que o indicador descreve — teatro, sala de exposição, cinemateca — nem do conjunto de equipamentos citado na nota do IBEU (multimídia, instrumentos musicais e de teatro)."
+    },
+    "Infra4": {
+      "resposta": true,
+      "registradoEm": "2026-11-08",
+      "quemRespondeu": "PROEX",
+      "evidencia": "Complexo Esportivo da UFRA: ginásio poliesportivo, quadra externa para futsal e handebol, quadra externa para basquete e voleibol, arena, dois campos de futebol, sala de musculação, sala de ginástica e ballet e piscina. A reserva é administrada pela Seção de Esporte e Lazer (SEL).",
+      "link": "https://proex.ufra.edu.br/index.php?option=com_content&view=article&id=123&Itemid=318"
+    },
+    "Infra5": {
+      "resposta": true,
+      "registradoEm": "2026-11-08",
+      "quemRespondeu": "PROEX",
+      "evidencia": "ITES — Incubadora Tecnológica de Empreendimentos Solidários, com 32,52 m² no Prédio Central do Campus Belém, listada no Quadro 1 de infraestrutura física da PROEX nos relatórios de 2024 e 2025. Além dela, o programa institucional de Incubadoras Tecnológicas, com cartilha de implantação ancorada na Resolução nº 890/2024, e o programa de Empresas Juniores.",
+      "link": "https://proex.ufra.edu.br/index.php?option=com_content&view=article&id=463&Itemid=576"
+    },
+    "PG4": {
+      "resposta": true,
+      "registradoEm": "2026-11-09",
+      "quemRespondeu": "PROEX",
+      "evidencia": "A prática extensionista conta como critério na progressão da carreira docente na UFRA.",
+      "nota": "Falta registrar a norma de referência (resolução do CONSEPE/CONSUN com o barema de progressão). A resposta é da PROEX; a citação da norma deixa esta evidência conferível por terceiros."
+    },
+    "RUS5": {
+      "resposta": true,
+      "registradoEm": "2026-11-09",
+      "quemRespondeu": "PROEX",
+      "evidencia": "Quatro canais em uso: e-mail institucional, telefone, Instagram e este Observatório da Extensão, de acesso público.",
+      "nota": "A unidade de medida do IBEU aqui não é bem sim ou não: o documento pede a RELAÇÃO das modalidades de mídia. O SIM significa que a relação existe e está ao lado."
+    },
+    "Infra7": {
+      "resposta": true,
+      "registradoEm": "2026-11-08",
+      "quemRespondeu": "PROEX",
+      "evidencia": "Este Observatório da Extensão, de acesso público, com as ações de 2021 a 2026 e os dados abertos; e o módulo de extensão do SIGAA."
+    },
+    "Infra8": {
+      "resposta": true,
+      "registradoEm": "2026-11-08",
+      "quemRespondeu": "PROEX",
+      "evidencia": "SIGAA, módulo de extensão: inscrição, acompanhamento, controle e prestação de contas das ações. É a origem de toda a base deste Observatório."
+    }
+  },
+  "pendencias": [
+    "Matriculados de 2025 no mesmo critério de 2023/2024 (o 12.220 é de 'ativos', não serve).",
+    "Confirmar se os 13.827 de 2022 são pessoas distintas ou soma de dois semestres.",
+    "Confirmar o semestre de referência dos números de 2023 e 2024.",
+    "Confirmar se os cursos de 2024 são 45 ou 47.",
+    "Confirmar se as turmas do Forma Pará e o curso EAD entram na contagem por campus.",
+    "Infra6: solicitações de transporte para ações de extensão — feitas e atendidas no ano. Varridos os relatórios de 2017-2021, 2023, 2024 e 2025: nenhum traz a contagem. Não é coleta pendente, é dado que a fonte não produz.",
+    "Quadro de pessoal da PROEX de 2021 e 2022, no mesmo formato dos outros anos. O relatório 2017-2021 traz uma lista de 13 nomes, mas sem as colunas de classe e status — não dá para separar técnico-administrativo de terceirizado, então 2021 fica sem Infra1 e Infra2.",
+    "Infra1 e Infra2 de 2026, quando sair o relatório anual do exercício."
+  ]
+}

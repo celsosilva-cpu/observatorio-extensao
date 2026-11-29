@@ -1,0 +1,2273 @@
+{
+ "oQueE": "Perfil dos discentes de graduação distintos nas equipes executoras de eventos, por ano. Só contagem: nenhum nome, nenhum dado de pessoa. Grupo identificado com 1 a 4 pessoas no ano não é publicado (sai \"protegido\", e os outros dois grupos só em percentual inteiro, para a conta não devolver o número).",
+ "reguas": {
+  "mulher": "Sexo registrado na ficha do discente (F). O gênero (cisgênero, transgênero, não binário) é campo opcional e não entra aqui.",
+  "negro": "Cor/raça Preta ou Parda, como no IBGE. Sem cor/raça = sem informação.",
+  "vulnerabilidade": "Ingressou pela reserva de vagas POR RENDA: L1, L2, L9, L10 (até 1,5 salário mínimo per capita, Lei 12.711/2012) e LB_* (até 1 salário mínimo, Portaria SiSU 2.027/2023). Sem grupo de inscrição = sem informação.",
+  "indigena": "Cor/raça \"Indígena\" OU comunidade \"Indígena\". A cota PPI não decide.",
+  "quilombola": "Comunidade \"Quilombola\" OU a cota de quilombola (LB_Q). O campo comunidade foi respondido por poucos.",
+  "pcd": "Campo \"possui deficiência\" OU cota de pessoa com deficiência.",
+  "ingresso": "Por onde entrou, sobre o total. renda = cota de renda (L1, L2, L9, L10, LB_*); ep = escola pública sem critério de renda; ampla = ampla concorrência gravada; ampla_deduzida = SISU/vestibular de 2019 a 2022 sem grupo gravado — nesses anos o SIGAA só gravou o grupo de quem entrou por cota (entre os gravados, a ampla é 0%; metade do branco veio de escola privada, o que nenhuma cota permite); forma_para, pse, especifico = formas de ingresso sem grupo de cota por definição; sem_registro = o resto, sobretudo quem entrou antes de 2019."
+ },
+ "fonte": "data-privado/perfil-discente.json (fora do git), cruzado com acao_pessoa",
+ "comoRefazer": "node scripts/nivel-perfil-discente.js --exportar",
+ "limiar": 5,
+ "gerado": "2026-11-16",
+ "anos": {
+  "2020": {
+   "base": 494,
+   "foraDaBase": {
+    "pos": 3,
+    "semPerfil": 5
+   },
+   "vulnerabilidade": {
+    "sim": 22,
+    "nao": 24,
+    "sem": 448
+   },
+   "indigena": {
+    "sim": 0,
+    "nao": 492,
+    "sem": 2
+   },
+   "quilombola": {
+    "sim": 0,
+    "nao": 4,
+    "sem": 490
+   },
+   "pcd": {
+    "sim": 8,
+    "nao": 486,
+    "sem": 0
+   },
+   "mulher": {
+    "sim": 296,
+    "nao": 198,
+    "sem": 0
+   },
+   "negro": {
+    "sim": 407,
+    "nao": 85,
+    "sem": 2
+   },
+   "ingresso": {
+    "protegido": true,
+    "pct": {
+     "renda": 4,
+     "ep": 5,
+     "ampla": null,
+     "ampla_deduzida": 11,
+     "forma_para": null,
+     "pse": 5,
+     "especifico": null,
+     "sem_registro": 74
+    }
+   }
+  },
+  "2021": {
+   "base": 628,
+   "foraDaBase": {
+    "pos": 7,
+    "semPerfil": 7
+   },
+   "vulnerabilidade": {
+    "sim": 53,
+    "nao": 61,
+    "sem": 514
+   },
+   "indigena": {
+    "protegido": true,
+    "pctNao": 100,
+    "pctSem": 0
+   },
+   "quilombola": {
+    "sim": 0,
+    "nao": 7,
+    "sem": 621
+   },
+   "pcd": {
+    "sim": 8,
+    "nao": 619,
+    "sem": 1
+   },
+   "mulher": {
+    "sim": 372,
+    "nao": 255,
+    "sem": 1
+   },
+   "negro": {
+    "sim": 502,
+    "nao": 124,
+    "sem": 2
+   },
+   "ingresso": {
+    "protegido": true,
+    "pct": {
+     "renda": 8,
+     "ep": 10,
+     "ampla": 0,
+     "ampla_deduzida": 22,
+     "forma_para": 0,
+     "pse": 7,
+     "especifico": null,
+     "sem_registro": 53
+    }
+   }
+  },
+  "2022": {
+   "base": 1144,
+   "foraDaBase": {
+    "pos": 7,
+    "semPerfil": 16
+   },
+   "vulnerabilidade": {
+    "sim": 176,
+    "nao": 166,
+    "sem": 802
+   },
+   "indigena": {
+    "protegido": true,
+    "pctNao": 100,
+    "pctSem": 0
+   },
+   "quilombola": {
+    "protegido": true,
+    "pctNao": 2,
+    "pctSem": 98
+   },
+   "pcd": {
+    "sim": 18,
+    "nao": 1126,
+    "sem": 0
+   },
+   "mulher": {
+    "sim": 737,
+    "nao": 407,
+    "sem": 0
+   },
+   "negro": {
+    "sim": 933,
+    "nao": 211,
+    "sem": 0
+   },
+   "ingresso": {
+    "protegido": true,
+    "pct": {
+     "renda": 15,
+     "ep": 14,
+     "ampla": null,
+     "ampla_deduzida": 31,
+     "forma_para": null,
+     "pse": 6,
+     "especifico": 0,
+     "sem_registro": 33
+    }
+   }
+  },
+  "2023": {
+   "base": 1175,
+   "foraDaBase": {
+    "pos": 3,
+    "semPerfil": 16
+   },
+   "vulnerabilidade": {
+    "sim": 228,
+    "nao": 251,
+    "sem": 696
+   },
+   "indigena": {
+    "protegido": true,
+    "pctNao": 99,
+    "pctSem": 0
+   },
+   "quilombola": {
+    "sim": 6,
+    "nao": 68,
+    "sem": 1101
+   },
+   "pcd": {
+    "sim": 27,
+    "nao": 1148,
+    "sem": 0
+   },
+   "mulher": {
+    "sim": 756,
+    "nao": 419,
+    "sem": 0
+   },
+   "negro": {
+    "sim": 918,
+    "nao": 255,
+    "sem": 2
+   },
+   "ingresso": {
+    "contagem": {
+     "renda": 228,
+     "ep": 192,
+     "ampla": 59,
+     "ampla_deduzida": 422,
+     "forma_para": 60,
+     "pse": 68,
+     "especifico": 39,
+     "sem_registro": 107
+    }
+   }
+  },
+  "2024": {
+   "base": 3039,
+   "foraDaBase": {
+    "pos": 15,
+    "semPerfil": 12
+   },
+   "vulnerabilidade": {
+    "sim": 625,
+    "nao": 1032,
+    "sem": 1382
+   },
+   "indigena": {
+    "sim": 5,
+    "nao": 2984,
+    "sem": 50
+   },
+   "quilombola": {
+    "sim": 18,
+    "nao": 178,
+    "sem": 2843
+   },
+   "pcd": {
+    "sim": 68,
+    "nao": 2971,
+    "sem": 0
+   },
+   "mulher": {
+    "sim": 1777,
+    "nao": 1261,
+    "sem": 1
+   },
+   "negro": {
+    "sim": 2259,
+    "nao": 729,
+    "sem": 51
+   },
+   "ingresso": {
+    "contagem": {
+     "renda": 625,
+     "ep": 570,
+     "ampla": 462,
+     "ampla_deduzida": 663,
+     "forma_para": 344,
+     "pse": 185,
+     "especifico": 40,
+     "sem_registro": 150
+    }
+   }
+  },
+  "2025": {
+   "base": 3392,
+   "foraDaBase": {
+    "pos": 25,
+    "semPerfil": 9
+   },
+   "vulnerabilidade": {
+    "sim": 697,
+    "nao": 1269,
+    "sem": 1426
+   },
+   "indigena": {
+    "sim": 8,
+    "nao": 3368,
+    "sem": 16
+   },
+   "quilombola": {
+    "sim": 44,
+    "nao": 273,
+    "sem": 3075
+   },
+   "pcd": {
+    "sim": 65,
+    "nao": 3327,
+    "sem": 0
+   },
+   "mulher": {
+    "sim": 2033,
+    "nao": 1357,
+    "sem": 2
+   },
+   "negro": {
+    "sim": 2563,
+    "nao": 813,
+    "sem": 16
+   },
+   "ingresso": {
+    "contagem": {
+     "renda": 697,
+     "ep": 613,
+     "ampla": 656,
+     "ampla_deduzida": 514,
+     "forma_para": 495,
+     "pse": 230,
+     "especifico": 93,
+     "sem_registro": 94
+    }
+   }
+  },
+  "2026": {
+   "base": 2621,
+   "foraDaBase": {
+    "pos": 21,
+    "semPerfil": 188
+   },
+   "vulnerabilidade": {
+    "sim": 629,
+    "nao": 1128,
+    "sem": 864
+   },
+   "indigena": {
+    "protegido": true,
+    "pctNao": 99,
+    "pctSem": 1
+   },
+   "quilombola": {
+    "sim": 37,
+    "nao": 260,
+    "sem": 2324
+   },
+   "pcd": {
+    "sim": 52,
+    "nao": 2569,
+    "sem": 0
+   },
+   "mulher": {
+    "sim": 1619,
+    "nao": 1000,
+    "sem": 2
+   },
+   "negro": {
+    "sim": 1994,
+    "nao": 604,
+    "sem": 23
+   },
+   "ingresso": {
+    "contagem": {
+     "renda": 629,
+     "ep": 513,
+     "ampla": 615,
+     "ampla_deduzida": 193,
+     "forma_para": 427,
+     "pse": 152,
+     "especifico": 34,
+     "sem_registro": 58
+    }
+   }
+  }
+ },
+ "cursos": {
+  "anos": {
+   "2021": {
+    "base": 163,
+    "foraDaBase": {
+     "pos": 0,
+     "semPerfil": 4
+    },
+    "vulnerabilidade": {
+     "sim": 10,
+     "nao": 12,
+     "sem": 141
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 163,
+     "sem": 0
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 2,
+     "sem": 161
+    },
+    "pcd": {
+     "protegido": true,
+     "pctNao": 98,
+     "pctSem": 0
+    },
+    "mulher": {
+     "sim": 97,
+     "nao": 66,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 137,
+     "nao": 26,
+     "sem": 0
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 6,
+      "ep": 7,
+      "ampla": 0,
+      "ampla_deduzida": 20,
+      "forma_para": 0,
+      "pse": 6,
+      "especifico": null,
+      "sem_registro": 61
+     }
+    }
+   },
+   "2022": {
+    "base": 153,
+    "foraDaBase": {
+     "pos": 0,
+     "semPerfil": 0
+    },
+    "vulnerabilidade": {
+     "sim": 20,
+     "nao": 14,
+     "sem": 119
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 153,
+     "sem": 0
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 0,
+     "sem": 153
+    },
+    "pcd": {
+     "protegido": true,
+     "pctNao": 99,
+     "pctSem": 0
+    },
+    "mulher": {
+     "sim": 102,
+     "nao": 51,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 119,
+     "nao": 34,
+     "sem": 0
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 13,
+      "ep": 8,
+      "ampla": null,
+      "ampla_deduzida": 28,
+      "forma_para": 0,
+      "pse": 7,
+      "especifico": 0,
+      "sem_registro": 43
+     }
+    }
+   },
+   "2023": {
+    "base": 223,
+    "foraDaBase": {
+     "pos": 3,
+     "semPerfil": 1
+    },
+    "vulnerabilidade": {
+     "sim": 27,
+     "nao": 31,
+     "sem": 165
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 100,
+     "pctSem": 0
+    },
+    "quilombola": {
+     "protegido": true,
+     "pctNao": 4,
+     "pctSem": 95
+    },
+    "pcd": {
+     "protegido": true,
+     "pctNao": 100,
+     "pctSem": 0
+    },
+    "mulher": {
+     "sim": 134,
+     "nao": 89,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 180,
+     "nao": 43,
+     "sem": 0
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 12,
+      "ep": 13,
+      "ampla": null,
+      "ampla_deduzida": 26,
+      "forma_para": 30,
+      "pse": 4,
+      "especifico": null,
+      "sem_registro": 13
+     }
+    }
+   },
+   "2024": {
+    "base": 498,
+    "foraDaBase": {
+     "pos": 2,
+     "semPerfil": 3
+    },
+    "vulnerabilidade": {
+     "sim": 110,
+     "nao": 151,
+     "sem": 237
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 99,
+     "pctSem": 1
+    },
+    "quilombola": {
+     "sim": 9,
+     "nao": 36,
+     "sem": 453
+    },
+    "pcd": {
+     "sim": 9,
+     "nao": 489,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 297,
+     "nao": 201,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 378,
+     "nao": 117,
+     "sem": 3
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 110,
+      "ep": 85,
+      "ampla": 66,
+      "ampla_deduzida": 137,
+      "forma_para": 52,
+      "pse": 15,
+      "especifico": 10,
+      "sem_registro": 23
+     }
+    }
+   },
+   "2025": {
+    "base": 519,
+    "foraDaBase": {
+     "pos": 3,
+     "semPerfil": 8
+    },
+    "vulnerabilidade": {
+     "sim": 111,
+     "nao": 231,
+     "sem": 177
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 99,
+     "pctSem": 0
+    },
+    "quilombola": {
+     "sim": 7,
+     "nao": 46,
+     "sem": 466
+    },
+    "pcd": {
+     "sim": 11,
+     "nao": 508,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 326,
+     "nao": 192,
+     "sem": 1
+    },
+    "negro": {
+     "sim": 380,
+     "nao": 136,
+     "sem": 3
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 111,
+      "ep": 107,
+      "ampla": 124,
+      "ampla_deduzida": 87,
+      "forma_para": 16,
+      "pse": 35,
+      "especifico": 15,
+      "sem_registro": 24
+     }
+    }
+   },
+   "2026": {
+    "base": 495,
+    "foraDaBase": {
+     "pos": 5,
+     "semPerfil": 42
+    },
+    "vulnerabilidade": {
+     "sim": 90,
+     "nao": 198,
+     "sem": 207
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 99,
+     "pctSem": 0
+    },
+    "quilombola": {
+     "sim": 5,
+     "nao": 43,
+     "sem": 447
+    },
+    "pcd": {
+     "sim": 10,
+     "nao": 485,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 309,
+     "nao": 186,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 372,
+     "nao": 121,
+     "sem": 2
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 90,
+      "ep": 94,
+      "ampla": 104,
+      "ampla_deduzida": 38,
+      "forma_para": 122,
+      "pse": 28,
+      "especifico": 9,
+      "sem_registro": 10
+     }
+    }
+   }
+  }
+ },
+ "programas": {
+  "anos": {
+   "2021": {
+    "base": 44,
+    "foraDaBase": {
+     "pos": 0,
+     "semPerfil": 0
+    },
+    "vulnerabilidade": {
+     "protegido": true,
+     "pctNao": 16,
+     "pctSem": 77
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 44,
+     "sem": 0
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 0,
+     "sem": 44
+    },
+    "pcd": {
+     "protegido": true,
+     "pctNao": 98,
+     "pctSem": 0
+    },
+    "mulher": {
+     "sim": 23,
+     "nao": 21,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 39,
+     "nao": 5,
+     "sem": 0
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": null,
+      "ep": 11,
+      "ampla": null,
+      "ampla_deduzida": 20,
+      "forma_para": 0,
+      "pse": 0,
+      "especifico": 0,
+      "sem_registro": 57
+     }
+    }
+   },
+   "2023": {
+    "base": 21,
+    "foraDaBase": {
+     "pos": 0,
+     "semPerfil": 0
+    },
+    "vulnerabilidade": {
+     "protegido": true,
+     "pctNao": 14,
+     "pctSem": 71
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 21,
+     "sem": 0
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 1,
+     "sem": 20
+    },
+    "pcd": {
+     "protegido": true,
+     "pctNao": 95,
+     "pctSem": 0
+    },
+    "mulher": {
+     "sim": 16,
+     "nao": 5,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 13,
+     "nao": 8,
+     "sem": 0
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": null,
+      "ep": null,
+      "ampla": null,
+      "ampla_deduzida": 67,
+      "forma_para": 0,
+      "pse": null,
+      "especifico": 0,
+      "sem_registro": 0
+     }
+    }
+   },
+   "2024": {
+    "base": 208,
+    "foraDaBase": {
+     "pos": 4,
+     "semPerfil": 0
+    },
+    "vulnerabilidade": {
+     "sim": 42,
+     "nao": 41,
+     "sem": 125
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 208,
+     "sem": 0
+    },
+    "quilombola": {
+     "protegido": true,
+     "pctNao": 5,
+     "pctSem": 95
+    },
+    "pcd": {
+     "sim": 5,
+     "nao": 203,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 134,
+     "nao": 74,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 161,
+     "nao": 47,
+     "sem": 0
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 42,
+      "ep": 41,
+      "ampla": 0,
+      "ampla_deduzida": 73,
+      "forma_para": 0,
+      "pse": 12,
+      "especifico": 15,
+      "sem_registro": 25
+     }
+    }
+   },
+   "2025": {
+    "base": 51,
+    "foraDaBase": {
+     "pos": 0,
+     "semPerfil": 0
+    },
+    "vulnerabilidade": {
+     "sim": 12,
+     "nao": 23,
+     "sem": 16
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 51,
+     "sem": 0
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 3,
+     "sem": 48
+    },
+    "pcd": {
+     "sim": 0,
+     "nao": 51,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 30,
+     "nao": 21,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 37,
+     "nao": 14,
+     "sem": 0
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 24,
+      "ep": 14,
+      "ampla": 31,
+      "ampla_deduzida": 14,
+      "forma_para": null,
+      "pse": null,
+      "especifico": 0,
+      "sem_registro": null
+     }
+    }
+   },
+   "2026": {
+    "base": 78,
+    "foraDaBase": {
+     "pos": 0,
+     "semPerfil": 1
+    },
+    "vulnerabilidade": {
+     "sim": 28,
+     "nao": 34,
+     "sem": 16
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 99,
+     "pctSem": 0
+    },
+    "quilombola": {
+     "protegido": true,
+     "pctNao": 9,
+     "pctSem": 86
+    },
+    "pcd": {
+     "protegido": true,
+     "pctNao": 99,
+     "pctSem": 0
+    },
+    "mulher": {
+     "sim": 43,
+     "nao": 35,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 66,
+     "nao": 12,
+     "sem": 0
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 36,
+      "ep": 15,
+      "ampla": 28,
+      "ampla_deduzida": 0,
+      "forma_para": 12,
+      "pse": 8,
+      "especifico": null,
+      "sem_registro": 0
+     }
+    }
+   }
+  },
+  "exec": {
+   "2026": {
+    "base": 388,
+    "foraDaBase": {
+     "pos": 4,
+     "semPerfil": 1
+    },
+    "vulnerabilidade": {
+     "sim": 88,
+     "nao": 106,
+     "sem": 194
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 100,
+     "pctSem": 0
+    },
+    "quilombola": {
+     "sim": 5,
+     "nao": 21,
+     "sem": 362
+    },
+    "pcd": {
+     "sim": 7,
+     "nao": 381,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 239,
+     "nao": 149,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 302,
+     "nao": 86,
+     "sem": 0
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 88,
+      "ep": 65,
+      "ampla": 41,
+      "ampla_deduzida": 102,
+      "forma_para": 12,
+      "pse": 23,
+      "especifico": 16,
+      "sem_registro": 41
+     }
+    }
+   }
+  }
+ },
+ "projetos": {
+  "anos": {
+   "2021": {
+    "base": 453,
+    "foraDaBase": {
+     "pos": 5,
+     "semPerfil": 5
+    },
+    "vulnerabilidade": {
+     "sim": 40,
+     "nao": 70,
+     "sem": 343
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 99,
+     "pctSem": 1
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 7,
+     "sem": 446
+    },
+    "pcd": {
+     "sim": 12,
+     "nao": 440,
+     "sem": 1
+    },
+    "mulher": {
+     "sim": 269,
+     "nao": 183,
+     "sem": 1
+    },
+    "negro": {
+     "sim": 350,
+     "nao": 99,
+     "sem": 4
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 9,
+      "ep": 12,
+      "ampla": 3,
+      "ampla_deduzida": 26,
+      "forma_para": 0,
+      "pse": 6,
+      "especifico": null,
+      "sem_registro": 42
+     }
+    }
+   },
+   "2022": {
+    "base": 424,
+    "foraDaBase": {
+     "pos": 4,
+     "semPerfil": 1
+    },
+    "vulnerabilidade": {
+     "sim": 69,
+     "nao": 89,
+     "sem": 266
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 423,
+     "sem": 1
+    },
+    "quilombola": {
+     "protegido": true,
+     "pctNao": 3,
+     "pctSem": 97
+    },
+    "pcd": {
+     "sim": 8,
+     "nao": 416,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 227,
+     "nao": 197,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 327,
+     "nao": 96,
+     "sem": 1
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 16,
+      "ep": 17,
+      "ampla": 4,
+      "ampla_deduzida": 32,
+      "forma_para": null,
+      "pse": 5,
+      "especifico": null,
+      "sem_registro": 24
+     }
+    }
+   },
+   "2023": {
+    "base": 1133,
+    "foraDaBase": {
+     "pos": 1,
+     "semPerfil": 1
+    },
+    "vulnerabilidade": {
+     "sim": 248,
+     "nao": 312,
+     "sem": 573
+    },
+    "indigena": {
+     "sim": 6,
+     "nao": 1124,
+     "sem": 3
+    },
+    "quilombola": {
+     "sim": 9,
+     "nao": 66,
+     "sem": 1058
+    },
+    "pcd": {
+     "sim": 17,
+     "nao": 1116,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 674,
+     "nao": 459,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 897,
+     "nao": 233,
+     "sem": 3
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 248,
+      "ep": 218,
+      "ampla": 94,
+      "ampla_deduzida": 342,
+      "forma_para": 48,
+      "pse": 51,
+      "especifico": 14,
+      "sem_registro": 118
+     }
+    }
+   },
+   "2024": {
+    "base": 1008,
+    "foraDaBase": {
+     "pos": 4,
+     "semPerfil": 7
+    },
+    "vulnerabilidade": {
+     "sim": 179,
+     "nao": 294,
+     "sem": 535
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 100,
+     "pctSem": 0
+    },
+    "quilombola": {
+     "sim": 13,
+     "nao": 57,
+     "sem": 938
+    },
+    "pcd": {
+     "sim": 26,
+     "nao": 982,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 607,
+     "nao": 401,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 754,
+     "nao": 253,
+     "sem": 1
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 179,
+      "ep": 177,
+      "ampla": 117,
+      "ampla_deduzida": 279,
+      "forma_para": 77,
+      "pse": 74,
+      "especifico": 31,
+      "sem_registro": 74
+     }
+    }
+   },
+   "2025": {
+    "base": 1551,
+    "foraDaBase": {
+     "pos": 3,
+     "semPerfil": 5
+    },
+    "vulnerabilidade": {
+     "sim": 345,
+     "nao": 673,
+     "sem": 533
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 99,
+     "pctSem": 0
+    },
+    "quilombola": {
+     "sim": 12,
+     "nao": 139,
+     "sem": 1400
+    },
+    "pcd": {
+     "sim": 30,
+     "nao": 1521,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 982,
+     "nao": 568,
+     "sem": 1
+    },
+    "negro": {
+     "sim": 1165,
+     "nao": 380,
+     "sem": 6
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 345,
+      "ep": 303,
+      "ampla": 370,
+      "ampla_deduzida": 256,
+      "forma_para": 43,
+      "pse": 115,
+      "especifico": 59,
+      "sem_registro": 60
+     }
+    }
+   },
+   "2026": {
+    "base": 1125,
+    "foraDaBase": {
+     "pos": 0,
+     "semPerfil": 21
+    },
+    "vulnerabilidade": {
+     "sim": 269,
+     "nao": 564,
+     "sem": 292
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 100,
+     "pctSem": 0
+    },
+    "quilombola": {
+     "sim": 22,
+     "nao": 110,
+     "sem": 993
+    },
+    "pcd": {
+     "sim": 25,
+     "nao": 1100,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 670,
+     "nao": 455,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 839,
+     "nao": 284,
+     "sem": 2
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 269,
+      "ep": 243,
+      "ampla": 321,
+      "ampla_deduzida": 80,
+      "forma_para": 99,
+      "pse": 82,
+      "especifico": 5,
+      "sem_registro": 26
+     }
+    }
+   }
+  },
+  "exec": {
+   "2026": {
+    "base": 3560,
+    "foraDaBase": {
+     "pos": 12,
+     "semPerfil": 32
+    },
+    "vulnerabilidade": {
+     "sim": 764,
+     "nao": 1312,
+     "sem": 1484
+    },
+    "indigena": {
+     "sim": 8,
+     "nao": 3540,
+     "sem": 12
+    },
+    "quilombola": {
+     "sim": 48,
+     "nao": 274,
+     "sem": 3238
+    },
+    "pcd": {
+     "sim": 67,
+     "nao": 3492,
+     "sem": 1
+    },
+    "mulher": {
+     "sim": 2122,
+     "nao": 1436,
+     "sem": 2
+    },
+    "negro": {
+     "sim": 2711,
+     "nao": 836,
+     "sem": 13
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 764,
+      "ep": 655,
+      "ampla": 657,
+      "ampla_deduzida": 675,
+      "forma_para": 232,
+      "pse": 236,
+      "especifico": 73,
+      "sem_registro": 268
+     }
+    }
+   }
+  }
+ },
+ "servicos": {
+  "anos": {
+   "2021": {
+    "base": 4,
+    "foraDaBase": {
+     "pos": 0,
+     "semPerfil": 0
+    },
+    "vulnerabilidade": {
+     "protegido": true,
+     "pctNao": 0,
+     "pctSem": 75
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 4,
+     "sem": 0
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 0,
+     "sem": 4
+    },
+    "pcd": {
+     "sim": 0,
+     "nao": 4,
+     "sem": 0
+    },
+    "mulher": {
+     "protegido": true,
+     "pctNao": 25,
+     "pctSem": 0
+    },
+    "negro": {
+     "protegido": true,
+     "pctNao": 25,
+     "pctSem": 0
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": null,
+      "ep": 0,
+      "ampla": 0,
+      "ampla_deduzida": 0,
+      "forma_para": 0,
+      "pse": null,
+      "especifico": 0,
+      "sem_registro": null
+     }
+    }
+   },
+   "2022": {
+    "base": 68,
+    "foraDaBase": {
+     "pos": 0,
+     "semPerfil": 0
+    },
+    "vulnerabilidade": {
+     "sim": 13,
+     "nao": 15,
+     "sem": 40
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 68,
+     "sem": 0
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 0,
+     "sem": 68
+    },
+    "pcd": {
+     "protegido": true,
+     "pctNao": 97,
+     "pctSem": 0
+    },
+    "mulher": {
+     "sim": 44,
+     "nao": 24,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 53,
+     "nao": 15,
+     "sem": 0
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 19,
+      "ep": 22,
+      "ampla": 0,
+      "ampla_deduzida": 37,
+      "forma_para": 0,
+      "pse": null,
+      "especifico": 0,
+      "sem_registro": 18
+     }
+    }
+   },
+   "2023": {
+    "base": 89,
+    "foraDaBase": {
+     "pos": 1,
+     "semPerfil": 1
+    },
+    "vulnerabilidade": {
+     "sim": 19,
+     "nao": 19,
+     "sem": 51
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 89,
+     "sem": 0
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 3,
+     "sem": 86
+    },
+    "pcd": {
+     "protegido": true,
+     "pctNao": 97,
+     "pctSem": 0
+    },
+    "mulher": {
+     "sim": 49,
+     "nao": 40,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 70,
+     "nao": 19,
+     "sem": 0
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 21,
+      "ep": 19,
+      "ampla": null,
+      "ampla_deduzida": 42,
+      "forma_para": 0,
+      "pse": 6,
+      "especifico": 0,
+      "sem_registro": 10
+     }
+    }
+   },
+   "2024": {
+    "base": 186,
+    "foraDaBase": {
+     "pos": 2,
+     "semPerfil": 10
+    },
+    "vulnerabilidade": {
+     "sim": 37,
+     "nao": 39,
+     "sem": 110
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 186,
+     "sem": 0
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 7,
+     "sem": 179
+    },
+    "pcd": {
+     "sim": 5,
+     "nao": 181,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 98,
+     "nao": 88,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 132,
+     "nao": 54,
+     "sem": 0
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 20,
+      "ep": 17,
+      "ampla": 4,
+      "ampla_deduzida": 35,
+      "forma_para": 0,
+      "pse": 13,
+      "especifico": null,
+      "sem_registro": 10
+     }
+    }
+   },
+   "2025": {
+    "base": 238,
+    "foraDaBase": {
+     "pos": 0,
+     "semPerfil": 2
+    },
+    "vulnerabilidade": {
+     "sim": 43,
+     "nao": 90,
+     "sem": 105
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 238,
+     "sem": 0
+    },
+    "quilombola": {
+     "protegido": true,
+     "pctNao": 11,
+     "pctSem": 88
+    },
+    "pcd": {
+     "sim": 5,
+     "nao": 233,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 141,
+     "nao": 97,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 190,
+     "nao": 48,
+     "sem": 0
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 18,
+      "ep": 22,
+      "ampla": 16,
+      "ampla_deduzida": 13,
+      "forma_para": 22,
+      "pse": 5,
+      "especifico": 3,
+      "sem_registro": null
+     }
+    }
+   },
+   "2026": {
+    "base": 446,
+    "foraDaBase": {
+     "pos": 0,
+     "semPerfil": 5
+    },
+    "vulnerabilidade": {
+     "sim": 117,
+     "nao": 237,
+     "sem": 92
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 100,
+     "pctSem": 0
+    },
+    "quilombola": {
+     "protegido": true,
+     "pctNao": 11,
+     "pctSem": 88
+    },
+    "pcd": {
+     "sim": 11,
+     "nao": 435,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 284,
+     "nao": 162,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 319,
+     "nao": 127,
+     "sem": 0
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 26,
+      "ep": 21,
+      "ampla": 32,
+      "ampla_deduzida": 4,
+      "forma_para": 8,
+      "pse": 7,
+      "especifico": null,
+      "sem_registro": null
+     }
+    }
+   }
+  }
+ },
+ "produtos": {
+  "anos": {
+   "2021": {
+    "base": 128,
+    "foraDaBase": {
+     "pos": 1,
+     "semPerfil": 0
+    },
+    "vulnerabilidade": {
+     "sim": 11,
+     "nao": 19,
+     "sem": 98
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 127,
+     "sem": 1
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 3,
+     "sem": 125
+    },
+    "pcd": {
+     "sim": 5,
+     "nao": 123,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 79,
+     "nao": 49,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 100,
+     "nao": 27,
+     "sem": 1
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 9,
+      "ep": 13,
+      "ampla": null,
+      "ampla_deduzida": 13,
+      "forma_para": 0,
+      "pse": 7,
+      "especifico": null,
+      "sem_registro": 56
+     }
+    }
+   },
+   "2022": {
+    "base": 82,
+    "foraDaBase": {
+     "pos": 1,
+     "semPerfil": 0
+    },
+    "vulnerabilidade": {
+     "sim": 8,
+     "nao": 6,
+     "sem": 68
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 82,
+     "sem": 0
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 3,
+     "sem": 79
+    },
+    "pcd": {
+     "protegido": true,
+     "pctNao": 99,
+     "pctSem": 0
+    },
+    "mulher": {
+     "sim": 46,
+     "nao": 36,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 72,
+     "nao": 10,
+     "sem": 0
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 8,
+      "ep": 6,
+      "ampla": 0,
+      "ampla_deduzida": 24,
+      "forma_para": 0,
+      "pse": 8,
+      "especifico": 0,
+      "sem_registro": 36
+     }
+    }
+   },
+   "2023": {
+    "base": 124,
+    "foraDaBase": {
+     "pos": 0,
+     "semPerfil": 0
+    },
+    "vulnerabilidade": {
+     "sim": 29,
+     "nao": 51,
+     "sem": 44
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 124,
+     "sem": 0
+    },
+    "quilombola": {
+     "protegido": true,
+     "pctNao": 5,
+     "pctSem": 93
+    },
+    "pcd": {
+     "protegido": true,
+     "pctNao": 98,
+     "pctSem": 0
+    },
+    "mulher": {
+     "sim": 68,
+     "nao": 56,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 104,
+     "nao": 20,
+     "sem": 0
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 29,
+      "ep": 29,
+      "ampla": 22,
+      "ampla_deduzida": 29,
+      "forma_para": 0,
+      "pse": 9,
+      "especifico": 0,
+      "sem_registro": 6
+     }
+    }
+   },
+   "2024": {
+    "base": 326,
+    "foraDaBase": {
+     "pos": 0,
+     "semPerfil": 0
+    },
+    "vulnerabilidade": {
+     "sim": 74,
+     "nao": 149,
+     "sem": 103
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 96,
+     "pctSem": 4
+    },
+    "quilombola": {
+     "protegido": true,
+     "pctNao": 4,
+     "pctSem": 95
+    },
+    "pcd": {
+     "sim": 6,
+     "nao": 320,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 196,
+     "nao": 130,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 242,
+     "nao": 71,
+     "sem": 13
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 23,
+      "ep": 20,
+      "ampla": 25,
+      "ampla_deduzida": 19,
+      "forma_para": null,
+      "pse": 8,
+      "especifico": 2,
+      "sem_registro": 2
+     }
+    }
+   },
+   "2025": {
+    "base": 758,
+    "foraDaBase": {
+     "pos": 1,
+     "semPerfil": 0
+    },
+    "vulnerabilidade": {
+     "sim": 172,
+     "nao": 381,
+     "sem": 205
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 752,
+     "sem": 6
+    },
+    "quilombola": {
+     "protegido": true,
+     "pctNao": 8,
+     "pctSem": 92
+    },
+    "pcd": {
+     "sim": 12,
+     "nao": 746,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 463,
+     "nao": 295,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 530,
+     "nao": 222,
+     "sem": 6
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 172,
+      "ep": 146,
+      "ampla": 235,
+      "ampla_deduzida": 80,
+      "forma_para": 46,
+      "pse": 57,
+      "especifico": 8,
+      "sem_registro": 14
+     }
+    }
+   },
+   "2026": {
+    "base": 597,
+    "foraDaBase": {
+     "pos": 3,
+     "semPerfil": 0
+    },
+    "vulnerabilidade": {
+     "sim": 147,
+     "nao": 293,
+     "sem": 157
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 585,
+     "sem": 12
+    },
+    "quilombola": {
+     "sim": 7,
+     "nao": 65,
+     "sem": 525
+    },
+    "pcd": {
+     "sim": 9,
+     "nao": 588,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 380,
+     "nao": 217,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 437,
+     "nao": 148,
+     "sem": 12
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 147,
+      "ep": 105,
+      "ampla": 188,
+      "ampla_deduzida": 26,
+      "forma_para": 81,
+      "pse": 33,
+      "especifico": 5,
+      "sem_registro": 12
+     }
+    }
+   }
+  }
+ },
+ "todas": {
+  "anos": {
+   "2020": {
+    "base": 494,
+    "foraDaBase": {
+     "pos": 3,
+     "semPerfil": 5
+    },
+    "vulnerabilidade": {
+     "sim": 22,
+     "nao": 24,
+     "sem": 448
+    },
+    "indigena": {
+     "sim": 0,
+     "nao": 492,
+     "sem": 2
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 4,
+     "sem": 490
+    },
+    "pcd": {
+     "sim": 8,
+     "nao": 486,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 296,
+     "nao": 198,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 407,
+     "nao": 85,
+     "sem": 2
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 4,
+      "ep": 5,
+      "ampla": null,
+      "ampla_deduzida": 11,
+      "forma_para": null,
+      "pse": 5,
+      "especifico": null,
+      "sem_registro": 74
+     }
+    }
+   },
+   "2021": {
+    "base": 1046,
+    "foraDaBase": {
+     "pos": 10,
+     "semPerfil": 15
+    },
+    "vulnerabilidade": {
+     "sim": 93,
+     "nao": 133,
+     "sem": 820
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 99,
+     "pctSem": 0
+    },
+    "quilombola": {
+     "sim": 0,
+     "nao": 14,
+     "sem": 1032
+    },
+    "pcd": {
+     "sim": 22,
+     "nao": 1023,
+     "sem": 1
+    },
+    "mulher": {
+     "sim": 624,
+     "nao": 421,
+     "sem": 1
+    },
+    "negro": {
+     "sim": 826,
+     "nao": 215,
+     "sem": 5
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 93,
+      "ep": 117,
+      "ampla": 16,
+      "ampla_deduzida": 241,
+      "forma_para": 0,
+      "pse": 68,
+      "especifico": 5,
+      "sem_registro": 506
+     }
+    }
+   },
+   "2022": {
+    "base": 1543,
+    "foraDaBase": {
+     "pos": 10,
+     "semPerfil": 17
+    },
+    "vulnerabilidade": {
+     "sim": 235,
+     "nao": 246,
+     "sem": 1062
+    },
+    "indigena": {
+     "protegido": true,
+     "pctNao": 100,
+     "pctSem": 0
+    },
+    "quilombola": {
+     "protegido": true,
+     "pctNao": 2,
+     "pctSem": 98
+    },
+    "pcd": {
+     "sim": 25,
+     "nao": 1518,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 948,
+     "nao": 595,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 1242,
+     "nao": 300,
+     "sem": 1
+    },
+    "ingresso": {
+     "protegido": true,
+     "pct": {
+      "renda": 15,
+      "ep": 15,
+      "ampla": 1,
+      "ampla_deduzida": 31,
+      "forma_para": null,
+      "pse": 5,
+      "especifico": 1,
+      "sem_registro": 31
+     }
+    }
+   },
+   "2023": {
+    "base": 2121,
+    "foraDaBase": {
+     "pos": 7,
+     "semPerfil": 19
+    },
+    "vulnerabilidade": {
+     "sim": 410,
+     "nao": 492,
+     "sem": 1219
+    },
+    "indigena": {
+     "sim": 8,
+     "nao": 2108,
+     "sem": 5
+    },
+    "quilombola": {
+     "sim": 13,
+     "nao": 112,
+     "sem": 1996
+    },
+    "pcd": {
+     "sim": 38,
+     "nao": 2083,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 1325,
+     "nao": 796,
+     "sem": 0
+    },
+    "negro": {
+     "sim": 1666,
+     "nao": 450,
+     "sem": 5
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 410,
+      "ep": 363,
+      "ampla": 129,
+      "ampla_deduzida": 690,
+      "forma_para": 146,
+      "pse": 108,
+      "especifico": 52,
+      "sem_registro": 223
+     }
+    }
+   },
+   "2024": {
+    "base": 3952,
+    "foraDaBase": {
+     "pos": 21,
+     "semPerfil": 22
+    },
+    "vulnerabilidade": {
+     "sim": 788,
+     "nao": 1254,
+     "sem": 1910
+    },
+    "indigena": {
+     "sim": 6,
+     "nao": 3895,
+     "sem": 51
+    },
+    "quilombola": {
+     "sim": 32,
+     "nao": 237,
+     "sem": 3683
+    },
+    "pcd": {
+     "sim": 84,
+     "nao": 3868,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 2304,
+     "nao": 1647,
+     "sem": 1
+    },
+    "negro": {
+     "sim": 2965,
+     "nao": 935,
+     "sem": 52
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 788,
+      "ep": 714,
+      "ampla": 540,
+      "ampla_deduzida": 918,
+      "forma_para": 414,
+      "pse": 249,
+      "especifico": 76,
+      "sem_registro": 253
+     }
+    }
+   },
+   "2025": {
+    "base": 4353,
+    "foraDaBase": {
+     "pos": 29,
+     "semPerfil": 16
+    },
+    "vulnerabilidade": {
+     "sim": 915,
+     "nao": 1651,
+     "sem": 1787
+    },
+    "indigena": {
+     "sim": 10,
+     "nao": 4323,
+     "sem": 20
+    },
+    "quilombola": {
+     "sim": 58,
+     "nao": 354,
+     "sem": 3941
+    },
+    "pcd": {
+     "sim": 88,
+     "nao": 4265,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 2594,
+     "nao": 1757,
+     "sem": 2
+    },
+    "negro": {
+     "sim": 3284,
+     "nao": 1048,
+     "sem": 21
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 915,
+      "ep": 791,
+      "ampla": 860,
+      "ampla_deduzida": 677,
+      "forma_para": 542,
+      "pse": 296,
+      "especifico": 124,
+      "sem_registro": 148
+     }
+    }
+   },
+   "2026": {
+    "base": 3614,
+    "foraDaBase": {
+     "pos": 25,
+     "semPerfil": 242
+    },
+    "vulnerabilidade": {
+     "sim": 875,
+     "nao": 1585,
+     "sem": 1154
+    },
+    "indigena": {
+     "sim": 9,
+     "nao": 3580,
+     "sem": 25
+    },
+    "quilombola": {
+     "sim": 54,
+     "nao": 356,
+     "sem": 3204
+    },
+    "pcd": {
+     "sim": 86,
+     "nao": 3528,
+     "sem": 0
+    },
+    "mulher": {
+     "sim": 2203,
+     "nao": 1409,
+     "sem": 2
+    },
+    "negro": {
+     "sim": 2718,
+     "nao": 871,
+     "sem": 25
+    },
+    "ingresso": {
+     "contagem": {
+      "renda": 875,
+      "ep": 703,
+      "ampla": 882,
+      "ampla_deduzida": 261,
+      "forma_para": 541,
+      "pse": 226,
+      "especifico": 41,
+      "sem_registro": 85
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1220 @@
+{
+ "programas": {
+  "PG001-2023": {
+   "vinculadas": [
+    {
+     "cod": "PJ080-2021",
+     "tit": "Foruns Territoriais - Instância de Articulação da Rede Cooperação Solidária de Mato Grosso",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ019-2022",
+     "tit": "MANAS DA PRODUÇÃO: teia sistêmica feminina para formação e mediação de mulheres e meninas na ciência – um olhar para os cursos de STEM (Ciências, Tecnologias, Engenharias e Matemáticas)",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PS001-2023",
+     "tit": "Uma Pesquisa-ação em Empresas Cooperativas Agricolas Familiares de Parauapebas",
+     "tipo": "PRESTAÇÃO DE SERVIÇOS"
+    },
+    {
+     "cod": "EV053-2023",
+     "tit": "1º ECOFEIRA - PARAUAPEBAS: PRIMEIRA FEIRA DE ECONOMIA SOLIDÁRIA DE PARAUAPEBAS, PA",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ022-2023",
+     "tit": "EcoFeiras - Feiras de Economia Solidária em Parauapebas",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV055-2023",
+     "tit": "VIII INTEGRAR PRODUÇÃO: “Engenharia de Produção na Amazônia: novas tecnologias produtivas e sua interface com a bioeconomia”",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ050-2023",
+     "tit": "A CONSTRUÇÃO DA CULTURA CIENTÍFICA NO DOMÍNIO ESCOLAR: operação Carajás/PA",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ063-2023",
+     "tit": "ECOPONTOS UFRA PARAUAPEBAS",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV101-2023",
+     "tit": "Webseminário - Gestão de conflitos: experiências em negociações cooperativas",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV100-2023",
+     "tit": "Ação II- TRILHANDO CAMINHOS PARA O MUNDO DO TRABALHO: relação Empresas x Universidade x Sociedade",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV097-2023",
+     "tit": "Ação III - TRILHANDO CAMINHOS PARA O MUNDO DO TRABALHO: relação Empresas x Universidade x Sociedade",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV104-2023",
+     "tit": "Workshop de Produção de Material Didático Interativo em Gestão Ambiental",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV008-2024",
+     "tit": "Lançamento do projeto de extensão ECOPONTOS UFRA PARAUAPEBAS - Palestra: Importância do gerenciamento de resíduos na indústria",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV007-2024",
+     "tit": "Lançamento do projeto de extensão ECOPONTOS UFRA PARAUAPEBAS - Palestra: Desafios da logística reversa e reciclagem na área urbana e rural do município de Parauapebas-PA",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PS004-2024",
+     "tit": "Uma Pesquisa-ação em Empresas Cooperativas Agrícolas Familiares de Parauapebas- II",
+     "tipo": "PRESTAÇÃO DE SERVIÇOS"
+    },
+    {
+     "cod": "EV017-2024",
+     "tit": "Mercados concorrenciais: Formação de preços de produtos agrícolas familiares",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV018-2024",
+     "tit": "Mercados concorrenciais: Formação de preços de produtos agrícolas familiares - Curso de Administração",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ010-2024",
+     "tit": "Cooperativismo Agrícola Familiar e economia solidária em Parauapebas – um estudo de caso",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV046-2024",
+     "tit": "Mercados concorrenciais: Formação de preços de produtos agrícolas familiares - II",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV055-2024",
+     "tit": "Conhecendo o Centro Tecnológico da Agricultura Familiar-CETAF",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ047-2024",
+     "tit": "Conhecimento científico e saber prático: O elo necessário - Fase II",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV172-2024",
+     "tit": "Modos de transporte e uso estratégico dentro de uma cadeia integrada de produção",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ023-2025",
+     "tit": "Checkmate Acadêmico: O Xadrez como Ferramenta Educacional para o Ensino da Matemática",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV046-2025",
+     "tit": "Tecnologia Social na Amazônia: soluções para o desenvolvimento territorial",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV048-2025",
+     "tit": "Finanças Solidárias",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV055-2025",
+     "tit": "Evolução tecnológica, dinâmicas de mercado e inovação em modelos de negócio.",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ033-2025",
+     "tit": "Fundamentos Matemáticos: Reforço e Nivelamento para Ensino Médio e Graduação",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV096-2025",
+     "tit": "XII INTEGRAR PRODUÇÃO: “Produção Inteligente para o Futuro Renovável”",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV135-2025",
+     "tit": "Teoria do consumidor e Teoria da Firma: Uma pesquisa-ação em uma feira livre de Jacundá",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV139-2025",
+     "tit": "Teoria do consumidor e Teoria da Firma: Uma pesquisa-ação em uma feira livre de Xinguara",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PD023-2024",
+     "tit": "Artigo: University extension in family agricultural cooperative groups",
+     "tipo": "PRODUTO"
+    },
+    {
+     "cod": "PD012-2025",
+     "tit": "Cartilha (folder): Projeto de gestão de residuos: Compostagem em Leiras",
+     "tipo": "PRODUTO"
+    },
+    {
+     "cod": "PJ066-2025",
+     "tit": "Preciosidades da Amazônia",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PS012-2025",
+     "tit": "UMA PESQUISA-AÇÃO EM EMPRESAS COOPERATIVAS AGRÍCOLAS FAMILIARES DE PARAUAPEBAS- III",
+     "tipo": "PRESTAÇÃO DE SERVIÇOS"
+    },
+    {
+     "cod": "EV323-2025",
+     "tit": "Formação Cidadã: Estudo de Campo no Poder Legislativo Municipal",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV373-2025",
+     "tit": "Feira de adoção responsável, orientação e cuidado com os animais",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV382-2025",
+     "tit": "Visita Técnica Acompanhada ao Centro de Distribuição Domiciliar (CDD) dos Correios em Parauapebas/PA",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ116-2025",
+     "tit": "Observatório de Empreendedorismo e Desenvolvimento Territorial: Diagnóstico e Apoio a Negócios Locais na Amazônia Paraense.",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "CR128-2025",
+     "tit": "Curso de Extensão: Álgebra Básica – Preparação para o Cálculo e Equações Diferenciais",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "PD072-2025",
+     "tit": "Passo a passo para favorecer a Eficiência no processo de produção de Cooperativas Agrícolas Familiares",
+     "tipo": "PRODUTO"
+    },
+    {
+     "cod": "EV441-2025",
+     "tit": "Audiência Pública: Políticas Públicas sobre o Fundo Municipal de Apoio ao Ensino Superior – Câmara no PPA: A voz do povo construindo o futuro",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV004-2026",
+     "tit": "Finanças Solidárias",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PS001-2026",
+     "tit": "Feira Criativa Mulheres de Barro: Práticas Colaborativas com Banco de Trocas e Moeda Social em Parauapebas, PA",
+     "tipo": "PRESTAÇÃO DE SERVIÇOS"
+    },
+    {
+     "cod": "EV016-2026",
+     "tit": "Xaque-Mate Acadêmico: Evento de Extensão em Xadrez Educativo com Participação no Banco de Ecodesenvolvimento Comunitário",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV013-2026",
+     "tit": "BANCO BITOCA na Feira Criativa Mulheres de Barro - Parauapebas, PA",
+     "tipo": "EVENTO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG001-2021": {
+   "vinculadas": [],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG001-2024": {
+   "vinculadas": [
+    {
+     "cod": "PJ016-2020",
+     "tit": "Acompanhamento de pequenos produtores de galinha caipira em Parauapebas",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ024-2020",
+     "tit": "NUPEAN Lives",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV085-2020",
+     "tit": "Live: Papel da Zootecnia em um momento de pandemia e crise mundial",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV242-2020",
+     "tit": "Live Nupean - Dicas de como se preparar para o mercado de trabalho",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV258-2020",
+     "tit": "Live Nupean - A importância da Pesquisa para Ranicultura",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV279-2020",
+     "tit": "I WEBINAR NUPEAN - FABRICAÇÃO DE RAÇÃO PARA ANIMAIS NÃO RUMINANTES",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV286-2020",
+     "tit": "NUPEAN Lives - Produção Orgânica de Ovos",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV384-2020",
+     "tit": "II WEBINAR NUPEAN - SEMANA DA AVICULTURA",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ009-2021",
+     "tit": "Setor de avicultura como unidade demonstrativa para produção de frangos caipira na região de Parauapebas",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ041-2021",
+     "tit": "PROJETO DE RESIDÊNCIA PROFISSIONAL EM AVICULTURA",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "CR002-2021",
+     "tit": "RESIDÊNCIA PROFISSIONAL EM AVICULTURA",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "EV099-2021",
+     "tit": "Ovos: Mitos e Verdades",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV159-2021",
+     "tit": "I Circuito de Palestras NUPEAN - Nutrição de Não Ruminantes",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV267-2021",
+     "tit": "IV WEBINAR NUPEAN - SEMANA DA AVICULTURA",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ013-2022",
+     "tit": "Acompanhamento de pequenos produtores de poedeiras e frangos caipira em Parauapebas",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV112-2022",
+     "tit": "3ª SEMANA DA AVICULTURA - NUPEAN",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV167-2022",
+     "tit": "Palestra - Abelhas nativas amazônicas: biodiversidade, conhecimento e possibilidades",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV004-2023",
+     "tit": "1ª Oficina - Nutrição natural para cães e gatos",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ028-2023",
+     "tit": "Desenvolvimento do setor de Cunicultura como unidade demonstrativa da produção de coelhos no Sudeste do Pará",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ052-2023",
+     "tit": "Avicultura em foco",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV179-2023",
+     "tit": "VI CONGRESSO DE ZOOTECNIA DA AMAZÔNIA",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ028-2024",
+     "tit": "NUPEAN - Unidades Produtivas do ISPA - Setor de Alimentação Alternativa",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ057-2024",
+     "tit": "NUPEAN - Unidades Produtivas do ISPA - Setor de Avicultura",
+     "tipo": "PROJETO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG001-2025": {
+   "vinculadas": [
+    {
+     "cod": "PJ020-2025",
+     "tit": "Projeto de Ensino e Extensão Conexões Contábeis: Potencializando Competências e Habilidades para o Desenvolvimento Profissional",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV041-2025",
+     "tit": "Webnar A Importância da Contabilidade para a Sobrevivência e Crescimento do Pequeno Agricultor",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV043-2025",
+     "tit": "Painel Sicredi: Linhas de Crédito para Produtores Rurais",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV101-2025",
+     "tit": "Webinar: O papel da Contabilidade no Empreendedorismo",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "CR042-2025",
+     "tit": "Minicurso: Gerenciador de Referências Mendeley",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "CR059-2025",
+     "tit": "I Ciclo de Formação Científica do Curso de Ciências Contábeis: do problema à redação final",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "EV211-2025",
+     "tit": "Mercado Financeiro no Brasil: Mitos, Medos e Oportunidades",
+     "tipo": "EVENTO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG001-2026": {
+   "vinculadas": [],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG002-2021": {
+   "vinculadas": [],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG002-2023": {
+   "vinculadas": [
+    {
+     "cod": "EV103-2024",
+     "tit": "I Festival Internacional do Açaí",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ064-2023",
+     "tit": "\"Divulga Alimentos UFRA\" - uma ação extensionista para divulgação e popularização da ciência, combate as fake news e promoção do curso de Ciência e Tecnologia de Alimentos da UFRA",
+     "tipo": "PROJETO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG002-2024": {
+   "vinculadas": [
+    {
+     "cod": "CR038-2024",
+     "tit": "CURSO DE GESTÃO DE COOPERATIVISMO PARA AGRICULTURA FAMILIAR",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "PJ018-2025",
+     "tit": "CAFÉ COM AGROECOLOGIA: ENCONTROS DE PESQUISA ENSINO E EXTENSÃO UFRA CAMPUS PARAGOMINAS",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "CR077-2025",
+     "tit": "Hortas pedagógicas nas escolas publicas de Paragominas",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "EV023-2026",
+     "tit": "20° Café com Agroecologia: Práticas de bioinsumos como ferramentas sociais de base agroecológicas em sistemas de produção",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ009-2026",
+     "tit": "NÚCLEO DE ESTUDOS EM AGROECOLOGIA (NEA-Paragominas) Saberes Agroecológicos em Diálogo e Ação: pesquisa, ensino e extensão nas Regiões de Integração Rio Capim e Guamá",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV032-2026",
+     "tit": "NEA ITINERANTE: intercâmbio de informações e saberes sobre agricultura agroecológica através de diálogos participativos nas comunidades",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV085-2026",
+     "tit": "DIA DA AGROECOLOGIA (2° Encontro): Troca de saberes na Associação de Moradores e Agricultores da Comunidade Quilombola Santa Terezinha - AMACOMQUISTA",
+     "tipo": "EVENTO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG002-2025": {
+   "vinculadas": [
+    {
+     "cod": "EV052-2023",
+     "tit": "I Workshop GPEMFS",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV159-2024",
+     "tit": "II Workshop GPEMFS",
+     "tipo": "EVENTO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG002-2026": {
+   "vinculadas": [
+    {
+     "cod": "PJ019-2026",
+     "tit": "Projeto Florescer",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ017-2026",
+     "tit": "Projeto Lojinha Institucional da UFRA - LIU",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ020-2026",
+     "tit": "Projeto Coral Vozes da UFRA",
+     "tipo": "PROJETO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG003-2021": {
+   "vinculadas": [
+    {
+     "cod": "PJ045-2021",
+     "tit": "Serviço de assistência técnica e recomendações de calagem e adubação",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ044-2021",
+     "tit": "Solos no contexto cotidiano dos produtores e empresários rurais.",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ043-2021",
+     "tit": "Laboratório de Solos - a universidade e o setor produtivo rural na Amazônia",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ042-2021",
+     "tit": "Capacitação de produtores e agentes multiplicadores na avaliação do solo e estado nutricional de plantas",
+     "tipo": "PROJETO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG003-2024": {
+   "vinculadas": [
+    {
+     "cod": "PJ015-2022",
+     "tit": "Impulsionamento da agricultura familiar com levantamento de suas potencialidades para elaboração de estratégias para criação compra e venda direto ao produtor",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ056-2022",
+     "tit": "Movimento Agro - Podcast",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ063-2022",
+     "tit": "Composteira e minhocário para reciclagem de resíduos sólidos orgânicos escolar",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ064-2022",
+     "tit": "Implantação de horta escolar para prática de ensino multidisciplinar",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ037-2023",
+     "tit": "Mulher Rural",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ033-2023",
+     "tit": "HORTA SUSTENTÁVEL NA UNIVERSIDADE: UMA INTEGRAÇÃO COM A COMUNIDADE LOCAL",
+     "tipo": "PROJETO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG003-2025": {
+   "vinculadas": [
+    {
+     "cod": "EV309-2021",
+     "tit": "I SIMPÓSIO DE BIOTECNOLOGIA VEGETAL DA AMAZÔNIA: Avanços na pesquisa em palma de óleo e pimenteira-do-reino.",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ053-2022",
+     "tit": "TREINAMENTO E CAPACITAÇÃO EM MICROPROPAGAÇÃO DE PLANTAS",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV183-2022",
+     "tit": "I SIMPÓSIO DE MELHORAMENTO E BIOTECNOLOGIA VEGETAL: conservação e recursos genéticos",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV071-2023",
+     "tit": "I MOSTRA DE BIOTECNOLOGIA",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV185-2023",
+     "tit": "II SIMPÓSIO DE MELHORAMENTO E BIOTECNOLOGIA VEGETAL: Benefícios e Influência na região Amazônica (II SIMBIOV)",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV069-2024",
+     "tit": "II MOSTRA DE BIOTECNOLOGIA NAS ESCOLAS",
+     "tipo": "EVENTO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG003-2026": {
+   "vinculadas": [
+    {
+     "cod": "PJ038-2026",
+     "tit": "Mostra Itinerante de Profissões da Rural e o Acesso Ensino Superior",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ023-2026",
+     "tit": "Conexões Universitárias: Datas comemorativas de impacto para a educação universitária como instrumentos de integração acadêmica e social.",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ084-2023",
+     "tit": "Grupo de Estudos em Atividades Florestais",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ013-2024",
+     "tit": "SALA VERDE AMANAJÉ: APROXIMAÇÃO HOMEM-AMBIENTE E ESCOLA-UNIVERSIDADE",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ069-2024",
+     "tit": "Abordagens sobre pesquisa científica em contextos universitários",
+     "tipo": "PROJETO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG004-2021": {
+   "vinculadas": [
+    {
+     "cod": "EV019-2019",
+     "tit": "SEMANA DE ATUAÇÃO DA UFRA NA 53ª AGROPEC",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV043-2019",
+     "tit": "I Ciclo de Palestras de Animais Selvagens",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV002-2020",
+     "tit": "II ENCONTRO DE PECUÁRIA: PASTAGENS COMO BASE PARA SISTEMAS PRODUTIVOS",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ023-2020",
+     "tit": "CAMPO AGROSTOLÓGICO UFRA CAMPUS PARAGOMINAS",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ004-2021",
+     "tit": "ESTAÇÃO EXPERIMENTAL ZOOTÉCNICA UFRA CAMPUS PARAGOMINAS",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ049-2021",
+     "tit": "Grupo de Estudos em Forragicultura - GEF",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ047-2019",
+     "tit": "Grupo de estudos de aves e suínos - GEAS",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV211-2021",
+     "tit": "Encontro GEAS: Palestra Biosseguridade na suinocultura",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV217-2021",
+     "tit": "Encontro Geas - Palestra Bem-estar e ambiência na suinocultura: da ciência à prática.",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV218-2021",
+     "tit": "Encontro GEAS - Manejo de dejetos",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ091-2021",
+     "tit": "Grupo de estudo e pesquisa em ruminantes na Amazônia",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ004-2022",
+     "tit": "Grupo de Estudo em Qualidade e Tecnologia de Alimentos-GEQTA",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ003-2022",
+     "tit": "Projeto cercas eletrificadas para agropecuária",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV019-2022",
+     "tit": "Treinamento em laboratório para análises bromatológicas",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV118-2022",
+     "tit": "No rastro da onça. Como conviver com onças e reduzir danos?",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "CR057-2022",
+     "tit": "Treinamento em manejo de bovinocultura de corte Amazônica",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "EV142-2022",
+     "tit": "Cercas eletrificadas para agropecuária",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ070-2022",
+     "tit": "Apoio a pequenos produtores rurais de galinhas caipiras no município de Paragominas-PA",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV152-2022",
+     "tit": "I Exposição de produtos apícolas – UFRA-Campus Paragominas",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV004-2023",
+     "tit": "1ª Oficina - Nutrição natural para cães e gatos",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV111-2023",
+     "tit": "Desmistificando a produção de coelhos",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV125-2023",
+     "tit": "II Exposição de produtos apícolas",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ086-2023",
+     "tit": "ESTAÇÃO EXPERIMENTAL ZOOTÉCNICA UFRA CAMPUS PARAGOMINAS",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV187-2023",
+     "tit": "OFICINA GPARA – Recomendação de correção e adubação de pastos",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV019-2024",
+     "tit": "III Encontro de pecuária: Dia de Campo Ovinocultura",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV061-2024",
+     "tit": "O mundo dos animais não ruminantes: descobrindo aves, suínos, equinos e abelhas",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ041-2024",
+     "tit": "GEF–Grupo de Estudos em Forragicultura",
+     "tipo": "PROJETO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG004-2024": {
+   "vinculadas": [
+    {
+     "cod": "CR024-2023",
+     "tit": "Exame de Proficiência em Compreensão Leitora em Língua Inglesa",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "PJ033-2024",
+     "tit": "CURSO FONOLOGIA DO INGLÊS PARA ESTUDANTES DE LÍNGUA ESTRANGEIRA",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ035-2024",
+     "tit": "Português para estrangeiros",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ065-2024",
+     "tit": "CURSO DE REDAÇÃO",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PS006-2024",
+     "tit": "APLICAÇÃO DE EXAME DE PROFICIÊNCIA EM COMPREENSÃO LEITORA EM LÍNGUA INGLESA",
+     "tipo": "PRESTAÇÃO DE SERVIÇOS"
+    },
+    {
+     "cod": "PS014-2024",
+     "tit": "APLICAÇÃO DE EXAME DE PROFICIÊNCIA EM COMPREENSÃO LEITORA EM LÍNGUA INGLESA - 2ª Edição",
+     "tipo": "PRESTAÇÃO DE SERVIÇOS"
+    },
+    {
+     "cod": "PS002-2025",
+     "tit": "Exame de Proficiência em Compreensão Leitora em Língua Inglesa - 1ª Edição 2025",
+     "tipo": "PRESTAÇÃO DE SERVIÇOS"
+    },
+    {
+     "cod": "PS003-2025",
+     "tit": "Exame De Proficiência Em Compreensão Leitora Em Língua Espanhola - 1ª Edição 2025",
+     "tipo": "PRESTAÇÃO DE SERVIÇOS"
+    },
+    {
+     "cod": "PS005-2026",
+     "tit": "Exame De Proficiência Em Compreensão Leitora Em Língua Francesa - 1ª edição 2026",
+     "tipo": "PRESTAÇÃO DE SERVIÇOS"
+    },
+    {
+     "cod": "CR117-2025",
+     "tit": "Curso básico de Libras como segunda língua",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "PS031-2025",
+     "tit": "Exame De Proficiência Em Compreensão Leitora Em Língua Inglesa",
+     "tipo": "PRESTAÇÃO DE SERVIÇOS"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG004-2025": {
+   "vinculadas": [
+    {
+     "cod": "PJ033-2025",
+     "tit": "Fundamentos Matemáticos: Reforço e Nivelamento para Ensino Médio e Graduação",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PD010-2025",
+     "tit": "Doenças Tropicais Negligenciadas: Guia rápido sobre Malária, Hanseníase, Leishmaniose e Esquistossomose.",
+     "tipo": "PRODUTO"
+    },
+    {
+     "cod": "PJ030-2025",
+     "tit": "Em Movimento!",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ019-2025",
+     "tit": "UFRA nas comunidades: A importância do planejamento familiar para a prevenção de IST e da gravidez na adolescência.",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ029-2025",
+     "tit": "Amigo Cuidador - Cuidando do Lixo, preservando a saúde.",
+     "tipo": "PROJETO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG004-2026": {
+   "vinculadas": [
+    {
+     "cod": "PJ037-2023",
+     "tit": "Mulher Rural",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV202-2023",
+     "tit": "I Semana Acadêmica de Ciências Agrárias de Tomé-Açu: Desafios e Oportunidades para o Desenvolvimento da Agricultura Regional",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ077-2024",
+     "tit": "GESTÃO AMBIENTAL, DESENVOLVIMENTO AGRÍCOLA SUSTENTÁVEL E RESPONSABILIDADE SOCIAL",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ023-2024",
+     "tit": "Jardim UFRA - PANCs: centro de conservação e disseminação de plantas alimentícias não convencionais",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ052-2024",
+     "tit": "Integração Tecnológica na Agricultura Amazônica: Estratégias Avançadas para Otimização Agrícola e Sustentabilidade Ambiental",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ066-2024",
+     "tit": "Saneamento rural: investigação e intervenção",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ084-2024",
+     "tit": "Agriaçu: Empresa Júnior do Curso de Engenharia Agrícola.",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ003-2025",
+     "tit": "Biodigestão: Uma Solução para a Gestão de Resíduos e a Geração de Energia em pequenas propriedades rurais na Amazônia Biodigestão: Uma Solução para a Gestão de Resíduos e a Geração de Energia em pequenas propriedades rurais na Amazônia",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ035-2025",
+     "tit": "O Laboratório de Ensino de Física da UFRA (LEnFís) promovendo \"alfabetização científica\" no município de Tomé-Açu",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV028-2026",
+     "tit": "Treinamentos GESAM",
+     "tipo": "EVENTO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG005-2024": {
+   "vinculadas": [
+    {
+     "cod": "PJ054-2021",
+     "tit": "Na Floresta - conectando o homem ao ambiente",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "CR036-2024",
+     "tit": "Identificação botânica e anatomia da madeira no manejo florestal",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "CR058-2024",
+     "tit": "Coleta e identificação de árvores em área de manejo florestal comunitário",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "CR073-2024",
+     "tit": "Identificação Botânica de Espécies Arbóreas",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "EV103-2025",
+     "tit": "Trilha dendrológica: conhecendo as principais famílias de árvores da Amazônia",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "CR099-2025",
+     "tit": "Técnicas de Coleta e identificação de amostras botânicas e de madeira no manejo floresta",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "CR101-2025",
+     "tit": "Minicurso de identificação, manejo e contenção de serpentes",
+     "tipo": "CURSO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG005-2025": {
+   "vinculadas": [
+    {
+     "cod": "PJ042-2023",
+     "tit": "Educação Financeira e as questões ambientais: possibilidades e desafios",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ025-2024",
+     "tit": "GEOPROCESSAMENTO COM SOFTWARE LIVRE",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ048-2025",
+     "tit": "Educação midiática em foco: mudanças climáticas e educação financeira na era digital",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "CR067-2026",
+     "tit": "Mudanças climáticas e seus impactos: como pequenas ações, geram grandes resultados",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "EV270-2026",
+     "tit": "Circuito Junho Verde de Educação Ambiental nas Escolas de Capanema",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV290-2026",
+     "tit": "Oficina de validação cartográfica",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV292-2026",
+     "tit": "I Seminário Integrado de Pesquisa e Extensão do LabGEFA",
+     "tipo": "EVENTO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG005-2026": {
+   "vinculadas": [
+    {
+     "cod": "EV309-2026",
+     "tit": "I Encontro de Extensionistas do PHYTOLAB UFRA",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PD058-2026",
+     "tit": "Guia Fitossanitário dos Cultivos do Pará",
+     "tipo": "PRODUTO"
+    },
+    {
+     "cod": "CR072-2026",
+     "tit": "I Ciclo PHYTOLAB de Formação em Fitopatologia",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "PJ090-2025",
+     "tit": "Clínica-Escola de Fitopatologia e Nematologia - Phytolab UFRA",
+     "tipo": "PROJETO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG006-2024": {
+   "vinculadas": [
+    {
+     "cod": "EV197-2023",
+     "tit": "Abordagem Amigável do Felino Doméstico em Ambiente Misto",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV126-2024",
+     "tit": "Particularidades da Medicina Felina - NEFEL ISPA UFRA",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV219-2024",
+     "tit": "AÇÃO OUTUBRO ROSA VET 2024:OS PERIGOS DA VACINA ''ANTI-CIO''",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV282-2024",
+     "tit": "CICLO DE PALESTRAS: Complexo Gengivite-Estomatite-Faringite Felina (CGEF)",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "CR071-2025",
+     "tit": "Cirurgia de Castração Minimamente Invasiva em Felinos",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "PD029-2025",
+     "tit": "Ronron Cast",
+     "tipo": "PRODUTO"
+    },
+    {
+     "cod": "PJ070-2025",
+     "tit": "CAT VAI A ESCOLA",
+     "tipo": "PROJETO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG006-2025": {
+   "vinculadas": [
+    {
+     "cod": "PJ024-2022",
+     "tit": "Educação financeira e empreendedora: gestão, comportamento, conscientização e conhecimento",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ042-2023",
+     "tit": "Educação Financeira e as questões ambientais: possibilidades e desafios",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV211-2025",
+     "tit": "Mercado Financeiro no Brasil: Mitos, Medos e Oportunidades",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV257-2026",
+     "tit": "Primeiros passos no mercado financeiro: investimentos de renda fixa e variável para estudantes do ensino médio",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV305-2026",
+     "tit": "Educação Financeira na Escola: aprendizagem e preparação para a OBEF no Ensino Fundamental I",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV331-2026",
+     "tit": "Educação Financeira na Escola: aprendizagem e preparação para a OBEF no Ensino Fundamental I (II Encontro).",
+     "tipo": "EVENTO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG006-2026": {
+   "vinculadas": [],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG007-2024": {
+   "vinculadas": [
+    {
+     "cod": "PD002-2024",
+     "tit": "Cartilha de Alimentos Funcionais: a ciência no seu prato",
+     "tipo": "PRODUTO"
+    },
+    {
+     "cod": "PD001-2024",
+     "tit": "EmbaFoods: Revista de inovações e tecnologia em Embalagens de Alimentos",
+     "tipo": "PRODUTO"
+    },
+    {
+     "cod": "PJ068-2023",
+     "tit": "Oficina de panificação: uma iniciativa para educação em ciências no ensino médio emuma escola pública de Belém do Pará",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ064-2023",
+     "tit": "\"Divulga Alimentos UFRA\" - uma ação extensionista para divulgação e popularização da ciência, combate as fake news e promoção do curso de Ciência e Tecnologia de Alimentos da UFRA",
+     "tipo": "PROJETO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG007-2025": {
+   "vinculadas": [
+    {
+     "cod": "CR092-2025",
+     "tit": "Fundamentos em Nematologia Agrícola",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "PJ090-2025",
+     "tit": "Clínica-Escola de Fitopatologia e Nematologia - Phytolab UFRA",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "CR088-2025",
+     "tit": "Princípios e Métodos em fitopatologia.",
+     "tipo": "CURSO"
+    },
+    {
+     "cod": "EV256-2025",
+     "tit": "I Mostra Fitopatológica",
+     "tipo": "EVENTO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG008-2021": {
+   "vinculadas": [],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  },
+  "PG008-2024": {
+   "vinculadas": [
+    {
+     "cod": "EV278-2024",
+     "tit": "FEIRA VOCACIONAL DO COLÉGIO SÃO PAULO",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV309-2024",
+     "tit": "FEIRA VOCACIONAL NPI - UFRA PORTAS ABERTAS",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "PJ031-2025",
+     "tit": "Quero entrar!",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ034-2025",
+     "tit": "VAMOS LÁ!",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "PJ032-2025",
+     "tit": "Projeto Divulga!",
+     "tipo": "PROJETO"
+    },
+    {
+     "cod": "EV204-2025",
+     "tit": "Feira profissional do Colégio Santa Catarina de Sena",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV249-2025",
+     "tit": "VISITA GUIADA PARA FILHOS E FILHAS DE SERVIDORES DA UFRA",
+     "tipo": "EVENTO"
+    },
+    {
+     "cod": "EV330-2025",
+     "tit": "VISITA GUIADA NA UFRA - ESCOLA EROTILDES FROTA AGUIAR",
+     "tipo": "EVENTO"
+    }
+   ],
+   "fazParte": [],
+   "lido": "2026-11-15"
+  }
+ },
+ "oQueE": "Ações que cada PROGRAMA reúne, lidas na Visualização da Ação de Extensão do SIGAA (seções \"Ações Vinculadas ao PROGRAMA\" e \"Ações das quais o PROGRAMA faz parte\"). Só código, título e tipo da ação — dado público, nenhum nome de pessoa.",
+ "comoRefazer": "node scripts/coletar-vinculos-programas.js --refazer",
+ "gerado": "2026-11-15"
+}

@@ -1,0 +1,16 @@
+.env
+node_modules/
+
+# Dados sensíveis (CPF, relatórios nominais). NUNCA versionar.
+data-privado/
+data/
+
+# Rascunhos de diagnóstico
+scratch-*.js
+scratch-arquivo/
+
+# Cache do Python
+__pycache__/
+
+# Saídas temporárias de coleta
+*.log

@@ -1,0 +1,559 @@
+/* ===========================================================================
+   O OBSERVATÓRIO NO CELULAR E NO TABLET
+   ---------------------------------------------------------------------------
+   POR QUE ESTE ARQUIVO EXISTE
+
+   As sete páginas foram desenhadas para uma tela larga. Quatro delas são
+   slides de 1600x900 que encolhem inteiros para caber na janela; as outras
+   três rolam, mas nascem com 1000 a 1120 pixels de largura mínima. O
+   escala-painel.js sempre teve uma trava — "abaixo de 1000px a escala sai de
+   cena e o CSS responsivo assume" — só que esse CSS nunca tinha sido escrito.
+
+   O que o Celso viu no iPhone em 16/11/2026 era o resultado disso: a
+   Curricularização chegava com zoom de 0,26 sobre um desenho de 1500px, e o
+   Safari pintava o texto corrido numa escala e os cartões em outra, um por
+   cima do outro. A Visão Geral chegava como um slide inteiro reduzido a 26%,
+   com letra de 2 pixels. Eventos chegava com 1.901px de largura numa tela de
+   390 — rolagem horizontal na página toda.
+
+   Agora a trava entrega o desenho a este arquivo. Ele vale SÓ abaixo de
+   1000px: em tela grande nenhuma regra daqui entra em vigor, e o desenho
+   aprovado continua exatamente como era.
+
+   A IDEIA, EM UMA FRASE
+   Num celular não existe lado a lado. Tudo o que é coluna vira linha, na
+   ordem em que já está escrito no HTML — que é a ordem de leitura. O que era
+   um slide passa a ser um documento que rola.
+
+   COMO ELE ESTÁ ORGANIZADO
+     1. O esqueleto comum (palco, moldura, menu, cabeçalho, filtros)
+     2. Peças que aparecem em várias páginas (cartões, tabelas, mapas, gaveta)
+     3. Uma seção por página, pelo atributo data-pagina da raiz
+     4. O celular estreito (até 640px), onde até as duas colunas somem
+
+   POR QUE TANTO !important
+   O escala-painel.js escreve largura e transform EM LINHA no #report, e estilo
+   em linha vence qualquer folha. O JS já aprendeu a apagar o dele em tela
+   estreita, mas o !important é a rede de segurança: se o script não carregar,
+   a página ainda assim se comporta no celular.
+   =========================================================================== */
+
+@media (max-width: 999px) {
+
+  /* ─── 1. O ESQUELETO ────────────────────────────────────────────────── */
+
+  /* A largura mínima é o que criava a rolagem horizontal. overflow-x:hidden
+     não é preguiça: é a garantia de que um gráfico largo ou um balão de nota
+     que escape não arrasta a página inteira para o lado. */
+  html, body { min-width: 0 !important; max-width: 100%; }
+  /* `clip` e não `hidden`: os dois cortam o que passa da borda, mas `hidden`
+     transforma a raiz em caixa de rolagem e isso quebra o `position:sticky`
+     de dentro da página. A de Eventos já tinha aprendido isso sozinha. */
+  html { zoom: 1 !important; width: auto !important; overflow-x: clip; }
+
+  /* O body das páginas de slide é uma CAIXA FLEXÍVEL que centraliza o palco na
+     janela, e é dela que vinha o pior sintoma do celular. Num flex, todo filho
+     nasce com min-width:auto, que quer dizer "não encolha abaixo do que o seu
+     conteúdo pede". O palco pedia 612px numa tela de 390 e simplesmente não
+     cedia: a página inteira ficava 222px mais larga que o telefone, e o resto
+     (texto por cima de cartão, gráfico cortado) era consequência disso.
+     Aqui o body volta a ser um bloco comum, que empilha e rola. */
+  body {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* A MESMA ARMADILHA, UM NÍVEL ABAIXO. Toda caixa que distribui filhos lado a
+     lado precisa dizer explicitamente que eles PODEM encolher — senão o filho
+     mais teimoso (um nome de curso que não quebra, um número grande) estica a
+     linha e arrasta a página. É o motivo de quase todo minmax(0,1fr) daqui. */
+  #stage, #report, .page,
+  header.topbar > *, .head-meta > *, .brand > *, .filters > *, .ctl > *,
+  .band > *, .kpi-row > *, .kpis > *, .charts > *, .charts-left > *,
+  .left-col > *, .geo-body > *, .sec > *, .grade > *, .res > *,
+  .g-01 > *, .g-02 > *, .g-03 > *, .g-evo > *, .g-quem > *, .g-decl > *,
+  .g-onde > *, .g-dest > * { min-width: 0 !important; }
+
+  /* O PALCO E A MOLDURA. Nas páginas de slide o #stage é uma caixa fixa que
+     centraliza um #report de 1600x900. Aqui os dois somem enquanto estrutura:
+     o palco vira um bloco comum e a moldura passa a ter a altura do que tem
+     dentro. overflow:visible é indispensável — o #report corta o que passa da
+     borda, e num celular tudo passa. */
+  #stage {
+    position: static !important; display: block !important;
+    width: auto !important; height: auto !important; overflow: visible !important;
+  }
+  #report {
+    width: auto !important; height: auto !important;
+    min-width: 0 !important; min-height: 0 !important;
+    transform: none !important; overflow: visible !important;
+    padding: 14px 14px 30px !important; gap: 14px !important;
+  }
+  body.apertado { overflow: auto !important; display: block !important; }
+
+  /* A .page de Indicadores é position:absolute;inset:0 (o quadro que ocupa a
+     janela e rola por dentro). No celular ela volta a ser fluxo normal. */
+  .page {
+    position: static !important; inset: auto !important;
+    max-width: none !important; width: auto !important;
+    padding: 14px 14px 34px !important;
+    display: flex !important; flex-direction: column; gap: 14px !important;
+  }
+
+  /* ─── O MENU LATERAL ─────────────────────────────────────────────────
+     Gaveta de verdade: presa à janela, sem escala, com 100dvh de altura.
+     dvh (e não vh) porque no celular a barra de endereço some ao rolar e vh
+     continuaria contando a tela cheia — a marca da PROEX, que vive no pé do
+     menu, ficaria fora da tela. */
+  .sidenav {
+    position: fixed !important;
+    top: 0 !important; left: 0 !important; bottom: auto !important;
+    height: 100dvh !important;
+    width: min(86vw, 300px) !important;
+    --nav-s: 1 !important;
+    transform: translateX(-101%) !important;
+    z-index: 90 !important;
+  }
+  .sidenav.open { transform: translateX(0) !important; }
+  .nav-scrim { position: fixed !important; inset: 0 !important; z-index: 80 !important; }
+  .nav-list { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+  /* ─── O CABEÇALHO ────────────────────────────────────────────────────
+     Era uma linha só, com o título à esquerda e as etiquetas à direita. Numa
+     tela de 390 isso não cabe: as etiquetas descem e se reorganizam. */
+  header.topbar {
+    flex-wrap: wrap !important; align-items: flex-start !important; gap: 10px !important;
+  }
+  header.topbar .brand { gap: 11px; min-width: 0; }
+  .brand-txt h1 { font-size: 18px !important; }
+  .brand-txt .sub { flex-wrap: wrap; row-gap: 2px; }
+  .head-meta { flex-wrap: wrap !important; gap: 8px !important; width: 100%; }
+  .meta-chip { padding: 6px 10px !important; }
+  .meta-chip .v { font-size: 12px !important; }
+  .title-row { flex-wrap: wrap; row-gap: 6px; }
+
+  /* ─── OS FILTROS ─────────────────────────────────────────────────────
+     Cinco ou seis caixas numa linha viram duas colunas. O menu que abre
+     debaixo de cada uma já é left:0;right:0, então acompanha sozinho. */
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+  .slicer { padding: 8px 11px !important; }
+  .slicer-menu { max-height: 50vh !important; }
+
+  /* ─── 2. PEÇAS QUE APARECEM EM VÁRIAS PÁGINAS ───────────────────────── */
+
+  .card { padding: 14px 15px !important; }
+  .card-head { flex-wrap: wrap; gap: 6px; }
+  /* O bloco de texto do cabecalho tem de poder encolher, senao ele empurra o
+     iconezinho da direita para uma linha so dele -- foi o que aconteceu no
+     cartao das acoes do Forma Para, cujo subtitulo tem cinco modalidades.
+     Encolhendo, o subtitulo quebra por dentro e o icone fica no lugar. */
+  .card-head > * { min-width: 0 !important; }
+  .card-head i.hint, .card-head svg { flex: none !important; }
+  .card-head .ttl { font-size: 15px !important; }
+  .sec-note { max-width: none !important; }
+
+  /* Tabelas: em vez de espremer as colunas até a palavra quebrar letra a
+     letra, a tabela ganha rolagem lateral PRÓPRIA, dentro do cartão. */
+  .tbl-wrap, .mz-wrap, .mx-wrap, .cp-table-wrap, .pend-wrap, .tabela-rola {
+    overflow-x: auto !important; -webkit-overflow-scrolling: touch;
+  }
+  table { font-size: 12px; }
+
+  /* Faixas e botões em fileira: em vez de esticar a linha até furar a tela,
+     eles descem para a linha de baixo. */
+  .cov-strip, .seg, .seg-terr, .abas, .ctl-row, .mz-tools, .headline,
+  .sec-head, .sec-head .tit, .terr-faixa, .rank {
+    flex-wrap: wrap !important;
+  }
+  .terr-faixa .tf-barra, .rank .rank-todos { flex: 1 1 100% !important; }
+  /* O tracinho que separa os anos dos filtros só faz sentido quando os dois
+     estão na MESMA linha. Empilhados, ele vira um risco solto à esquerda do
+     primeiro filtro, parecendo defeito. */
+  .vsep { display: none !important; }
+  /* Os filtros empilhados ocupam a linha inteira. Cada caixa se ajustava ao
+     texto mais longo que guarda — Campus ficava com 167px e os outros com 186
+     —, e quatro caixas de larguras diferentes, uma embaixo da outra, leem como
+     desalinho. De quebra, a área de toque fica do tamanho do dedo. */
+  .ctl-row .f { flex: 1 1 100% !important; }
+  .ctl-row .f select { width: 100% !important; max-width: none !important; }
+  /* Rótulos e legendas que proibiam quebra de linha. Num celular de 360 eles
+     eram o último pedaço a furar a borda. */
+  .terr-faixa .tf-tt, .evo-legend, .rank-cards { flex-wrap: wrap !important; }
+  .terr-faixa .tf-tt, .rank-cards .rc { white-space: normal !important; }
+  .evo-legend { gap: 6px 14px !important; }
+  /* Um campo de busca ao lado do título empurrava o título para uma coluna de
+     100px e ele descia letra por letra. Agora ele desce para a linha de baixo
+     e ocupa a largura toda. */
+  .busca-coord, .mz-busca { margin-left: 0 !important; width: 100% !important; }
+  .busca-coord input, .mz-busca input { width: 100% !important; }
+  .cov-strip { gap: 8px !important; }
+  .cov-strip .cs-left, .cov-strip .cs-right { min-width: 0 !important; }
+  .headline .r, .headline .l { flex: 1 1 auto !important; min-width: 0 !important; }
+
+  /* Os mapas são SVG que ocupavam a altura do cartão-slide. Sem slide, eles
+     precisam de uma altura própria, ou desabam para zero. */
+  .paramap, svg.paramap, #paramap {
+    width: 100% !important; height: auto !important; max-height: 52vh !important;
+  }
+
+  /* ─── OS BALÕES DE NOTA ──────────────────────────────────────────────
+     Na tela grande eles abrem colados ao ícone que os chama, e um script
+     (virarNotas) decide para que lado, conforme a borda mais próxima. Num
+     celular não há lado: um balão de 380px não cabe em 390 menos a margem, e
+     abrindo para a esquerda de um ícone que já está perto da borda ele saía
+     27px para fora da tela. Aqui ele deixa de ser balão e vira FOLHA: presa
+     ao pé da janela, da largura da tela. Cabe sempre, e o dedo alcança. */
+  .nota-balao {
+    position: fixed !important;
+    left: 10px !important; right: 10px !important;
+    top: auto !important; bottom: 14px !important;
+    width: auto !important; max-width: none !important;
+    max-height: 56vh; overflow-y: auto;
+    z-index: 95 !important;
+    box-shadow: 0 -10px 40px -14px rgba(12, 40, 28, .45) !important;
+  }
+
+  /* As gavetas de detalhe (ficha do curso, ficha do evento) ocupavam 440px
+     fixos; no celular ocupam a tela quase toda. */
+  .det { width: 100% !important; max-width: none !important; }
+  .det-campo { grid-template-columns: 104px minmax(0, 1fr) !important; }
+  .det-nums { grid-template-columns: 1fr 1fr !important; }
+
+  /* ─── 3. UMA SEÇÃO POR PÁGINA ───────────────────────────────────────── */
+
+  /* ····· AS QUATRO PÁGINAS DE SLIDE ·····
+     Visão Geral, Territórios, Perfil e Alcance e Quem Conduz compartilham o
+     mesmo esqueleto: uma faixa de KPIs em cima e uma fileira de gráficos
+     embaixo. As duas viram pilha. */
+  [data-pagina="index"] .band,
+  [data-pagina="territorios"] .band,
+  [data-pagina="publicos"] .band,
+  [data-pagina="quem-conduz"] .band {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: none !important;
+  }
+  [data-pagina="index"] .kpi-hero,
+  [data-pagina="territorios"] .kpi-hero,
+  [data-pagina="publicos"] .kpi-hero,
+  [data-pagina="quem-conduz"] .kpi-hero {
+    grid-row: auto !important; grid-column: 1 / -1 !important;
+  }
+  [data-pagina="index"] .kpi-row,
+  [data-pagina="territorios"] .kpi-row,
+  [data-pagina="publicos"] .kpi-row,
+  [data-pagina="quem-conduz"] .kpi-row {
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  [data-pagina="index"] .charts,
+  [data-pagina="territorios"] .charts,
+  [data-pagina="publicos"] .charts,
+  [data-pagina="quem-conduz"] .charts,
+  [data-pagina="index"] .charts-left,
+  [data-pagina="territorios"] .charts-left,
+  [data-pagina="publicos"] .charts-left,
+  [data-pagina="quem-conduz"] .charts-left {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-column: auto !important;
+  }
+  .left-col { grid-template-rows: none !important; }
+  .geo-body { grid-template-columns: minmax(0, 1fr) !important; }
+  .geo-rank { margin-top: 6px; }
+
+  /* Um rótulo de 150px numa tela de 390 deixa 170 para a barra. 96 basta para
+     "Capitão Poço" em duas linhas e dobra o espaço do desenho. */
+  [data-pagina="index"] .bar-row,
+  [data-pagina="territorios"] .bar-row,
+  [data-pagina="publicos"] .bar-row,
+  [data-pagina="quem-conduz"] .bar-row { grid-template-columns: 96px minmax(0, 1fr) !important; gap: 10px !important; }
+  [data-pagina="index"] .cp-row,
+  [data-pagina="territorios"] .cp-row,
+  [data-pagina="publicos"] .cp-row,
+  [data-pagina="quem-conduz"] .cp-row { grid-template-columns: 96px minmax(0, 1fr) auto !important; gap: 10px !important; }
+  .bar-row .lab, .cp-name { font-size: 12.5px !important; white-space: normal !important; line-height: 1.2; }
+
+  /* Territórios: a tabela dos municípios tinha 630px porque o nome não podia
+     quebrar. Deixando quebrar e encolhendo a microbarra, ela cabe na tela e
+     dispensa a rolagem lateral — que num celular quase ninguém descobre. */
+  [data-pagina="territorios"] table.mx .mx-nm { white-space: normal !important; }
+  /* A microbarra sai: ela repete o que o número ao lado já diz, e são os
+     40 pixels que faltavam para a tabela caber. */
+  [data-pagina="territorios"] table.mx .mx-bar { display: none !important; }
+  [data-pagina="territorios"] table.mx th,
+  [data-pagina="territorios"] table.mx td { padding: 6px 4px !important; }
+  [data-pagina="territorios"] table.mx { font-size: 11.5px !important; }
+
+  /* Perfil e Alcance */
+  /* A faixa "quem faz → o que fazemos → quem participa → para quem" são
+     quatro blocos e três setas numa linha só; na tela do celular o quarto
+     ficava cortado pela metade. Vira dois por dois, e as setas saem: numa
+     grade de duas linhas elas apontariam para o lugar errado, e a ordem de
+     leitura já diz a mesma coisa. */
+  [data-pagina="publicos"] .arq { flex-wrap: wrap !important; row-gap: 12px; padding: 10px 14px !important; }
+  [data-pagina="publicos"] .arq-node { flex: 1 1 40% !important; }
+  [data-pagina="publicos"] .arq-sep { display: none !important; }
+  [data-pagina="publicos"] .pf-row { grid-template-columns: 68px minmax(0, 1fr) !important; }
+  [data-pagina="publicos"] .pa-head,
+  [data-pagina="publicos"] .pa-row { grid-template-columns: 11px minmax(0, 1fr) 42px 64px !important; gap: 7px !important; }
+
+  /* Quem Conduz */
+  [data-pagina="quem-conduz"] .filters { grid-template-columns: minmax(0, 1fr) !important; }
+  [data-pagina="quem-conduz"] .gx-row { grid-template-columns: 104px minmax(0, 1fr) 38px !important; }
+  [data-pagina="quem-conduz"] .gx-row > :first-child { white-space: normal !important; line-height: 1.2; }
+  [data-pagina="quem-conduz"] .rc-row { grid-template-columns: 84px minmax(0, 1fr) 54px !important; }
+  [data-pagina="quem-conduz"] .rc-vinc { grid-template-columns: 1fr !important; }
+
+  /* ····· CURRICULARIZAÇÃO ·····
+     As grades numeradas viram pilha. A moldura relativa da seção 01 — uma
+     célula position:relative com o cartão absolute;inset:0 dentro, para os
+     três terminarem na mesma altura — perde o sentido com uma coluna só, e
+     tem de ser desfeita: um cartão absoluto numa pilha ficaria com altura
+     zero e os vizinhos passariam por cima dele. */
+  [data-pagina="curricularizacao"] .g-01,
+  [data-pagina="curricularizacao"] .g-02,
+  [data-pagina="curricularizacao"] .g-03,
+  [data-pagina="curricularizacao"] .charts { grid-template-columns: minmax(0, 1fr) !important; }
+  [data-pagina="curricularizacao"] .g-01 > .nar-col,
+  [data-pagina="curricularizacao"] .g-01 > .cmp-col { position: static !important; }
+  [data-pagina="curricularizacao"] .g-01 > .nar-col > .card,
+  [data-pagina="curricularizacao"] .g-01 > .cmp-col > .card { position: static !important; inset: auto !important; }
+  [data-pagina="curricularizacao"] .band { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  [data-pagina="curricularizacao"] .kpi-hero { grid-column: 1 / -1 !important; }
+  [data-pagina="curricularizacao"] .fp-wrap,
+  [data-pagina="curricularizacao"] .fp-col { grid-template-columns: minmax(0, 1fr) !important; }
+  /* A mesma moldura relativa do Forma Pará: sem desfazê-la, os cartões ficavam
+     com 30 pixels de altura e o conteúdo caía por cima do que vem depois. */
+  [data-pagina="curricularizacao"] .fp-col > .fp-cel { position: static !important; }
+  [data-pagina="curricularizacao"] .fp-col > .fp-cel > .card { position: static !important; inset: auto !important; }
+  [data-pagina="curricularizacao"] #cvLista { grid-template-columns: minmax(0, 1fr) !important; }
+  /* A lista das 44 acoes do Forma Para rola por dentro do cartao no desktop,
+     onde a altura e emprestada da fileira. No celular a fileira vira pilha e o
+     cartao cresceria com o conteudo: 44 acoes soltas somavam 2.400px no meio
+     da pagina, empurrando a secao 02 para longe. Fica limitada a 62% da tela
+     -- alta o bastante para a lista parecer uma lista, baixa o bastante para
+     se ver que ela rola e que a pagina continua embaixo. */
+  [data-pagina="curricularizacao"] .fp-acoes { max-height: 62vh !important; }
+  [data-pagina="curricularizacao"] .cp-row { grid-template-columns: 96px minmax(0, 1fr) auto !important; }
+  /* A régua curta: nome do curso, selo da matriz, barra e percentual numa
+     linha de quatro colunas. Em duas colunas ela se parte em dois andares —
+     nome e selo em cima, barra e número embaixo — sem que nada precise ser
+     reordenado no HTML: é a própria ordem dos quatro. */
+  [data-pagina="curricularizacao"] .ten-row {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 7px 10px !important; align-items: center;
+  }
+  /* A tabela de pendências: a coluna do número tinha 110px fixos e sobrava
+     pouco para as duas colunas de texto. */
+  [data-pagina="curricularizacao"] table.pend { font-size: 12px !important; }
+  [data-pagina="curricularizacao"] table.pend thead th.c { width: 52px !important; }
+  [data-pagina="curricularizacao"] table.pend th,
+  [data-pagina="curricularizacao"] table.pend td { padding: 8px 6px !important; }
+  [data-pagina="curricularizacao"] .cp-table .td-titulo { max-width: none !important; }
+
+  /* ····· EVENTOS ·····
+     Era a página mais larga de todas: 1.901px numa tela de 390. */
+  [data-pagina="eventos"] .kpis, [data-pagina="projetos"] .kpis, [data-pagina="servicos"] .kpis, [data-pagina="produtos"] .kpis, [data-pagina="ods"] .kpis, [data-pagina="quemfaz"] .kpis, [data-pagina="relatorios"] .kpis, [data-pagina="programas"] .kpis, [data-pagina="cursos"] .kpis,
+  [data-pagina="eventos"] .kpis.terr, [data-pagina="projetos"] .kpis.terr, [data-pagina="servicos"] .kpis.terr, [data-pagina="produtos"] .kpis.terr, [data-pagina="ods"] .kpis.terr, [data-pagina="quemfaz"] .kpis.terr, [data-pagina="relatorios"] .kpis.terr, [data-pagina="programas"] .kpis.terr, [data-pagina="cursos"] .kpis.terr { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  [data-pagina="eventos"] .g-evo, [data-pagina="projetos"] .g-evo, [data-pagina="servicos"] .g-evo, [data-pagina="produtos"] .g-evo, [data-pagina="ods"] .g-evo, [data-pagina="quemfaz"] .g-evo, [data-pagina="relatorios"] .g-evo, [data-pagina="programas"] .g-evo, [data-pagina="cursos"] .g-evo,
+  [data-pagina="eventos"] .g-quem, [data-pagina="projetos"] .g-quem, [data-pagina="servicos"] .g-quem, [data-pagina="produtos"] .g-quem, [data-pagina="ods"] .g-quem, [data-pagina="quemfaz"] .g-quem, [data-pagina="relatorios"] .g-quem, [data-pagina="programas"] .g-quem, [data-pagina="cursos"] .g-quem,
+  [data-pagina="eventos"] .g-decl, [data-pagina="projetos"] .g-decl, [data-pagina="servicos"] .g-decl, [data-pagina="produtos"] .g-decl, [data-pagina="ods"] .g-decl, [data-pagina="quemfaz"] .g-decl, [data-pagina="relatorios"] .g-decl, [data-pagina="programas"] .g-decl, [data-pagina="cursos"] .g-decl,
+  [data-pagina="eventos"] .g-onde, [data-pagina="projetos"] .g-onde, [data-pagina="servicos"] .g-onde, [data-pagina="produtos"] .g-onde, [data-pagina="ods"] .g-onde, [data-pagina="quemfaz"] .g-onde, [data-pagina="relatorios"] .g-onde, [data-pagina="programas"] .g-onde, [data-pagina="cursos"] .g-onde,
+  [data-pagina="eventos"] .g-dest, [data-pagina="projetos"] .g-dest, [data-pagina="servicos"] .g-dest, [data-pagina="produtos"] .g-dest, [data-pagina="ods"] .g-dest, [data-pagina="quemfaz"] .g-dest, [data-pagina="relatorios"] .g-dest, [data-pagina="programas"] .g-dest, [data-pagina="cursos"] .g-dest,
+  [data-pagina="eventos"] .mun-duplo, [data-pagina="projetos"] .mun-duplo, [data-pagina="servicos"] .mun-duplo, [data-pagina="produtos"] .mun-duplo, [data-pagina="ods"] .mun-duplo, [data-pagina="quemfaz"] .mun-duplo, [data-pagina="relatorios"] .mun-duplo, [data-pagina="programas"] .mun-duplo, [data-pagina="cursos"] .mun-duplo,
+  [data-pagina="eventos"] .tipo-rows, [data-pagina="projetos"] .tipo-rows, [data-pagina="servicos"] .tipo-rows, [data-pagina="produtos"] .tipo-rows, [data-pagina="ods"] .tipo-rows, [data-pagina="quemfaz"] .tipo-rows, [data-pagina="relatorios"] .tipo-rows, [data-pagina="programas"] .tipo-rows, [data-pagina="cursos"] .tipo-rows { grid-template-columns: minmax(0, 1fr) !important; }
+  /* O perfil discente ocupa a coluna 3 nas duas fileiras no computador. Numa
+     coluna só, essa posição fixa criaria uma coluna fantasma: ele volta à fila,
+     depois dos outros quatro. */
+  [data-pagina="eventos"] #pd-card, [data-pagina="projetos"] #pd-card, [data-pagina="servicos"] #pd-card, [data-pagina="produtos"] #pd-card, [data-pagina="ods"] #pd-card, [data-pagina="quemfaz"] #pd-card, [data-pagina="relatorios"] #pd-card, [data-pagina="programas"] #pd-card, [data-pagina="cursos"] #pd-card { grid-column: auto !important; grid-row: auto !important; }
+  [data-pagina="eventos"] #qc-card, [data-pagina="projetos"] #qc-card, [data-pagina="servicos"] #qc-card, [data-pagina="produtos"] #qc-card, [data-pagina="ods"] #qc-card, [data-pagina="quemfaz"] #qc-card, [data-pagina="relatorios"] #qc-card, [data-pagina="programas"] #qc-card, [data-pagina="cursos"] #qc-card,
+  [data-pagina="eventos"] #qm-card, [data-pagina="projetos"] #qm-card, [data-pagina="servicos"] #qm-card, [data-pagina="produtos"] #qm-card, [data-pagina="ods"] #qm-card, [data-pagina="quemfaz"] #qm-card, [data-pagina="relatorios"] #qm-card, [data-pagina="programas"] #qm-card, [data-pagina="cursos"] #qm-card { grid-column: auto !important; grid-row: auto !important; }
+  [data-pagina="programas"] .g-carteira,
+[data-pagina="programas"] .g-forma,
+[data-pagina="programas"] .g-def,
+[data-pagina="programas"] .fichas,
+[data-pagina="programas"] .vinc-nums { grid-template-columns: minmax(0, 1fr) !important; }
+[data-pagina="programas"] .lt { grid-template-columns: minmax(0, 1fr) !important; }
+[data-pagina="programas"] .lt .eixo { grid-column: 1 !important; }
+[data-pagina="programas"] .lt .rot { margin-top: 6px; }
+[data-pagina="programas"] .def-linha { grid-template-columns: 30px minmax(0, 1fr) 64px !important; gap: 6px 10px !important; }
+[data-pagina="programas"] .def-linha .pista { grid-column: 2 / -1 !important; order: 4; }
+[data-pagina="programas"] .ch-linha { grid-template-columns: 86px minmax(0, 1fr) 70px !important; gap: 8px !important; }
+[data-pagina="programas"] .modo-ano { flex-direction: column; align-items: stretch !important; }
+[data-pagina="projetos"] .g-carteira, [data-pagina="servicos"] .g-carteira, [data-pagina="produtos"] .g-carteira, [data-pagina="ods"] .g-carteira, [data-pagina="quemfaz"] .g-carteira, [data-pagina="relatorios"] .g-carteira,
+[data-pagina="projetos"] .g-forma, [data-pagina="servicos"] .g-forma, [data-pagina="produtos"] .g-forma, [data-pagina="ods"] .g-forma, [data-pagina="quemfaz"] .g-forma, [data-pagina="relatorios"] .g-forma,
+[data-pagina="projetos"] .g-def, [data-pagina="servicos"] .g-def, [data-pagina="produtos"] .g-def, [data-pagina="ods"] .g-def, [data-pagina="quemfaz"] .g-def, [data-pagina="relatorios"] .g-def,
+[data-pagina="projetos"] .g-dest, [data-pagina="servicos"] .g-dest, [data-pagina="produtos"] .g-dest, [data-pagina="ods"] .g-dest, [data-pagina="quemfaz"] .g-dest, [data-pagina="relatorios"] .g-dest,
+[data-pagina="projetos"] .vinc-nums , [data-pagina="servicos"] .vinc-nums , [data-pagina="produtos"] .vinc-nums , [data-pagina="ods"] .vinc-nums , [data-pagina="quemfaz"] .vinc-nums , [data-pagina="relatorios"] .vinc-nums { grid-template-columns: minmax(0, 1fr) !important; }
+[data-pagina="projetos"] .def-linha , [data-pagina="servicos"] .def-linha , [data-pagina="produtos"] .def-linha , [data-pagina="ods"] .def-linha , [data-pagina="quemfaz"] .def-linha , [data-pagina="relatorios"] .def-linha { grid-template-columns: 30px minmax(0, 1fr) 64px !important; gap: 6px 10px !important; }
+[data-pagina="projetos"] .def-linha .pista , [data-pagina="servicos"] .def-linha .pista , [data-pagina="produtos"] .def-linha .pista , [data-pagina="ods"] .def-linha .pista , [data-pagina="quemfaz"] .def-linha .pista , [data-pagina="relatorios"] .def-linha .pista { grid-column: 2 / -1 !important; order: 4; }
+[data-pagina="projetos"] .ch-linha , [data-pagina="servicos"] .ch-linha , [data-pagina="produtos"] .ch-linha , [data-pagina="ods"] .ch-linha , [data-pagina="quemfaz"] .ch-linha , [data-pagina="relatorios"] .ch-linha { grid-template-columns: 86px minmax(0, 1fr) 70px !important; gap: 8px !important; }
+[data-pagina="projetos"] .modo-ano , [data-pagina="servicos"] .modo-ano , [data-pagina="produtos"] .modo-ano , [data-pagina="ods"] .modo-ano , [data-pagina="quemfaz"] .modo-ano , [data-pagina="relatorios"] .modo-ano { flex-direction: column; align-items: stretch !important; }
+[data-pagina="projetos"] .pl-th , [data-pagina="servicos"] .pl-th , [data-pagina="produtos"] .pl-th , [data-pagina="ods"] .pl-th , [data-pagina="quemfaz"] .pl-th , [data-pagina="relatorios"] .pl-th { display: none !important; }
+[data-pagina="projetos"] .pl-tr , [data-pagina="servicos"] .pl-tr , [data-pagina="produtos"] .pl-tr , [data-pagina="ods"] .pl-tr , [data-pagina="quemfaz"] .pl-tr , [data-pagina="relatorios"] .pl-tr { grid-template-columns: minmax(0, 1fr) 56px !important; }
+[data-pagina="projetos"] .pl-tr > span:nth-child(2), [data-pagina="servicos"] .pl-tr > span:nth-child(2), [data-pagina="produtos"] .pl-tr > span:nth-child(2), [data-pagina="ods"] .pl-tr > span:nth-child(2), [data-pagina="quemfaz"] .pl-tr > span:nth-child(2), [data-pagina="relatorios"] .pl-tr > span:nth-child(2),
+[data-pagina="projetos"] .pl-tr > span:nth-child(3), [data-pagina="servicos"] .pl-tr > span:nth-child(3), [data-pagina="produtos"] .pl-tr > span:nth-child(3), [data-pagina="ods"] .pl-tr > span:nth-child(3), [data-pagina="quemfaz"] .pl-tr > span:nth-child(3), [data-pagina="relatorios"] .pl-tr > span:nth-child(3),
+[data-pagina="projetos"] .pl-tr > span:nth-child(5) , [data-pagina="servicos"] .pl-tr > span:nth-child(5) , [data-pagina="produtos"] .pl-tr > span:nth-child(5) , [data-pagina="ods"] .pl-tr > span:nth-child(5) , [data-pagina="quemfaz"] .pl-tr > span:nth-child(5) , [data-pagina="relatorios"] .pl-tr > span:nth-child(5) { display: none !important; }
+[data-pagina="cursos"] .g-forma,
+[data-pagina="cursos"] .g-def { grid-template-columns: minmax(0, 1fr) !important; }
+[data-pagina="cursos"] .def-linha { grid-template-columns: 30px minmax(0, 1fr) 64px !important; gap: 6px 10px !important; }
+[data-pagina="cursos"] .def-linha .pista { grid-column: 2 / -1 !important; order: 4; }
+[data-pagina="cursos"] .ch-linha { grid-template-columns: 76px minmax(0, 1fr) 70px !important; gap: 8px !important; }
+[data-pagina="cursos"] .temas .head { flex-wrap: wrap !important; }
+[data-pagina="cursos"] .fmt-linha .hr { min-width: 0 !important; }
+[data-pagina="eventos"] .ficha, [data-pagina="projetos"] .ficha, [data-pagina="servicos"] .ficha, [data-pagina="produtos"] .ficha, [data-pagina="ods"] .ficha, [data-pagina="quemfaz"] .ficha, [data-pagina="relatorios"] .ficha, [data-pagina="programas"] .ficha, [data-pagina="cursos"] .ficha { grid-template-columns: minmax(0, 1fr) !important; }
+  /* Os três cartões de "Como a extensão se declara" não entram na grade por
+     ordem: cada um diz em que coluna quer ficar (1, 3, e um que ocupa tudo).
+     Reduzir a grade a uma coluna não bastava — quem pedia a coluna 3 criava
+     duas colunas novas do nada, e os cartões voltavam a ficar lado a lado com
+     150px cada. É preciso devolvê-los à fila. */
+  [data-pagina="eventos"] .g-decl > *, [data-pagina="projetos"] .g-decl > *, [data-pagina="servicos"] .g-decl > *, [data-pagina="produtos"] .g-decl > *, [data-pagina="ods"] .g-decl > *, [data-pagina="quemfaz"] .g-decl > *, [data-pagina="relatorios"] .g-decl > *, [data-pagina="programas"] .g-decl > *, [data-pagina="cursos"] .g-decl > * { grid-column: auto !important; grid-row: auto !important; }
+  /* Rosca e legenda lado a lado: a rosca tem 180px fixos e não cede, então a
+     legenda ficava com 82px e o NOME de cada tipo era espremido até sumir —
+     restavam só os números. Empilhadas, a rosca centraliza e a legenda tem a
+     largura toda. */
+  [data-pagina="eventos"] .tipo-wrap, [data-pagina="projetos"] .tipo-wrap, [data-pagina="servicos"] .tipo-wrap, [data-pagina="produtos"] .tipo-wrap, [data-pagina="ods"] .tipo-wrap, [data-pagina="quemfaz"] .tipo-wrap, [data-pagina="relatorios"] .tipo-wrap, [data-pagina="programas"] .tipo-wrap, [data-pagina="cursos"] .tipo-wrap { flex-direction: column !important; align-items: stretch !important; gap: 12px !important; }
+  [data-pagina="eventos"] .tipo-wrap > svg, [data-pagina="projetos"] .tipo-wrap > svg, [data-pagina="servicos"] .tipo-wrap > svg, [data-pagina="produtos"] .tipo-wrap > svg, [data-pagina="ods"] .tipo-wrap > svg, [data-pagina="quemfaz"] .tipo-wrap > svg, [data-pagina="relatorios"] .tipo-wrap > svg, [data-pagina="programas"] .tipo-wrap > svg, [data-pagina="cursos"] .tipo-wrap > svg { width: min(190px, 58vw) !important; height: auto !important; align-self: center; }
+  /* A linha ganhou a bolinha de cor na frente e inverteu os dois números
+     (contagem, depois percentual). O cabeçalho do bloco repete as mesmas duas
+     colunas da direita, senão o rótulo deixa de cair sobre o número que
+     nomeia. */
+  /* No celular a rosca fica em cima e a legenda embaixo, com a largura toda:
+     lado a lado sobravam 110px para um item que pede 190 e os numeros saiam
+     cortados. O mesmo para o pirulito, que tem tres colunas numa linha so. */
+  [data-pagina="eventos"] .perfil, [data-pagina="projetos"] .perfil, [data-pagina="servicos"] .perfil, [data-pagina="produtos"] .perfil, [data-pagina="ods"] .perfil, [data-pagina="quemfaz"] .perfil, [data-pagina="relatorios"] .perfil, [data-pagina="programas"] .perfil, [data-pagina="cursos"] .perfil { flex-direction: column !important; align-items: stretch !important; gap: 14px !important; }
+  [data-pagina="eventos"] .rosca, [data-pagina="projetos"] .rosca, [data-pagina="servicos"] .rosca, [data-pagina="produtos"] .rosca, [data-pagina="ods"] .rosca, [data-pagina="quemfaz"] .rosca, [data-pagina="relatorios"] .rosca, [data-pagina="programas"] .rosca, [data-pagina="cursos"] .rosca { align-self: center !important; }
+  [data-pagina="eventos"] .pirulito .linha, [data-pagina="projetos"] .pirulito .linha, [data-pagina="servicos"] .pirulito .linha, [data-pagina="produtos"] .pirulito .linha, [data-pagina="ods"] .pirulito .linha, [data-pagina="quemfaz"] .pirulito .linha, [data-pagina="relatorios"] .pirulito .linha, [data-pagina="programas"] .pirulito .linha, [data-pagina="cursos"] .pirulito .linha,
+  [data-pagina="eventos"] .pirulito .eixo-x, [data-pagina="projetos"] .pirulito .eixo-x, [data-pagina="servicos"] .pirulito .eixo-x, [data-pagina="produtos"] .pirulito .eixo-x, [data-pagina="ods"] .pirulito .eixo-x, [data-pagina="quemfaz"] .pirulito .eixo-x, [data-pagina="relatorios"] .pirulito .eixo-x, [data-pagina="programas"] .pirulito .eixo-x, [data-pagina="cursos"] .pirulito .eixo-x { grid-template-columns: minmax(0, 1fr) auto !important; gap: 4px 8px !important; }
+  [data-pagina="eventos"] .pirulito .pista, [data-pagina="projetos"] .pirulito .pista, [data-pagina="servicos"] .pirulito .pista, [data-pagina="produtos"] .pirulito .pista, [data-pagina="ods"] .pirulito .pista, [data-pagina="quemfaz"] .pirulito .pista, [data-pagina="relatorios"] .pirulito .pista, [data-pagina="programas"] .pirulito .pista, [data-pagina="cursos"] .pirulito .pista { grid-column: 1 / -1 !important; order: 3; }
+  [data-pagina="eventos"] .pirulito .eixo-x .ticks, [data-pagina="projetos"] .pirulito .eixo-x .ticks, [data-pagina="servicos"] .pirulito .eixo-x .ticks, [data-pagina="produtos"] .pirulito .eixo-x .ticks, [data-pagina="ods"] .pirulito .eixo-x .ticks, [data-pagina="quemfaz"] .pirulito .eixo-x .ticks, [data-pagina="relatorios"] .pirulito .eixo-x .ticks, [data-pagina="programas"] .pirulito .eixo-x .ticks, [data-pagina="cursos"] .pirulito .eixo-x .ticks { grid-column: 1 / -1 !important; }
+  [data-pagina="eventos"] .pirulito .rot, [data-pagina="projetos"] .pirulito .rot, [data-pagina="servicos"] .pirulito .rot, [data-pagina="produtos"] .pirulito .rot, [data-pagina="ods"] .pirulito .rot, [data-pagina="quemfaz"] .pirulito .rot, [data-pagina="relatorios"] .pirulito .rot, [data-pagina="programas"] .pirulito .rot, [data-pagina="cursos"] .pirulito .rot { white-space: normal !important; }
+  [data-pagina="eventos"] .colunas .rots b, [data-pagina="projetos"] .colunas .rots b, [data-pagina="servicos"] .colunas .rots b, [data-pagina="produtos"] .colunas .rots b, [data-pagina="ods"] .colunas .rots b, [data-pagina="quemfaz"] .colunas .rots b, [data-pagina="relatorios"] .colunas .rots b, [data-pagina="programas"] .colunas .rots b, [data-pagina="cursos"] .colunas .rots b { font-size: 10.5px !important; }
+  /* A linha do ranking tem quatro peças: posição, nome, participações e
+     externos. Reduzir a grade a três colunas só empurrava a quarta para uma
+     linha nova dentro da coluna de 34px da posição. Vira caixa flexível: a
+     posição e o nome ficam na frente, os dois números vão para o fim e
+     descem juntos quando não couberem. */
+  [data-pagina="eventos"] .ev-row, [data-pagina="projetos"] .ev-row, [data-pagina="servicos"] .ev-row, [data-pagina="produtos"] .ev-row, [data-pagina="ods"] .ev-row, [data-pagina="quemfaz"] .ev-row, [data-pagina="relatorios"] .ev-row, [data-pagina="programas"] .ev-row, [data-pagina="cursos"] .ev-row {
+    display: flex !important; flex-wrap: wrap; align-items: center;
+    gap: 6px 10px !important; padding: 10px !important;
+  }
+  [data-pagina="eventos"] .ev-row > .info, [data-pagina="projetos"] .ev-row > .info, [data-pagina="servicos"] .ev-row > .info, [data-pagina="produtos"] .ev-row > .info, [data-pagina="ods"] .ev-row > .info, [data-pagina="quemfaz"] .ev-row > .info, [data-pagina="relatorios"] .ev-row > .info, [data-pagina="programas"] .ev-row > .info, [data-pagina="cursos"] .ev-row > .info { flex: 1 1 170px; min-width: 0; }
+  [data-pagina="eventos"] .ev-row > :not(.info):not(.rk), [data-pagina="projetos"] .ev-row > :not(.info):not(.rk), [data-pagina="servicos"] .ev-row > :not(.info):not(.rk), [data-pagina="produtos"] .ev-row > :not(.info):not(.rk), [data-pagina="ods"] .ev-row > :not(.info):not(.rk), [data-pagina="quemfaz"] .ev-row > :not(.info):not(.rk), [data-pagina="relatorios"] .ev-row > :not(.info):not(.rk), [data-pagina="programas"] .ev-row > :not(.info):not(.rk), [data-pagina="cursos"] .ev-row > :not(.info):not(.rk) { flex: 0 0 auto; margin-left: auto; text-align: right; }
+  [data-pagina="eventos"] .ev-row > :not(.info):not(.rk) ~ :not(.info):not(.rk), [data-pagina="projetos"] .ev-row > :not(.info):not(.rk) ~ :not(.info):not(.rk), [data-pagina="servicos"] .ev-row > :not(.info):not(.rk) ~ :not(.info):not(.rk), [data-pagina="produtos"] .ev-row > :not(.info):not(.rk) ~ :not(.info):not(.rk), [data-pagina="ods"] .ev-row > :not(.info):not(.rk) ~ :not(.info):not(.rk), [data-pagina="quemfaz"] .ev-row > :not(.info):not(.rk) ~ :not(.info):not(.rk), [data-pagina="relatorios"] .ev-row > :not(.info):not(.rk) ~ :not(.info):not(.rk), [data-pagina="programas"] .ev-row > :not(.info):not(.rk) ~ :not(.info):not(.rk), [data-pagina="cursos"] .ev-row > :not(.info):not(.rk) ~ :not(.info):not(.rk) { margin-left: 0; }
+  [data-pagina="eventos"] .cov-row, [data-pagina="projetos"] .cov-row, [data-pagina="servicos"] .cov-row, [data-pagina="produtos"] .cov-row, [data-pagina="ods"] .cov-row, [data-pagina="quemfaz"] .cov-row, [data-pagina="relatorios"] .cov-row, [data-pagina="programas"] .cov-row, [data-pagina="cursos"] .cov-row { grid-template-columns: minmax(0, 1fr) auto !important; row-gap: 4px; }
+  [data-pagina="eventos"] .mun-th, [data-pagina="projetos"] .mun-th, [data-pagina="servicos"] .mun-th, [data-pagina="produtos"] .mun-th, [data-pagina="ods"] .mun-th, [data-pagina="quemfaz"] .mun-th, [data-pagina="relatorios"] .mun-th, [data-pagina="programas"] .mun-th, [data-pagina="cursos"] .mun-th,
+  [data-pagina="eventos"] .mun-tr, [data-pagina="projetos"] .mun-tr, [data-pagina="servicos"] .mun-tr, [data-pagina="produtos"] .mun-tr, [data-pagina="ods"] .mun-tr, [data-pagina="quemfaz"] .mun-tr, [data-pagina="relatorios"] .mun-tr, [data-pagina="programas"] .mun-tr, [data-pagina="cursos"] .mun-tr { grid-template-columns: minmax(0, 1fr) 48px 62px 56px !important; gap: 6px !important; }
+  [data-pagina="eventos"] .temas-grade, [data-pagina="projetos"] .temas-grade, [data-pagina="servicos"] .temas-grade, [data-pagina="produtos"] .temas-grade, [data-pagina="ods"] .temas-grade, [data-pagina="quemfaz"] .temas-grade, [data-pagina="relatorios"] .temas-grade, [data-pagina="programas"] .temas-grade, [data-pagina="cursos"] .temas-grade { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) !important; }
+  /* A barra de filtros deixa de ser grudada no topo. Numa tela de 390 ela
+     ocupa 360px empilhada — 43% da altura visível —, e ficava tapando o
+     gráfico que o leitor acabara de filtrar. No celular ela rola junto com a
+     página: o filtro é escolhido uma vez, no começo. */
+  [data-pagina="eventos"] .topo, [data-pagina="projetos"] .topo, [data-pagina="servicos"] .topo, [data-pagina="produtos"] .topo, [data-pagina="ods"] .topo, [data-pagina="quemfaz"] .topo, [data-pagina="relatorios"] .topo, [data-pagina="programas"] .topo, [data-pagina="cursos"] .topo { position: static !important; box-shadow: none !important; }
+
+  [data-pagina="eventos"] .capa-in, [data-pagina="projetos"] .capa-in, [data-pagina="servicos"] .capa-in, [data-pagina="produtos"] .capa-in, [data-pagina="ods"] .capa-in, [data-pagina="quemfaz"] .capa-in, [data-pagina="relatorios"] .capa-in, [data-pagina="programas"] .capa-in, [data-pagina="cursos"] .capa-in,
+  [data-pagina="eventos"] .topo-right, [data-pagina="projetos"] .topo-right, [data-pagina="servicos"] .topo-right, [data-pagina="produtos"] .topo-right, [data-pagina="ods"] .topo-right, [data-pagina="quemfaz"] .topo-right, [data-pagina="relatorios"] .topo-right, [data-pagina="programas"] .topo-right, [data-pagina="cursos"] .topo-right { flex-wrap: wrap !important; }
+  /* O cartão herói: rótulo e selo lado a lado numa caixa estreita não
+     disputavam espaço, escreviam um por cima do outro (o selo tem
+     white-space:nowrap e um item de flex pode transbordar). */
+  [data-pagina="eventos"] .hero .h-top, [data-pagina="projetos"] .hero .h-top, [data-pagina="servicos"] .hero .h-top, [data-pagina="produtos"] .hero .h-top, [data-pagina="ods"] .hero .h-top, [data-pagina="quemfaz"] .hero .h-top, [data-pagina="relatorios"] .hero .h-top, [data-pagina="programas"] .hero .h-top, [data-pagina="cursos"] .hero .h-top,
+  [data-pagina="eventos"] .hero .h-numwrap, [data-pagina="projetos"] .hero .h-numwrap, [data-pagina="servicos"] .hero .h-numwrap, [data-pagina="produtos"] .hero .h-numwrap, [data-pagina="ods"] .hero .h-numwrap, [data-pagina="quemfaz"] .hero .h-numwrap, [data-pagina="relatorios"] .hero .h-numwrap, [data-pagina="programas"] .hero .h-numwrap, [data-pagina="cursos"] .hero .h-numwrap { flex-wrap: wrap !important; }
+  [data-pagina="eventos"] .hero .h-chip, [data-pagina="projetos"] .hero .h-chip, [data-pagina="servicos"] .hero .h-chip, [data-pagina="produtos"] .hero .h-chip, [data-pagina="ods"] .hero .h-chip, [data-pagina="quemfaz"] .hero .h-chip, [data-pagina="relatorios"] .hero .h-chip, [data-pagina="programas"] .hero .h-chip, [data-pagina="cursos"] .hero .h-chip { white-space: normal !important; }
+  [data-pagina="eventos"] .topo-right, [data-pagina="projetos"] .topo-right, [data-pagina="servicos"] .topo-right, [data-pagina="produtos"] .topo-right, [data-pagina="ods"] .topo-right, [data-pagina="quemfaz"] .topo-right, [data-pagina="relatorios"] .topo-right, [data-pagina="programas"] .topo-right, [data-pagina="cursos"] .topo-right { flex: 1 1 auto !important; }
+  /* O painel que abre sob um filtro tinha 920px de largura mínima. */
+  [data-pagina="eventos"] .painel, [data-pagina="projetos"] .painel, [data-pagina="servicos"] .painel, [data-pagina="produtos"] .painel, [data-pagina="ods"] .painel, [data-pagina="quemfaz"] .painel, [data-pagina="relatorios"] .painel, [data-pagina="programas"] .painel, [data-pagina="cursos"] .painel {
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-width: 0 !important; width: min(92vw, 420px) !important;
+    max-height: 62vh; overflow-y: auto;
+  }
+
+  /* ····· INDICADORES ·····
+     Não é slide nem documento: é um quadro que ocupa a janela e rola por
+     dentro, com três colunas (lista, detalhe, apoio). No celular o quadro
+     deixa de ser janela e as três colunas viram pilha. */
+  [data-pagina="indicadores"] #report { min-width: 0 !important; }
+  /* O selo de três medidas tem overflow:hidden: sem quebrar linha, a terceira
+     simplesmente sumia cortada na borda. */
+  [data-pagina="indicadores"] .selo { flex-wrap: wrap !important; }
+  [data-pagina="indicadores"] .selo .s { flex: 1 1 auto; }
+  /* Título e selo lado a lado: o selo não cede largura, e o título ficava
+     numa coluna de 190px, quebrando em seis linhas por baixo dele. */
+  [data-pagina="indicadores"] .topo { flex-wrap: wrap !important; gap: 12px !important; }
+  [data-pagina="indicadores"] .topo .esq { flex: 1 1 100% !important; }
+  [data-pagina="indicadores"] .selo { width: 100% !important; }
+  [data-pagina="indicadores"] h1 { font-size: 20px !important; }
+  /* O cabeçalho do indicador aberto: código e nome de um lado, as duas abas
+     do outro. As abas não cedem (flex:none, texto que não quebra), e o nome
+     ficava numa coluna de 100px. Agora as abas descem para a linha de baixo,
+     da largura toda, e cada uma fica com metade. */
+  [data-pagina="indicadores"] .pa-head { flex-wrap: wrap !important; gap: 10px !important; }
+  [data-pagina="indicadores"] .pa-tit { flex: 1 1 100% !important; }
+  [data-pagina="indicadores"] .abas { width: 100% !important; }
+  [data-pagina="indicadores"] .abas button { flex: 1 1 0; min-width: 0; white-space: normal !important; }
+  [data-pagina="indicadores"] .pa-tit h2 { font-size: 17px !important; }
+  /* O risquinho de 1px que separa dois grupos de controles vira uma linha
+     vazia quando a barra empilha. */
+  [data-pagina="indicadores"] .ctl > .div,
+  [data-pagina="indicadores"] .ctl > .sep,
+  [data-pagina="indicadores"] .ctl > i { display: none !important; }
+  [data-pagina="indicadores"] .ctl { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; align-items: stretch !important; }
+  [data-pagina="indicadores"] .grade,
+  [data-pagina="indicadores"] .res,
+  [data-pagina="indicadores"] .mini,
+  [data-pagina="indicadores"] .cats .lista { grid-template-columns: minmax(0, 1fr) !important; }
+  [data-pagina="indicadores"] .ficha,
+  [data-pagina="indicadores"] .cober { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* ===========================================================================
+   4. O CELULAR ESTREITO (até 640px)
+   Aqui nem duas colunas cabem: uma etiqueta de KPI com número grande já ocupa
+   toda a largura disponível.
+   =========================================================================== */
+/* O prefixo [data-pagina] não é enfeite: as regras da seção 3 são escritas
+   como [data-pagina="eventos"] .kpis, e entre dois !important quem vence é o
+   seletor MAIS específico, não o que vem depois. Sem o prefixo aqui, as duas
+   colunas do tablet continuariam valendo no celular. */
+@media (max-width: 640px) {
+  [data-pagina] #report, [data-pagina] .page { padding: 12px 12px 28px !important; }
+  [data-pagina] .filters, [data-pagina] .ctl { grid-template-columns: minmax(0, 1fr) !important; }
+  [data-pagina] .band, [data-pagina] .kpi-row,
+  [data-pagina] .kpis, [data-pagina] .kpis.terr,
+  [data-pagina] .ficha, [data-pagina] .cober, [data-pagina] .det-nums {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  [data-pagina] .brand-txt h1 { font-size: 17px !important; }
+  [data-pagina] .paramap, [data-pagina] svg.paramap, [data-pagina] #paramap { max-height: 44vh !important; }
+}
+
+/* Perfil discente com seis quadros em três colunas (15/11/2026): no celular a
+   palavra "Vulnerabilidade" não cabe em três — volta a duas colunas (três linhas). */
+@media (max-width: 480px) {
+  .pd-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* Topo do menu (15/11/2026, a pedido): título alinhado à esquerda, com o X na
+   mesma linha, à direita. A regra antiga de .nav-prod (centralizado, com filete
+   em cima) ainda valia por baixo da de 08/11 e centralizava o título. */
+.nav-head { padding: 20px 60px 14px 18px !important; }
+.nav-prod { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; text-align: left !important; }
+.nav-close { top: 18px !important; right: 14px !important; }
+
+/* Quem Faz e Para Quem: a etiqueta "vulnerável" não cabe no celular */
+@media (max-width: 700px){ .pub-l .nm .vt-tag{display:none;} }
+
+/* ── Cartões curtos (16/11/2026, revisto em 17/11). Num grid os cartões têm
+   todos a altura do maior, e o que sobra no mais curto virava buraco. Centrar
+   ou distribuir o conteúdo resolvia o pé e estragava o resto: o texto descolava
+   do título e as linhas ficavam soltas umas das outras. Agora o conteúdo começa
+   no topo, colado ao título, e a sobra fica num lugar só, no pé — que é como o
+   olho lê "acabou". Só a mensagem de lista vazia segue centrada. ── */
+.card.dest .lista { flex: 1; display: flex; flex-direction: column; }
+.card.dest .lista .empty { margin: auto; text-align: center; max-width: 250px; line-height: 1.5; }
+.lacuna-card { display: flex; flex-direction: column; }
+.lacuna-card .lacuna { }   /* 17/11: sem esticar — o parágrafo de fecho fica colado na lista */
+/* Só os cartões que ficam sozinhos na coluna: esticar uma lista que divide a
+   linha com o mapa empurraria o vazio para o mapa. */
+.lacuna-card #lacuna-body, .lacuna-card #prop-body {
+  display: flex; flex-direction: column;
+}
