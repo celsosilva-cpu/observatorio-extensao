@@ -5,7 +5,7 @@ const { login } = require('../automation/login');
 const storage   = require('./storage');
 const { parsearTurmasCurricularizacao } = require('./parsear-turmas');
 const { parsearPlanoCurso, cursoPorCodigoComponente } = require('./parsear-plano-curso');
-const { tipoDoCodigo, anoDoCodigo } = require('./tipos-acao');
+const { tipoDoCodigo, anoDoCodigo, ehCodigoProvisorio } = require('./tipos-acao');
 
 const URL_PORTAL = 'https://sigaa.ufra.edu.br/sigaa/extensao/menu.jsf';
 // Formulário "Emitir Certificação/Declaração (membros)" da aba CCEP.
@@ -201,6 +201,20 @@ async function executar({ execucaoId, onProgresso, codigos } = {}) {
 // Viagem 3: Certificação/Declaração (membros) → contagem de participantes por categoria
 // Retorna { sigaa_id, detalhesCompletos } com tudo fundido.
 async function coletarDetalhesAcao(page, codigo, log) {
+  // Código provisório ("PSxxx-2024") não identifica uma ação: toda ação sem
+  // número daquela modalidade e ano aparece no SIGAA com o mesmo código. O robô
+  // abriria a primeira linha que achasse e gravaria, nesta ação, os dados de
+  // OUTRA. Aconteceu com as quatro detalhadas em 16-18/08/2026 (título da
+  // descoberta ≠ título no detalhe) e de novo em 29/11/2026. Recusar é o único
+  // comportamento seguro: melhor ficar sem detalhe do que com o detalhe errado.
+  if (ehCodigoProvisorio(codigo)) {
+    throw new Error(
+      `Código provisório (${codigo}) não identifica uma única ação no SIGAA — `
+      + `detalhar por ele gravaria os dados de outra ação. `
+      + `A ação precisa receber número no SIGAA antes de ser detalhada.`
+    );
+  }
+
   // Viagem 1: listagem filtrada por código → página de impressão
   await abrirListagemComAcao(page, codigo, 'codigo');
 

@@ -13,7 +13,7 @@
 const { test, describe } = require('node:test');
 const assert = require('node:assert/strict');
 
-const { tipoDoCodigo, anoDoCodigo, decompoCodigo,
+const { tipoDoCodigo, anoDoCodigo, decompoCodigo, ehCodigoProvisorio,
   MODALIDADES_ACAO, ehAcaoDeExtensao, ehProducaoAcademica, temCargaHoraria, TIPOS_COM_CARGA_HORARIA } = require('../src/historico/tipos-acao');
 
 describe('tipoDoCodigo', () => {
@@ -54,6 +54,30 @@ describe('decompoCodigo', () => {
 
   test('aceita o código dos placeholders antigos sem explodir', () => {
     assert.deepEqual(decompoCodigo('xxx'), { prefixo: null, numero: null, ano: null });
+  });
+});
+
+// Ação que o SIGAA ainda não numerou aparece como "PSxxx-2024". TODAS as
+// prestações sem número de 2024 aparecem assim: o código não identifica uma
+// ação, identifica um grupo. O detalhamento usa isto para recusar esses códigos.
+describe('ehCodigoProvisorio', () => {
+  test('reconhece o xxx no lugar do número, em qualquer modalidade', () => {
+    assert.equal(ehCodigoProvisorio('PSxxx-2024'), true);
+    assert.equal(ehCodigoProvisorio('EVxxx-2024'), true);
+    assert.equal(ehCodigoProvisorio('CRXXX-2024'), true);
+    assert.equal(ehCodigoProvisorio('PDxxx-2021'), true);
+  });
+
+  test('código numerado não é provisório', () => {
+    assert.equal(ehCodigoProvisorio('PS033-2025'), false);
+    assert.equal(ehCodigoProvisorio('EV136-2026'), false);
+    assert.equal(ehCodigoProvisorio('PR012-2021'), false);
+  });
+
+  test('vazio ou sem forma de código não é provisório', () => {
+    assert.equal(ehCodigoProvisorio(''), false);
+    assert.equal(ehCodigoProvisorio(null), false);
+    assert.equal(ehCodigoProvisorio('xxx'), false);
   });
 });
 

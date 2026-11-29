@@ -38,6 +38,14 @@ function anoDoCodigo(codigo) {
   return decompoCodigo(codigo).ano;
 }
 
+// "PSxxx-2024": ação que o SIGAA ainda não numerou. O "xxx" é o mesmo para
+// todas as ações sem número daquela modalidade e ano — então o código NÃO
+// identifica uma ação, identifica um grupo. Quem busca por ele no SIGAA recebe
+// várias linhas e não tem como saber qual é a sua (ver detalhamento.js).
+function ehCodigoProvisorio(codigo) {
+  return /^[A-Z]+x{2,}[\s\-_]\d{4}$/i.test(String(codigo ?? '').trim());
+}
+
 // ---------------------------------------------------------------------------
 // O que é, e o que NÃO é, uma ação de extensão
 // ---------------------------------------------------------------------------
@@ -109,7 +117,7 @@ function temCargaHoraria(tipo) {
 }
 
 module.exports = {
-  PREFIXO_PARA_TIPO, decompoCodigo, tipoDoCodigo, anoDoCodigo,
+  PREFIXO_PARA_TIPO, decompoCodigo, tipoDoCodigo, anoDoCodigo, ehCodigoProvisorio,
   MODALIDADES_ACAO, TIPOS_PRODUCAO, ehProducaoAcademica, ehAcaoDeExtensao,
   TIPOS_COM_CARGA_HORARIA, temCargaHoraria,
 };
