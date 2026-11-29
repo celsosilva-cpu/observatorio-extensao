@@ -3,18 +3,21 @@
  * Gera site/observatorio/coordenacao.json — o perfil de quem COORDENA as ações,
  * para a página quem-conduz.html.
  *
- * ENTRADAS (as duas locais, nenhuma pela rede):
+ * ENTRADAS:
  *   site/observatorio/dados.json ............ ações já publicadas (traz `coord`)
- *   data-privado/relatorio_consulta_servidor_docente.xls
- *   data-privado/relatorio_consulta_servidor_TAE.xls ... registro funcional
+ *   o registro funcional, de uma de duas fontes (ver src/historico/base-rh.js):
+ *     · data-privado/relatorio_consulta_servidor_docente.xls e ..._TAE.xls,
+ *       na máquina de quem opera; ou
+ *     · a tabela privada rh_servidores, quando não há planilha (no servidor).
  *
  * SAÍDA: só contagens agregadas. NENHUM nome de pessoa.
  *
- * PRIVACIDADE: data-privado/ é dado pessoal e está fora do Git. Cor/raça é dado
- * pessoal sensível (LGPD). O dados.json publicado já traz o NOME do coordenador
- * de cada ação — por isso a cor NUNCA pode ser publicada por ação: bastaria
- * juntar as duas colunas. Este script existe para que o cruzamento aconteça aqui,
- * na máquina do operador, e só o agregado vá para o site.
+ * PRIVACIDADE: o registro funcional é dado pessoal e está fora do Git. Cor/raça
+ * é dado pessoal sensível (LGPD). O dados.json publicado já traz o NOME do
+ * coordenador de cada ação — por isso a cor NUNCA pode ser publicada por ação:
+ * bastaria juntar as duas colunas. Este script existe para que o cruzamento
+ * aconteça do lado de dentro (na máquina de quem opera ou no servidor) e só o
+ * agregado vá para o site.
  *
  * ORDEM: rode DEPOIS de scripts/gerar-dados-observatorio.js. Invertida, este
  * arquivo descreve a coleta anterior.
@@ -76,15 +79,29 @@ function lerBaseRH(arquivo, vinculo) {
   return out;
 }
 
-function gerar() {
+// A conexão com o banco é opcional: serve para ler a tabela quando não há
+// planilha e, havendo planilha, para conferir se a tabela está em dia. Sem as
+// variáveis do Supabase, este gerador segue funcionando só com as planilhas.
+function clienteDoBanco() {
+  const url = process.env.SUPABASE_URL;
+  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY;
+  if (!url || !chave) return null;
+  const { createClient } = require('@supabase/supabase-js');
+  const { fetchResiliente } = require('../src/historico/fetch-resiliente');
+  return createClient(url, chave, { global: { fetch: fetchResiliente } });
+}
+
+async function gerar() {
   if (!fs.existsSync(ENTRADA)) {
     throw new Error('site/observatorio/dados.json não existe — rode antes: node scripts/gerar-dados-observatorio.js');
   }
   const dados = JSON.parse(fs.readFileSync(ENTRADA, 'utf8'));
 
-  // Docente entra por último: quem tem os dois vínculos conta como Docente.
-  const rh = {};
-  BASES.forEach((b) => Object.assign(rh, lerBaseRH(b.arquivo, b.vinculo)));
+  // Quem tem os dois vínculos conta como Docente (regra única, em base-rh.js).
+  const { carregarBaseRH } = require('../src/historico/base-rh');
+  const base = await carregarBaseRH({ client: clienteDoBanco() });
+  if (base.aviso) console.warn('  aviso:', base.aviso);
+  const rh = base.rh;
 
   const porAno = {};
   dados.anos.forEach((ano) => {
@@ -120,25 +137,27 @@ function gerar() {
   if (vazou) throw new Error('ABORTADO: o agregado contém um nome do RH. Nenhum nome pode ser publicado.');
 
   fs.writeFileSync(SAIDA, JSON.stringify(saida) + '\n', 'utf8');
-  return { saida: SAIDA, anos: dados.anos, pessoasNoRH: saida.pessoasNoRH, porAno };
+  return { saida: SAIDA, anos: dados.anos, pessoasNoRH: saida.pessoasNoRH, porAno, origemRH: base.origem };
 }
 
 module.exports = { gerar, lerBaseRH };
 
 if (require.main === module) {
-  try {
-    const r = gerar();
-    console.log(`Registro funcional: ${r.pessoasNoRH} pessoas`);
-    r.anos.forEach((ano) => {
-      const a = r.porAno[ano];
-      const id = a.coordenadores ? Math.round(a.identificados / a.coordenadores * 100) : 0;
-      const tp = a.sexo.pessoas.F + a.sexo.pessoas.M;
-      const pf = tp ? Math.round(a.sexo.pessoas.F / tp * 100) : 0;
-      console.log(`  ${ano}: ${a.acoes} ações | ${a.identificados}/${a.coordenadores} identificados (${id}%) | mulheres ${pf}% das pessoas`);
+  require('dotenv').config();
+  gerar()
+    .then((r) => {
+      console.log(`Registro funcional: ${r.pessoasNoRH} pessoas (lidas da ${r.origemRH})`);
+      r.anos.forEach((ano) => {
+        const a = r.porAno[ano];
+        const id = a.coordenadores ? Math.round(a.identificados / a.coordenadores * 100) : 0;
+        const tp = a.sexo.pessoas.F + a.sexo.pessoas.M;
+        const pf = tp ? Math.round(a.sexo.pessoas.F / tp * 100) : 0;
+        console.log(`  ${ano}: ${a.acoes} ações | ${a.identificados}/${a.coordenadores} identificados (${id}%) | mulheres ${pf}% das pessoas`);
+      });
+      console.log(`Gravado em ${r.saida}`);
+    })
+    .catch((e) => {
+      console.error('ERRO:', e.message);
+      process.exit(1);
     });
-    console.log(`Gravado em ${r.saida}`);
-  } catch (e) {
-    console.error('ERRO:', e.message);
-    process.exit(1);
-  }
 }

@@ -7,9 +7,12 @@
  * ENTRADA: data-privado/relatorio_consulta_servidor_docente.xls e ..._TAE.xls
  * SAÍDA:   tabela rh_servidores (Supabase), substituída pelo conteúdo novo.
  *
- * O QUE SOBE: três colunas — o nome normalizado, o vínculo e o sexo. As outras
- * 28 colunas da planilha (CPF, SIAPE, endereço, telefone, e-mail, nascimento,
- * cor/raça...) NÃO saem da sua máquina.
+ * O QUE SOBE: quatro colunas — o nome normalizado, o vínculo, o sexo e a
+ * cor/raça. As outras 27 colunas da planilha (CPF, SIAPE, endereço, telefone,
+ * e-mail, nascimento...) NÃO saem da sua máquina, porque nada as usa.
+ *
+ * Cor/raça é dado pessoal sensível: a tabela é privada (só a chave secreta do
+ * servidor lê) e o site só publica contagem agregada, nunca por pessoa.
  *
  * Rode sempre que o RH mandar planilha nova. O gerador do site avisa quando a
  * tabela e as planilhas deixam de bater.
@@ -56,7 +59,10 @@ async function main() {
     const novasChaves = new Set(novas.map((l) => `${l.nome_chave}|${l.vinculo}`));
     const entram = [...novasChaves].filter((k) => !chaves.has(k)).length;
     const saem = [...chaves].filter((k) => !novasChaves.has(k)).length;
-    console.log(`A tabela NÃO bate com as planilhas: ${entram} entrariam, ${saem} sairiam. Para atualizar, rode sem --conferir.`);
+    const linhaDe = (lista) => new Map(lista.map((l) => [`${l.nome_chave}|${l.vinculo}`, `${l.sexo || ''}|${l.raca || ''}`]));
+    const tabela = linhaDe(antes);
+    const mudam = [...linhaDe(novas)].filter(([k, v]) => tabela.has(k) && tabela.get(k) !== v).length;
+    console.log(`A tabela NÃO bate com as planilhas: ${entram} entrariam, ${saem} sairiam e ${mudam} teriam o registro alterado. Para atualizar, rode sem --conferir.`);
     process.exitCode = 2;
     return;
   }

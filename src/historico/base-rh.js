@@ -4,16 +4,16 @@
 //
 //   · as PLANILHAS do RH em data-privado/ — só existem na máquina de quem opera;
 //   · a TABELA rh_servidores no Supabase — a cópia mínima (nome normalizado,
-//     vínculo, sexo) que o servidor de coleta consegue ler.
+//     vínculo, sexo, cor/raça) que o servidor de coleta consegue ler.
 //
 // Regra: havendo planilha, vale a planilha (é a origem). Sem planilha, vale a
 // tabela. A tabela é preenchida por scripts/carregar-rh.js; quando a planilha
 // local e a tabela não batem, quem gera é avisado — senão o servidor publicaria
 // com um RH velho sem ninguém notar.
 //
-// Cor/raça NÃO passa por aqui: é dado sensível, fica só na planilha, e por isso
-// o perfil de quem coordena (gerar-coordenacao.js) continua sendo gerado só na
-// máquina de quem opera.
+// Cor/raça vem junto desde 29/11/2026 (migration-010). É dado pessoal sensível:
+// serve só ao agregado de gerar-coordenacao.js e nunca sai por pessoa nem por
+// ação. Nenhum aviso ou erro daqui cita nome ou cor de ninguém.
 
 const crypto = require('crypto');
 
@@ -35,19 +35,19 @@ function linhasDasPlanilhas({ lerBaseRH } = {}) {
   for (const { arquivo, vinculo } of PLANILHAS) {
     const base = ler(arquivo, vinculo);
     for (const [nomeChave, reg] of Object.entries(base)) {
-      linhas.push({ nome_chave: nomeChave, vinculo, sexo: reg.sexo || '' });
+      linhas.push({ nome_chave: nomeChave, vinculo, sexo: reg.sexo || '', raca: reg.raca || '' });
     }
   }
   return linhas;
 }
 
-// Linhas → { NOME NORMALIZADO: { sexo, vinculo } }, o formato que os geradores
+// Linhas → { NOME NORMALIZADO: { sexo, raca, vinculo } }, o formato que os geradores
 // consultam.
 function montarMapa(linhas) {
   const rh = {};
   [...linhas]
     .sort((a, b) => ORDEM_DO_VINCULO[a.vinculo] - ORDEM_DO_VINCULO[b.vinculo])
-    .forEach((l) => { rh[l.nome_chave] = { sexo: l.sexo || '', vinculo: l.vinculo }; });
+    .forEach((l) => { rh[l.nome_chave] = { sexo: l.sexo || '', raca: l.raca || '', vinculo: l.vinculo }; });
   return rh;
 }
 
@@ -56,7 +56,7 @@ function montarMapa(linhas) {
 // nome nenhum.
 function resumo(linhas) {
   const texto = linhas
-    .map((l) => `${l.nome_chave}|${l.vinculo}|${l.sexo || ''}`)
+    .map((l) => `${l.nome_chave}|${l.vinculo}|${l.sexo || ''}|${l.raca || ''}`)
     .sort()
     .join('\n');
   return crypto.createHash('sha256').update(texto).digest('hex');
@@ -70,7 +70,7 @@ async function linhasDaTabela(client) {
   for (let de = 0; ; de += passo) {
     const { data, error } = await client
       .from(TABELA)
-      .select('nome_chave, vinculo, sexo')
+      .select('nome_chave, vinculo, sexo, raca')
       .order('nome_chave')
       .order('vinculo')
       .range(de, de + passo - 1);

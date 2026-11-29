@@ -22,11 +22,11 @@ const lerBaseRH = (arquivo) => PLANILHA[arquivo];
 const semPlanilha = () => { throw new Error('Base de RH não encontrada'); };
 
 const LINHAS = [
-  { nome_chave: 'ANA DE TESTE', vinculo: 'TAE', sexo: 'F' },
-  { nome_chave: 'BIA DE TESTE', vinculo: 'Docente', sexo: 'F' },
-  { nome_chave: 'CAIO DOS DOIS', vinculo: 'Docente', sexo: 'M' },
-  { nome_chave: 'CAIO DOS DOIS', vinculo: 'TAE', sexo: 'M' },
-  { nome_chave: 'DUDA SEM SEXO', vinculo: 'Docente', sexo: '' },
+  { nome_chave: 'ANA DE TESTE', vinculo: 'TAE', sexo: 'F', raca: 'Parda' },
+  { nome_chave: 'BIA DE TESTE', vinculo: 'Docente', sexo: 'F', raca: 'Branca' },
+  { nome_chave: 'CAIO DOS DOIS', vinculo: 'Docente', sexo: 'M', raca: '' },
+  { nome_chave: 'CAIO DOS DOIS', vinculo: 'TAE', sexo: 'M', raca: '' },
+  { nome_chave: 'DUDA SEM SEXO', vinculo: 'Docente', sexo: '', raca: '' },
 ];
 
 // Dublê do cliente do Supabase: devolve as linhas em páginas, como o de verdade.
@@ -46,13 +46,12 @@ function clienteCom(linhas, { erro = null, pedidos = [] } = {}) {
   };
 }
 
-test('com planilha, vale a planilha — e cor/raça não vai junto', async () => {
+test('com planilha, vale a planilha — com sexo, cor/raça e vínculo', async () => {
   const r = await carregarBaseRH({ client: clienteCom(LINHAS), lerBaseRH, fonte: undefined });
   assert.equal(r.origem, 'planilha');
   assert.equal(r.pessoas, 4);
   assert.equal(r.aviso, null);
-  assert.deepEqual(r.rh['ANA DE TESTE'], { sexo: 'F', vinculo: 'TAE' });
-  assert.equal(JSON.stringify(r.rh).includes('Parda'), false);
+  assert.deepEqual(r.rh['ANA DE TESTE'], { sexo: 'F', raca: 'Parda', vinculo: 'TAE' });
 });
 
 test('quem está nas duas planilhas conta como Docente', async () => {
@@ -83,11 +82,14 @@ test('planilha e tabela diferentes: usa a planilha e AVISA', async () => {
   assert.match(r.aviso, /não bate/);
   assert.match(r.aviso, /carregar-rh/);
   assert.equal(r.aviso.includes('BIA'), false, 'o aviso não cita nome de ninguém');
+  assert.equal(/Branca|Parda/.test(r.aviso), false, 'nem cor de ninguém');
 });
 
-test('sexo trocado na tabela também é diferença', () => {
+test('sexo ou cor trocados na tabela também são diferença', () => {
   const trocada = LINHAS.map((l) => (l.nome_chave === 'ANA DE TESTE' ? { ...l, sexo: 'M' } : l));
   assert.notEqual(resumo(trocada), resumo(LINHAS));
+  const semCor = LINHAS.map((l) => ({ ...l, raca: '' }));
+  assert.notEqual(resumo(semCor), resumo(LINHAS), 'tabela carregada antes da cor/raça não passa por igual');
   assert.equal(resumo([...LINHAS].reverse()), resumo(LINHAS), 'a ordem não muda o resumo');
 });
 
