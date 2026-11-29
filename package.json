@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Observatório da Extensão da UFRA — coleta no SIGAA, base histórica no Supabase e site público",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "node src/server.js",
     "site": "node scripts/servir-observatorio.js",
