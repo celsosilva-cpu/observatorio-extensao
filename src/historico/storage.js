@@ -67,15 +67,24 @@ async function buscarAcaoPorCodigo(codigo) {
 // Retorna os CÓDIGOS das ações que batem com o filtro (ano/situacao/tipos).
 // Usado para detalhamento ESCOPADO (atualizar só o grupo filtrado).
 // situacao/ano vazios ou "TODOS" não restringem.
+// Pagina em lotes de 1000 — o Supabase corta cada select nesse limite. Sem
+// isso, um filtro com mais de 1.000 ações faria a coleta detalhar só as
+// primeiras 1.000 e terminar sem avisar que ficou coisa de fora.
 async function buscarCodigosPorFiltro({ ano, situacao, tipos } = {}) {
-  let q = cliente().from('acoes_historicas').select('codigo');
-  if (ano && ano !== 'TODOS') q = q.eq('ano', ano);
-  if (situacao && situacao !== 'TODOS') q = q.eq('situacao', situacao);
   const tiposArr = Array.isArray(tipos) ? tipos : (tipos ? [tipos] : []);
-  if (tiposArr.length) q = q.in('tipo', tiposArr);
-  const { data, error } = await q;
-  if (error) throw new Error(`buscarCodigosPorFiltro: ${error.message}`);
-  return (data || []).map((r) => r.codigo);
+  const passo = 1000;
+  const codigos = [];
+  for (let de = 0; ; de += passo) {
+    let q = cliente().from('acoes_historicas').select('codigo');
+    if (ano && ano !== 'TODOS') q = q.eq('ano', ano);
+    if (situacao && situacao !== 'TODOS') q = q.eq('situacao', situacao);
+    if (tiposArr.length) q = q.in('tipo', tiposArr);
+    const { data, error } = await q.order('codigo').range(de, de + passo - 1);
+    if (error) throw new Error(`buscarCodigosPorFiltro: ${error.message}`);
+    codigos.push(...(data || []).map((r) => r.codigo));
+    if (!data || data.length < passo) break;
+  }
+  return codigos;
 }
 
 // Códigos das ações de certos tipos que AINDA não foram detalhadas.
