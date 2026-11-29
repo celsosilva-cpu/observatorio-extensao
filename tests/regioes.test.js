@@ -28,6 +28,8 @@ test('municípios do dados.json resolvem (exceto fora do Pará)', () => {
     'FERREIRA GOMES', 'SÃO PAULO', 'TEREZÓPOLIS DE GOIÁS', 'PALMAS',
     // Chegaram com programas e projetos (05/11/2026): RJ, AM e MT.
     'RIO DE JANEIRO', 'MANICORÉ', 'CUIABÁ',
+    // PJ093-2026, na RESEX do Rio Cautário (29/11/2026): RO.
+    'GUAJARÁ-MIRIM',
   ]);
   const naoResolvidos = [...new Set(d.acoes.flatMap(a => a.mun))]
     .filter(m => !FORA.has(m) && !MUN_RI[MUN_CANON[m] || m]);

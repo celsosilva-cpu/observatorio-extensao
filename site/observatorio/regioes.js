@@ -76,6 +76,10 @@ const MUN_CANON = {
   'ALGODOAL': 'MARACANÃ',
   // O SIGAA grava no plural; o nome oficial é "Eldorado do Carajás" (RI Carajás).
   'ELDORADO DOS CARAJÁS': 'ELDORADO DO CARAJÁS',
+  // O SIGAA gravou só "FLORESTA" com estado Pará (EV349-2026, cujo título fala
+  // em Floresta do Araguaia, RI Araguaia). O dicionário casa só pelo nome: se um
+  // dia aparecer a Floresta de outro estado, ela precisa de tratamento à parte.
+  'FLORESTA': 'FLORESTA DO ARAGUAIA',
 };
 
 // Município-sede de cada campus da UFRA (nome do campus como em dados.json → chave de MUN_RI).
