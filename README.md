@@ -42,17 +42,39 @@ npm run dados
 Isso só **lê** o Supabase e reescreve os `.json`. Para coletar de verdade no
 SIGAA, os scripts `coletar-*.js` abrem o navegador e levam tempo.
 
-## Antes de rodar qualquer coleta: um robô por vez
+## Um robô por vez: a chave do SIGAA
 
 O SIGAA não aceita dois robôs da mesma conta mexendo nele ao mesmo tempo — a
-coleta falha na hora de gerar o Excel. Enquanto este projeto e a automação de
-propostas moravam no mesmo servidor, uma trava em arquivo garantia isso.
-Agora que são dois projetos separados, **essa garantia não existe mais**: é
-preciso conferir à mão que a automação de propostas não está rodando antes de
-disparar uma coleta aqui.
+coleta falha na hora de gerar o Excel. E são vários os que podem querer entrar:
+a coleta daqui, os robôs de propostas do `sigaa-automacao`, um script rodado à
+mão.
 
-Resolver isso de forma automática — uma trava compartilhada no próprio Supabase,
-que os dois lados consultam antes de abrir o navegador — é a próxima tarefa.
+Por isso existe uma **chave única**, guardada no Supabase (tabela
+`trava_sigaa`). Todo robô passa por `src/automation/login.js`, e é ali que a
+chave é pedida:
+
+- SIGAA livre → o robô pega a chave e entra.
+- SIGAA ocupado → o robô espera a vez (até 10 minutos) e avisa no log quem está
+  lá dentro. "Iniciar Coleta" não espera: responde na hora que está ocupado.
+- O robô saiu (o navegador fechou) → a chave é devolvida.
+- O robô morreu sem devolver → a chave se solta sozinha em 5 minutos.
+- O Supabase não respondeu → o robô segue **sem** a garantia e avisa no log.
+
+Para ver quem está com a chave agora, no SQL do Supabase:
+
+```sql
+select public.situacao_trava_sigaa();
+```
+
+O mesmo arquivo `src/automation/trava-sigaa.js` existe nos dois repositórios.
+Se mudar em um, mude no outro.
+
+Rodar os testes (sempre apontando a pasta — há scripts em `scripts/test-*.js`
+que abrem o SIGAA de verdade e não devem ser pegos por engano):
+
+```
+node --test tests/*.test.js
+```
 
 ## O que ficou de fora desta primeira separação
 
@@ -61,7 +83,10 @@ Por isso dois conjuntos de arquivos continuam, por enquanto, no repositório
 antigo:
 
 - `docs/` — inclui material de mestrado ainda não publicado (artigo, relato de
-  experiência) além da documentação técnica do Observatório.
+  experiência) além da documentação técnica do Observatório. A exceção é
+  `docs/fontes-genero/`, que veio porque não é documento: é o dicionário de
+  prenomes (Censo 2010 do IBGE + complemento local) que o código lê para
+  funcionar.
 - `PowerBi/` — o painel interno, que não é material público.
 
 Os dados que estão aqui são os mesmos que o site já publicava: nenhum CPF,

@@ -1,5 +1,6 @@
 const { chromium } = require('playwright');
 require('dotenv').config();
+const trava = require('./trava-sigaa');
 
 // O endereço de retorno (service) precisa ser HTTPS. Com http, o SIGAA recusa a
 // sessão e nunca chega a vinculos.jsf (descoberto em 29/09/2026).
@@ -74,7 +75,29 @@ async function tentarLogin() {
   }
 }
 
+// Porta de entrada de TODO robô — e por isso o lugar da trava. Antes de abrir o
+// navegador, pede a chave do SIGAA (src/automation/trava-sigaa.js); se outro
+// robô estiver lá dentro, espera a vez. A chave é devolvida quando o navegador
+// desta sessão fecha (ou cai), que é exatamente quando o robô sai do SIGAA.
 async function login() {
+  const chave = await trava.adquirir();
+  if (!chave.ok) {
+    throw new Error(
+      `SIGAA ocupado por outro robô ("${chave.ocupadaPor}", desde ${chave.desde}). `
+      + `Só um robô pode usar o SIGAA por vez — tente de novo quando ele terminar.`
+    );
+  }
+  try {
+    const sessao = await entrarNoSigaa();
+    sessao.browser.once('disconnected', () => { trava.liberar(); });
+    return sessao;
+  } catch (e) {
+    await trava.liberar();
+    throw e;
+  }
+}
+
+async function entrarNoSigaa() {
   // Por que insistir: o SIGAA da UFRA responde por várias máquinas (sigaa1,
   // sigaa2, sigaa3...) e nem todas reconhecem a conta — umas devolvem "ACESSO
   // BLOQUEADO: o login informado não possui conta ativa no sistema" enquanto

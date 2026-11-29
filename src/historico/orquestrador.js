@@ -2,6 +2,7 @@ const descoberta   = require('./descoberta');
 const detalhamento = require('./detalhamento');
 const biTransform  = require('./bi-transform');
 const storage      = require('./storage');
+const trava        = require('../automation/trava-sigaa');
 const { gerar: gerarObservatorio } = require('../../scripts/gerar-dados-observatorio');
 
 // Estado em memória da execução atual (um robô por vez)
@@ -25,11 +26,32 @@ async function atualizarObservatorio(motivo) {
   }
 }
 
+// ── Chave do SIGAA para a coleta inteira ─────────────────────────────────────
+// A coleta fecha e reabre o navegador várias vezes (descoberta, depois
+// detalhamento, que ainda renova o login a cada 40 ações). Se a chave fosse
+// pega só em cada login, outro robô poderia entrar num desses intervalos e a
+// coleta de horas morreria no login seguinte. Por isso ela é segurada aqui, do
+// começo ao fim. Responde na hora (sem fila de espera): quem clicou "Iniciar
+// Coleta" precisa saber já que o SIGAA está ocupado.
+async function segurarSigaa() {
+  const chave = await trava.adquirir('coleta do Observatório', { esperarMs: 0 });
+  if (!chave.ok) {
+    throw new Error(`SIGAA ocupado por outro robô ("${chave.ocupadaPor}"). Tente de novo quando ele terminar.`);
+  }
+}
+
 // ── Iniciar coleta completa ───────────────────────────────────────────────────
 async function executar(filtros = {}) {
   if (estaRodando()) throw new Error('Já há uma coleta em andamento');
 
-  const execucaoId = await storage.criarExecucao('completa', filtros);
+  await segurarSigaa();
+  let execucaoId;
+  try {
+    execucaoId = await storage.criarExecucao('completa', filtros);
+  } catch (err) {
+    await trava.liberar();
+    throw err;
+  }
   _execucaoAtiva = {
     execucaoId,
     fase: 'descoberta',
@@ -103,6 +125,7 @@ async function _executarAsync(execucaoId, filtros) {
     throw err;
   } finally {
     _execucaoAtiva = null;
+    await trava.liberar();
   }
 }
 
@@ -114,6 +137,7 @@ async function retomar() {
   const execucaoPausada = await storage.buscarUltimaExecucaoPausada();
   if (!execucaoPausada) throw new Error('Nenhuma execução pausada encontrada para retomar');
 
+  await segurarSigaa();
   const execucaoId = execucaoPausada.id;
   _execucaoAtiva = {
     execucaoId,
@@ -157,6 +181,7 @@ async function _retomarAsync(execucaoId) {
     throw err;
   } finally {
     _execucaoAtiva = null;
+    await trava.liberar();
   }
 }
 
