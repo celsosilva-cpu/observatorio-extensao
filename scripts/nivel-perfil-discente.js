@@ -237,9 +237,13 @@ function topo(registros, campo, quantos) {
  * correção não casaria com o número que ela corrige. Conta pessoa pela chave do
  * painel: se qualquer grafia daquele nome foi achada na pós, a pessoa é da pós.
  */
-async function exportarPosPorAno(perfil) {
+// `origem` diz de onde vem o perfil:
+//   { perfil }          o arquivo local, já lido (máquina de quem opera);
+//   { daTabela: true }  a tabela perfil_discente (servidor, sem o arquivo).
+async function exportarPosPorAno(origem) {
   const { createClient } = require('@supabase/supabase-js');
   const client = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY);
+  const tabela = require('../src/historico/perfil-discente-tabela');
   const tudo = async (tabela, colunas) => {
     const out = []; const passo = 1000;
     for (let de = 0; ; de += passo) {
@@ -253,6 +257,30 @@ async function exportarPosPorAno(perfil) {
   const acoes = await tudo('bi_acoes', 'codigo, ano, tipo, situacao');
   const equipe = await tudo('acao_pessoa', 'codigo, nome, lista, categoria, funcao');
   const dataset = acoes.map((a) => ({ cod: a.codigo || '', ano: String(a.ano || ''), tipo: a.tipo || '' }));
+
+  // O PERFIL. Do arquivo, ele já vem indexado pelo nome. Da tabela, vem SEM
+  // nome (a chave é o nome embaralhado): a ligação é refeita aqui, em memória,
+  // só para os nomes que a lista de equipe já traz.
+  let perfil;
+  if (origem.daTabela) {
+    const linhas = await tabela.linhasDaTabela(client);
+    if (!linhas.length) throw new Error('a tabela perfil_discente está vazia (preencha com: node scripts/carregar-perfil-discente.js)');
+    perfil = tabela.resolverPerfil(linhas, equipe.map((l) => l.nome), tabela.criarEmbaralhador());
+  } else {
+    perfil = origem.perfil;
+    // Usando o arquivo, confere se a tabela do servidor está em dia — senão o
+    // servidor publicaria com um perfil velho sem ninguém notar.
+    try {
+      const doArquivo = tabela.linhasDoArquivo(perfil, tabela.criarEmbaralhador());
+      const daTabela = await tabela.linhasDaTabela(client);
+      if (tabela.resumo(doArquivo) !== tabela.resumo(daTabela)) {
+        console.warn(`[aviso] a tabela perfil_discente (${daTabela.length} linhas) não bate com o arquivo local (${doArquivo.length}). ` +
+          'O servidor publicaria com um perfil diferente do seu. Atualize: node scripts/carregar-perfil-discente.js');
+      }
+    } catch (e) {
+      console.warn(`[aviso] não foi possível conferir a tabela perfil_discente contra o arquivo: ${e.message}`);
+    }
+  }
 
   const porAno = nomesDiscentesPorAno(equipe, dataset);
   const porAnoCursos = nomesDiscentesPorAno(equipe, dataset, 'CURSO');
@@ -340,6 +368,24 @@ async function exportarPosPorAno(perfil) {
   console.log(`gravado: ${path.relative(process.cwd(), SAIDA_POS)} (sem nome de ninguém)`);
 }
 
+// SEM O ARQUIVO (no servidor) só existe um caminho: --exportar, lendo a tabela
+// perfil_discente. PERFIL_FONTE=tabela força esse caminho mesmo com o arquivo
+// presente — serve para conferir que as duas fontes dão o mesmo resultado.
+const FONTE = process.env.PERFIL_FONTE;
+const USAR_TABELA = FONTE === 'tabela' || (FONTE !== 'arquivo' && !fs.existsSync(ARQ));
+
+if (USAR_TABELA) {
+  if (!EXPORTAR) {
+    console.error('Sem data-privado/perfil-discente.json, este script só faz --exportar (lendo a tabela perfil_discente).');
+    process.exit(1);
+  }
+  console.log('perfil de estudantes: lido da tabela perfil_discente');
+  exportarPosPorAno({ daTabela: true }).catch((e) => { console.error('erro ao exportar:', e.message); process.exit(1); });
+} else {
+  aPartirDoArquivo();
+}
+
+function aPartirDoArquivo() {
 const d = JSON.parse(fs.readFileSync(ARQ, 'utf8'));
 const nomes = Object.keys(d);
 
@@ -400,5 +446,6 @@ if (GRAVAR) {
 }
 
 if (EXPORTAR) {
-  exportarPosPorAno(d).catch((e) => { console.error('erro ao exportar:', e.message); process.exit(1); });
+  exportarPosPorAno({ perfil: d }).catch((e) => { console.error('erro ao exportar:', e.message); process.exit(1); });
+}
 }
