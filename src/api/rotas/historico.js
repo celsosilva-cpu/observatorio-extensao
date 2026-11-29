@@ -1,6 +1,45 @@
 const orquestrador = require('../../historico/orquestrador');
 const storage      = require('../../historico/storage');
 const { exigirToken } = require('../auth');
+const area = require('../area');
+
+// De onde veio o pedido. Pela área restrita há uma pessoa com nome; pelo painel
+// da DEC há só o token compartilhado — o registro diz isso com todas as letras,
+// em vez de inventar um autor.
+function origemDoPedido(req) {
+  if (req.autor?.tipo === 'usuario') return 'área restrita';
+  if (req.autor?.tipo === 'token') return 'token compartilhado (painel da DEC)';
+  return 'sem autenticação (servidor local)';
+}
+
+// Toda ação que mexe na coleta passa por aqui, para ter autoria registrada:
+//   <acao>.pedido    antes de agir — e, se não der para registrar, NÃO age;
+//   <acao>.iniciada  quando deu certo, com o número da execução;
+//   <acao>.recusada  quando não deu, com o motivo.
+async function dispararComRegistro(req, res, { acao, detalhes = {}, statusDeErro, executar, responder }) {
+  if (orquestrador.estaRodando()) {
+    return res.status(409).json({ ok: false, mensagem: 'Já há uma coleta em andamento' });
+  }
+  const quem = { req, usuario: req.usuario || null };
+  const origem = origemDoPedido(req);
+  try {
+    await area.registrarOuFalhar({ ...quem, acao: `${acao}.pedido`, detalhes: { ...detalhes, origem } });
+  } catch (err) {
+    return res.status(503).json({
+      ok: false,
+      mensagem: 'Não foi possível registrar a ação, então ela não foi executada. Tente de novo.',
+    });
+  }
+  try {
+    const resultado = await executar();
+    await area.registrar({ ...quem, acao: `${acao}.iniciada`,
+      detalhes: { execucao_id: resultado?.execucaoId ?? null, origem } });
+    res.json(responder(resultado));
+  } catch (err) {
+    await area.registrar({ ...quem, acao: `${acao}.recusada`, detalhes: { motivo: err.message, origem } });
+    res.status(statusDeErro).json({ ok: false, mensagem: err.message });
+  }
+}
 
 function registrar(app) {
 
@@ -36,44 +75,36 @@ function registrar(app) {
   // Inicia coleta completa (descoberta → detalhamento → BI)
   // Body: { filtros: { ano, situacao, tipo } }
   app.post('/api/historico/executar', exigirToken, async (req, res) => {
-    try {
-      if (orquestrador.estaRodando()) {
-        return res.status(409).json({ ok: false, mensagem: 'Já há uma coleta em andamento' });
-      }
-      const filtros = req.body?.filtros ?? {};
-      const { execucaoId } = await orquestrador.executar(filtros);
-      res.json({ ok: true, execucao_id: execucaoId, mensagem: 'Coleta iniciada' });
-    } catch (err) {
-      res.status(500).json({ ok: false, mensagem: err.message });
-    }
+    const filtros = req.body?.filtros ?? {};
+    await dispararComRegistro(req, res, {
+      acao: 'coleta.iniciar',
+      detalhes: { filtros },
+      statusDeErro: 500,
+      executar: () => orquestrador.executar(filtros),
+      responder: (r) => ({ ok: true, execucao_id: r.execucaoId, mensagem: 'Coleta iniciada' }),
+    });
   });
 
   // POST /api/historico/retomar
   // Retoma o detalhamento de uma execução pausada/com erro
-  app.post('/api/historico/retomar', exigirToken, async (_req, res) => {
-    try {
-      if (orquestrador.estaRodando()) {
-        return res.status(409).json({ ok: false, mensagem: 'Já há uma coleta em andamento' });
-      }
-      const resultado = await orquestrador.retomar();
-      res.json({ ok: true, ...resultado });
-    } catch (err) {
-      res.status(400).json({ ok: false, mensagem: err.message });
-    }
+  app.post('/api/historico/retomar', exigirToken, async (req, res) => {
+    await dispararComRegistro(req, res, {
+      acao: 'coleta.retomar',
+      statusDeErro: 400,
+      executar: () => orquestrador.retomar(),
+      responder: (r) => ({ ok: true, ...r }),
+    });
   });
 
   // POST /api/historico/bi/exportar
   // Força re-transformação BI sem coletar do SIGAA
-  app.post('/api/historico/bi/exportar', exigirToken, async (_req, res) => {
-    try {
-      if (orquestrador.estaRodando()) {
-        return res.status(409).json({ ok: false, mensagem: 'Já há uma coleta em andamento' });
-      }
-      const { execucaoId } = await orquestrador.executarBITransform();
-      res.json({ ok: true, execucao_id: execucaoId, mensagem: 'BI transform iniciado' });
-    } catch (err) {
-      res.status(500).json({ ok: false, mensagem: err.message });
-    }
+  app.post('/api/historico/bi/exportar', exigirToken, async (req, res) => {
+    await dispararComRegistro(req, res, {
+      acao: 'bi.reexportar',
+      statusDeErro: 500,
+      executar: () => orquestrador.executarBITransform(),
+      responder: (r) => ({ ok: true, execucao_id: r.execucaoId, mensagem: 'BI transform iniciado' }),
+    });
   });
 
   // GET /api/historico/acoes

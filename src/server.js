@@ -5,6 +5,9 @@
 // notebook que dorme no meio mata a execução. Aqui ela roda numa máquina que
 // fica ligada, e pode ser disparada, acompanhada e retomada por HTTP.
 //
+// Também serve a ÁREA RESTRITA (/area), onde servidores da PROEX, cada um com o
+// seu login, disparam a coleta — e fica registrado quem fez o quê.
+//
 // Rotas (as mesmas que antes viviam no servidor do sigaa-automacao):
 //   GET  /api/status                  → o serviço está vivo? há coleta rodando?
 //   GET  /api/historico/status        → andamento da coleta e contadores da fila
@@ -19,7 +22,9 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 
+const path = require('path');
 const historico = require('./api/rotas/historico');
+const area = require('./api/area');
 const orquestrador = require('./historico/orquestrador');
 
 const app = express();
@@ -45,7 +50,17 @@ app.get('/api/status', (_req, res) => {
   res.json({ ok: true, servico: 'observatorio-coleta', executando: orquestrador.estaRodando() });
 });
 
+// Área restrita: login de cada pessoa e registro de atividades (/api/area/*).
+area.registrarRotas(app);
+
 historico.registrar(app);
+
+// A tela da área restrita. São arquivos sem segredo nenhum (o repositório é
+// público): o que protege é o login na frente de toda rota que age.
+app.use('/area', express.static(path.join(__dirname, '..', 'area'), {
+  setHeaders: (res) => res.set('Cache-Control', 'no-store'),
+}));
+app.get('/', (_req, res) => res.redirect('/area/'));
 
 app.listen(PORT, () => {
   console.log(`Coleta do Observatório ouvindo em http://localhost:${PORT}`);

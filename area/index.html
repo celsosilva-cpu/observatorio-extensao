@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Área restrita — Observatório da Extensão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Mesma paleta do site público (site/observatorio/index.html). */
+  :root{
+    --green-900:#0C3B24; --green-800:#0F4E2F; --green-700:#15683E; --green-600:#1B7A48;
+    --green-500:#22965A; --green-300:#7CC59C; --green-100:#E2F1E8; --green-50:#F0F8F3;
+    --ink:#16201C; --slate:#566761; --muted:#8B9A93; --line:#E7ECEA; --bg:#EEF2F0; --card:#FFFFFF;
+    --amber-bg:#FBF6EC; --amber-line:#EBDFC4; --amber-ink:#8A6A1E;
+    --red:#A63A2B; --red-bg:#FBEFEC; --red-line:#EBCFC8;
+    --radius:16px; --radius-sm:11px;
+    --shadow:0 2px 4px rgba(12,40,28,.05), 0 18px 36px -22px rgba(12,40,28,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
+  [hidden]{display:none !important}
+  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+  button,input,select{font:inherit;color:inherit}
+  a{color:var(--green-700)}
+
+  /* ── entrada (login e primeiro acesso) ── */
+  .entrada{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--green-900),var(--green-700))}
+  .entrada .caixa{width:100%;max-width:400px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px}
+  .selo{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-600);font-weight:600}
+  .entrada h1{font-size:22px;font-weight:600;margin:6px 0 4px}
+  .entrada p.sub{color:var(--slate);font-size:14px;margin-bottom:22px}
+  label{display:block;font-size:12px;font-weight:600;color:var(--slate);margin:14px 0 6px;letter-spacing:.02em}
+  input[type=text],input[type=password],select{width:100%;border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;background:#fff}
+  input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--green-500);outline-offset:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--green-700);background:var(--green-700);color:#fff;border-radius:var(--radius-sm);padding:10px 16px;font-weight:600;cursor:pointer}
+  .btn:hover{background:var(--green-800)}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .btn.sec{background:transparent;color:var(--green-700)}
+  .btn.sec:hover{background:var(--green-50)}
+  .btn.cheio{width:100%;margin-top:22px}
+  .aviso{border-radius:var(--radius-sm);padding:10px 12px;font-size:13.5px;margin-top:14px}
+  .aviso.erro{background:var(--red-bg);border:1px solid var(--red-line);color:var(--red)}
+  .aviso.nota{background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber-ink)}
+  .aviso.bom{background:var(--green-50);border:1px solid var(--green-100);color:var(--green-800)}
+  .dica{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+  /* ── área ── */
+  header.topo{background:var(--green-900);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  header.topo .marca{font-weight:600;font-size:16px}
+  header.topo .marca small{display:block;font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-300)}
+  header.topo .quem{display:flex;align-items:center;gap:14px;font-size:14px}
+  header.topo a{color:var(--green-300);font-size:13px}
+  header.topo button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:9px;padding:6px 12px;cursor:pointer}
+  header.topo button:hover{background:rgba(255,255,255,.1)}
+  main{max-width:1040px;margin:0 auto;padding:24px;display:grid;gap:20px}
+  section.cartao{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px}
+  section.cartao h2{font-size:17px;font-weight:600}
+  section.cartao .oque{color:var(--slate);font-size:14px;margin:2px 0 16px}
+  .estado{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:12px}
+  .bolinha{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+  .bolinha.viva{background:var(--green-500);box-shadow:0 0 0 4px var(--green-100)}
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+  .numeros div{border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px}
+  .numeros b{display:block;font-size:22px;font-weight:600}
+  .numeros span{font-size:11.5px;color:var(--slate);text-transform:uppercase;letter-spacing:.08em}
+  .campos{display:grid;grid-template-columns:140px 1fr;gap:0 16px}
+  fieldset{border:0;margin-top:14px}
+  legend{font-size:12px;font-weight:600;color:var(--slate);margin-bottom:6px}
+  .tipos{display:flex;flex-wrap:wrap;gap:8px}
+  .tipos label{display:inline-flex;align-items:center;gap:6px;margin:0;border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;font-weight:500;font-size:13.5px;color:var(--ink);cursor:pointer}
+  .tipos input{accent-color:var(--green-600)}
+  .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .confirma{border:1.5px solid var(--amber-line);background:var(--amber-bg);border-radius:var(--radius-sm);padding:14px;margin-top:16px}
+  .confirma p{font-size:14px;margin-bottom:10px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);font-weight:600;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+  td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  td.quando{white-space:nowrap;color:var(--slate)}
+  td.det{color:var(--slate);word-break:break-word}
+  .rolagem{overflow-x:auto}
+  @media (max-width:640px){.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}.campos{grid-template-columns:1fr}main{padding:16px}}
+</style>
+</head>
+<body>
+
+<!-- ═══ Entrada: login ou primeiro acesso ═══ -->
+<div class="entrada" id="tela-entrada">
+  <div class="caixa">
+    <div class="selo">Observatório da Extensão · PROEX/UFRA</div>
+    <h1 id="entrada-titulo">Área restrita</h1>
+    <p class="sub" id="entrada-sub">Acesso para servidores da PROEX.</p>
+
+    <div id="bloco-carregando" class="dica">Verificando acesso…</div>
+    <div id="bloco-indisponivel" class="aviso nota" hidden>A área restrita não está configurada neste servidor.</div>
+
+    <form id="form-login" hidden autocomplete="on">
+      <label for="login">Login</label>
+      <input id="login" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="senha">Senha</label>
+      <input id="senha" name="password" type="password" autocomplete="current-password" required>
+      <button class="btn cheio" type="submit" id="btn-entrar">Entrar</button>
+    </form>
+
+    <form id="form-convite" hidden autocomplete="off">
+      <label for="convite-login">Seu login</label>
+      <input id="convite-login" type="text" name="username" autocomplete="username" readonly>
+      <label for="nova-senha">Crie a sua senha</label>
+      <input id="nova-senha" type="password" name="new-password" autocomplete="new-password" required minlength="10">
+      <div class="dica">Pelo menos 10 caracteres. Uma frase de quatro palavras funciona bem. Só você vai conhecê-la.</div>
+      <label for="nova-senha-2">Repita a senha</label>
+      <input id="nova-senha-2" type="password" autocomplete="new-password" required minlength="10">
+      <button class="btn cheio" type="submit" id="btn-definir">Definir senha e entrar</button>
+    </form>
+
+    <div id="entrada-erro" class="aviso erro" role="alert" hidden></div>
+  </div>
+</div>
+
+<!-- ═══ A área ═══ -->
+<div id="tela-area" hidden>
+  <header class="topo">
+    <div class="marca">Observatório da Extensão<small>Área restrita</small></div>
+    <div class="quem">
+      <a href="https://celsosilva-cpu.github.io/observatorio-extensao/">Ver o site público</a>
+      <span id="nome-da-pessoa"></span>
+      <button type="button" id="btn-sair">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cartao" aria-labelledby="t-coleta">
+      <h2 id="t-coleta">Coleta no SIGAA</h2>
+      <p class="oque">Busca as ações de extensão no SIGAA e atualiza a base. Leva de minutos a horas, conforme o recorte. Só um robô usa o SIGAA por vez.</p>
+
+      <div class="estado"><span class="bolinha" id="coleta-bolinha"></span><span id="coleta-estado">Consultando…</span></div>
+      <div class="numeros" aria-label="Fila de detalhamento">
+        <div><b id="n-pendente">–</b><span>Pendentes</span></div>
+        <div><b id="n-processando">–</b><span>Em andamento</span></div>
+        <div><b id="n-concluido">–</b><span>Concluídas</span></div>
+        <div><b id="n-erro">–</b><span>Com erro</span></div>
+      </div>
+
+      <form id="form-coleta">
+        <div class="campos">
+          <div><label for="c-ano">Ano</label><select id="c-ano"></select></div>
+          <div><label for="c-situacao">Situação</label><select id="c-situacao"></select></div>
+        </div>
+        <fieldset>
+          <legend>Modalidades</legend>
+          <div class="tipos" id="c-tipos"></div>
+        </fieldset>
+        <div class="acoes">
+          <button class="btn" type="submit" id="btn-iniciar">Iniciar coleta</button>
+          <button class="btn sec" type="button" id="btn-retomar">Retomar a última</button>
+        </div>
+      </form>
+
+      <div class="confirma" id="confirma" hidden>
+        <p id="confirma-texto"></p>
+        <div class="acoes" style="margin-top:0">
+          <button class="btn" type="button" id="btn-confirmar">Confirmar</button>
+          <button class="btn sec" type="button" id="btn-cancelar">Cancelar</button>
+        </div>
+      </div>
+      <div id="coleta-aviso" class="aviso" role="status" hidden></div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-pub">
+      <h2 id="t-pub">Publicar no site</h2>
+      <p class="oque">Leva os dados da base para o site público.</p>
+      <div class="aviso nota" style="margin-top:0">Ainda não é possível publicar por aqui. A publicação continua sendo feita por quem mantém o sistema, porque depende de uma base do RH que este servidor não tem.</div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-reg">
+      <h2 id="t-reg">Registro de atividades</h2>
+      <p class="oque">Quem fez o quê, do mais recente para o mais antigo. Este registro não pode ser alterado nem apagado.</p>
+      <div class="rolagem">
+        <table>
+          <thead><tr><th>Quando</th><th>Quem</th><th>O quê</th><th>Detalhe</th></tr></thead>
+          <tbody id="reg-corpo"><tr><td colspan="4" class="det">Carregando…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const mostrar = (el, sim) => { el.hidden = !sim; };
+
+  // As mesmas modalidades e situações que a tela Histórico do painel da DEC
+  // oferece: são as que a busca do SIGAA aceita por este caminho.
+  const TIPOS = ['CURSO', 'EVENTO', 'PRODUTO', 'PROGRAMA', 'PROJETO'];
+  const TIPOS_MARCADOS = ['CURSO', 'EVENTO', 'PRODUTO'];
+  const SITUACOES = ['CONCLUÍDA', 'EM EXECUÇÃO', 'SUBMETIDA', 'AGUARDANDO AVALIAÇÃO', 'AGUARDANDO APROVAÇÃO DOS DEPARTAMENTOS'];
+  const FASES = { descoberta: 'descobrindo as ações', detalhamento: 'detalhando cada ação', bi_transform: 'preparando os dados' };
+  const ROTULOS = {
+    'login.entrou': 'Entrou',
+    'login.saiu': 'Saiu',
+    'login.falhou': 'Tentativa de login recusada',
+    'usuario.criado': 'Conta criada',
+    'usuario.convite': 'Convite de primeiro acesso gerado',
+    'usuario.definiu-senha': 'Definiu a senha (primeiro acesso)',
+    'usuario.renomeado': 'Nome da conta alterado',
+    'usuario.desativado': 'Conta desativada',
+    'usuario.reativado': 'Conta reativada',
+    'convite.recusado': 'Convite recusado',
+    'coleta.iniciar.pedido': 'Pediu para iniciar a coleta',
+    'coleta.iniciar.iniciada': 'Coleta iniciada',
+    'coleta.iniciar.recusada': 'Coleta não iniciada',
+    'coleta.retomar.pedido': 'Pediu para retomar a coleta',
+    'coleta.retomar.iniciada': 'Coleta retomada',
+    'coleta.retomar.recusada': 'Retomada não aceita',
+    'bi.reexportar.pedido': 'Pediu para refazer os dados do BI',
+    'bi.reexportar.iniciada': 'Dados do BI sendo refeitos',
+    'bi.reexportar.recusada': 'Refazer o BI não foi aceito',
+  };
+
+  async function api(metodo, caminho, corpo) {
+    const r = await fetch(caminho, {
+      method: metodo,
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: corpo ? JSON.stringify(corpo) : undefined,
+    });
+    let dados = null;
+    try { dados = await r.json(); } catch (_) { /* resposta sem JSON */ }
+    if (r.status === 401 && logado) sessaoAcabou();
+    return { status: r.status, ok: r.ok && dados && dados.ok !== false, dados: dados || {} };
+  }
+
+  // ── entrada ───────────────────────────────────────────────────────────────
+  let logado = false;
+  let relogio = null;
+
+  function erroDeEntrada(texto) {
+    $('entrada-erro').textContent = texto || '';
+    mostrar($('entrada-erro'), Boolean(texto));
+  }
+
+  // O convite vem depois do "#" no endereço: essa parte não é enviada ao
+  // servidor nem fica em registro de acesso.
+  function lerConvite() {
+    const p = new URLSearchParams(location.hash.replace(/^#/, ''));
+    const login = (p.get('login') || '').trim().toLowerCase();
+    const convite = p.get('convite') || '';
+    return login && convite ? { login, convite } : null;
+  }
+
+  function telaDeEntrada(modo) {
+    mostrar($('tela-area'), false);
+    mostrar($('tela-entrada'), true);
+    mostrar($('bloco-carregando'), modo === 'carregando');
+    mostrar($('bloco-indisponivel'), modo === 'indisponivel');
+    mostrar($('form-login'), modo === 'login');
+    mostrar($('form-convite'), modo === 'convite');
+    $('entrada-titulo').textContent = modo === 'convite' ? 'Primeiro acesso' : 'Área restrita';
+    $('entrada-sub').textContent = modo === 'convite'
+      ? 'Você foi convidado para a área restrita do Observatório. Crie a sua senha para entrar.'
+      : 'Acesso para servidores da PROEX.';
+    if (modo === 'login') $('login').focus();
+    if (modo === 'convite') $('nova-senha').focus();
+  }
+
+  function entrar(usuario) {
+    logado = true;
+    erroDeEntrada('');
+    history.replaceState(null, '', location.pathname); // tira o convite do endereço
+    $('nome-da-pessoa').textContent = usuario.nome;
+    mostrar($('tela-entrada'), false);
+    mostrar($('tela-area'), true);
+    atualizarColeta();
+    carregarRegistro();
+    clearInterval(relogio);
+    relogio = setInterval(atualizarColeta, 5000);
+  }
+
+  function sessaoAcabou() {
+    logado = false;
+    clearInterval(relogio);
+    $('senha').value = '';
+    telaDeEntrada('login');
+  }
+
+  $('form-login').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    erroDeEntrada('');
+    $('btn-entrar').disabled = true;
+    try {
+      const r = await api('POST', '/api/area/login', { login: $('login').value, senha: $('senha').value });
+      if (r.ok) { $('senha').value = ''; entrar(r.dados.usuario); }
+      else erroDeEntrada(r.dados.mensagem || 'Não foi possível entrar.');
+    } catch (_) { erroDeEntrada('Sem resposta do servidor. Tente de novo em instantes.'); }
+    finally { $('btn-entrar').disabled = false; }
+  });
+
+  $('form-convite').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    erroDeEntrada('');
+    const c = lerConvite();
+    if (!c) return erroDeEntrada('Convite incompleto. Abra de novo o link que você recebeu.');
+    if ($('nova-senha').value !== $('nova-senha-2').value) return erroDeEntrada('As duas senhas não são iguais.');
+    $('btn-definir').disabled = true;
+    try {
+      const r = await api('POST', '/api/area/primeiro-acesso', { login: c.login, convite: c.convite, senha: $('nova-senha').value });
+      if (r.ok) { $('nova-senha').value = ''; $('nova-senha-2').value = ''; entrar(r.dados.usuario); }
+      else erroDeEntrada(r.dados.mensagem || 'Não foi possível concluir.');
+    } catch (_) { erroDeEntrada('Sem resposta do servidor. Tente de novo em instantes.'); }
+    finally { $('btn-definir').disabled = false; }
+  });
+
+  $('btn-sair').addEventListener('click', async () => {
+    await api('POST', '/api/area/logout').catch(() => {});
+    sessaoAcabou();
+  });
+
+  // ── coleta ────────────────────────────────────────────────────────────────
+  function montarFormulario() {
+    const anoAtual = new Date().getFullYear();
+    for (let a = anoAtual + 1; a >= 2018; a--) {
+      const o = document.createElement('option');
+      o.value = String(a); o.textContent = String(a); if (a === anoAtual) o.selected = true;
+      $('c-ano').appendChild(o);
+    }
+    for (const s of SITUACOES) {
+      const o = document.createElement('option'); o.value = s; o.textContent = s; $('c-situacao').appendChild(o);
+    }
+    for (const t of TIPOS) {
+      const l = document.createElement('label');
+      const c = document.createElement('input');
+      c.type = 'checkbox'; c.value = t; c.checked = TIPOS_MARCADOS.includes(t);
+      l.appendChild(c); l.appendChild(document.createTextNode(t.charAt(0) + t.slice(1).toLowerCase()));
+      $('c-tipos').appendChild(l);
+    }
+  }
+
+  const tiposMarcados = () => [...$('c-tipos').querySelectorAll('input:checked')].map((c) => c.value);
+
+  function avisoDaColeta(tipo, texto) {
+    const el = $('coleta-aviso');
+    el.className = 'aviso ' + tipo;
+    el.textContent = texto || '';
+    mostrar(el, Boolean(texto));
+  }
+
+  let emAndamento = false;
+  async function atualizarColeta() {
+    if (!logado) return;
+    try {
+      const r = await api('GET', '/api/historico/status');
+      if (!r.ok) throw new Error();
+      const d = r.dados;
+      const antes = emAndamento;
+      emAndamento = Boolean(d.executando);
+      $('coleta-bolinha').className = 'bolinha' + (emAndamento ? ' viva' : '');
+      if (emAndamento && d.execucao_ativa) {
+        const x = d.execucao_ativa;
+        const p = x.progresso || {};
+        const quanto = p.total ? ` — ${p.detalhados || 0} de ${p.total}` : '';
+        $('coleta-estado').textContent = `Coleta nº ${x.execucao_id} em andamento: ${FASES[x.fase] || x.fase}${quanto}`;
+      } else {
+        $('coleta-estado').textContent = 'Nenhuma coleta em andamento';
+      }
+      const f = d.fila || {};
+      $('n-pendente').textContent = f.pendente ?? '–';
+      $('n-processando').textContent = f.processando ?? '–';
+      $('n-concluido').textContent = f.concluido ?? '–';
+      $('n-erro').textContent = f.erro ?? '–';
+      $('btn-iniciar').disabled = emAndamento;
+      $('btn-retomar').disabled = emAndamento;
+      if (antes && !emAndamento) { avisoDaColeta('bom', 'A coleta terminou.'); carregarRegistro(); }
+    } catch (_) {
+      $('coleta-estado').textContent = 'Não foi possível consultar o estado da coleta';
+    }
+  }
+
+  let pendente = null; // a ação que espera confirmação
+  function pedirConfirmacao(texto, executar) {
+    pendente = executar;
+    $('confirma-texto').textContent = texto;
+    mostrar($('confirma'), true);
+    $('btn-confirmar').focus();
+  }
+  $('btn-cancelar').addEventListener('click', () => { pendente = null; mostrar($('confirma'), false); });
+  $('btn-confirmar').addEventListener('click', async () => {
+    const executar = pendente;
+    pendente = null;
+    mostrar($('confirma'), false);
+    if (!executar) return;
+    $('btn-iniciar').disabled = true; $('btn-retomar').disabled = true;
+    try { await executar(); }
+    catch (_) { avisoDaColeta('erro', 'Sem resposta do servidor. Tente de novo em instantes.'); }
+    await atualizarColeta();
+    carregarRegistro();
+  });
+
+  $('form-coleta').addEventListener('submit', (e) => {
+    e.preventDefault();
+    avisoDaColeta('', '');
+    const tipos = tiposMarcados();
+    if (tipos.length === 0) return avisoDaColeta('erro', 'Marque ao menos uma modalidade.');
+    const filtros = { ano: Number($('c-ano').value), situacao: $('c-situacao').value, tipos };
+    pedirConfirmacao(
+      `Iniciar a coleta de ${filtros.ano}, situação "${filtros.situacao}", em: ${tipos.map((t) => t.toLowerCase()).join(', ')}? O robô vai abrir o SIGAA, e isso ficará registrado no seu nome.`,
+      async () => {
+        const r = await api('POST', '/api/historico/executar', { filtros });
+        if (r.ok) avisoDaColeta('bom', `Coleta nº ${r.dados.execucao_id} iniciada.`);
+        else avisoDaColeta('erro', r.dados.mensagem || 'A coleta não foi iniciada.');
+      });
+  });
+
+  $('btn-retomar').addEventListener('click', () => {
+    avisoDaColeta('', '');
+    pedirConfirmacao('Retomar a última coleta que parou no meio? Isso ficará registrado no seu nome.', async () => {
+      const r = await api('POST', '/api/historico/retomar');
+      if (r.ok) avisoDaColeta('bom', 'Coleta retomada.');
+      else avisoDaColeta('nota', r.dados.mensagem || 'Não há coleta para retomar.');
+    });
+  });
+
+  // ── registro ──────────────────────────────────────────────────────────────
+  function detalheLegivel(acao, d) {
+    if (!d) return '';
+    const partes = [];
+    if (d.conta) partes.push(`conta ${d.conta}`);
+    if (d.filtros) {
+      const f = d.filtros;
+      partes.push([f.ano, f.situacao, Array.isArray(f.tipos) ? f.tipos.join(', ').toLowerCase() : f.tipos].filter(Boolean).join(' · '));
+    }
+    if (d.execucao_id) partes.push(`coleta nº ${d.execucao_id}`);
+    if (d.motivo) partes.push(d.motivo);
+    if ((acao === 'login.falhou' || acao === 'convite.recusado') && !d.conta) partes.push('login que não existe');
+    if (d.por) partes.push(`por ${d.por}`);
+    if (d.origem && d.origem !== 'área restrita') partes.push(`via ${d.origem}`);
+    return partes.join(' — ');
+  }
+
+  // Tudo entra na tabela como TEXTO (textContent), nunca como HTML: nada do que
+  // vem do banco pode virar código na tela.
+  async function carregarRegistro() {
+    if (!logado) return;
+    const corpo = $('reg-corpo');
+    try {
+      const r = await api('GET', '/api/area/auditoria?limite=60');
+      if (!r.ok) throw new Error();
+      corpo.textContent = '';
+      const linhas = r.dados.registros || [];
+      if (linhas.length === 0) {
+        const tr = corpo.insertRow(); const td = tr.insertCell(); td.colSpan = 4; td.className = 'det'; td.textContent = 'Nada registrado ainda.';
+        return;
+      }
+      for (const l of linhas) {
+        const tr = corpo.insertRow();
+        const quando = tr.insertCell(); quando.className = 'quando';
+        quando.textContent = new Date(l.quando).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+        tr.insertCell().textContent = l.usuario_nome || '—';
+        tr.insertCell().textContent = ROTULOS[l.acao] || l.acao;
+        const det = tr.insertCell(); det.className = 'det'; det.textContent = detalheLegivel(l.acao, l.detalhes);
+      }
+    } catch (_) {
+      corpo.textContent = '';
+      const tr = corpo.insertRow(); const td = tr.insertCell(); td.colSpan = 4; td.className = 'det'; td.textContent = 'Não foi possível ler o registro agora.';
+    }
+  }
+
+  // Quem já está com a tela de login aberta e cola o link do convite na barra
+  // de endereço não recarrega a página (só muda o que vem depois do "#").
+  window.addEventListener('hashchange', () => {
+    const c = lerConvite();
+    if (!logado && c) { erroDeEntrada(''); telaDeEntrada('convite'); $('convite-login').value = c.login; }
+  });
+
+  // ── início ────────────────────────────────────────────────────────────────
+  montarFormulario();
+  (async () => {
+    telaDeEntrada('carregando');
+    try {
+      const r = await api('GET', '/api/area/sessao');
+      if (r.dados.disponivel === false) return telaDeEntrada('indisponivel');
+      if (r.dados.autenticado) return entrar(r.dados.usuario);
+      const c = lerConvite();
+      if (c) { telaDeEntrada('convite'); $('convite-login').value = c.login; }
+      else telaDeEntrada('login');
+    } catch (_) {
+      telaDeEntrada('login');
+      erroDeEntrada('Sem resposta do servidor. Recarregue a página em instantes.');
+    }
+  })();
+})();
+</script>
+</body>
+</html>

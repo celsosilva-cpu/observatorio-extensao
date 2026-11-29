@@ -1,0 +1,153 @@
+// As rotas que disparam a coleta, com o que este serviço promete sobre autoria:
+// antes de agir fica registrado quem pediu; se não der para registrar, não age.
+//
+// O robô, o banco e a área são trocados por dublês (via cache do require): este
+// teste não abre o SIGAA nem escreve em lugar nenhum. O token é de mentira.
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const http = require('node:http');
+const path = require('node:path');
+const express = require('express');
+
+const TOKEN = 'token-de-teste-da-coleta';
+process.env.API_TOKEN = TOKEN;
+
+const raiz = path.join(__dirname, '..', 'src');
+const dubles = {
+  orquestrador: { rodando: false, erro: null, chamadas: [] },
+  area: { linhas: [], fora: false },
+};
+
+function trocar(caminhoRelativo, exportado) {
+  const id = require.resolve(path.join(raiz, caminhoRelativo));
+  require.cache[id] = { id, filename: id, loaded: true, exports: exportado };
+}
+
+trocar('historico/orquestrador.js', {
+  estaRodando: () => dubles.orquestrador.rodando,
+  estadoAtual: () => null,
+  executar: async (filtros) => {
+    dubles.orquestrador.chamadas.push(['executar', filtros]);
+    if (dubles.orquestrador.erro) throw new Error(dubles.orquestrador.erro);
+    return { execucaoId: 77 };
+  },
+  retomar: async () => {
+    dubles.orquestrador.chamadas.push(['retomar']);
+    throw new Error('Nenhuma execução para retomar');
+  },
+  executarBITransform: async () => ({ execucaoId: 78 }),
+});
+trocar('historico/storage.js', { contarFila: async () => ({ pendente: 0, processando: 0, concluido: 0, erro: 0 }) });
+trocar('api/area/index.js', {
+  // Quem manda o cookie "ana" é a Ana; qualquer outro pedido não é ninguém.
+  usuarioDoPedido: async (req) => ((req.headers.cookie || '') === 'area_sessao=ana' ? { id: 1, login: 'ana.teste', nome: 'Ana de Teste' } : null),
+  registrarOuFalhar: async (e) => {
+    if (dubles.area.fora) throw new Error('banco fora do ar');
+    dubles.area.linhas.push(e);
+  },
+  registrar: async (e) => { dubles.area.linhas.push(e); },
+});
+
+const historico = require('../src/api/rotas/historico');
+
+async function montar() {
+  dubles.orquestrador.rodando = false;
+  dubles.orquestrador.erro = null;
+  dubles.orquestrador.chamadas = [];
+  dubles.area.linhas = [];
+  dubles.area.fora = false;
+  const app = express();
+  app.use(express.json());
+  historico.registrar(app);
+  const servidor = http.createServer(app);
+  await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${servidor.address().port}`;
+  const pedir = async (caminho, { corpo, cabecalhos } = {}) => {
+    const r = await fetch(base + caminho, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...cabecalhos },
+      body: JSON.stringify(corpo ?? {}),
+    });
+    return { status: r.status, corpo: await r.json().catch(() => null) };
+  };
+  return { pedir, fechar: () => new Promise((r) => servidor.close(r)) };
+}
+
+const comoAna = { Cookie: 'area_sessao=ana' };
+const comToken = { Authorization: `Bearer ${TOKEN}` };
+const resumo = () => dubles.area.linhas.map((l) => `${l.acao}:${l.usuario?.login ?? '-'}`);
+
+test('sem login e sem token, a coleta não é disparada nem registrada', async () => {
+  const t = await montar();
+  try {
+    const r = await t.pedir('/api/historico/executar', { corpo: { filtros: { ano: 2025 } } });
+    assert.equal(r.status, 401);
+    assert.deepEqual(dubles.orquestrador.chamadas, []);
+    assert.deepEqual(dubles.area.linhas, []);
+  } finally { await t.fechar(); }
+});
+
+test('pela área restrita: o pedido e o início ficam no nome de quem pediu', async () => {
+  const t = await montar();
+  try {
+    const filtros = { ano: 2025, situacao: 'CONCLUÍDA', tipos: ['CURSO'] };
+    const r = await t.pedir('/api/historico/executar', { corpo: { filtros }, cabecalhos: comoAna });
+    assert.equal(r.status, 200);
+    assert.equal(r.corpo.execucao_id, 77);
+    assert.deepEqual(resumo(), ['coleta.iniciar.pedido:ana.teste', 'coleta.iniciar.iniciada:ana.teste']);
+    assert.deepEqual(dubles.area.linhas[0].detalhes, { filtros, origem: 'área restrita' });
+    assert.equal(dubles.area.linhas[1].detalhes.execucao_id, 77);
+    assert.deepEqual(dubles.orquestrador.chamadas, [['executar', filtros]]);
+  } finally { await t.fechar(); }
+});
+
+test('pelo token compartilhado: age, e o registro diz que não há nome', async () => {
+  const t = await montar();
+  try {
+    const r = await t.pedir('/api/historico/executar', { corpo: { filtros: { ano: 2024 } }, cabecalhos: comToken });
+    assert.equal(r.status, 200);
+    assert.deepEqual(resumo(), ['coleta.iniciar.pedido:-', 'coleta.iniciar.iniciada:-']);
+    assert.match(dubles.area.linhas[0].detalhes.origem, /token compartilhado/);
+  } finally { await t.fechar(); }
+});
+
+test('token errado não vale como token', async () => {
+  const t = await montar();
+  try {
+    const r = await t.pedir('/api/historico/executar', { cabecalhos: { Authorization: 'Bearer token-errado-de-teste' } });
+    assert.equal(r.status, 401);
+    assert.deepEqual(dubles.orquestrador.chamadas, []);
+  } finally { await t.fechar(); }
+});
+
+test('se o registro não puder ser gravado, a coleta NÃO começa', async () => {
+  const t = await montar();
+  try {
+    dubles.area.fora = true;
+    const r = await t.pedir('/api/historico/executar', { corpo: { filtros: { ano: 2025 } }, cabecalhos: comoAna });
+    assert.equal(r.status, 503);
+    assert.deepEqual(dubles.orquestrador.chamadas, [], 'o robô não foi chamado');
+  } finally { await t.fechar(); }
+});
+
+test('coleta recusada fica registrada com o motivo', async () => {
+  const t = await montar();
+  try {
+    const r = await t.pedir('/api/historico/retomar', { cabecalhos: comoAna });
+    assert.equal(r.status, 400);
+    assert.deepEqual(resumo(), ['coleta.retomar.pedido:ana.teste', 'coleta.retomar.recusada:ana.teste']);
+    assert.equal(dubles.area.linhas[1].detalhes.motivo, 'Nenhuma execução para retomar');
+  } finally { await t.fechar(); }
+});
+
+test('com uma coleta já rodando, o segundo pedido é barrado antes de tudo', async () => {
+  const t = await montar();
+  try {
+    dubles.orquestrador.rodando = true;
+    const r = await t.pedir('/api/historico/executar', { corpo: { filtros: { ano: 2025 } }, cabecalhos: comoAna });
+    assert.equal(r.status, 409);
+    assert.deepEqual(dubles.orquestrador.chamadas, []);
+    assert.deepEqual(dubles.area.linhas, []);
+  } finally { await t.fechar(); }
+});
