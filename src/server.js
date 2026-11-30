@@ -53,7 +53,14 @@ if (origensPermitidas.length === 0) {
 app.use(express.json());
 
 app.get('/api/status', (_req, res) => {
-  res.json({ ok: true, servico: 'observatorio-coleta', executando: orquestrador.estaRodando() });
+  // `publicacaoLigada` diz só sim ou não (nunca o que falta): serve para conferir
+  // de fora, sem login, se as chaves da publicação automática já estão no servidor.
+  res.json({
+    ok: true,
+    servico: 'observatorio-coleta',
+    executando: orquestrador.estaRodando(),
+    publicacaoLigada: require('./publicacao').situacao().ligada,
+  });
 });
 
 // Área restrita: login de cada pessoa e registro de atividades (/api/area/*).
