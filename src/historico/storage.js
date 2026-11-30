@@ -1,6 +1,7 @@
 const { createClient } = require('@supabase/supabase-js');
 const ws = require('ws');
 const { fetchResiliente } = require('./fetch-resiliente');
+const { separarProvisorios } = require('./fila-resumo');
 
 let _cliente = null;
 
@@ -302,7 +303,34 @@ async function contarFila() {
     if (error) throw new Error(`contarFila (${status}): ${error.message}`);
     return [status, count || 0];
   }));
-  return Object.fromEntries(pares);
+  const contagem = Object.fromEntries(pares);
+
+  // Códigos provisórios não são trabalho por fazer (ver fila-resumo.js): saem
+  // de "pendente" e "com erro" e viram `aguardandoNumero`. O filtro do banco é
+  // largo de propósito — nenhum código de verdade tem "xx" —; a regra exata é
+  // aplicada aqui. São poucos por ano, então cabem numa consulta.
+  // Estas duas consultas são um refinamento: se falharem, os quatro contadores
+  // seguem valendo, só sem a separação.
+  const { data: suspeitas, error: erroSuspeitas } = await cliente()
+    .from('fila_detalhamento')
+    .select('codigo, status')
+    .neq('status', 'concluido')
+    .ilike('codigo', '%xx%')
+    .limit(1000);
+  if (erroSuspeitas) return contagem;
+  const resumo = separarProvisorios(contagem, suspeitas);
+
+  // Desde quando a mais antiga das que esperam DE VERDADE está parada. Com a
+  // fila vazia, ou com coleta em andamento, quem lê ignora.
+  const { data: antiga, error: erroAntiga } = await cliente()
+    .from('fila_detalhamento')
+    .select('atualizado_em')
+    .in('status', ['pendente', 'erro'])
+    .not('codigo', 'ilike', '%xx%')
+    .order('atualizado_em', { ascending: true })
+    .limit(1);
+  resumo.paradaDesde = !erroAntiga && antiga && antiga[0] ? antiga[0].atualizado_em : null;
+  return resumo;
 }
 
 // ════════════════════════════════════════════════════════════════════════════

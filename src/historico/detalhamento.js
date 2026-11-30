@@ -56,6 +56,14 @@ async function executar({ execucaoId, onProgresso, codigos } = {}) {
     log('Buscando itens pendentes na fila...');
     pendentes = await storage.buscarPendentes(1000);
   }
+  // Código provisório não é detalhável (ver coletarDetalhesAcao): sai da lista
+  // antes de começar. Deixá-lo entrar só para ser recusado contava a recusa
+  // como ERRO da coleta, a cada coleta — erro que nenhuma coleta resolve.
+  const provisorios = pendentes.filter((p) => ehCodigoProvisorio(p.codigo));
+  if (provisorios.length) {
+    log(`${provisorios.length} código(s) provisório(s) fora desta coleta, aguardando número no SIGAA: ${provisorios.map((p) => p.codigo).join(', ')}`);
+    pendentes = pendentes.filter((p) => !ehCodigoProvisorio(p.codigo));
+  }
   if (!pendentes.length) {
     log(escopado ? 'Nenhuma ação no filtro — nada a detalhar' : 'Fila vazia — nada a detalhar');
     return { total: 0, erros: 0 };

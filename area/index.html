@@ -179,6 +179,7 @@
         <div><b id="n-concluido">–</b><span>Concluídas</span></div>
         <div><b id="n-erro">–</b><span>Com erro</span></div>
       </div>
+      <p class="oque" id="fila-nota" hidden></p>
       <div class="confirma" id="confirma" hidden>
         <p id="confirma-texto"></p>
         <div class="acoes" style="margin-top:0">
@@ -568,6 +569,21 @@
       $('n-processando').textContent = f.processando ?? '–';
       $('n-concluido').textContent = f.concluido ?? '–';
       $('n-erro').textContent = f.erro ?? '–';
+      // Códigos sem número no SIGAA não são erro de coleta: ficam fora dos
+      // contadores e são ditos aqui. E fila parada sem coleta rodando é o sinal
+      // de que algo ficou pelo caminho — o aviso só aparece nesse caso.
+      const notas = [];
+      const esperando = (f.pendente || 0) + (f.erro || 0);
+      if (!emAndamento && esperando > 0 && f.paradaDesde) {
+        notas.push((esperando === 1 ? 'Há 1 ação esperando' : `Há ${esperando} ações esperando`)
+          + ` na fila desde ${new Date(f.paradaDesde).toLocaleDateString('pt-BR')}, sem coleta em andamento.`);
+      }
+      if (f.aguardandoNumero) {
+        notas.push((f.aguardandoNumero === 1 ? '1 registro aguarda' : `${f.aguardandoNumero} registros aguardam`)
+          + ' número no SIGAA e só ' + (f.aguardandoNumero === 1 ? 'pode ser detalhado' : 'podem ser detalhados') + ' depois disso.');
+      }
+      $('fila-nota').textContent = notas.join(' ');
+      mostrar($('fila-nota'), notas.length > 0);
       ajustarBotoes();
       if (antes && !emAndamento) { avisoDaColeta('bom', 'A coleta terminou.'); carregarRegistro(); }
     } catch (_) {
