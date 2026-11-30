@@ -109,7 +109,7 @@ test('coleta nova: gera, grava UM commit só com o que mudou, e o site passa a t
     // Os quatro geradores, na ordem, lendo das tabelas e exigindo o RH.
     assert.deepEqual(t.rodadas.map((x) => x.args), ['scripts/nivel-perfil-discente.js --exportar',
       'scripts/gerar-dados-observatorio.js', 'scripts/gerar-envolvidos.js', 'scripts/gerar-coordenacao.js']);
-    assert.deepEqual(t.rodadas[1].ambiente, { RH_FONTE: 'tabela', PERFIL_FONTE: 'tabela', OBSERVATORIO_EXIGIR_RH: '1' });
+    assert.deepEqual(t.rodadas[1].ambiente, { RH_FONTE: 'tabela', PERFIL_FONTE: 'tabela', OBSERVATORIO_EXIGIR_RH: '1', TZ: 'America/Belem' });
     assert.equal(t.publicador.situacao().ultima.publicado, true);
     // A situação mostra a impressão da chave — e nunca a chave.
     const s = t.publicador.situacao();

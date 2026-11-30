@@ -33,6 +33,7 @@ const { fetchResiliente } = require('../src/historico/fetch-resiliente');
 const { foraDoEscopoPublico } = require('../src/historico/escopo-publicavel');
 const { ehAcaoDeExtensao, TIPOS_COM_CARGA_HORARIA } = require('../src/historico/tipos-acao');
 const { tipoServico } = require('../src/historico/tipos-servico');
+const { mesDoInicio } = require('../src/historico/mes-do-inicio');
 // Tipos com vigência, turma e tela do SIGAA lidas (prestação de serviços entrou em 15/11/2026).
 const COM_TELA = ['PROGRAMA', 'PROJETO', 'PRESTAÇÃO DE SERVIÇOS', 'PRODUTO'];
 const { familiaProduto } = require('../src/historico/formato-produto');
@@ -371,13 +372,9 @@ async function gerar() {
     // cadastro — senão a ação apareceria na curva mensal de um ano em que não
     // começou. Fora disso fica null, e a curva simplesmente não a conta
     // (são 32 ações em 3.574, de todas as modalidades).
-    let mes = null;
-    if (a.periodo_inicio) {
-      const d = new Date(a.periodo_inicio);
-      const m = d.getMonth();
-      const mesmoAno = parseInt(String(a.periodo_inicio).slice(0, 4), 10) === a.ano;
-      if (mesmoAno && m >= 0 && m <= 11) mes = m;
-    }
+    // Lido do TEXTO da data, não de um relógio: senão o resultado muda com o
+    // fuso de quem gera (ver src/historico/mes-do-inicio.js).
+    const mes = mesDoInicio(a.periodo_inicio, a.ano);
     return {
       // Identificação (página Eventos: tabelas de destaque por título)
       cod: a.codigo || '',

@@ -53,7 +53,10 @@ const GERADORES = [
 // No servidor não há planilha nem arquivo de perfil; forçar as tabelas deixa
 // isso explícito, e EXIGIR_RH faz o gerador parar em vez de publicar tudo
 // "estimado" se o registro funcional não puder ser lido.
-const AMBIENTE_DOS_GERADORES = { RH_FONTE: 'tabela', PERFIL_FONTE: 'tabela', OBSERVATORIO_EXIGIR_RH: '1' };
+// TZ: o servidor vive no horário universal; sem isto, o "atualizado em" do site
+// viraria o dia seguinte toda noite depois das 21h de Belém. Nenhum DADO pode
+// depender do fuso (ver mes-do-inicio.js) — isto acerta só os carimbos.
+const AMBIENTE_DOS_GERADORES = { RH_FONTE: 'tabela', PERFIL_FONTE: 'tabela', OBSERVATORIO_EXIGIR_RH: '1', TZ: 'America/Belem' };
 
 const CARIMBOS = new Set(['geradoEm', 'atualizado', 'gerado']);
 const QUEDA_MAXIMA = 0.10;   // o total de ações não pode encolher mais que isso de uma publicação para a outra
