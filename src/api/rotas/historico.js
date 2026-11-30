@@ -75,7 +75,9 @@ function registrar(app) {
         fila,
       });
     } catch (err) {
-      res.status(500).json({ ok: false, mensagem: err.message });
+      // Rota aberta: o motivo fica no log do servidor (ver as rotas de leitura, abaixo).
+      console.error('[historico] status:', err.message);
+      res.status(500).json({ ok: false, mensagem: 'Não foi possível consultar o estado da coleta agora.' });
     }
   });
 
