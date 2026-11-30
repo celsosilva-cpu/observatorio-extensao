@@ -33,6 +33,7 @@ const { fetchResiliente } = require('../src/historico/fetch-resiliente');
 const { foraDoEscopoPublico } = require('../src/historico/escopo-publicavel');
 const { ehAcaoDeExtensao, ehCodigoProvisorio, TIPOS_COM_CARGA_HORARIA } = require('../src/historico/tipos-acao');
 const { calcularCobertura } = require('../src/historico/cobertura');
+const { resumirListasDeEquipe, escolherContagemDeEquipe } = require('../src/historico/equipe-contagem');
 const { tipoServico } = require('../src/historico/tipos-servico');
 const { mesDoInicio } = require('../src/historico/mes-do-inicio');
 // Tipos com vigência, turma e tela do SIGAA lidas (prestação de serviços entrou em 15/11/2026).
@@ -247,14 +248,21 @@ async function gerar() {
   // registro de integração com o ENSINO que o PA3 do IBEU pede. Vai como o
   // número de turmas (0 = nenhuma), só para programa e projeto.
   const turmasPorCodigo = {};
-  (await buscarTudo(client, 'acoes_historicas', 'codigo, periodo:detalhes->>periodoRealizacao, turmas:detalhes->turmasCurricularizacao')).forEach((r) => {
+  // Quando a ficha de cada ação foi lida pela última vez — decide, mais abaixo,
+  // qual contagem de equipe vale (ver src/historico/equipe-contagem.js).
+  const fichaEmPorCodigo = {};
+  (await buscarTudo(client, 'acoes_historicas', 'codigo, detalhes_coletados_em, periodo:detalhes->>periodoRealizacao, turmas:detalhes->turmasCurricularizacao')).forEach((r) => {
+    fichaEmPorCodigo[r.codigo] = r.detalhes_coletados_em || null;
     const m = String(r.periodo || '').match(/(\d{2})\/(\d{2})\/(\d{4}).*?(\d{2})\/(\d{2})\/(\d{4})/);
     if (m) vigPorCodigo[r.codigo] = [`${m[3]}-${m[2]}-${m[1]}`, `${m[6]}-${m[5]}-${m[4]}`];
     turmasPorCodigo[r.codigo] = Array.isArray(r.turmas) ? r.turmas.length : 0;
   });
   // Lista nominal da equipe: entra só para virar contagem por sexo. NENHUM
   // nome vai para o dados.json — o que sai daqui são três números por ação.
-  const equipe = await buscarTudo(client, 'acao_pessoa', 'codigo, nome, lista, categoria, funcao');
+  const equipe = await buscarTudo(client, 'acao_pessoa', 'codigo, nome, lista, categoria, funcao, coletado_em');
+  // A mesma lista, contada por categoria: é a segunda leitura do tamanho da
+  // equipe, ao lado dos quatro números da ficha (membros_* em bi_acoes).
+  const listasDeEquipe = resumirListasDeEquipe(equipe);
 
   if (!acoes.length) throw new Error('bi_acoes vazio — rode a exportação do BI antes.');
 
@@ -363,8 +371,20 @@ async function gerar() {
   }
 
   // dataset de ações (compacto)
+  // Ficha × lista nominal: quantas ações tinham as duas leituras discordando, e
+  // qual venceu. Só vai para o log desta geração — o site recebe o número já escolhido.
+  const equipeDivergente = { lista: [], ficha: [] };
   const dataset = acoes.map(a => {
     const vinc = vinculoDoCoordenador(a.coordenacao);
+    // UMA contagem de equipe por ação, a lida por último. Antes o cartão de
+    // certificados usava a ficha e o recorte por sexo usava a lista, e as duas
+    // discordavam em 42 ações (a EV106-2024 saía com 0 pessoas num e 176 no outro).
+    const eq = escolherContagemDeEquipe({
+      ficha: { externo: a.membros_externo, docente: a.membros_docente, discente: a.membros_discente, servidor: a.membros_servidor },
+      fichaEm: fichaEmPorCodigo[a.codigo] || null,
+      lista: listasDeEquipe.get(a.codigo) || null,
+    });
+    if (eq.divergente) equipeDivergente[eq.fonte].push(a.codigo);
     // O ano de uma ação é SEMPRE o ano de cadastro no SIGAA (o do código:
     // PJ001-2025 → 2025), e não o do período de realização. Isso importa desde
     // que programa e projeto entraram (05/11/2026): eles duram anos, então o
@@ -402,10 +422,10 @@ async function gerar() {
       partTotal: num(a.part_total),
       // Equipe cadastrada ("Membros da Ação"), categoria pelo rótulo do SIGAA —
       // não verificada por CPF. Separada por categoria para as páginas Eventos e Públicos.
-      memExt: num(a.membros_externo),
-      memDoc: num(a.membros_docente),
-      memDis: num(a.membros_discente),
-      memServ: num(a.membros_servidor),
+      memExt: eq.externo,
+      memDoc: eq.docente,
+      memDis: eq.discente,
+      memServ: eq.servidor,
       // Sexo de quem está na equipe. memF + memM + memNC fecha com a lista
       // nominal coletada, que pode ser menor que memDis+memDoc+memServ+memExt
       // quando a ação ainda não teve a lista coletada.
@@ -415,7 +435,7 @@ async function gerar() {
       memNR: (generoPorCodigo[a.codigo] || {}).NR || 0,
       // Certificados emitidos = participantes (listas de certificação, por CPF)
       // + equipe/membros. Ambos concretos (≠ público declarado).
-      cert: num(a.part_total) + num(a.membros_externo) + num(a.membros_docente) + num(a.membros_discente) + num(a.membros_servidor),
+      cert: num(a.part_total) + eq.total,
       // Fonte de financiamento declarada na proposta, em código curto.
       // É CATEGORIA, nunca valor: o campo de valor em reais do SIGAA está
       // preenchido em 7 das 3.660 ações, e com lixo dentro (0,06 e 100,05).
@@ -446,6 +466,11 @@ async function gerar() {
       pubs: pubsPorCodigo[a.codigo] || [],
     };
   });
+  const nDivergentes = equipeDivergente.lista.length + equipeDivergente.ficha.length;
+  if (nDivergentes) {
+    console.log(`  equipe: ${nDivergentes} ações com a ficha diferente da lista nominal — valeu a lida por último`
+      + ` (lista em ${equipeDivergente.lista.length}, ficha em ${equipeDivergente.ficha.length})`);
+  }
 
   // cobertura por ano (acoes_historicas)
   // Só conta o que é publicável. Programa e projeto entram desde 05/11/2026 e
