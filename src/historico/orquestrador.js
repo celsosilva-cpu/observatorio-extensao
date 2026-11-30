@@ -218,6 +218,9 @@ async function executarBITransform(opcoes = {}) {
     await storage.finalizarExecucao(execucaoId, 'concluido', { total_detalhados: result.total });
     await atualizarObservatorio('bi transform');
   }).catch(async (err) => {
+    // Sem esta linha a falha sumia: a execução ficava marcada "erro" e ninguém
+    // tinha como saber por quê.
+    console.error(`[ORQUESTRADOR] Erro no BI transform: ${err.message}`);
     await storage.finalizarExecucao(execucaoId, 'erro', {}).catch(() => {});
   }).finally(() => {
     _execucaoAtiva = null;
