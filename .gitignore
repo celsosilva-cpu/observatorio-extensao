@@ -1,9 +1,16 @@
 .env
+# Variações do arquivo de segredos (.env.local, .env.railway...) também ficam fora.
+.env.*
+!.env.example
 node_modules/
 
 # Dados sensíveis (CPF, relatórios nominais). NUNCA versionar.
 data-privado/
 data/
+# Planilha é o formato em que o RH e o SIGAA entregam dado pessoal. Nenhuma é
+# versionada; se uma for salva fora de data-privado/ por engano, não entra.
+*.xls
+*.xlsx
 
 # Rascunhos de diagnóstico
 scratch-*.js
