@@ -9,6 +9,7 @@ const assert = require('node:assert/strict');
 const { classificarPerfil, classeIngresso, norm } = require('../src/historico/perfil-discente');
 const {
   criarEmbaralhador, linhaDoRegistro, linhasDoArquivo, registroDaLinha, resolverPerfil, resumo,
+  linhasCasadas, MINIMO_DE_CASAMENTO,
 } = require('../src/historico/perfil-discente-tabela');
 
 const SEGREDO = 'segredo-de-teste-com-mais-de-32-caracteres-aqui';
@@ -103,6 +104,11 @@ test('com o segredo errado, a tabela não devolve ninguém', () => {
   const linhas = linhasDoArquivo(ARQUIVO, embaralhar);
   const perfil = resolverPerfil(linhas, Object.keys(ARQUIVO), criarEmbaralhador('outro-segredo-de-teste-tambem-com-mais-de-32'));
   assert.equal(Object.keys(perfil).every((k) => k.startsWith('#')), true);
+  // É assim que o gerador percebe a chave errada e para, em vez de publicar
+  // cartões vazios: nenhuma linha ganhou nome de volta.
+  assert.equal(linhasCasadas(perfil), 0);
+  assert.equal(linhasCasadas(resolverPerfil(linhas, Object.keys(ARQUIVO), embaralhar)), linhas.length);
+  assert.ok(MINIMO_DE_CASAMENTO > 0.5 && MINIMO_DE_CASAMENTO < 1);
 });
 
 test('o resumo acusa qualquer diferença e ignora a ordem', () => {

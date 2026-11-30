@@ -108,6 +108,12 @@ function resolverPerfil(linhas, nomes, embaralhar) {
   return perfil;
 }
 
+// Quantas linhas da tabela ganharam nome de volta. É o termômetro da chave: com
+// a CPF_HASH_KEY certa, quase todas; com a errada, nenhuma — e sem erro algum.
+const linhasCasadas = (perfil) => Object.keys(perfil).filter((k) => !k.startsWith('#')).length;
+// Abaixo disto, quem gera deve parar em vez de publicar cartões vazios.
+const MINIMO_DE_CASAMENTO = 0.8;
+
 // Impressão digital do conteúdo, em qualquer ordem: é como se compara o arquivo
 // com a tabela sem olhar para linha nenhuma.
 function resumo(linhas) {
@@ -130,5 +136,5 @@ async function linhasDaTabela(client) {
 
 module.exports = {
   TABELA, COLUNAS, criarEmbaralhador, linhaDoRegistro, linhasDoArquivo, registroDaLinha,
-  resolverPerfil, resumo, linhasDaTabela,
+  resolverPerfil, linhasCasadas, MINIMO_DE_CASAMENTO, resumo, linhasDaTabela,
 };
