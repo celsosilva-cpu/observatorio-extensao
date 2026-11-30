@@ -21,10 +21,12 @@ async function executar({ execucaoId, onProgresso } = {}) {
   for (const acao of acoes) {
     try {
       const row = transformar(acao);
-      // Prestação de serviços é coletada para análise interna, mas ainda não
-      // entra no BI nem no site público (ver escopo-publicavel.js — programa e
-      // projeto saíram desta trava em 05/11/2026). A trava fica aqui porque
-      // buscarAcoesParaBI é "tudo ou nada": sem ela, detalhar já publicava.
+      // A trava de escopo: a modalidade que estiver na lista de
+      // escopo-publicavel.js é coletada, mas não entra no BI nem no site.
+      // Hoje a lista está VAZIA (programa, projeto e prestação de serviços
+      // saíram dela em 05/11/2026) e tudo passa. A trava continua aqui porque
+      // buscarAcoesParaBI é "tudo ou nada": sem ela, bastaria detalhar uma
+      // modalidade para publicá-la.
       if (foraDoEscopoPublico(row.tipo)) { foraDeEscopo++; continue; }
       await storage.upsertBiAcao(row);
       
@@ -46,7 +48,7 @@ async function executar({ execucaoId, onProgresso } = {}) {
   }
 
   log(`BI transform concluído: ${processadas} sucesso, ${erros} erros`
-    + (foraDeEscopo ? `, ${foraDeEscopo} fora do escopo publicável (prestação de serviços)` : ''));
+    + (foraDeEscopo ? `, ${foraDeEscopo} fora do escopo publicável` : ''));
   return { total: processadas, erros, foraDeEscopo };
 }
 
