@@ -230,11 +230,13 @@
   const $ = (id) => document.getElementById(id);
   const mostrar = (el, sim) => { el.hidden = !sim; };
 
-  // As mesmas modalidades e situações que a tela Histórico do painel da DEC
-  // oferece: são as que a busca do SIGAA aceita por este caminho.
+  // As mesmas modalidades que a tela Histórico do painel da DEC oferece: são as
+  // que a busca do SIGAA aceita por este caminho.
   const TIPOS = ['CURSO', 'EVENTO', 'PRODUTO', 'PROGRAMA', 'PROJETO'];
   const TIPOS_MARCADOS = ['CURSO', 'EVENTO', 'PRODUTO'];
-  const SITUACOES = ['CONCLUÍDA', 'EM EXECUÇÃO', 'SUBMETIDA', 'AGUARDANDO AVALIAÇÃO', 'AGUARDANDO APROVAÇÃO DOS DEPARTAMENTOS'];
+  // Só o que o site publica: ação concluída e, em alguns casos, em execução.
+  // Proposta ainda em análise não entra no Observatório.
+  const SITUACOES = ['CONCLUÍDA', 'EM EXECUÇÃO'];
   const FASES = { descoberta: 'descobrindo as ações', detalhamento: 'detalhando cada ação', bi_transform: 'preparando os dados',
     equipe: 'buscando os membros das equipes', publicando: 'atualizando o site' };
   const ROTULOS = {
