@@ -165,10 +165,15 @@ async function atualizarDetalhes(codigo, detalhes, hash, camposExtras = {}) {
 // Marca como coletada sem reescrever os detalhes. Usado quando o hash não
 // mudou (dados idênticos) mas precisamos garantir detalhes_coletados=true —
 // ex.: a descoberta zera essa flag e o BI dependeria dela para incluir a ação.
-async function marcarColetado(codigo) {
+// `situacao` (opcional): a que a ficha acabou de mostrar. A coluna pode ter sido
+// carimbada pela descoberta com o filtro da busca; quando a ficha é relida e não
+// mudou, este é o único ponto em que a coluna volta a concordar com ela.
+async function marcarColetado(codigo, { situacao } = {}) {
+  const campos = { detalhes_coletados: true, detalhes_coletados_em: new Date().toISOString() };
+  if (situacao) campos.situacao = situacao;
   const { error } = await cliente()
     .from('acoes_historicas')
-    .update({ detalhes_coletados: true, detalhes_coletados_em: new Date().toISOString() })
+    .update(campos)
     .eq('codigo', codigo);
   if (error) throw new Error(`marcarColetado: ${error.message}`);
 }

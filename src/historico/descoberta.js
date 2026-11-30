@@ -72,7 +72,15 @@ async function executar({ ano, situacao, tipos } = {}, { execucaoId, onProgresso
     await page.waitForLoadState('domcontentloaded', { timeout: 20000 });
     await page.waitForTimeout(2000);
 
-    await aplicarFiltros(page, { ano, situacao, tipos: tiposArr }, log);
+    const { situacaoAplicada } = await aplicarFiltros(page, { ano, situacao, tipos: tiposArr }, log);
+    // A planilha não traz a situação: as linhas herdam a do FILTRO. Isso só é
+    // verdade se o filtro entrou de fato. Sem ele a busca devolve ações de
+    // todas as situações, e carimbar todas com a pedida grava informação falsa
+    // (foi assim que EV100-2024, cancelada, ficou CONCLUÍDA na coluna).
+    const situacaoConfirmada = situacaoAplicada ? situacao : null;
+    if (situacao && !situacaoAplicada) {
+      log(`Filtro de situação NÃO aplicado — as ações desta busca ficam sem situação presumida (vale a da ficha).`);
+    }
 
     log('Marcando "Gerar no Formato Excel"...');
     await clicarCheckbox(page, 'formBuscaAtividade:Check1');
@@ -83,7 +91,7 @@ async function executar({ ano, situacao, tipos } = {}, { execucaoId, onProgresso
       log('Descoberta concluída: 0 ações (filtro sem resultados).');
       return { total: 0 };
     }
-    const acoes = parsearArquivo(arquivoBaixado, { ano, situacao }, log);
+    const acoes = parsearArquivo(arquivoBaixado, { ano, situacao: situacaoConfirmada }, log);
     log(`Arquivo parseado: ${acoes.length} ações`);
 
     if (acoes.length > 0) {
@@ -130,6 +138,7 @@ async function aplicarFiltros(page, { ano, situacao, tipos }, log) {
     }
   }
 
+  let situacaoAplicada = false;
   if (situacao) {
     log(`Filtro situação = ${situacao}`);
     await clicarCheckbox(page, 'formBuscaAtividade:selectBuscaSituacaoAtividade');
@@ -139,10 +148,12 @@ async function aplicarFiltros(page, { ano, situacao, tipos }, log) {
         'select[name="formBuscaAtividade:buscaSituacao"]',
         { label: situacao.toUpperCase() }
       );
+      situacaoAplicada = true;
     } catch (err) {
       log(`  Aviso: situação "${situacao}" não encontrada nas opções`);
     }
   }
+  return { situacaoAplicada };
 }
 
 async function clicarCheckbox(page, name) {
@@ -243,9 +254,13 @@ function mapearLinha(linha, { ano: anoFiltro, situacao: situacaoFiltro }) {
     ano:                anoCodigo || parseInt(anoFiltro, 10) || new Date().getFullYear(),
     tipo,
     prefixo_codigo:     prefixo,
-    // O CSV não traz a situação. Se o usuário filtrou por uma, assumimos que todas
-    // as linhas vieram com essa situação. Se não filtrou, fica null (preenchido depois).
-    situacao:           situacaoFiltro ? String(situacaoFiltro).toUpperCase() : null,
+    // O CSV não traz a situação. Se a busca foi filtrada por uma (e o filtro
+    // entrou de fato — ver `situacaoConfirmada` em executar), as linhas herdam
+    // essa. Sem filtro o campo NÃO VAI no payload: o upsert atualiza toda coluna
+    // presente, e mandar null apagava a situação que a ficha já tinha gravado.
+    // Omitindo: em INSERT fica nulo (preenchido no detalhamento); em UPDATE o
+    // valor existente é preservado. Mesma lógica de `detalhes_coletados`, abaixo.
+    ...(situacaoFiltro ? { situacao: String(situacaoFiltro).toUpperCase() } : {}),
     coordenacao:        coordenador ? String(coordenador).trim() : null,
     unidade:            unidade ? String(unidade).trim() : null,
     bolsas_solicitadas: parseInt(bolsas, 10) || 0,
@@ -273,4 +288,4 @@ function extrairCampo(linha, candidatos) {
   return null;
 }
 
-module.exports = { executar };
+module.exports = { executar, mapearLinha };

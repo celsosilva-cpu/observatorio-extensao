@@ -156,7 +156,9 @@ async function executar({ execucaoId, onProgresso, codigos } = {}) {
           } else {
             // Dados idênticos: não reescreve, mas garante a flag de coletado
             // (a descoberta pode tê-la zerado) para o BI incluir a ação.
-            await storage.marcarColetado(item.codigo);
+            // A situação da ficha vai junto: se a descoberta carimbou outra na
+            // coluna, a ficha — que acabou de ser lida — é quem vale.
+            await storage.marcarColetado(item.codigo, { situacao: detalhesCompletos.situacao });
             log(`  ✓ Sem mudanças (hash idêntico)`);
           }
 
