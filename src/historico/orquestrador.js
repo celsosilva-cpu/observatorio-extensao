@@ -3,7 +3,6 @@ const detalhamento = require('./detalhamento');
 const biTransform  = require('./bi-transform');
 const storage      = require('./storage');
 const trava        = require('../automation/trava-sigaa');
-const { gerar: gerarObservatorio } = require('../../scripts/gerar-dados-observatorio');
 
 // Estado em memória da execução atual (um robô por vez)
 let _execucaoAtiva = null;
@@ -11,18 +10,30 @@ let _execucaoAtiva = null;
 function estaRodando() { return _execucaoAtiva !== null; }
 function estadoAtual() { return _execucaoAtiva; }
 
-// ── Atualiza o dataset do site público do Observatório ───────────────────────
-// Após cada exportação BI, regenera site/observatorio/dados.json a partir do
-// Supabase para que a página pública reflita os dados recém-coletados.
-// É best-effort: uma falha aqui NUNCA derruba a coleta (só registra no log).
-// (No Railway o arquivo é efêmero — volta ao commit no restart e é regerado na
-//  próxima coleta; é exatamente o comportamento desejado.)
+// ── Atualiza o site público ao fim da coleta ─────────────────────────────────
+// Terminou de coletar, publica: gera os arquivos do site e grava no repositório
+// (src/publicacao). É por isso que quem visita o site vê a coleta nova sem
+// ninguém precisar fazer mais nada.
+//
+// O SIGAA já não é necessário nesta etapa, então a chave é devolvida ANTES —
+// publicar leva minutos, e os robôs da automação não devem esperar por isso. A
+// coleta continua "em andamento" (fase "publicando") até o fim, para que outra
+// não comece no meio.
+//
+// É best-effort: uma falha aqui NUNCA derruba a coleta. O que aconteceu fica no
+// registro de atividades, com o nome de quem pediu a coleta.
 async function atualizarObservatorio(motivo) {
+  const ativa = _execucaoAtiva;
+  if (ativa) ativa.fase = 'publicando';
+  await trava.liberar();
   try {
-    const r = await gerarObservatorio();
-    console.log(`[OBSERVATORIO] dados.json atualizado (${motivo}): ${r.total} ações | anos ${r.anos.join(', ')}`);
+    await require('../publicacao/automatica').depoisDaColeta({
+      motivo,
+      execucaoId: ativa?.execucaoId ?? null,
+      pedidaPor: ativa?.pedidaPor ?? null,
+    });
   } catch (err) {
-    console.error(`[OBSERVATORIO] Falha ao atualizar dados.json (${motivo}): ${err.message}`);
+    console.error(`[OBSERVATORIO] Falha ao publicar o site (${motivo}): ${err.message}`);
   }
 }
 
@@ -41,7 +52,9 @@ async function segurarSigaa() {
 }
 
 // ── Iniciar coleta completa ───────────────────────────────────────────────────
-async function executar(filtros = {}) {
+// `opcoes.pedidaPor` diz quem pediu ({ usuario, origem }): acompanha a execução
+// para que a publicação automática do fim saia no nome de quem começou.
+async function executar(filtros = {}, opcoes = {}) {
   if (estaRodando()) throw new Error('Já há uma coleta em andamento');
 
   await segurarSigaa();
@@ -58,6 +71,7 @@ async function executar(filtros = {}) {
     filtros,
     progresso: { descobertos: 0, detalhados: 0, erros: 0 },
     iniciadoEm: new Date().toISOString(),
+    pedidaPor: opcoes.pedidaPor || null,
   };
 
   // Executa de forma assíncrona para não bloquear a resposta HTTP
@@ -131,7 +145,7 @@ async function _executarAsync(execucaoId, filtros) {
 
 // ── Retomar execução pausada/com erro ────────────────────────────────────────
 // Retoma apenas o detalhamento (pula descoberta) e re-executa BI no fim
-async function retomar() {
+async function retomar(opcoes = {}) {
   if (estaRodando()) throw new Error('Já há uma coleta em andamento');
 
   const execucaoPausada = await storage.buscarUltimaExecucaoPausada();
@@ -146,6 +160,7 @@ async function retomar() {
     progresso: { descobertos: execucaoPausada.total_descobertos, detalhados: 0, erros: 0 },
     iniciadoEm: new Date().toISOString(),
     retomada: true,
+    pedidaPor: opcoes.pedidaPor || null,
   };
 
   _retomarAsync(execucaoId).catch(err => {
@@ -186,7 +201,7 @@ async function _retomarAsync(execucaoId) {
 }
 
 // ── Apenas executar BI transform (sem coletar do SIGAA) ──────────────────────
-async function executarBITransform() {
+async function executarBITransform(opcoes = {}) {
   if (estaRodando()) throw new Error('Já há uma coleta em andamento');
 
   const execucaoId = await storage.criarExecucao('bi_transform', {});
@@ -196,6 +211,7 @@ async function executarBITransform() {
     filtros: {},
     progresso: { descobertos: 0, detalhados: 0, erros: 0 },
     iniciadoEm: new Date().toISOString(),
+    pedidaPor: opcoes.pedidaPor || null,
   };
 
   biTransform.executar({ execucaoId }).then(async (result) => {
@@ -210,10 +226,75 @@ async function executarBITransform() {
   return { execucaoId };
 }
 
+// ── Coleta de MEMBROS: a lista nominal de equipe e público alvo ──────────────
+// Visita só a tela de membros das ações que ainda não têm lista (ver
+// coleta-equipe.js). É retomável por natureza: pedir de novo continua de onde
+// parou. filtros: { ano?, tipos? } — sem `tipos`, todas as modalidades.
+async function executarEquipe(filtros = {}, opcoes = {}) {
+  if (estaRodando()) throw new Error('Já há uma coleta em andamento');
+
+  const coletaEquipe = require('./coleta-equipe');
+  const recorte = {
+    ano: filtros.ano ? parseInt(filtros.ano, 10) : null,
+    tipos: Array.isArray(filtros.tipos) && filtros.tipos.length ? filtros.tipos : ['TODOS'],
+  };
+
+  await segurarSigaa();
+  let execucaoId, plano, client;
+  try {
+    const { createClient } = require('@supabase/supabase-js');
+    client = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY);
+    plano = await coletaEquipe.planejar(client, recorte);
+    execucaoId = await storage.criarExecucao('equipe', recorte);
+  } catch (err) {
+    await trava.liberar();
+    throw err;
+  }
+  _execucaoAtiva = {
+    execucaoId,
+    fase: 'equipe',
+    filtros: recorte,
+    progresso: { descobertos: plano.todas.length, total: plano.fila.length, detalhados: 0, erros: 0 },
+    iniciadoEm: new Date().toISOString(),
+    pedidaPor: opcoes.pedidaPor || null,
+  };
+
+  (async () => {
+    try {
+      const resumo = await coletaEquipe.coletar({
+        client,
+        fila: plano.fila,
+        log: (m) => console.log(`[equipe] ${m}`),
+        onProgresso: (p) => {
+          if (!_execucaoAtiva) return;
+          _execucaoAtiva.progresso.detalhados = p.feitos;
+          _execucaoAtiva.progresso.erros = p.erros;
+        },
+      });
+      await storage.finalizarExecucao(execucaoId, 'concluido', {
+        total_descobertos: plano.todas.length,
+        total_detalhados: resumo.ok + resumo.semLista,
+        total_erros: resumo.erro + resumo.naoLocalizada,
+      });
+      // Só publica se entrou gente nova: sem lista nova, o site não muda.
+      if (resumo.ok > 0) await atualizarObservatorio('coleta de membros das equipes');
+    } catch (err) {
+      console.error(`[ORQUESTRADOR] Erro na coleta de membros: ${err.message}`);
+      await storage.finalizarExecucao(execucaoId, 'erro', {}).catch(() => {});
+    } finally {
+      _execucaoAtiva = null;
+      await trava.liberar();
+    }
+  })();
+
+  return { execucaoId, pendentes: plano.fila.length, noRecorte: plano.todas.length };
+}
+
 module.exports = {
   executar,
   retomar,
   executarBITransform,
+  executarEquipe,
   estaRodando,
   estadoAtual,
 };

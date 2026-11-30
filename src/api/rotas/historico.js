@@ -2,6 +2,7 @@ const orquestrador = require('../../historico/orquestrador');
 const storage      = require('../../historico/storage');
 const { exigirToken } = require('../auth');
 const area = require('../area');
+const publicador = require('../../publicacao');
 
 // De onde veio o pedido. Pela área restrita há uma pessoa com nome; pelo painel
 // da DEC há só o token compartilhado — o registro diz isso com todas as letras,
@@ -20,8 +21,15 @@ async function dispararComRegistro(req, res, { acao, detalhes = {}, statusDeErro
   if (orquestrador.estaRodando()) {
     return res.status(409).json({ ok: false, mensagem: 'Já há uma coleta em andamento' });
   }
+  // Uma coleta que terminasse no meio de uma publicação ficaria sem a sua.
+  if (publicador.estaPublicando()) {
+    return res.status(409).json({ ok: false, mensagem: 'O site está sendo atualizado agora. Tente de novo em alguns minutos.' });
+  }
   const quem = { req, usuario: req.usuario || null };
   const origem = origemDoPedido(req);
+  // Acompanha a execução até o fim: a publicação automática que vem depois sai
+  // no nome de quem pediu a coleta.
+  const pedidaPor = { usuario: req.usuario || null, origem };
   try {
     await area.registrarOuFalhar({ ...quem, acao: `${acao}.pedido`, detalhes: { ...detalhes, origem } });
   } catch (err) {
@@ -31,7 +39,7 @@ async function dispararComRegistro(req, res, { acao, detalhes = {}, statusDeErro
     });
   }
   try {
-    const resultado = await executar();
+    const resultado = await executar({ pedidaPor });
     await area.registrar({ ...quem, acao: `${acao}.iniciada`,
       detalhes: { execucao_id: resultado?.execucaoId ?? null, origem } });
     res.json(responder(resultado));
@@ -80,8 +88,32 @@ function registrar(app) {
       acao: 'coleta.iniciar',
       detalhes: { filtros },
       statusDeErro: 500,
-      executar: () => orquestrador.executar(filtros),
+      executar: (opcoes) => orquestrador.executar(filtros, opcoes),
       responder: (r) => ({ ok: true, execucao_id: r.execucaoId, mensagem: 'Coleta iniciada' }),
+    });
+  });
+
+  // POST /api/historico/equipe
+  // Coleta de MEMBROS: a lista nominal de equipe das ações que ainda não têm.
+  // Body: { filtros: { ano? } } — sem ano, todos os anos.
+  app.post('/api/historico/equipe', exigirToken, async (req, res) => {
+    const bruto = req.body?.filtros ?? {};
+    const ano = bruto.ano === undefined || bruto.ano === null || bruto.ano === '' ? null : Number(bruto.ano);
+    if (ano !== null && (!Number.isInteger(ano) || ano < 2000 || ano > 2100)) {
+      return res.status(400).json({ ok: false, mensagem: 'Ano inválido.' });
+    }
+    const filtros = { ano };
+    await dispararComRegistro(req, res, {
+      acao: 'coleta.equipe',
+      detalhes: { filtros },
+      statusDeErro: 500,
+      executar: (opcoes) => orquestrador.executarEquipe(filtros, opcoes),
+      responder: (r) => ({
+        ok: true,
+        execucao_id: r.execucaoId,
+        pendentes: r.pendentes,
+        mensagem: r.pendentes ? `Coleta de membros iniciada: ${r.pendentes} ação(ões) sem lista` : 'Todas as ações do recorte já têm lista de equipe.',
+      }),
     });
   });
 
@@ -91,7 +123,7 @@ function registrar(app) {
     await dispararComRegistro(req, res, {
       acao: 'coleta.retomar',
       statusDeErro: 400,
-      executar: () => orquestrador.retomar(),
+      executar: (opcoes) => orquestrador.retomar(opcoes),
       responder: (r) => ({ ok: true, ...r }),
     });
   });
@@ -102,7 +134,7 @@ function registrar(app) {
     await dispararComRegistro(req, res, {
       acao: 'bi.reexportar',
       statusDeErro: 500,
-      executar: () => orquestrador.executarBITransform(),
+      executar: (opcoes) => orquestrador.executarBITransform(opcoes),
       responder: (r) => ({ ok: true, execucao_id: r.execucaoId, mensagem: 'BI transform iniciado' }),
     });
   });

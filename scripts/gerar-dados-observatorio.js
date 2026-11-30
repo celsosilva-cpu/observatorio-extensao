@@ -276,6 +276,9 @@ async function gerar() {
     // Sem o registro do RH o recorte não para: cai inteiro na estimativa, que
     // é o que acontece de qualquer forma para discentes e externos. Quem chama
     // decide se aceita publicar assim: `baseRH.origem` volta nulo.
+    // Na publicação pelo servidor isso NÃO é aceitável: sem o RH quase toda
+    // ação sai diferente. Lá o gerador para em vez de seguir (EXIGIR_RH).
+    if (process.env.OBSERVATORIO_EXIGIR_RH === '1') throw new Error(`registro funcional (RH) indisponível: ${e.message}`);
     console.warn('  aviso: base do RH indisponível, o sexo da equipe sai todo estimado —', e.message);
   }
   const memoria = new Map();

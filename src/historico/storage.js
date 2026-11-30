@@ -307,6 +307,9 @@ async function buscarUltimaExecucaoPausada() {
     .from('execucoes_coleta')
     .select('*')
     .in('status', ['erro', 'pausado'])
+    // A coleta de membros não se retoma por aqui: pedir de novo já continua
+    // de onde parou, e "retomar" refaz o DETALHAMENTO, que é outra coisa.
+    .neq('tipo', 'equipe')
     .order('iniciado_em', { ascending: false })
     .limit(1)
     .maybeSingle();

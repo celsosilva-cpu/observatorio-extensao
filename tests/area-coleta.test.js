@@ -37,6 +37,10 @@ trocar('historico/orquestrador.js', {
     throw new Error('Nenhuma execução para retomar');
   },
   executarBITransform: async () => ({ execucaoId: 78 }),
+  executarEquipe: async (filtros, opcoes) => {
+    dubles.orquestrador.chamadas.push(['equipe', filtros, opcoes?.pedidaPor?.usuario?.login ?? null]);
+    return { execucaoId: 79, pendentes: 15, noRecorte: 600 };
+  },
 });
 trocar('historico/storage.js', { contarFila: async () => ({ pendente: 0, processando: 0, concluido: 0, erro: 0 }) });
 trocar('api/area/index.js', {
@@ -138,6 +142,27 @@ test('coleta recusada fica registrada com o motivo', async () => {
     assert.equal(r.status, 400);
     assert.deepEqual(resumo(), ['coleta.retomar.pedido:ana.teste', 'coleta.retomar.recusada:ana.teste']);
     assert.equal(dubles.area.linhas[1].detalhes.motivo, 'Nenhuma execução para retomar');
+  } finally { await t.fechar(); }
+});
+
+test('coleta de membros: registra, leva o ano e diz quantas ações faltam', async () => {
+  const t = await montar();
+  try {
+    const r = await t.pedir('/api/historico/equipe', { corpo: { filtros: { ano: 2025 } }, cabecalhos: comoAna });
+    assert.equal(r.status, 200);
+    assert.equal(r.corpo.pendentes, 15);
+    assert.match(r.corpo.mensagem, /15 a/);
+    assert.deepEqual(resumo(), ['coleta.equipe.pedido:ana.teste', 'coleta.equipe.iniciada:ana.teste']);
+    // Quem pediu acompanha a execução: a publicação do fim sai no nome dela.
+    assert.deepEqual(dubles.orquestrador.chamadas, [['equipe', { ano: 2025 }, 'ana.teste']]);
+
+    dubles.orquestrador.chamadas = [];
+    const todos = await t.pedir('/api/historico/equipe', { corpo: {}, cabecalhos: comoAna });
+    assert.equal(todos.status, 200);
+    assert.deepEqual(dubles.orquestrador.chamadas[0][1], { ano: null }, 'sem ano = todos os anos');
+
+    const ruim = await t.pedir('/api/historico/equipe', { corpo: { filtros: { ano: 'dois mil' } }, cabecalhos: comoAna });
+    assert.equal(ruim.status, 400);
   } finally { await t.fechar(); }
 });
 

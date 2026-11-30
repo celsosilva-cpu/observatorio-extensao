@@ -1,7 +1,12 @@
 {
   "build": {
     "builder": "NIXPACKS",
-    "buildCommand": "npm install && npx playwright install chromium --with-deps"
+    "buildCommand": "npm install && npx playwright install chromium --with-deps",
+    "watchPatterns": [
+      "**",
+      "!/site/observatorio/*.json",
+      "!/site/observatorio/resumos/*.json"
+    ]
   },
   "deploy": {
     "startCommand": "node src/server.js"

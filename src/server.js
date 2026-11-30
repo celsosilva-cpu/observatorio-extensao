@@ -12,11 +12,16 @@
 //   GET  /api/status                  → o serviço está vivo? há coleta rodando?
 //   GET  /api/historico/status        → andamento da coleta e contadores da fila
 //   POST /api/historico/executar      → inicia coleta (descoberta → detalhamento → BI)
+//   POST /api/historico/equipe        → coleta de membros (lista nominal das equipes)
 //   POST /api/historico/retomar       → retoma a última execução parada
 //   POST /api/historico/bi/exportar   → refaz a tabela do BI sem tocar no SIGAA
 //   GET  /api/historico/acoes[...]    → consulta o que já foi coletado
 //
-// As rotas POST exigem o cabeçalho "Authorization: Bearer <API_TOKEN>".
+// As rotas POST exigem login na área restrita ou o cabeçalho
+// "Authorization: Bearer <API_TOKEN>".
+//
+// Ao fim de cada coleta o servidor PUBLICA o site sozinho (src/publicacao):
+// gera os arquivos e grava no repositório. /api/area/publicar faz o mesmo a pedido.
 
 require('dotenv').config();
 const express = require('express');
@@ -24,6 +29,7 @@ const cors = require('cors');
 
 const path = require('path');
 const historico = require('./api/rotas/historico');
+const publicacao = require('./api/rotas/publicacao');
 const area = require('./api/area');
 const orquestrador = require('./historico/orquestrador');
 
@@ -54,6 +60,7 @@ app.get('/api/status', (_req, res) => {
 area.registrarRotas(app);
 
 historico.registrar(app);
+publicacao.registrar(app);
 
 // A tela da área restrita. São arquivos sem segredo nenhum (o repositório é
 // público): o que protege é o login na frente de toda rota que age.

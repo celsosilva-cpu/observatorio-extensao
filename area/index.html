@@ -81,6 +81,10 @@
   td.quando{white-space:nowrap;color:var(--slate)}
   td.det{color:var(--slate);word-break:break-word}
   .rolagem{overflow-x:auto}
+  .dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+  .lista{margin:0 0 0 18px;font-size:14px;color:var(--slate);display:grid;gap:6px}
+  .lista b{color:var(--ink);font-weight:600}
+  @media (max-width:860px){.dupla{grid-template-columns:1fr}}
   @media (max-width:640px){.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}.campos{grid-template-columns:1fr}main{padding:16px}}
 </style>
 </head>
@@ -131,33 +135,16 @@
   </header>
 
   <main>
-    <section class="cartao" aria-labelledby="t-coleta">
-      <h2 id="t-coleta">Coleta no SIGAA</h2>
-      <p class="oque">Busca as ações de extensão no SIGAA e atualiza a base. Leva de minutos a horas, conforme o recorte. Só um robô usa o SIGAA por vez.</p>
-
+    <section class="cartao" aria-labelledby="t-agora">
+      <h2 id="t-agora">Agora</h2>
+      <p class="oque">Só um robô usa o SIGAA por vez: enquanto uma coleta roda, as outras esperam.</p>
       <div class="estado"><span class="bolinha" id="coleta-bolinha"></span><span id="coleta-estado">Consultando…</span></div>
-      <div class="numeros" aria-label="Fila de detalhamento">
+      <div class="numeros" aria-label="Fila de detalhamento das ações">
         <div><b id="n-pendente">–</b><span>Pendentes</span></div>
         <div><b id="n-processando">–</b><span>Em andamento</span></div>
         <div><b id="n-concluido">–</b><span>Concluídas</span></div>
         <div><b id="n-erro">–</b><span>Com erro</span></div>
       </div>
-
-      <form id="form-coleta">
-        <div class="campos">
-          <div><label for="c-ano">Ano</label><select id="c-ano"></select></div>
-          <div><label for="c-situacao">Situação</label><select id="c-situacao"></select></div>
-        </div>
-        <fieldset>
-          <legend>Modalidades</legend>
-          <div class="tipos" id="c-tipos"></div>
-        </fieldset>
-        <div class="acoes">
-          <button class="btn" type="submit" id="btn-iniciar">Iniciar coleta</button>
-          <button class="btn sec" type="button" id="btn-retomar">Retomar a última</button>
-        </div>
-      </form>
-
       <div class="confirma" id="confirma" hidden>
         <p id="confirma-texto"></p>
         <div class="acoes" style="margin-top:0">
@@ -168,10 +155,59 @@
       <div id="coleta-aviso" class="aviso" role="status" hidden></div>
     </section>
 
+    <div class="dupla">
+      <section class="cartao" aria-labelledby="t-coleta">
+        <h2 id="t-coleta">Coletar ações</h2>
+        <p class="oque">Busca no SIGAA as ações de extensão do recorte escolhido e atualiza a base. Leva de minutos a horas.</p>
+        <form id="form-coleta">
+          <div class="campos">
+            <div><label for="c-ano">Ano</label><select id="c-ano"></select></div>
+            <div><label for="c-situacao">Situação</label><select id="c-situacao"></select></div>
+          </div>
+          <fieldset>
+            <legend>Modalidades</legend>
+            <div class="tipos" id="c-tipos"></div>
+          </fieldset>
+          <div class="acoes">
+            <button class="btn" type="submit" id="btn-iniciar" data-acao>Coletar ações</button>
+            <button class="btn sec" type="button" id="btn-retomar" data-acao>Retomar a última</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="cartao" aria-labelledby="t-membros">
+        <h2 id="t-membros">Coletar membros das equipes</h2>
+        <p class="oque">A coleta de ações traz <em>quantas</em> pessoas há em cada equipe, mas não <em>quem</em> são. Esta busca os nomes das ações que ainda não têm lista — é o que alimenta os cartões de gênero e de estudantes. Só visita o que falta.</p>
+        <form id="form-membros">
+          <div class="campos">
+            <div><label for="m-ano">Ano</label><select id="m-ano"></select></div>
+            <div></div>
+          </div>
+          <div class="acoes">
+            <button class="btn" type="submit" id="btn-membros" data-acao>Coletar membros</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
     <section class="cartao" aria-labelledby="t-pub">
-      <h2 id="t-pub">Publicar no site</h2>
-      <p class="oque">Leva os dados da base para o site público.</p>
-      <div class="aviso nota" style="margin-top:0">Ainda não é possível publicar por aqui. Falta a última etapa: a chave que permite a este servidor gravar no site. Até lá, a publicação continua sendo feita por quem mantém o sistema.</div>
+      <h2 id="t-pub">Atualização do site</h2>
+      <p class="oque">O site público é uma foto da base. Ao fim de cada coleta, o servidor tira a foto de novo e publica.</p>
+      <div id="pub-situacao" class="aviso nota" style="margin-top:0">Consultando…</div>
+      <p class="dica" id="pub-ultima" hidden></p>
+      <div class="acoes">
+        <button class="btn sec" type="button" id="btn-publicar" data-acao disabled>Publicar agora</button>
+      </div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras coletas</h2>
+      <p class="oque">Estas ainda rodam só na máquina de quem mantém o sistema. Quando mudam, o site é atualizado na publicação seguinte.</p>
+      <ul class="lista">
+        <li><b>Perfil dos estudantes das equipes</b> — cota, cor/raça, comunidade e deficiência, lidos da ficha acadêmica.</li>
+        <li><b>Telas de programas, projetos e serviços</b> — público estimado e atingido, bolsas e planos de trabalho.</li>
+        <li><b>Ações vinculadas a cada programa.</b></li>
+      </ul>
     </section>
 
     <section class="cartao" aria-labelledby="t-reg">
@@ -198,7 +234,8 @@
   const TIPOS = ['CURSO', 'EVENTO', 'PRODUTO', 'PROGRAMA', 'PROJETO'];
   const TIPOS_MARCADOS = ['CURSO', 'EVENTO', 'PRODUTO'];
   const SITUACOES = ['CONCLUÍDA', 'EM EXECUÇÃO', 'SUBMETIDA', 'AGUARDANDO AVALIAÇÃO', 'AGUARDANDO APROVAÇÃO DOS DEPARTAMENTOS'];
-  const FASES = { descoberta: 'descobrindo as ações', detalhamento: 'detalhando cada ação', bi_transform: 'preparando os dados' };
+  const FASES = { descoberta: 'descobrindo as ações', detalhamento: 'detalhando cada ação', bi_transform: 'preparando os dados',
+    equipe: 'buscando os membros das equipes', publicando: 'atualizando o site' };
   const ROTULOS = {
     'login.entrou': 'Entrou',
     'login.saiu': 'Saiu',
@@ -215,6 +252,18 @@
     'coleta.iniciar.pedido': 'Pediu para iniciar a coleta',
     'coleta.iniciar.iniciada': 'Coleta iniciada',
     'coleta.iniciar.recusada': 'Coleta não iniciada',
+    'coleta.equipe.pedido': 'Pediu a coleta de membros das equipes',
+    'coleta.equipe.iniciada': 'Coleta de membros iniciada',
+    'coleta.equipe.recusada': 'Coleta de membros não iniciada',
+    'publicacao.pedido': 'Pediu para publicar o site',
+    'publicacao.feita': 'Site publicado',
+    'publicacao.sem-mudanca': 'Site já estava em dia (nada a publicar)',
+    'publicacao.recusada': 'Publicação do site não foi feita',
+    'publicacao.desligada': 'Publicação do site está desligada',
+    'publicacao.automatica.feita': 'Site atualizado sozinho, ao fim da coleta',
+    'publicacao.automatica.sem-mudanca': 'Fim da coleta: o site já estava em dia',
+    'publicacao.automatica.recusada': 'Fim da coleta: o site NÃO foi atualizado',
+    'publicacao.automatica.desligada': 'Fim da coleta: publicação automática desligada',
     'coleta.retomar.pedido': 'Pediu para retomar a coleta',
     'coleta.retomar.iniciada': 'Coleta retomada',
     'coleta.retomar.recusada': 'Retomada não aceita',
@@ -322,16 +371,22 @@
     sessaoAcabou();
   });
 
-  // ── coleta ────────────────────────────────────────────────────────────────
+  // ── coletas ───────────────────────────────────────────────────────────────
   function montarFormulario() {
     const anoAtual = new Date().getFullYear();
+    const todos = document.createElement('option');
+    todos.value = ''; todos.textContent = 'Todos os anos';
+    $('m-ano').appendChild(todos);
     for (let a = anoAtual + 1; a >= 2018; a--) {
-      const o = document.createElement('option');
-      o.value = String(a); o.textContent = String(a); if (a === anoAtual) o.selected = true;
-      $('c-ano').appendChild(o);
+      for (const alvo of ['c-ano', 'm-ano']) {
+        const o = document.createElement('option');
+        o.value = String(a); o.textContent = String(a);
+        if (alvo === 'c-ano' && a === anoAtual) o.selected = true;
+        $(alvo).appendChild(o);
+      }
     }
-    for (const s of SITUACOES) {
-      const o = document.createElement('option'); o.value = s; o.textContent = s; $('c-situacao').appendChild(o);
+    for (const sit of SITUACOES) {
+      const o = document.createElement('option'); o.value = sit; o.textContent = sit; $('c-situacao').appendChild(o);
     }
     for (const t of TIPOS) {
       const l = document.createElement('label');
@@ -351,7 +406,17 @@
     mostrar(el, Boolean(texto));
   }
 
+  // Um robô por vez: enquanto algo roda (coleta ou publicação), nenhum botão
+  // de ação fica disponível. "Publicar agora" ainda depende de estar ligada.
   let emAndamento = false;
+  let publicando = false;
+  let publicacaoLigada = false;
+  function ajustarBotoes() {
+    const ocupado = emAndamento || publicando;
+    document.querySelectorAll('[data-acao]').forEach((b) => { b.disabled = ocupado; });
+    if (!publicacaoLigada) $('btn-publicar').disabled = true;
+  }
+
   async function atualizarColeta() {
     if (!logado) return;
     try {
@@ -363,8 +428,8 @@
       $('coleta-bolinha').className = 'bolinha' + (emAndamento ? ' viva' : '');
       if (emAndamento && d.execucao_ativa) {
         const x = d.execucao_ativa;
-        const p = x.progresso || {};
-        const quanto = p.total ? ` — ${p.detalhados || 0} de ${p.total}` : '';
+        const pr = x.progresso || {};
+        const quanto = pr.total ? ` — ${pr.detalhados || 0} de ${pr.total}` : '';
         $('coleta-estado').textContent = `Coleta nº ${x.execucao_id} em andamento: ${FASES[x.fase] || x.fase}${quanto}`;
       } else {
         $('coleta-estado').textContent = 'Nenhuma coleta em andamento';
@@ -374,11 +439,50 @@
       $('n-processando').textContent = f.processando ?? '–';
       $('n-concluido').textContent = f.concluido ?? '–';
       $('n-erro').textContent = f.erro ?? '–';
-      $('btn-iniciar').disabled = emAndamento;
-      $('btn-retomar').disabled = emAndamento;
+      ajustarBotoes();
       if (antes && !emAndamento) { avisoDaColeta('bom', 'A coleta terminou.'); carregarRegistro(); }
     } catch (_) {
       $('coleta-estado').textContent = 'Não foi possível consultar o estado da coleta';
+    }
+    atualizarPublicacao();
+  }
+
+  const dataHora = (iso) => new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+
+  async function atualizarPublicacao() {
+    if (!logado) return;
+    try {
+      const r = await api('GET', '/api/area/publicacao');
+      if (!r.ok) throw new Error();
+      const d = r.dados;
+      const antes = publicando;
+      publicando = Boolean(d.emAndamento);
+      publicacaoLigada = Boolean(d.ligada);
+      const sit = $('pub-situacao');
+      if (publicando) {
+        sit.className = 'aviso bom';
+        sit.textContent = `Atualizando o site agora (${d.emAndamento.etapa}). Leva alguns minutos.`;
+      } else if (d.ligada) {
+        sit.className = 'aviso bom';
+        sit.textContent = 'Ligada: o site é atualizado sozinho ao fim de cada coleta. Use o botão só para atualizar fora de hora.';
+      } else {
+        sit.className = 'aviso nota';
+        sit.textContent = `Desligada: falta configurar no servidor ${(d.faltando || []).join(' e ')}. Até lá as coletas atualizam a base, mas o site só muda quando quem mantém o sistema publica.`;
+      }
+      const u = d.ultima;
+      const el = $('pub-ultima');
+      if (u) {
+        const como = u.publicado ? `publicou ${u.arquivos.length} arquivo(s)`
+          : u.semMudanca ? 'o site já estava em dia'
+          : `não publicou — ${u.motivoDaRecusa}`;
+        el.textContent = `Última tentativa: ${dataHora(u.quando)}, ${u.motivo} — ${como}.`;
+      }
+      mostrar(el, Boolean(u));
+      ajustarBotoes();
+      if (antes && !publicando) carregarRegistro();
+    } catch (_) {
+      $('pub-situacao').className = 'aviso nota';
+      $('pub-situacao').textContent = 'Não foi possível consultar a publicação agora.';
     }
   }
 
@@ -387,7 +491,8 @@
     pendente = executar;
     $('confirma-texto').textContent = texto;
     mostrar($('confirma'), true);
-    $('btn-confirmar').focus();
+    $('confirma').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    $('btn-confirmar').focus({ preventScroll: true });
   }
   $('btn-cancelar').addEventListener('click', () => { pendente = null; mostrar($('confirma'), false); });
   $('btn-confirmar').addEventListener('click', async () => {
@@ -395,7 +500,7 @@
     pendente = null;
     mostrar($('confirma'), false);
     if (!executar) return;
-    $('btn-iniciar').disabled = true; $('btn-retomar').disabled = true;
+    document.querySelectorAll('[data-acao]').forEach((b) => { b.disabled = true; });
     try { await executar(); }
     catch (_) { avisoDaColeta('erro', 'Sem resposta do servidor. Tente de novo em instantes.'); }
     await atualizarColeta();
@@ -409,7 +514,7 @@
     if (tipos.length === 0) return avisoDaColeta('erro', 'Marque ao menos uma modalidade.');
     const filtros = { ano: Number($('c-ano').value), situacao: $('c-situacao').value, tipos };
     pedirConfirmacao(
-      `Iniciar a coleta de ${filtros.ano}, situação "${filtros.situacao}", em: ${tipos.map((t) => t.toLowerCase()).join(', ')}? O robô vai abrir o SIGAA, e isso ficará registrado no seu nome.`,
+      `Coletar as ações de ${filtros.ano}, situação "${filtros.situacao}", em: ${tipos.map((t) => t.toLowerCase()).join(', ')}? O robô vai abrir o SIGAA, e isso ficará registrado no seu nome.`,
       async () => {
         const r = await api('POST', '/api/historico/executar', { filtros });
         if (r.ok) avisoDaColeta('bom', `Coleta nº ${r.dados.execucao_id} iniciada.`);
@@ -419,10 +524,32 @@
 
   $('btn-retomar').addEventListener('click', () => {
     avisoDaColeta('', '');
-    pedirConfirmacao('Retomar a última coleta que parou no meio? Isso ficará registrado no seu nome.', async () => {
+    pedirConfirmacao('Retomar a última coleta de ações que parou no meio? Isso ficará registrado no seu nome.', async () => {
       const r = await api('POST', '/api/historico/retomar');
       if (r.ok) avisoDaColeta('bom', 'Coleta retomada.');
       else avisoDaColeta('nota', r.dados.mensagem || 'Não há coleta para retomar.');
+    });
+  });
+
+  $('form-membros').addEventListener('submit', (e) => {
+    e.preventDefault();
+    avisoDaColeta('', '');
+    const ano = $('m-ano').value;
+    pedirConfirmacao(
+      `Buscar os membros das equipes das ações ${ano ? 'de ' + ano : 'de todos os anos'} que ainda não têm lista? O robô vai abrir o SIGAA, e isso ficará registrado no seu nome.`,
+      async () => {
+        const r = await api('POST', '/api/historico/equipe', { filtros: { ano: ano ? Number(ano) : null } });
+        if (r.ok) avisoDaColeta('bom', r.dados.mensagem || 'Coleta de membros iniciada.');
+        else avisoDaColeta('erro', r.dados.mensagem || 'A coleta de membros não foi iniciada.');
+      });
+  });
+
+  $('btn-publicar').addEventListener('click', () => {
+    avisoDaColeta('', '');
+    pedirConfirmacao('Publicar o site agora com o que está na base? Isso muda o que o público vê e ficará registrado no seu nome.', async () => {
+      const r = await api('POST', '/api/area/publicar');
+      if (r.ok || r.status === 202) avisoDaColeta('bom', r.dados.mensagem || 'Publicação iniciada.');
+      else avisoDaColeta('nota', r.dados.mensagem || 'A publicação não foi iniciada.');
     });
   });
 
@@ -437,7 +564,11 @@
     }
     if (d.servidores) partes.push(`${d.servidores} servidores (${d.docentes} docentes, ${d.taes} técnicos)`);
     if (d.pessoas) partes.push(`${d.pessoas} pessoas, ${d.comPerfil} com perfil (sem nomes)`);
+    if (acao === 'coleta.equipe.pedido' && d.filtros && !d.filtros.ano) partes.push('todos os anos');
+    if (d.depois_de) partes.push(`depois da ${d.depois_de}`);
     if (d.execucao_id) partes.push(`coleta nº ${d.execucao_id}`);
+    if (Array.isArray(d.arquivos)) partes.push(`${d.arquivos.length} arquivo(s)`);
+    if (d.commit) partes.push(`versão ${d.commit}`);
     if (d.motivo) partes.push(d.motivo);
     if ((acao === 'login.falhou' || acao === 'convite.recusado') && !d.conta) partes.push('login que não existe');
     if (d.por) partes.push(`por ${d.por}`);
