@@ -22,6 +22,7 @@ trocar('historico/storage.js', {
     { codigo: 'EV001-2025', tipo: 'EVENTO', titulo: 'Feira de Ciências', ano: 2025, detalhes: {} },
     { codigo: 'XX001-2025', tipo: 'MODALIDADE NOVA', titulo: 'Outra coisa', ano: 2025, detalhes: {} },
   ],
+  buscarListasDeEquipe: async () => [],
   upsertBiAcao: async (linha) => { gravadas.push(linha.codigo); },
   salvarBiAcoesAuxiliares: async () => {},
 });

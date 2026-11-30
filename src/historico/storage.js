@@ -429,6 +429,26 @@ async function buscarAcoesParaBI() {
   return todas;
 }
 
+// A lista nominal da equipe, só com o que a contagem precisa: nenhum nome sai
+// daqui. Paginada e em ordem fixa, pelo mesmo motivo de buscarAcoesParaBI.
+async function buscarListasDeEquipe() {
+  const passo = 1000;
+  const todas = [];
+  for (let de = 0; ; de += passo) {
+    const { data, error } = await cliente()
+      .from('acao_pessoa')
+      .select('codigo, lista, categoria, coletado_em')
+      .eq('lista', 'membros')
+      .order('codigo')
+      .order('ordem')
+      .range(de, de + passo - 1);
+    if (error) throw new Error(`buscarListasDeEquipe: ${error.message}`);
+    todas.push(...(data || []));
+    if (!data || data.length < passo) break;
+  }
+  return todas;
+}
+
 async function salvarBiAcoesAuxiliares(codigo, odsList, municipiosList) {
   const supabase = cliente();
   const agora = new Date().toISOString();
@@ -502,5 +522,6 @@ module.exports = {
 
   upsertBiAcao,
   buscarAcoesParaBI,
+  buscarListasDeEquipe,
   salvarBiAcoesAuxiliares,
 };

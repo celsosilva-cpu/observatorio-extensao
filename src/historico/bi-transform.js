@@ -1,6 +1,7 @@
 const { parsearCargaHoraria, calcularDiasPeriodo } = require('../validacao/utils');
 const storage = require('./storage');
 const { foraDoEscopoPublico } = require('./escopo-publicavel');
+const { resumirListasDeEquipe, escolherContagemDeEquipe } = require('./equipe-contagem');
 
 // ── Função principal ──────────────────────────────────────────────────────────
 async function executar({ execucaoId, onProgresso } = {}) {
@@ -14,9 +15,22 @@ async function executar({ execucaoId, onProgresso } = {}) {
   const acoes = await storage.buscarAcoesParaBI();
   log(`${acoes.length} ações para transformar`);
 
+  // A equipe de cada ação tem duas leituras: os quatro números da ficha e a
+  // lista nominal (acao_pessoa). O site já escolhia entre as duas; o BI gravava
+  // sempre a ficha, e os dois discordavam. Agora a escolha é feita aqui, com a
+  // mesma regra (equipe-contagem.js), e vale para quem lê bi_acoes — o Power BI
+  // inclusive. Se as listas não puderem ser lidas, segue só com a ficha.
+  let listasDeEquipe = new Map();
+  try {
+    listasDeEquipe = resumirListasDeEquipe(await storage.buscarListasDeEquipe());
+  } catch (err) {
+    log(`  AVISO: não foi possível ler as listas de equipe (${err.message}); a contagem segue pela ficha.`);
+  }
+
   let processadas = 0;
   let erros = 0;
   let foraDeEscopo = 0;
+  let equipePelaLista = 0;
 
   for (const acao of acoes) {
     try {
@@ -28,6 +42,22 @@ async function executar({ execucaoId, onProgresso } = {}) {
       // buscarAcoesParaBI é "tudo ou nada": sem ela, bastaria detalhar uma
       // modalidade para publicá-la.
       if (foraDoEscopoPublico(row.tipo)) { foraDeEscopo++; continue; }
+
+      const equipe = escolherContagemDeEquipe({
+        ficha: { externo: row.membros_externo, docente: row.membros_docente, discente: row.membros_discente, servidor: row.membros_servidor },
+        fichaEm: acao.detalhes_coletados_em || null,
+        lista: listasDeEquipe.get(row.codigo) || null,
+      });
+      // Só troca quando a lista prevalece: sem lista, o que a ficha trouxe fica
+      // como veio — inclusive vazio, que quer dizer "não sei", e não zero.
+      if (equipe.fonte === 'lista') {
+        const mudou = ['externo', 'docente', 'discente', 'servidor'].some((c) => (row[`membros_${c}`] ?? 0) !== equipe[c]);
+        row.membros_externo = equipe.externo;
+        row.membros_docente = equipe.docente;
+        row.membros_discente = equipe.discente;
+        row.membros_servidor = equipe.servidor;
+        if (mudou) equipePelaLista++;
+      }
       await storage.upsertBiAcao(row);
       
       const d = acao.detalhes || {};
@@ -48,7 +78,8 @@ async function executar({ execucaoId, onProgresso } = {}) {
   }
 
   log(`BI transform concluído: ${processadas} sucesso, ${erros} erros`
-    + (foraDeEscopo ? `, ${foraDeEscopo} fora do escopo publicável` : ''));
+    + (foraDeEscopo ? `, ${foraDeEscopo} fora do escopo publicável` : '')
+    + (equipePelaLista ? `, equipe pela lista nominal em ${equipePelaLista}` : ''));
   return { total: processadas, erros, foraDeEscopo };
 }
 
