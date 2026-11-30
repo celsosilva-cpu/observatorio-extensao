@@ -320,16 +320,20 @@ async function contarFila() {
   if (erroSuspeitas) return contagem;
   const resumo = separarProvisorios(contagem, suspeitas);
 
-  // Desde quando a mais antiga das que esperam DE VERDADE está parada. Com a
-  // fila vazia, ou com coleta em andamento, quem lê ignora.
-  const { data: antiga, error: erroAntiga } = await cliente()
-    .from('fila_detalhamento')
-    .select('atualizado_em')
-    .in('status', ['pendente', 'erro'])
-    .not('codigo', 'ilike', '%xx%')
-    .order('atualizado_em', { ascending: true })
-    .limit(1);
-  resumo.paradaDesde = !erroAntiga && antiga && antiga[0] ? antiga[0].atualizado_em : null;
+  // Desde quando a mais antiga das que esperam DE VERDADE está parada. Só se
+  // pergunta quando há alguma: o painel consulta isto a cada cinco segundos, e
+  // no dia a dia a fila está vazia.
+  resumo.paradaDesde = null;
+  if (resumo.pendente + resumo.erro > 0) {
+    const { data: antiga, error: erroAntiga } = await cliente()
+      .from('fila_detalhamento')
+      .select('atualizado_em')
+      .in('status', ['pendente', 'erro'])
+      .not('codigo', 'ilike', '%xx%')
+      .order('atualizado_em', { ascending: true })
+      .limit(1);
+    if (!erroAntiga && antiga && antiga[0]) resumo.paradaDesde = antiga[0].atualizado_em;
+  }
   return resumo;
 }
 
