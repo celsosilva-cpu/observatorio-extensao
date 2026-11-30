@@ -23,6 +23,16 @@ const resumoDoConvite = (codigo) => crypto.createHash('sha256').update(String(co
 // "ana.souza".
 const normalizarLogin = (login) => String(login ?? '').trim().toLowerCase();
 
+// PERMISSÕES. Toda conta pode o básico (entrar, coletar ações, publicar, ler o
+// registro). O que está nesta lista só pode quem recebeu a permissão, uma a uma
+// (scripts/usuario-area.js permitir). A tela desativa o botão de quem não tem,
+// mas quem decide é o servidor.
+const PERMISSOES = {
+  'coleta.equipe': 'coletar os membros das equipes',
+};
+const permissoesDe = (u) => (Array.isArray(u?.permissoes) ? u.permissoes.filter((p) => typeof p === 'string') : []);
+const temPermissao = (usuario, permissao) => permissoesDe(usuario).includes(permissao);
+
 function criarArea({ banco = bancoPadrao, senha = senhaPadrao, sessao = sessaoPadrao, agora = Date.now, log = console } = {}) {
   // Um resumo de senha que nenhuma senha confere. Serve para gastar o mesmo
   // tempo de conta quando o login não existe — senão o tempo de resposta
@@ -69,7 +79,7 @@ function criarArea({ banco = bancoPadrao, senha = senhaPadrao, sessao = sessaoPa
     if (id === null) return null;
     const u = await banco.usuarioPorId(id);
     if (!u || !u.ativo || !u.senha_hash) return null;
-    return { id: u.id, login: u.login, nome: u.nome };
+    return { id: u.id, login: u.login, nome: u.nome, permissoes: permissoesDe(u) };
   }
 
   async function exigirUsuario(req, res, next) {
@@ -91,7 +101,7 @@ function criarArea({ banco = bancoPadrao, senha = senhaPadrao, sessao = sessaoPa
       try {
         const usuario = sessao.disponivel ? await usuarioDoPedido(req) : null;
         res.json({ ok: true, disponivel: sessao.disponivel, autenticado: Boolean(usuario),
-          usuario: usuario ? { login: usuario.login, nome: usuario.nome } : null });
+          usuario: usuario ? { login: usuario.login, nome: usuario.nome, permissoes: usuario.permissoes } : null });
       } catch (e) {
         res.status(503).json({ ok: false, disponivel: sessao.disponivel, autenticado: false, usuario: null });
       }
@@ -132,7 +142,7 @@ function criarArea({ banco = bancoPadrao, senha = senhaPadrao, sessao = sessaoPa
         await banco.atualizarUsuario(u.id, { ultimo_acesso_em: new Date(agora()).toISOString() });
         await registrar({ req, usuario: u, acao: 'login.entrou' });
         res.set('Set-Cookie', sessao.cookieDeEntrada(req, u.id));
-        res.json({ ok: true, usuario: { login: u.login, nome: u.nome } });
+        res.json({ ok: true, usuario: { login: u.login, nome: u.nome, permissoes: permissoesDe(u) } });
       } catch (e) {
         log.error(`[area] falha no login: ${e.message}`);
         res.status(503).json({ ok: false, mensagem: 'Não foi possível conferir o acesso agora. Tente de novo.' });
@@ -174,7 +184,7 @@ function criarArea({ banco = bancoPadrao, senha = senhaPadrao, sessao = sessaoPa
         });
         await registrar({ req, usuario: u, acao: 'usuario.definiu-senha' });
         res.set('Set-Cookie', sessao.cookieDeEntrada(req, u.id));
-        res.json({ ok: true, usuario: { login: u.login, nome: u.nome } });
+        res.json({ ok: true, usuario: { login: u.login, nome: u.nome, permissoes: permissoesDe(u) } });
       } catch (e) {
         log.error(`[area] falha no primeiro acesso: ${e.message}`);
         res.status(503).json({ ok: false, mensagem: 'Não foi possível concluir agora. Tente de novo.' });
@@ -199,7 +209,7 @@ function criarArea({ banco = bancoPadrao, senha = senhaPadrao, sessao = sessaoPa
     });
   }
 
-  return { registrarRotas, exigirUsuario, usuarioDoPedido, registrar, registrarOuFalhar, resumoDoConvite, normalizarLogin };
+  return { registrarRotas, exigirUsuario, usuarioDoPedido, registrar, registrarOuFalhar, resumoDoConvite, normalizarLogin, temPermissao };
 }
 
-module.exports = { ...criarArea(), criarArea, resumoDoConvite, normalizarLogin };
+module.exports = { ...criarArea(), criarArea, resumoDoConvite, normalizarLogin, temPermissao, PERMISSOES };

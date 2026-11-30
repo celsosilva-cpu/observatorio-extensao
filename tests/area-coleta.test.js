@@ -44,8 +44,13 @@ trocar('historico/orquestrador.js', {
 });
 trocar('historico/storage.js', { contarFila: async () => ({ pendente: 0, processando: 0, concluido: 0, erro: 0 }) });
 trocar('api/area/index.js', {
-  // Quem manda o cookie "ana" é a Ana; qualquer outro pedido não é ninguém.
-  usuarioDoPedido: async (req) => ((req.headers.cookie || '') === 'area_sessao=ana' ? { id: 1, login: 'ana.teste', nome: 'Ana de Teste' } : null),
+  // Quem manda o cookie "ana" é a Ana (que pode coletar membros); "bia" é a
+  // Bia (que não pode); qualquer outro pedido não é ninguém.
+  usuarioDoPedido: async (req) => ({
+    'area_sessao=ana': { id: 1, login: 'ana.teste', nome: 'Ana de Teste', permissoes: ['coleta.equipe'] },
+    'area_sessao=bia': { id: 2, login: 'bia.teste', nome: 'Bia de Teste', permissoes: [] },
+  }[req.headers.cookie || ''] || null),
+  temPermissao: (u, p) => Array.isArray(u?.permissoes) && u.permissoes.includes(p),
   registrarOuFalhar: async (e) => {
     if (dubles.area.fora) throw new Error('banco fora do ar');
     dubles.area.linhas.push(e);
@@ -163,6 +168,25 @@ test('coleta de membros: registra, leva o ano e diz quantas ações faltam', asy
 
     const ruim = await t.pedir('/api/historico/equipe', { corpo: { filtros: { ano: 'dois mil' } }, cabecalhos: comoAna });
     assert.equal(ruim.status, 400);
+  } finally { await t.fechar(); }
+});
+
+test('coleta de membros é só para quem tem a permissão — nem outra conta, nem o token', async () => {
+  const t = await montar();
+  try {
+    const bia = await t.pedir('/api/historico/equipe', { corpo: { filtros: { ano: 2025 } }, cabecalhos: { Cookie: 'area_sessao=bia' } });
+    assert.equal(bia.status, 403);
+    assert.match(bia.corpo.mensagem, /só para quem administra/);
+    const peloToken = await t.pedir('/api/historico/equipe', { corpo: {}, cabecalhos: comToken });
+    assert.equal(peloToken.status, 403, 'o token compartilhado não dispara esta coleta');
+    assert.deepEqual(dubles.orquestrador.chamadas, [], 'o robô não foi chamado');
+    // As duas tentativas ficam no registro; a da Bia, no nome dela.
+    assert.deepEqual(resumo(), ['coleta.equipe.recusada:bia.teste', 'coleta.equipe.recusada:-']);
+    assert.equal(dubles.area.linhas[0].detalhes.motivo, 'sem permissão para esta coleta');
+
+    // A Bia continua podendo o básico: coletar ações.
+    const acoes = await t.pedir('/api/historico/executar', { corpo: { filtros: { ano: 2025 } }, cabecalhos: { Cookie: 'area_sessao=bia' } });
+    assert.equal(acoes.status, 200);
   } finally { await t.fechar(); }
 });
 

@@ -186,6 +186,7 @@
           <div class="acoes">
             <button class="btn" type="submit" id="btn-membros" data-acao>Coletar membros</button>
           </div>
+          <p class="dica" id="membros-restrito" hidden>Por enquanto, esta coleta está liberada só para quem administra o sistema.</p>
         </form>
       </section>
     </div>
@@ -245,6 +246,8 @@
     'usuario.definiu-senha': 'Definiu a senha (primeiro acesso)',
     'usuario.renomeado': 'Nome da conta alterado',
     'usuario.desativado': 'Conta desativada',
+    'usuario.permissao-concedida': 'Permissão concedida a uma conta',
+    'usuario.permissao-retirada': 'Permissão retirada de uma conta',
     'usuario.reativado': 'Conta reativada',
     'convite.recusado': 'Convite recusado',
     'rh.carregado': 'Registro do RH atualizado',
@@ -324,6 +327,8 @@
     erroDeEntrada('');
     history.replaceState(null, '', location.pathname); // tira o convite do endereço
     $('nome-da-pessoa').textContent = usuario.nome;
+    permissoes = Array.isArray(usuario.permissoes) ? usuario.permissoes : [];
+    mostrar($('membros-restrito'), !permissoes.includes('coleta.equipe'));
     mostrar($('tela-entrada'), false);
     mostrar($('tela-area'), true);
     atualizarColeta();
@@ -408,6 +413,7 @@
 
   // Um robô por vez: enquanto algo roda (coleta ou publicação), nenhum botão
   // de ação fica disponível. "Publicar agora" ainda depende de estar ligada.
+  let permissoes = [];   // o que esta pessoa pode além do básico (vem do servidor)
   let emAndamento = false;
   let publicando = false;
   let publicacaoLigada = false;
@@ -415,6 +421,11 @@
     const ocupado = emAndamento || publicando;
     document.querySelectorAll('[data-acao]').forEach((b) => { b.disabled = ocupado; });
     if (!publicacaoLigada) $('btn-publicar').disabled = true;
+    // Quem não tem a permissão vê o botão, desativado. O servidor recusaria de
+    // qualquer jeito; aqui é só para a tela não prometer o que não entrega.
+    const podeMembros = permissoes.includes('coleta.equipe');
+    if (!podeMembros) $('btn-membros').disabled = true;
+    $('m-ano').disabled = !podeMembros;
   }
 
   async function atualizarColeta() {
@@ -558,6 +569,7 @@
     if (!d) return '';
     const partes = [];
     if (d.conta) partes.push(`conta ${d.conta}`);
+    if (d.permissao === 'coleta.equipe') partes.push('coletar membros das equipes');
     if (d.filtros) {
       const f = d.filtros;
       partes.push([f.ano, f.situacao, Array.isArray(f.tipos) ? f.tipos.join(', ').toLowerCase() : f.tipos].filter(Boolean).join(' · '));

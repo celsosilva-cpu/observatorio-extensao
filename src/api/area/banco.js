@@ -27,7 +27,7 @@ async function rest(metodo, caminho, { corpo, prefer } = {}) {
 }
 
 const enc = encodeURIComponent;
-const COLUNAS_USUARIO = 'id,login,nome,senha_hash,ativo,convite_hash,convite_expira_em,ultimo_acesso_em,criado_em';
+const COLUNAS_USUARIO = 'id,login,nome,senha_hash,ativo,convite_hash,convite_expira_em,ultimo_acesso_em,criado_em,permissoes';
 
 async function usuarioPorLogin(login) {
   const linhas = await rest('GET', `usuarios_area?login=eq.${enc(login)}&select=${COLUNAS_USUARIO}`);
@@ -40,7 +40,7 @@ async function usuarioPorId(id) {
 }
 
 async function listarUsuarios() {
-  return rest('GET', 'usuarios_area?select=id,login,nome,ativo,senha_hash,convite_expira_em,ultimo_acesso_em&order=login');
+  return rest('GET', 'usuarios_area?select=id,login,nome,ativo,senha_hash,convite_expira_em,ultimo_acesso_em,permissoes&order=login');
 }
 
 async function criarUsuario({ login, nome }) {

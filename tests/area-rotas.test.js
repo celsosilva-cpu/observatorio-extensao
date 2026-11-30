@@ -20,7 +20,8 @@ const quieto = { log() {}, warn() {}, error() {} };
 
 async function montar() {
   const usuarios = [
-    { id: 1, login: 'ana.teste', nome: 'Ana de Teste', ativo: true, senha_hash: await senha.gerarResumo(SENHA_ANA), convite_hash: null, convite_expira_em: null },
+    { id: 1, login: 'ana.teste', nome: 'Ana de Teste', ativo: true, senha_hash: await senha.gerarResumo(SENHA_ANA), convite_hash: null, convite_expira_em: null,
+      permissoes: ['coleta.equipe'] },
     { id: 2, login: 'bia.teste', nome: 'Bia de Teste', ativo: true, senha_hash: null,
       convite_hash: resumoDoConvite('convite-de-teste-da-bia'), convite_expira_em: new Date(Date.now() + 3600e3).toISOString() },
     { id: 3, login: 'caio.teste', nome: 'Caio de Teste', ativo: false, senha_hash: await senha.gerarResumo('frase-de-teste-do-caio'), convite_hash: null, convite_expira_em: null },
@@ -85,7 +86,8 @@ test('login certo entra, diz o nome, e a ação fica registrada no nome da pesso
     assert.match(entrada.setCookie, /SameSite=Lax/);
 
     const s = await t.pedir('GET', '/api/area/sessao', { cookie: entrada.cookie });
-    assert.deepEqual(s.corpo.usuario, { login: 'ana.teste', nome: 'Ana de Teste' });
+    assert.deepEqual(s.corpo.usuario, { login: 'ana.teste', nome: 'Ana de Teste', permissoes: ['coleta.equipe'] });
+    assert.deepEqual(entrada.corpo.usuario.permissoes, ['coleta.equipe'], 'a tela recebe as permissões já no login');
 
     const acao = await t.pedir('POST', '/acao-de-teste', { cookie: entrada.cookie });
     assert.equal(acao.corpo.quem, 'ana.teste');
@@ -151,6 +153,7 @@ test('primeiro acesso: o convite define a senha, entra, e não serve duas vezes'
     const ok = await t.pedir('POST', '/api/area/primeiro-acesso', { corpo: { login: 'bia.teste', convite: 'convite-de-teste-da-bia', senha: 'frase-de-teste-da-bia-dois' } });
     assert.equal(ok.status, 200);
     assert.equal(ok.corpo.usuario.nome, 'Bia de Teste');
+    assert.deepEqual(ok.corpo.usuario.permissoes, [], 'conta nova não nasce com permissão nenhuma');
     assert.equal((await t.pedir('POST', '/acao-de-teste', { cookie: ok.cookie })).corpo.quem, 'bia.teste');
     assert.equal(t.usuarios[1].convite_hash, null, 'o convite foi consumido');
 

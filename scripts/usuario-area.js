@@ -12,6 +12,8 @@
 //   node scripts/usuario-area.js renomear  <login> "<Nome completo>"
 //   node scripts/usuario-area.js desativar <login>
 //   node scripts/usuario-area.js reativar  <login>
+//   node scripts/usuario-area.js permitir  <login> <permissão>   (ex.: coleta.equipe)
+//   node scripts/usuario-area.js revogar   <login> <permissão>
 //
 // O link do convite aparece SÓ na tela de quem rodou o comando. No banco fica
 // apenas a impressão digital dele (um resumo que não permite refazer o link).
@@ -23,7 +25,7 @@ require('dotenv').config();
 const crypto = require('crypto');
 const os = require('os');
 const banco = require('../src/api/area/banco');
-const { resumoDoConvite, normalizarLogin } = require('../src/api/area');
+const { resumoDoConvite, normalizarLogin, PERMISSOES } = require('../src/api/area');
 
 const ENDERECO = (process.env.AREA_URL || 'https://observatorio-extensao-production.up.railway.app').replace(/\/+$/, '');
 const DIAS_DO_CONVITE = 7;
@@ -71,6 +73,7 @@ const comandos = {
     if (todos.length === 0) return console.log('Nenhuma conta criada ainda.');
     console.table(todos.map((u) => ({
       login: u.login, nome: u.nome, situação: situacao(u), 'último acesso': data(u.ultimo_acesso_em),
+      'pode também': (u.permissoes || []).join(', ') || '—',
     })));
   },
 
@@ -120,6 +123,26 @@ const comandos = {
     console.log(`Conta "${u.login}" desativada. O acesso cai na hora, mesmo que a pessoa esteja logada.`);
   },
 
+  // Dá a UMA conta o direito de fazer uma das ações restritas.
+  async permitir(loginCru, permissao) {
+    const u = await contaOuSai(loginCru);
+    if (!PERMISSOES[permissao]) sair(`Permissão desconhecida: "${permissao || ''}". As que existem: ${Object.keys(PERMISSOES).join(', ')}.`);
+    const atuais = u.permissoes || [];
+    if (atuais.includes(permissao)) return console.log(`A conta "${u.login}" já pode ${PERMISSOES[permissao]}.`);
+    await banco.atualizarUsuario(u.id, { permissoes: [...atuais, permissao] });
+    await registrar('usuario.permissao-concedida', u.login, { permissao });
+    console.log(`A conta "${u.login}" agora pode ${PERMISSOES[permissao]}. Vale na hora, sem precisar entrar de novo.`);
+  },
+
+  async revogar(loginCru, permissao) {
+    const u = await contaOuSai(loginCru);
+    const atuais = u.permissoes || [];
+    if (!atuais.includes(permissao)) return console.log(`A conta "${u.login}" não tem a permissão "${permissao || ''}".`);
+    await banco.atualizarUsuario(u.id, { permissoes: atuais.filter((p) => p !== permissao) });
+    await registrar('usuario.permissao-retirada', u.login, { permissao });
+    console.log(`A conta "${u.login}" não pode mais ${PERMISSOES[permissao] || permissao}. Vale na hora.`);
+  },
+
   async reativar(loginCru) {
     const u = await contaOuSai(loginCru);
     await banco.atualizarUsuario(u.id, { ativo: true });
@@ -132,7 +155,7 @@ async function main() {
   const [comando, ...args] = process.argv.slice(2);
   const executar = comandos[comando];
   if (!executar) {
-    sair('Comandos: listar | criar <login> "<Nome>" | convidar <login> | renomear <login> "<Nome>" | desativar <login> | reativar <login>');
+    sair('Comandos: listar | criar <login> "<Nome>" | convidar <login> | renomear <login> "<Nome>" | desativar <login> | reativar <login> | permitir <login> <permissão> | revogar <login> <permissão>');
   }
   await executar(...args);
 }

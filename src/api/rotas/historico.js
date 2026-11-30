@@ -103,6 +103,14 @@ function registrar(app) {
       return res.status(400).json({ ok: false, mensagem: 'Ano inválido.' });
     }
     const filtros = { ano };
+    // Liberada por enquanto só para quem recebeu a permissão — e só para PESSOA:
+    // o token compartilhado do painel da DEC não dispara esta coleta. A
+    // tentativa de quem não pode fica no registro.
+    if (!area.temPermissao(req.usuario, 'coleta.equipe')) {
+      await area.registrar({ req, usuario: req.usuario || null, acao: 'coleta.equipe.recusada',
+        detalhes: { motivo: 'sem permissão para esta coleta', origem: origemDoPedido(req) } });
+      return res.status(403).json({ ok: false, mensagem: 'A coleta de membros está liberada, por enquanto, só para quem administra o sistema.' });
+    }
     await dispararComRegistro(req, res, {
       acao: 'coleta.equipe',
       detalhes: { filtros },
