@@ -174,7 +174,7 @@ async function executar({ execucaoId, onProgresso, codigos } = {}) {
         // o banco, ela falha junto. Melhor esforço — anotar o erro não vale
         // interromper o lote.
         try {
-          await storage.marcarErro(item.codigo, err.message, item.tentativas);
+          await storage.marcarErro(item.codigo, err.message);
         } catch (e) {
           log(`  (não deu para anotar o erro na fila: ${e.message})`);
         }

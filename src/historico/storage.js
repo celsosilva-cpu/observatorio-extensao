@@ -23,6 +23,9 @@ function cliente() {
   return _cliente;
 }
 
+// Para os testes trocarem o banco por um dublê (`usarCliente(null)` desfaz).
+function usarCliente(c) { _cliente = c; }
+
 // ════════════════════════════════════════════════════════════════════════════
 // AÇÕES HISTÓRICAS
 // Chave de negócio: 'codigo' (PD010-2026, EV136-2026)
@@ -221,21 +224,36 @@ async function marcarProcessando(codigo) {
   if (error) throw new Error(`marcarProcessando: ${error.message}`);
 }
 
+// Deu certo: o histórico de falhas desta ação se encerra aqui. Sem zerar, uma
+// ação que falhou duas vezes meses atrás ficaria a uma falha de sair da fila.
 async function marcarConcluido(codigo) {
   const { error } = await cliente()
     .from('fila_detalhamento')
-    .update({ status: 'concluido', atualizado_em: new Date().toISOString() })
+    .update({ status: 'concluido', tentativas: 0, atualizado_em: new Date().toISOString() })
     .eq('codigo', codigo);
   if (error) throw new Error(`marcarConcluido: ${error.message}`);
 }
 
-async function marcarErro(codigo, mensagem, tentativasAtuais = 0) {
+// O contador de tentativas é o DO BANCO, lido aqui. Até 30/11/2026 quem chamava
+// informava quantas tentativas a ação já tinha, e o valor gravado era esse + 1.
+// Na coleta pelo filtro ("Iniciar Coleta") o chamador não sabe — mandava sempre
+// zero —, então toda falha gravava "1", por cima de um 2 ou de um 3 que já
+// estivesse lá. O teto de três tentativas da fila nunca era alcançado por ali.
+// Só um robô escreve por vez (trava do SIGAA), então ler e gravar em dois
+// passos não disputa com ninguém.
+async function marcarErro(codigo, mensagem) {
+  const { data: atual, error: erroLer } = await cliente()
+    .from('fila_detalhamento')
+    .select('tentativas')
+    .eq('codigo', codigo)
+    .maybeSingle();
+  if (erroLer) throw new Error(`marcarErro (leitura): ${erroLer.message}`);
   const { error } = await cliente()
     .from('fila_detalhamento')
     .update({
       status: 'erro',
       ultimo_erro: mensagem,
-      tentativas: tentativasAtuais + 1,
+      tentativas: ((atual && atual.tentativas) || 0) + 1,
       atualizado_em: new Date().toISOString(),
     })
     .eq('codigo', codigo);
@@ -424,6 +442,7 @@ async function salvarBiAcoesAuxiliares(codigo, odsList, municipiosList) {
 }
 
 module.exports = {
+  usarCliente,
   upsertAcao,
   upsertAcoes,
   buscarAcaoPorCodigo,
