@@ -8,11 +8,12 @@
 //   · a LISTA — a coleta de membros grava as mesmas linhas, com nome, em
 //     acao_pessoa.
 //
-// Nada reconciliava as duas. Em 30/11/2026 elas discordavam em 42 ações, e o
-// site usava uma em cada lugar: a ficha no cartão de certificados, a lista no
-// recorte por sexo. A EV106-2024 saía com 0 pessoas num e 176 no outro.
+// Nada reconciliava as duas. Em 30/11/2026 elas discordavam em 44 ações — 42 no
+// total de pessoas e mais 2 só na repartição por categoria —, e o site usava
+// uma em cada lugar: a ficha no cartão de certificados, a lista no recorte por
+// sexo. A EV106-2024 saía com 0 pessoas num e 176 no outro.
 //
-// Nas 42, a lista era a leitura mais nova. O que se viu:
+// Em todas, a lista era a leitura mais nova. Nas 42 que diferem no total:
 //   · em 8 a ficha tinha ZERO — e equipe vazia não existe: toda ação tem ao
 //     menos quem a coordena; zero é leitura que falhou;
 //   · em 33 a lista tinha mais gente que a ficha. Quinze delas são programas,

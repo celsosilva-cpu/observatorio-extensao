@@ -378,7 +378,7 @@ async function gerar() {
     const vinc = vinculoDoCoordenador(a.coordenacao);
     // UMA contagem de equipe por ação, a lida por último. Antes o cartão de
     // certificados usava a ficha e o recorte por sexo usava a lista, e as duas
-    // discordavam em 42 ações (a EV106-2024 saía com 0 pessoas num e 176 no outro).
+    // discordavam em 44 ações (a EV106-2024 saía com 0 pessoas num e 176 no outro).
     const eq = escolherContagemDeEquipe({
       ficha: { externo: a.membros_externo, docente: a.membros_docente, discente: a.membros_discente, servidor: a.membros_servidor },
       fichaEm: fichaEmPorCodigo[a.codigo] || null,
