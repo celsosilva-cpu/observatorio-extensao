@@ -35,6 +35,10 @@ const institucional = require('./api/rotas/institucional');
 const area = require('./api/area');
 const orquestrador = require('./historico/orquestrador');
 
+// Falha fechada: sem API_TOKEN (e sem PERMITIR_SEM_TOKEN=1) o processo termina
+// aqui, antes de abrir a porta. Ver o comentário em api/auth.js.
+require('./api/auth').exigirTokenConfigurado();
+
 const app = express();
 const PORT = process.env.PORT || 3002;
 
