@@ -1,5 +1,12 @@
 // Testa renovação de sessão: ação A → re-login (close+login) → ação B.
 // Prova que a página funciona depois de renovar a sessão.
+//
+// Uso:  node scripts/sonda-relogin.js
+//
+// SONDA MANUAL, não teste automatizado: abre o SIGAA de verdade. O arquivo se
+// chamava "test-*.js", e esse prefixo é um dos que o `node --test` procura
+// sozinho — bastava rodar o executor de testes sem dizer a pasta para este
+// script abrir um robô. O nome mudou em 30/11/2026 para sair desse alcance.
 require('dotenv').config();
 const { login } = require('../src/automation/login');
 const { coletarDetalhesAcao } = require('../src/historico/detalhamento');

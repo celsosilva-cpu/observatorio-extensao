@@ -109,12 +109,22 @@ select public.situacao_trava_sigaa();
 O mesmo arquivo `src/automation/trava-sigaa.js` existe nos dois repositórios.
 Se mudar em um, mude no outro.
 
-Rodar os testes (sempre apontando a pasta — há scripts em `scripts/test-*.js`
-que abrem o SIGAA de verdade e não devem ser pegos por engano):
+Rodar os testes:
 
 ```
-node --test tests/*.test.js
+npm test
 ```
+
+O comando roda só o que está em `tests/` — nenhum teste abre o SIGAA nem fala
+com o banco. Nunca rode `node --test` sem dizer a pasta: sem caminho, o Node
+procura sozinho por arquivos com cara de teste no projeto inteiro.
+
+Os scripts que abrem o SIGAA de verdade para conferir algo à mão chamam-se
+`scripts/sonda-*.js` (até 30/11/2026 eram `scripts/test-*.js`, nome que o
+executor de testes pegava por engano). Dois deles gravam no banco de produção e
+só rodam com `EU_SEI_QUE_ESCREVE_EM_PRODUCAO=1`. O teste
+`tests/descoberta-de-testes.test.js` falha se um arquivo com nome de teste
+aparecer fora de `tests/`.
 
 ## O que ficou de fora desta primeira separação
 

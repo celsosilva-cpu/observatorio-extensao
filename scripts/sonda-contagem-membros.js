@@ -2,7 +2,12 @@
 // Percorre: Emitir Certificação/Declaração (membros) → Selecionar Membros da Ação
 // e imprime as contagens das duas listas (equipe organizadora + público alvo).
 //
-// Uso:  node scripts/test-contagem-membros.js CRQ14-2026
+// Uso:  node scripts/sonda-contagem-membros.js CRQ14-2026
+//
+// SONDA MANUAL, não teste automatizado: abre o SIGAA de verdade. O arquivo se
+// chamava "test-*.js", e esse prefixo é um dos que o `node --test` procura
+// sozinho — bastava rodar o executor de testes sem dizer a pasta para este
+// script abrir um robô. O nome mudou em 30/11/2026 para sair desse alcance.
 //
 // Se a contagem vier zerada/errada, o HTML da tela é salvo em
 // data/membros-debug.html para inspeção da estrutura real do DOM.
@@ -15,7 +20,7 @@ const path = require('path');
 
 const codigo = process.argv[2];
 if (!codigo) {
-  console.error('Informe o código da ação. Ex: node scripts/test-contagem-membros.js CRQ14-2026');
+  console.error('Informe o código da ação. Ex: node scripts/sonda-contagem-membros.js CRQ14-2026');
   process.exit(1);
 }
 

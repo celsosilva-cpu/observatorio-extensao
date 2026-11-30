@@ -4,7 +4,22 @@
 //   3. bi-transform.transformar + storage.upsertBiAcao (grava em bi_acoes)
 //   4. lê bi_acoes de volta e mostra as 8 contagens + total
 //
-// Uso:  node scripts/test-e2e-uma-acao.js EV019-2026
+// Uso:  EU_SEI_QUE_ESCREVE_EM_PRODUCAO=1 node scripts/sonda-e2e-uma-acao.js EV019-2026
+//
+// SONDA MANUAL, não teste automatizado: abre o SIGAA de verdade. O arquivo se
+// chamava "test-*.js", e esse prefixo é um dos que o `node --test` procura
+// sozinho — bastava rodar o executor de testes sem dizer a pasta para este
+// script abrir um robô. O nome mudou em 30/11/2026 para sair desse alcance.
+
+// ESTE SCRIPT GRAVA NO BANCO DE PRODUÇÃO. Só roda com a intenção dita em voz
+// alta — e a recusa vem antes de qualquer `require`, para que nem importar o
+// arquivo por engano tenha efeito.
+if (process.env.EU_SEI_QUE_ESCREVE_EM_PRODUCAO !== '1') {
+  console.error('Este script grava no banco de produção e não roda por engano.');
+  console.error('Para rodar de propósito: EU_SEI_QUE_ESCREVE_EM_PRODUCAO=1 node scripts/sonda-e2e-uma-acao.js <código>');
+  process.exit(1);
+}
+
 require('dotenv').config();
 
 const { login } = require('../src/automation/login');

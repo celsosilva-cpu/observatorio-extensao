@@ -1,7 +1,22 @@
 // Verificação manual de storage.resgatarAbandonados.
 // Conecta no Supabase real (lê .env). Insere um item fake em 'processando'
 // com atualizado_em antigo, executa o resgate, confere o resultado e
-// remove o item. Uso: node scripts/test-resgate-abandonados.js
+// remove o item.
+// Uso: EU_SEI_QUE_ESCREVE_EM_PRODUCAO=1 node scripts/sonda-resgate-abandonados.js
+//
+// SONDA MANUAL, não teste automatizado: abre o SIGAA de verdade. O arquivo se
+// chamava "test-*.js", e esse prefixo é um dos que o `node --test` procura
+// sozinho — bastava rodar o executor de testes sem dizer a pasta para este
+// script abrir um robô. O nome mudou em 30/11/2026 para sair desse alcance.
+
+// ESTE SCRIPT GRAVA NO BANCO DE PRODUÇÃO. Só roda com a intenção dita em voz
+// alta — e a recusa vem antes de qualquer `require`, para que nem importar o
+// arquivo por engano tenha efeito.
+if (process.env.EU_SEI_QUE_ESCREVE_EM_PRODUCAO !== '1') {
+  console.error('Este script grava no banco de produção e não roda por engano.');
+  console.error('Para rodar de propósito: EU_SEI_QUE_ESCREVE_EM_PRODUCAO=1 node scripts/sonda-resgate-abandonados.js');
+  process.exit(1);
+}
 
 require('dotenv').config();
 const storage = require('../src/historico/storage');

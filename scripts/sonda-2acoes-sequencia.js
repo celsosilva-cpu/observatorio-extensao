@@ -3,7 +3,12 @@
 // sessão "suja" e a ação 2 falhava ao abrir "Buscar Ações".
 // Sucesso = AMBAS coletam total/contagens sem erro.
 //
-// Uso:  node scripts/test-2acoes-sequencia.js EV019-2026 CR014-2026
+// Uso:  node scripts/sonda-2acoes-sequencia.js EV019-2026 CR014-2026
+//
+// SONDA MANUAL, não teste automatizado: abre o SIGAA de verdade. O arquivo se
+// chamava "test-*.js", e esse prefixo é um dos que o `node --test` procura
+// sozinho — bastava rodar o executor de testes sem dizer a pasta para este
+// script abrir um robô. O nome mudou em 30/11/2026 para sair desse alcance.
 require('dotenv').config();
 
 const { login } = require('../src/automation/login');
