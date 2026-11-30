@@ -42,5 +42,19 @@ describe('classificarParticipante', () => {
   test('CPF desconhecido → Externo', () => {
     const r = classificarParticipante({ cpf: '99999999999' }, bases(), ehAluno);
     assert.equal(r.categoria, 'Externo');
+    // externo CONFERIDO: tinha CPF e não casou com nenhuma base — sem motivo
+    assert.equal(r.motivo, undefined);
+  });
+  test('sem CPF: o motivo separa passaporte de quem não tem documento nenhum', () => {
+    const comPassaporte = classificarParticipante({ cpf: '', passaporte: 'A1234' }, bases(), ehAluno);
+    assert.equal(comPassaporte.motivo, 'passaporte');
+    for (const p of [{ cpf: '' }, { cpf: null, passaporte: '   ' }, { passaporte: null }, { cpf: '---' }]) {
+      const r = classificarParticipante(p, bases(), ehAluno);
+      assert.equal(r.categoria, 'Externo');
+      assert.equal(r.motivo, 'sem-documento');
+    }
+  });
+  test('quem tem CPF e vínculo sai sem motivo', () => {
+    assert.equal(classificarParticipante({ cpf: '00000000001' }, bases(), () => false).motivo, undefined);
   });
 });

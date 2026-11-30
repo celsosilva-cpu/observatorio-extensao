@@ -44,9 +44,7 @@ function normalizarRaca(s) {
 
 const TIPOS = ['CURSO', 'EVENTO', 'PRODUTO'];
 
-// Ordem de exibição das fatias. "Não informado" fica por último, e é a única
-// que nunca é agrupada em "Outras".
-const ORDEM_RACA = ['Parda', 'Branca', 'Preta', 'Amarela', 'Indígena', 'Não informado'];
+// Menor contagem de negras que pode ser publicada no recorte por vínculo.
 const MINIMO_FATIA_VINCULO = 5;
 
 /**
@@ -114,27 +112,25 @@ function cruzarCoordenacao(acoes, rh, publicos) {
   });
   const negras = (raca['Parda'] || 0) + (raca['Preta'] || 0);
 
-  // No recorte por vínculo o denominador é pequeno (ex.: 20 técnicos), então
-  // fatias com menos de 5 pessoas viram "Outras" — some a categoria, não a pessoa.
-  // "Não informado" fica sempre visível: escondê-lo inflaria as demais.
+  // Recorte por vínculo: publica-se SÓ o que a página usa — quantas pessoas
+  // (n) e quantas negras. A repartição por categoria ("fatias") deixou de sair
+  // em 30/11/2026: nenhuma página a lia, e publicar partes de um total ao lado
+  // do total permite recompor, por subtração, a parte que a supressão de grupos
+  // pequenos escondia — dentro de um vínculo e entre vínculos (são só dois: um é
+  // sempre o complemento do outro). O que não é publicado não pode ser recomposto.
+  //
+  // `negras` de 1 a 4 também não sai. E como o total do ano é público, esconder
+  // um vínculo só e mostrar o outro devolveria o escondido: se um precisa de
+  // proteção, os dois ficam protegidos.
   const racaPorVinculo = {};
   Object.keys(porVinculoBruto).forEach((v) => {
     const bruto = porVinculoBruto[v];
-    const fatias = {};
-    let outras = 0;
-    ORDEM_RACA.forEach((cat) => {
-      const n = bruto[cat] || 0;
-      if (!n) return;
-      if (cat !== 'Não informado' && n < MINIMO_FATIA_VINCULO) outras += n;
-      else fatias[cat] = n;
-    });
-    if (outras) fatias['Outras'] = outras;
-    racaPorVinculo[v] = {
-      n: vinculo[v],
-      negras: (bruto['Parda'] || 0) + (bruto['Preta'] || 0),
-      fatias,
-    };
+    racaPorVinculo[v] = { n: vinculo[v], negras: (bruto['Parda'] || 0) + (bruto['Preta'] || 0) };
   });
+  const pequeno = (n) => n > 0 && n < MINIMO_FATIA_VINCULO;
+  if (Object.values(racaPorVinculo).some((d) => pequeno(d.negras))) {
+    Object.values(racaPorVinculo).forEach((d) => { d.negras = null; d.protegido = true; });
+  }
 
   // ── extensionistas por vínculo ────────────────────────────────────
   // Numeradores do PA8 (docentes) e do PA9 (técnicos) do IBEU. Conta PESSOAS

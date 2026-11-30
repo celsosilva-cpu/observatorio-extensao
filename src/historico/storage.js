@@ -1,6 +1,7 @@
 const { createClient } = require('@supabase/supabase-js');
 const ws = require('ws');
 const { fetchResiliente } = require('./fetch-resiliente');
+const { separarProvisorios } = require('./fila-resumo');
 
 let _cliente = null;
 
@@ -22,6 +23,9 @@ function cliente() {
   }
   return _cliente;
 }
+
+// Para os testes trocarem o banco por um dublê (`usarCliente(null)` desfaz).
+function usarCliente(c) { _cliente = c; }
 
 // ════════════════════════════════════════════════════════════════════════════
 // AÇÕES HISTÓRICAS
@@ -110,8 +114,31 @@ async function buscarCodigosNaoDetalhados({ tipos = [], anos = [] } = {}) {
   return codigos;
 }
 
+// Colunas que podem sair deste serviço para quem não se identifica. A lista é
+// explícita — coluna nova não sai por omissão —, e o que fica de fora é o que
+// importa: `detalhes`, o JSONB cru da ficha do SIGAA, que traz contato da
+// coordenação e texto livre. O site nunca publicou esse conteúdo; as consultas
+// de leitura da API também não devem entregá-lo (até 30/11/2026 faziam
+// `select('*')`).
+const COLUNAS_PUBLICAS = [
+  'codigo', 'sigaa_id', 'titulo', 'ano', 'tipo', 'prefixo_codigo', 'situacao',
+  'coordenacao', 'unidade', 'bolsas_solicitadas', 'valor_faex',
+  'detalhes_coletados', 'detalhes_coletados_em', 'primeira_coleta_em', 'ultima_atualizacao_em',
+].join(', ');
+
+// Uma ação, sem o JSONB cru — é esta que a API serve.
+async function buscarAcaoPublica(codigo) {
+  const { data, error } = await cliente()
+    .from('acoes_historicas')
+    .select(COLUNAS_PUBLICAS)
+    .eq('codigo', codigo)
+    .maybeSingle();
+  if (error) throw new Error(`buscarAcaoPublica: ${error.message}`);
+  return data;
+}
+
 async function listarAcoes({ pagina = 1, porPagina = 50, ano, situacao, tipo } = {}) {
-  let q = cliente().from('acoes_historicas').select('*', { count: 'exact' });
+  let q = cliente().from('acoes_historicas').select(COLUNAS_PUBLICAS, { count: 'exact' });
   if (ano)      q = q.eq('ano', ano);
   if (situacao) q = q.eq('situacao', situacao);
   if (tipo)     q = q.eq('tipo', tipo);
@@ -141,10 +168,15 @@ async function atualizarDetalhes(codigo, detalhes, hash, camposExtras = {}) {
 // Marca como coletada sem reescrever os detalhes. Usado quando o hash não
 // mudou (dados idênticos) mas precisamos garantir detalhes_coletados=true —
 // ex.: a descoberta zera essa flag e o BI dependeria dela para incluir a ação.
-async function marcarColetado(codigo) {
+// `situacao` (opcional): a que a ficha acabou de mostrar. A coluna pode ter sido
+// carimbada pela descoberta com o filtro da busca; quando a ficha é relida e não
+// mudou, este é o único ponto em que a coluna volta a concordar com ela.
+async function marcarColetado(codigo, { situacao } = {}) {
+  const campos = { detalhes_coletados: true, detalhes_coletados_em: new Date().toISOString() };
+  if (situacao) campos.situacao = situacao;
   const { error } = await cliente()
     .from('acoes_historicas')
-    .update({ detalhes_coletados: true, detalhes_coletados_em: new Date().toISOString() })
+    .update(campos)
     .eq('codigo', codigo);
   if (error) throw new Error(`marcarColetado: ${error.message}`);
 }
@@ -192,21 +224,36 @@ async function marcarProcessando(codigo) {
   if (error) throw new Error(`marcarProcessando: ${error.message}`);
 }
 
+// Deu certo: o histórico de falhas desta ação se encerra aqui. Sem zerar, uma
+// ação que falhou duas vezes meses atrás ficaria a uma falha de sair da fila.
 async function marcarConcluido(codigo) {
   const { error } = await cliente()
     .from('fila_detalhamento')
-    .update({ status: 'concluido', atualizado_em: new Date().toISOString() })
+    .update({ status: 'concluido', tentativas: 0, atualizado_em: new Date().toISOString() })
     .eq('codigo', codigo);
   if (error) throw new Error(`marcarConcluido: ${error.message}`);
 }
 
-async function marcarErro(codigo, mensagem, tentativasAtuais = 0) {
+// O contador de tentativas é o DO BANCO, lido aqui. Até 30/11/2026 quem chamava
+// informava quantas tentativas a ação já tinha, e o valor gravado era esse + 1.
+// Na coleta pelo filtro ("Iniciar Coleta") o chamador não sabe — mandava sempre
+// zero —, então toda falha gravava "1", por cima de um 2 ou de um 3 que já
+// estivesse lá. O teto de três tentativas da fila nunca era alcançado por ali.
+// Só um robô escreve por vez (trava do SIGAA), então ler e gravar em dois
+// passos não disputa com ninguém.
+async function marcarErro(codigo, mensagem) {
+  const { data: atual, error: erroLer } = await cliente()
+    .from('fila_detalhamento')
+    .select('tentativas')
+    .eq('codigo', codigo)
+    .maybeSingle();
+  if (erroLer) throw new Error(`marcarErro (leitura): ${erroLer.message}`);
   const { error } = await cliente()
     .from('fila_detalhamento')
     .update({
       status: 'erro',
       ultimo_erro: mensagem,
-      tentativas: tentativasAtuais + 1,
+      tentativas: ((atual && atual.tentativas) || 0) + 1,
       atualizado_em: new Date().toISOString(),
     })
     .eq('codigo', codigo);
@@ -255,7 +302,38 @@ async function contarFila() {
     if (error) throw new Error(`contarFila (${status}): ${error.message}`);
     return [status, count || 0];
   }));
-  return Object.fromEntries(pares);
+  const contagem = Object.fromEntries(pares);
+
+  // Códigos provisórios não são trabalho por fazer (ver fila-resumo.js): saem
+  // de "pendente" e "com erro" e viram `aguardandoNumero`. O filtro do banco é
+  // largo de propósito — nenhum código de verdade tem "xx" —; a regra exata é
+  // aplicada aqui. São poucos por ano, então cabem numa consulta.
+  // Estas duas consultas são um refinamento: se falharem, os quatro contadores
+  // seguem valendo, só sem a separação.
+  const { data: suspeitas, error: erroSuspeitas } = await cliente()
+    .from('fila_detalhamento')
+    .select('codigo, status')
+    .neq('status', 'concluido')
+    .ilike('codigo', '%xx%')
+    .limit(1000);
+  if (erroSuspeitas) return contagem;
+  const resumo = separarProvisorios(contagem, suspeitas);
+
+  // Desde quando a mais antiga das que esperam DE VERDADE está parada. Só se
+  // pergunta quando há alguma: o painel consulta isto a cada cinco segundos, e
+  // no dia a dia a fila está vazia.
+  resumo.paradaDesde = null;
+  if (resumo.pendente + resumo.erro > 0) {
+    const { data: antiga, error: erroAntiga } = await cliente()
+      .from('fila_detalhamento')
+      .select('atualizado_em')
+      .in('status', ['pendente', 'erro'])
+      .not('codigo', 'ilike', '%xx%')
+      .order('atualizado_em', { ascending: true })
+      .limit(1);
+    if (!erroAntiga && antiga && antiga[0]) resumo.paradaDesde = antiga[0].atualizado_em;
+  }
+  return resumo;
 }
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -395,9 +473,11 @@ async function salvarBiAcoesAuxiliares(codigo, odsList, municipiosList) {
 }
 
 module.exports = {
+  usarCliente,
   upsertAcao,
   upsertAcoes,
   buscarAcaoPorCodigo,
+  buscarAcaoPublica,
   buscarCodigosPorFiltro,
   buscarCodigosNaoDetalhados,
   listarAcoes,

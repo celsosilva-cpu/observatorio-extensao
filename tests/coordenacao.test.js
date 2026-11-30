@@ -141,35 +141,76 @@ test('cor/raça: total do ano mostra até categoria com 1 pessoa', () => {
   assert.strictEqual(r.raca['Indígena'], 1);
 });
 
-test('cor/raça por vínculo: categorias com menos de 5 viram Outras', () => {
+// Monta um ano de coordenação a partir de uma lista [nome, raça, vínculo].
+// ATENÇÃO: nomes SEM dígito. normalizarNome descarta números (nome de pessoa não
+// tem), então "Pardo 1" e "Pardo 2" virariam a mesma chave e o cruzamento falharia.
+function anoCom(pessoas) {
   const rh = {};
   const acoes = [];
-  // ATENÇÃO: nomes SEM dígito. normalizarNome descarta números (nome de pessoa não
-  // tem), então "Pardo 1" e "Pardo 2" virariam a mesma chave e o cruzamento falharia.
-  // A chave do RH é montada com normalizarNome, igual ao que lerBaseRH faz.
-  const inscrever = (nome, raca) => {
-    rh[normalizarNome(nome)] = { sexo: 'F', raca, vinculo: 'Docente' };
+  pessoas.forEach(([nome, raca, vinculo]) => {
+    rh[normalizarNome(nome)] = { sexo: 'F', raca, vinculo };
     acoes.push(A({ coord: nome }));
-  };
-  // 6 docentes pardas, 1 docente indígena, 2 docentes sem declaração
-  ['Ana Alfa', 'Bia Beta', 'Cris Gama', 'Duda Delta', 'Eva Lambda', 'Fabi Sigma']
-    .forEach((nome) => inscrever(nome, 'Parda'));
-  inscrever('Iara Tembe', 'Indígena');
-  ['Gil Ramos', 'Hugo Neves'].forEach((nome) => inscrever(nome, 'Não informado'));
+  });
+  return cruzarCoordenacao(acoes, rh, []);
+}
+const DOCENTES_PARDAS = ['Ana Alfa', 'Bia Beta', 'Cris Gama', 'Duda Delta', 'Eva Lambda', 'Fabi Sigma']
+  .map((nome) => [nome, 'Parda', 'Docente']);
 
-  const r = cruzarCoordenacao(acoes, rh, []);
+test('cor/raça por vínculo: publica só n e negras, sem repartição por categoria', () => {
+  const r = anoCom([
+    ...DOCENTES_PARDAS,
+    ['Iara Tembe', 'Indígena', 'Docente'],
+    ['Gil Ramos', 'Não informado', 'Docente'],
+    ['Hugo Neves', 'Não informado', 'Docente'],
+  ]);
 
-  // no TOTAL do ano, Indígena continua visível
+  // no TOTAL do ano, Indígena continua visível (decisão registrada)
   assert.strictEqual(r.raca['Indígena'], 1);
-  // no recorte por vínculo, some dentro de "Outras"
   const d = r.racaPorVinculo.Docente;
   assert.strictEqual(d.n, 9);
-  assert.strictEqual(d.fatias['Parda'], 6);
-  assert.strictEqual(d.fatias['Outras'], 1);
-  assert.strictEqual(d.fatias['Indígena'], undefined);
-  // "Não informado" nunca é agrupado nem redistribuído
-  assert.strictEqual(d.fatias['Não informado'], 2);
   assert.strictEqual(d.negras, 6);
+  // a repartição por categoria dentro do vínculo não é publicada: era ela que
+  // permitia recompor, por subtração, a categoria escondida
+  assert.deepStrictEqual(Object.keys(d).sort(), ['n', 'negras']);
+});
+
+test('cor/raça por vínculo: não dá para recompor a categoria pequena por subtração', () => {
+  // Um vínculo com muitas pessoas de uma categoria e poucas de outra. Publicar o
+  // total de negras ao lado de uma das partes devolveria a outra por subtração;
+  // por isso nenhuma categoria aparece no recorte por vínculo.
+  const tecnicas = ['Lia Prado', 'Mara Reis', 'Nina Rocha', 'Olga Pires', 'Rita Sales', 'Sara Viana']
+    .map((nome) => [nome, 'Parda', 'TAE']);
+  const r = anoCom([...DOCENTES_PARDAS, ...tecnicas, ['Zeca Moura', 'Preta', 'TAE'], ['Tania Melo', 'Preta', 'TAE']]);
+
+  const t = r.racaPorVinculo.TAE;
+  assert.strictEqual(t.negras, 8);
+  const publicado = JSON.stringify(r.racaPorVinculo);
+  assert.ok(!/Parda|Preta|fatias|Outras/.test(publicado), 'nenhuma categoria aparece no recorte por vínculo');
+});
+
+test('cor/raça por vínculo: menos de 5 negras num vínculo protege os dois', () => {
+  // 3 técnicas negras. Publicar "3" exporia um grupo pequeno; esconder só o dos
+  // técnicos e manter o dos docentes devolveria o número, porque o total do ano
+  // é público (total − docentes = técnicos).
+  const r = anoCom([
+    ...DOCENTES_PARDAS,
+    ['Lia Prado', 'Parda', 'TAE'], ['Mara Reis', 'Preta', 'TAE'], ['Nina Rocha', 'Parda', 'TAE'],
+    ['Olga Pires', 'Branca', 'TAE'],
+  ]);
+
+  assert.strictEqual(r.racaPorVinculo.TAE.negras, null);
+  assert.strictEqual(r.racaPorVinculo.TAE.protegido, true);
+  assert.strictEqual(r.racaPorVinculo.Docente.negras, null);
+  assert.strictEqual(r.racaPorVinculo.Docente.protegido, true);
+  // o tamanho do grupo continua público, e o total de negras do ano também
+  assert.strictEqual(r.racaPorVinculo.TAE.n, 4);
+  assert.strictEqual(r.negras, 9);
+});
+
+test('cor/raça por vínculo: zero negras não é grupo pequeno, pode sair', () => {
+  const r = anoCom([...DOCENTES_PARDAS, ['Olga Pires', 'Branca', 'TAE']]);
+  assert.strictEqual(r.racaPorVinculo.TAE.negras, 0);
+  assert.strictEqual(r.racaPorVinculo.Docente.negras, 6);
 });
 
 // Legenda de públicos no formato do dados.json

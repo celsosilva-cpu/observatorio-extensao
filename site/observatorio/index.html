@@ -693,6 +693,11 @@
 
     const c = DADOS.cobertura[ano] || {coletadas:0,descoberto:0};
     const covPct = c.descoberto ? (c.coletadas/c.descoberto*100) : 0;
+    // O que ficou FORA do painel neste ano (ver src/historico/cobertura.js):
+    // ações detalhadas mas canceladas, removidas, devolvidas ou não aprovadas, e
+    // códigos que o SIGAA ainda não numerou. Arquivo antigo não traz as chaves.
+    const retiradas = ((DADOS.retiradas||{})[ano]||{}).total || 0;
+    const semNumero = (DADOS.aguardandoNumero||{})[ano] || 0;
 
     const anoPrev = String(Number(ano)-1);
     let delta = null;
@@ -789,7 +794,7 @@
     return { ano, total, producao,
       porModalidade,
       publico, cert, temDisc, discentes, municipios, munPara:munPara.size, porRI, porMun, odsNums, odsTop,
-      areaTop, areaEixoMax, campusTop, campusMax, meses, picoMes, covPct, c, delta,
+      areaTop, areaEixoMax, campusTop, campusMax, meses, picoMes, covPct, c, retiradas, semNumero, delta,
       partExt, partDoc, partDis, partServ, partTotal };
   }
 
@@ -915,7 +920,15 @@
     renderMapa(d.porRI, d.porMun);
 
     setText('cov-pct', pctBR(d.covPct));
-    setText('cov-meta', d.c.coletadas+' / '+d.c.descoberto+' ações detalhadas no SIGAA');
+    // O selo fala das ações que ACONTECERAM (concluídas ou em execução). As que
+    // ficaram de fora por situação são ditas aqui, em vez de só omitidas.
+    setText('cov-meta', d.c.coletadas+' / '+d.c.descoberto+' ações detalhadas no SIGAA'
+      +(d.retiradas ? ' · '+d.retiradas+' fora do painel' : ''));
+    $('cov-meta').title = 'Entram no painel as ações concluídas ou em execução.'
+      +(d.retiradas ? ' Em '+d.ano+', '+d.retiradas+(d.retiradas===1?' ação detalhada ficou':' ações detalhadas ficaram')
+        +' de fora por situação: cancelada, removida, devolvida para reedição ou não aprovada.' : '')
+      +(d.semNumero ? ' '+d.semNumero+(d.semNumero===1?' registro aguarda':' registros aguardam')+' numeração no SIGAA e não '
+        +(d.semNumero===1?'pode':'podem')+' ser detalhado'+(d.semNumero===1?'':'s')+'.' : '');
     $('cov-fill').style.width = Math.round(d.covPct)+'%';
     setText('cs-periodo', (parcial ? 'Ciclo '+d.ano+' em andamento' : 'Período consolidado: jan–dez '+d.ano)
       +' · última sincronização '+DADOS.atualizado);

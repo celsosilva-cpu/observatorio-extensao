@@ -56,6 +56,14 @@ async function executar({ execucaoId, onProgresso, codigos } = {}) {
     log('Buscando itens pendentes na fila...');
     pendentes = await storage.buscarPendentes(1000);
   }
+  // Código provisório não é detalhável (ver coletarDetalhesAcao): sai da lista
+  // antes de começar. Deixá-lo entrar só para ser recusado contava a recusa
+  // como ERRO da coleta, a cada coleta — erro que nenhuma coleta resolve.
+  const provisorios = pendentes.filter((p) => ehCodigoProvisorio(p.codigo));
+  if (provisorios.length) {
+    log(`${provisorios.length} código(s) provisório(s) fora desta coleta, aguardando número no SIGAA: ${provisorios.map((p) => p.codigo).join(', ')}`);
+    pendentes = pendentes.filter((p) => !ehCodigoProvisorio(p.codigo));
+  }
   if (!pendentes.length) {
     log(escopado ? 'Nenhuma ação no filtro — nada a detalhar' : 'Fila vazia — nada a detalhar');
     return { total: 0, erros: 0 };
@@ -125,7 +133,23 @@ async function executar({ execucaoId, onProgresso, codigos } = {}) {
         // é retomável; o lote inteiro custa horas.
         await storage.marcarProcessando(item.codigo);
 
-        const { sigaa_id, detalhesCompletos } = await coletarDetalhesAcao(page, item.codigo, log);
+        const { sigaa_id, detalhesCompletos, parcial } = await coletarDetalhesAcao(page, item.codigo, log);
+
+        // DEGRADADO NÃO SOBRESCREVE CONHECIDO.
+        // `atualizarDetalhes` troca o JSONB inteiro, sem mesclar, e o BI apaga
+        // e regrava as linhas de ODS e município da ação. Então uma coleta que
+        // perdeu a lupa ou a tela de membros, gravada por cima de uma coleta
+        // boa, APAGA participantes, ODS, municípios e curricularização dessa
+        // ação — e o servidor publica o site logo em seguida, sem que a trava
+        // de encolhimento (que olha total de ações e ano sumido) perceba.
+        // Quando não há nada gravado, não há o que perder: segue e grava o que
+        // deu para trazer, como antes.
+        if (parcial) {
+          const gravada = await storage.buscarAcaoPorCodigo(item.codigo);
+          if (gravada && gravada.detalhes_coletados) {
+            throw new Error('coleta parcial (lupa ou tela de membros falhou) — mantive o que já estava gravado');
+          }
+        }
 
         if (detalhesCompletos && Object.keys(detalhesCompletos).length > 0) {
           const hash = calcularHash(detalhesCompletos);
@@ -140,7 +164,9 @@ async function executar({ execucaoId, onProgresso, codigos } = {}) {
           } else {
             // Dados idênticos: não reescreve, mas garante a flag de coletado
             // (a descoberta pode tê-la zerado) para o BI incluir a ação.
-            await storage.marcarColetado(item.codigo);
+            // A situação da ficha vai junto: se a descoberta carimbou outra na
+            // coluna, a ficha — que acabou de ser lida — é quem vale.
+            await storage.marcarColetado(item.codigo, { situacao: detalhesCompletos.situacao });
             log(`  ✓ Sem mudanças (hash idêntico)`);
           }
 
@@ -156,7 +182,7 @@ async function executar({ execucaoId, onProgresso, codigos } = {}) {
         // o banco, ela falha junto. Melhor esforço — anotar o erro não vale
         // interromper o lote.
         try {
-          await storage.marcarErro(item.codigo, err.message, item.tentativas);
+          await storage.marcarErro(item.codigo, err.message);
         } catch (e) {
           log(`  (não deu para anotar o erro na fila: ${e.message})`);
         }
@@ -243,8 +269,16 @@ async function coletarDetalhesAcao(page, codigo, log) {
   const contagens = await extrairContagensMembros(page, codigo, log);
   const camposParticipantes = montarCamposParticipantes(contagens);
 
+  // Esta coleta deu certo por inteiro, ou alguma das três viagens caiu?
+  // Uma falha de rede na lupa ou na tela de membros devolve campos vazios ou
+  // nulos — que são indistinguíveis de "esta ação realmente não tem nada".
+  // Quem grava precisa saber a diferença, senão um timeout apaga do banco o
+  // que uma coleta boa já tinha trazido. O marcador não entra no JSONB.
+  const parcial = Boolean(extras._lupaFalhou) || Boolean(contagens.naoLocalizada);
+  delete extras._lupaFalhou;
+
   const detalhesCompletos = { ...detalhes, ...extras, ...camposParticipantes };
-  return { sigaa_id, detalhesCompletos };
+  return { sigaa_id, detalhesCompletos, parcial };
 }
 
 // ── Navega para Buscar Ações ─────────────────────────────────────────────────
@@ -791,7 +825,10 @@ async function extrairCamposLupa(page, log, { codigo, porLinha = false } = {}) {
     return extras;
   } catch (err) {
     log(`  [lupa] Erro ao extrair campos da lupa: ${err.message}`);
-    return {};
+    // Erro não é ausência de informação — mesma regra já aplicada na tela de
+    // membros. O sinal sobe para quem grava, que decide se pode sobrescrever
+    // o que já está no banco (ver `parcial` em coletarDetalhesAcao).
+    return { _lupaFalhou: true };
   }
 }
 
