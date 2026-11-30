@@ -31,7 +31,7 @@ const os = require('os');
 const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
 const { fetchResiliente } = require('../src/historico/fetch-resiliente');
-const { TABELA, criarEmbaralhador, linhasDoArquivo, linhasDaTabela, resumo } = require('../src/historico/perfil-discente-tabela');
+const { TABELA, criarEmbaralhador, impressaoDaChave, linhasDoArquivo, linhasDaTabela, resumo } = require('../src/historico/perfil-discente-tabela');
 
 const ARQ = path.join(__dirname, '..', 'data-privado', 'perfil-discente.json');
 const LOTE = 500;
@@ -60,6 +60,10 @@ async function main() {
   const antes = await linhasDaTabela(client);
   console.log(`Arquivo de perfil: ${frase(contar(novas))}`);
   console.log(`Tabela hoje:       ${frase(contar(antes))}`);
+  // O servidor precisa ter ESTA chave para reconhecer a tabela. A área restrita
+  // mostra a impressão da chave de lá: as duas têm que ser iguais.
+  const digital = impressaoDaChave();
+  console.log(`Chave desta máquina: impressão ${digital.impressao} (${digital.tamanho} caracteres)`);
 
   if (resumo(novas) === resumo(antes)) {
     console.log('A tabela já está igual ao arquivo. Nada a fazer.');
@@ -102,7 +106,7 @@ async function main() {
     await require('../src/api/area/banco').gravarAuditoria({
       usuario_id: null, usuario_login: null, usuario_nome: 'Administração (terminal)',
       acao: 'perfil-discente.carregado',
-      detalhes: { por: operador, pessoas: c.total, comPerfil: c.comPerfil },
+      detalhes: { por: operador, pessoas: c.total, comPerfil: c.comPerfil, chave: digital.impressao },
       endereco: null,
     });
   } catch (e) {

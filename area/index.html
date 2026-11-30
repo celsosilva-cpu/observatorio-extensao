@@ -61,6 +61,12 @@
   section.cartao .oque{color:var(--slate);font-size:14px;margin:2px 0 16px}
   .estado{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:12px}
   .bolinha{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+  .barra{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+  .barra i{display:block;height:100%;width:0;background:var(--green-500);border-radius:6px;transition:width .6s ease}
+  /* Sem total conhecido, a barra só mostra que há trabalho em andamento. */
+  .barra.solta i{width:35%;animation:vai 1.4s ease-in-out infinite}
+  @keyframes vai{0%{margin-left:-35%}100%{margin-left:100%}}
+  @media (prefers-reduced-motion: reduce){.barra i{transition:none}.barra.solta i{animation:none;width:100%;opacity:.45}}
   .bolinha.viva{background:var(--green-500);box-shadow:0 0 0 4px var(--green-100)}
   .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
   .numeros div{border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px}
@@ -166,6 +172,7 @@
       <h2 id="t-agora">Agora</h2>
       <p class="oque">Só um robô usa o SIGAA por vez: enquanto uma coleta roda, as outras esperam.</p>
       <div class="estado"><span class="bolinha" id="coleta-bolinha"></span><span id="coleta-estado">Consultando…</span></div>
+      <div class="barra" id="coleta-barra" role="progressbar" aria-label="Andamento da coleta" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
       <div class="numeros" aria-label="Fila de detalhamento das ações">
         <div><b id="n-pendente">–</b><span>Pendentes</span></div>
         <div><b id="n-processando">–</b><span>Em andamento</span></div>
@@ -222,6 +229,8 @@
       <h2 id="t-pub">Atualização do site</h2>
       <p class="oque">O site público é uma foto da base. Ao fim de cada coleta, o servidor tira a foto de novo e publica.</p>
       <div id="pub-situacao" class="aviso nota" style="margin-top:0">Consultando…</div>
+      <div class="barra" id="pub-barra" role="progressbar" aria-label="Andamento da publicação" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
+      <p class="dica" id="pub-chave" hidden></p>
       <p class="dica" id="pub-ultima" hidden></p>
       <div class="acoes">
         <button class="btn sec" type="button" id="btn-publicar" data-acao disabled>Publicar agora</button>
@@ -522,6 +531,18 @@
     $('m-ano').disabled = !podeMembros;
   }
 
+  // fracao: null esconde · -1 = em andamento, sem total · 0 a 1 = quanto já foi.
+  function barra(id, fracao) {
+    const el = $(id);
+    if (fracao === null) { mostrar(el, false); return; }
+    mostrar(el, true);
+    const solta = fracao < 0;
+    el.classList.toggle('solta', solta);
+    const pct = Math.round(Math.min(1, Math.max(0, fracao)) * 100);
+    el.firstElementChild.style.width = solta ? '' : Math.max(2, pct) + '%';
+    if (solta) el.removeAttribute('aria-valuenow'); else el.setAttribute('aria-valuenow', String(pct));
+  }
+
   async function atualizarColeta() {
     if (!logado) return;
     try {
@@ -534,10 +555,13 @@
       if (emAndamento && d.execucao_ativa) {
         const x = d.execucao_ativa;
         const pr = x.progresso || {};
-        const quanto = pr.total ? ` — ${pr.detalhados || 0} de ${pr.total}` : '';
+        const feitos = pr.detalhados || 0;
+        const quanto = pr.total ? ` — ${feitos} de ${pr.total} (${Math.round(100 * feitos / pr.total)}%)` : '';
+        barra('coleta-barra', pr.total ? feitos / pr.total : -1);
         $('coleta-estado').textContent = `Coleta nº ${x.execucao_id} em andamento: ${FASES[x.fase] || x.fase}${quanto}`;
       } else {
         $('coleta-estado').textContent = 'Nenhuma coleta em andamento';
+        barra('coleta-barra', null);
       }
       const f = d.fila || {};
       $('n-pendente').textContent = f.pendente ?? '–';
@@ -566,7 +590,10 @@
       const sit = $('pub-situacao');
       if (publicando) {
         sit.className = 'aviso bom';
-        sit.textContent = `Atualizando o site agora (${d.emAndamento.etapa}). Leva alguns minutos.`;
+        const p = d.emAndamento;
+        sit.textContent = p.passos ? `Atualizando o site agora — etapa ${Math.max(1, p.passo)} de ${p.passos}: ${p.etapa}. Leva alguns minutos.`
+          : `Atualizando o site agora (${p.etapa}). Leva alguns minutos.`;
+        barra('pub-barra', p.passos ? (Math.max(1, p.passo) - 0.5) / p.passos : -1);
       } else if (d.ligada) {
         sit.className = 'aviso bom';
         sit.textContent = 'Ligada: o site é atualizado sozinho ao fim de cada coleta. Use o botão só para atualizar fora de hora.';
@@ -574,6 +601,12 @@
         sit.className = 'aviso nota';
         sit.textContent = `Desligada: falta configurar no servidor ${(d.faltando || []).join(' e ')}. Até lá as coletas atualizam a base, mas o site só muda quando quem mantém o sistema publica.`;
       }
+      if (!publicando) barra('pub-barra', null);
+      // A impressão da chave de embaralhamento que este servidor tem. Tem que
+      // ser igual à que o comando de carga mostra na máquina de quem opera.
+      const ch = $('pub-chave');
+      if (d.chave) ch.textContent = `Chave de embaralhamento neste servidor: impressão ${d.chave.impressao} (${d.chave.tamanho} caracteres).`;
+      mostrar(ch, Boolean(d.chave));
       const u = d.ultima;
       const el = $('pub-ultima');
       if (u) {

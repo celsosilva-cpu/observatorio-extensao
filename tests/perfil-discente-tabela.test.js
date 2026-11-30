@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
 const { classificarPerfil, classeIngresso, norm } = require('../src/historico/perfil-discente');
 const {
   criarEmbaralhador, linhaDoRegistro, linhasDoArquivo, registroDaLinha, resolverPerfil, resumo,
-  linhasCasadas, MINIMO_DE_CASAMENTO,
+  linhasCasadas, MINIMO_DE_CASAMENTO, impressaoDaChave,
 } = require('../src/historico/perfil-discente-tabela');
 
 const SEGREDO = 'segredo-de-teste-com-mais-de-32-caracteres-aqui';
@@ -55,6 +55,16 @@ test('matrícula, lista de deficiências e identidade de gênero não sobem', ()
   assert.equal(linha.ano_ingresso, '2021');
   assert.equal(linha.cota, 'L2');
   assert.equal(linha.possui_deficiencia, 'Sim');
+});
+
+test('a impressão da chave distingue chaves sem revelar nenhuma', () => {
+    const a = impressaoDaChave(SEGREDO), b = impressaoDaChave('outro-segredo-de-teste-tambem-com-mais-de-32');
+    assert.match(a.impressao, /^[0-9a-f]{6}$/);
+    assert.notEqual(a.impressao, b.impressao);
+    assert.equal(a.tamanho, SEGREDO.length);
+    assert.deepEqual(impressaoDaChave(`  ${SEGREDO}\n`), a, 'espaço em volta não muda a chave nem a impressão');
+    assert.equal(SEGREDO.includes(a.impressao), false);
+    assert.equal(impressaoDaChave(''), null);
 });
 
 test('sem o segredo, ou com segredo curto, não embaralha', () => {

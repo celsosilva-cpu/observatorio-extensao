@@ -79,6 +79,7 @@ test('sem o token ou sem a chave, fica desligada e diz o que falta — sem tocar
   const t = montar({ noRepositorio: {}, gera: async () => {}, token: '', chaveDePerfil: '' });
   try {
     assert.deepEqual(t.publicador.situacao().faltando, ['GITHUB_TOKEN_SITE', 'CPF_HASH_KEY']);
+    assert.equal(t.publicador.situacao().chave, null, 'sem chave não há impressão a mostrar');
     const r = await t.publicador.publicar({ motivo: 'teste' });
     assert.equal(r.publicado, false);
     assert.equal(r.desligada, true);
@@ -110,6 +111,12 @@ test('coleta nova: gera, grava UM commit só com o que mudou, e o site passa a t
       'scripts/gerar-dados-observatorio.js', 'scripts/gerar-envolvidos.js', 'scripts/gerar-coordenacao.js']);
     assert.deepEqual(t.rodadas[1].ambiente, { RH_FONTE: 'tabela', PERFIL_FONTE: 'tabela', OBSERVATORIO_EXIGIR_RH: '1' });
     assert.equal(t.publicador.situacao().ultima.publicado, true);
+    // A situação mostra a impressão da chave — e nunca a chave.
+    const s = t.publicador.situacao();
+    assert.match(s.chave.impressao, /^[0-9a-f]{6}$/);
+    assert.equal(s.chave.tamanho, 'chave-de-teste'.length);
+    assert.equal(JSON.stringify(s).includes('chave-de-teste'), false);
+    assert.equal(JSON.stringify(s).includes('token-de-teste'), false);
   } finally { t.limpar(); }
 });
 

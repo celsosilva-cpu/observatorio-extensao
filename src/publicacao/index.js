@@ -119,7 +119,10 @@ function criarPublicador({
     const faltando = [];
     if (!token) faltando.push('GITHUB_TOKEN_SITE');
     if (!chaveDePerfil) faltando.push('CPF_HASH_KEY');
-    return { ligada: faltando.length === 0, faltando, emAndamento, ultima };
+    // A impressão da chave de embaralhamento (não a chave): quem opera compara
+    // com a da própria máquina para saber se colou a chave certa.
+    const chave = require('../historico/perfil-discente-tabela').impressaoDaChave(chaveDePerfil);
+    return { ligada: faltando.length === 0, faltando, emAndamento, ultima, chave };
   }
 
   // ── GitHub ────────────────────────────────────────────────────────────────
@@ -203,7 +206,9 @@ function criarPublicador({
   }
 
   async function executar({ motivo, mensagem }) {
-    const etapa = (nome) => { if (emAndamento) emAndamento.etapa = nome; };
+    // Cada etapa é um passo da barra de progresso da tela.
+    if (emAndamento) emAndamento.passo = 0;
+    const etapa = (nome) => { if (emAndamento) { emAndamento.etapa = nome; emAndamento.passo++; } };
 
     etapa('conferindo o repositório');
     const retrato = await retratoDoRepositorio();
@@ -261,7 +266,8 @@ function criarPublicador({
       return { publicado: false, desligada: true, motivoDaRecusa: `publicação desligada: falta ${s.faltando.join(' e ')} no servidor` };
     }
     if (emAndamento) return { publicado: false, motivoDaRecusa: 'já há uma publicação em andamento' };
-    emAndamento = { desde: agora().toISOString(), motivo, etapa: 'começando' };
+    // passos: conferir o repositório + um por gerador + comparar + gravar.
+    emAndamento = { desde: agora().toISOString(), motivo, etapa: 'começando', passo: 0, passos: GERADORES.length + 3 };
     let resultado;
     try {
       try {

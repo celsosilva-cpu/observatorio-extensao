@@ -273,7 +273,8 @@ async function exportarPosPorAno(origem) {
     const casadas = tabela.linhasCasadas(perfil);
     console.log(`perfil de estudantes: ${casadas} de ${linhas.length} linhas da tabela reconhecidas na lista de equipe`);
     if (casadas < linhas.length * tabela.MINIMO_DE_CASAMENTO) {
-      throw new Error(`só ${casadas} de ${linhas.length} linhas do perfil foram reconhecidas. A CPF_HASH_KEY deste servidor não é a mesma usada para carregar a tabela (ou a tabela é de outra carga). Nada foi gerado.`);
+      const k = tabela.impressaoDaChave();
+      throw new Error(`só ${casadas} de ${linhas.length} linhas do perfil foram reconhecidas. A CPF_HASH_KEY deste servidor (${k.tamanho} caracteres, impressão ${k.impressao}) não é a mesma usada para carregar a tabela. Nada foi gerado.`);
     }
   } else {
     perfil = origem.perfil;

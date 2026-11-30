@@ -42,6 +42,16 @@ function criarEmbaralhador(segredo = process.env.CPF_HASH_KEY) {
   return (nomeNormalizado) => crypto.createHmac('sha256', chave).update(String(nomeNormalizado)).digest('hex');
 }
 
+// A IMPRESSÃO DIGITAL da chave: seis caracteres que mudam se a chave mudar, e
+// dos quais não se volta à chave. Serve para duas pessoas (ou duas máquinas)
+// conferirem que têm a MESMA chave sem nenhuma delas mostrá-la. É o que resolve
+// "o servidor não reconhece a tabela": compara-se a impressão de lá com a daqui.
+function impressaoDaChave(segredo = process.env.CPF_HASH_KEY) {
+  const s = String(segredo || '').trim();
+  if (!s) return null;
+  return { impressao: crypto.createHash('sha256').update(`observatorio/impressao-da-chave/v1|${s}`).digest('hex').slice(0, 6), tamanho: s.length };
+}
+
 // ── do arquivo para linhas da tabela ────────────────────────────────────────
 const vazio = (v) => v === null || v === undefined || String(v).trim() === '' || String(v).trim() === '-';
 const texto = (v) => (vazio(v) ? '' : String(v).trim());
@@ -135,6 +145,6 @@ async function linhasDaTabela(client) {
 }
 
 module.exports = {
-  TABELA, COLUNAS, criarEmbaralhador, linhaDoRegistro, linhasDoArquivo, registroDaLinha,
+  TABELA, COLUNAS, criarEmbaralhador, impressaoDaChave, linhaDoRegistro, linhasDoArquivo, registroDaLinha,
   resolverPerfil, linhasCasadas, MINIMO_DE_CASAMENTO, resumo, linhasDaTabela,
 };
