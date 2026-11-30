@@ -623,7 +623,8 @@
     setText('kpi-negras-meta', fmt(a.negras)+' pessoas · pretas e pardas (IBGE)');
     const doc = a.racaPorVinculo && a.racaPorVinculo.Docente, tae = a.racaPorVinculo && a.racaPorVinculo.TAE;
     if (doc && tae){
-      setText('kpi-carreira', pct1(doc.negras,doc.n)+' × '+pct1(tae.negras,tae.n));
+      // negras == null: grupo com menos de 5, protegido na geração (coordenacao.js)
+      setText('kpi-carreira', (doc.negras==null||tae.negras==null) ? 'protegido' : pct1(doc.negras,doc.n)+' × '+pct1(tae.negras,tae.n));
       setText('kpi-carreira-meta', 'n = '+doc.n+' e '+tae.n);
     } else { setText('kpi-carreira','—'); setText('kpi-carreira-meta',''); }
     const naoInf = a.raca['Não informado'] || 0;
@@ -720,8 +721,8 @@
       const bloco=document.createElement('div');
       bloco.className='rc-vc';
       bloco.innerHTML='<div class="k">'+rot+'</div>'
-        +'<div class="v num">'+pct1(d.negras,d.n)+'</div>'
-        +'<div class="m num">negras e negros · n = '+d.n+'</div>';
+        +'<div class="v num">'+(d.negras==null ? '—' : pct1(d.negras,d.n))+'</div>'
+        +'<div class="m num">'+(d.negras==null ? 'menos de 5 pessoas num dos vínculos · protegido' : 'negras e negros')+' · n = '+d.n+'</div>';
       vinc.appendChild(bloco);
     });
   }
