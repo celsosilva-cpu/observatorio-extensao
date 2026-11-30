@@ -106,8 +106,10 @@ Para ver quem está com a chave agora, no SQL do Supabase:
 select public.situacao_trava_sigaa();
 ```
 
-O mesmo arquivo `src/automation/trava-sigaa.js` existe nos dois repositórios.
-Se mudar em um, mude no outro.
+Os arquivos `src/automation/trava-sigaa.js` e `src/automation/login.js`
+existem, idênticos, nos dois repositórios. Se mudar em um, mude no outro: o
+teste `tests/arquivos-gemeos.test.js` guarda um lacre do conteúdo de cada um e
+falha, com esse lembrete, quando alguém mexe só de um lado.
 
 Rodar os testes:
 
