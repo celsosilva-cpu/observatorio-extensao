@@ -161,6 +161,9 @@ let quedasSeguidas = 0;
 async function processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa, renovar) {
   const participantes = await comRetry(() => coletarParticipantes(sessaoColeta.page, acao.codigo));
   const cont = { Externo: 0, Docente: 0, Discente: 0, Servidor: 0 };
+  // Quem entrou em "Externo" SEM ter sido conferido, por não trazer CPF (ver
+  // classificador.js). Só contagem para o resumo: nada disto é gravado.
+  const semCpf = { passaporte: 0, semDocumento: 0 };
   let quedas = 0;
   for (const p of participantes) {
     const cpfN = normalizarCpf(p.cpf);
@@ -205,7 +208,10 @@ async function processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa
     try {
       consultas++;
       const aluno = cpfN ? await comRetry(() => ehDiscentePorCpf(sessaoBusca.page, cpfN)) : false;
-      const categoria = classificarParticipante(p, bases, () => aluno).categoria;
+      const classificado = classificarParticipante(p, bases, () => aluno);
+      const categoria = classificado.categoria;
+      if (classificado.motivo === 'passaporte') semCpf.passaporte++;
+      else if (classificado.motivo === 'sem-documento') semCpf.semDocumento++;
       if (h) {
         cache[h] = categoria;
         await salvarCategoria(supa, h, categoria);
@@ -242,7 +248,7 @@ async function processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa
   if (participantes.length > 0 && quedas === participantes.length) {
     throw new Error(`todos os ${quedas} participantes falharam em ${acao.codigo} — relogar`);
   }
-  return { participantes, cont, quedas };
+  return { participantes, cont, quedas, semCpf };
 }
 
 async function main() {
@@ -308,13 +314,21 @@ async function main() {
   };
 
   let erros = 0;
+  // Quanto do "Externo" desta rodada é gente sem CPF — isto é, não conferida.
+  const resumoSemCpf = { participantes: 0, externos: 0, passaporte: 0, semDocumento: 0 };
   for (const acao of acoes) {
     let ok = false;
     for (let tent = 0; tent < 2 && !ok; tent++) {
       try {
-        const { participantes, cont, quedas } = await processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa, renovar);
+        const { participantes, cont, quedas, semCpf } = await processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa, renovar);
         await gravarContagens(supa, acao.codigo, cont);
-        console.log(`[${acao.codigo}] ${participantes.length} → Ext ${cont.Externo} Doc ${cont.Docente} Dis ${cont.Discente} Serv ${cont.Servidor}` + (quedas ? ` (${quedas} dropados)` : ''));
+        resumoSemCpf.participantes += participantes.length;
+        resumoSemCpf.externos += cont.Externo;
+        resumoSemCpf.passaporte += semCpf.passaporte;
+        resumoSemCpf.semDocumento += semCpf.semDocumento;
+        console.log(`[${acao.codigo}] ${participantes.length} → Ext ${cont.Externo} Doc ${cont.Docente} Dis ${cont.Discente} Serv ${cont.Servidor}`
+          + (quedas ? ` (${quedas} dropados)` : '')
+          + (semCpf.passaporte || semCpf.semDocumento ? ` (externos sem CPF: ${semCpf.passaporte} com passaporte, ${semCpf.semDocumento} sem documento)` : ''));
         ok = true;
       } catch (e) {
         console.error(`  [${acao.codigo}] falha (tent ${tent + 1}/2): ${e.message.split('\n')[0]} → relogando`);
@@ -327,6 +341,10 @@ async function main() {
   await sessaoBusca.browser.close().catch(() => {});
   if (sessaoColeta !== sessaoBusca) await sessaoColeta.browser.close().catch(() => {});
   console.log(`\nPronto. Ações puladas (re-rodar resolve): ${erros}`);
+  // A medida que faltava: dos externos desta rodada, quantos NÃO foram
+  // conferidos por CPF. Passaporte é estrangeiro; "sem documento" é sobra.
+  console.log(`Externos nesta rodada: ${resumoSemCpf.externos} de ${resumoSemCpf.participantes} participações — `
+    + `${resumoSemCpf.passaporte} com passaporte e ${resumoSemCpf.semDocumento} sem documento nenhum (não conferidos por CPF)`);
   console.log(`Cache legado migrado para HMAC nesta execução: ${migrados} pessoas`);
 }
 
