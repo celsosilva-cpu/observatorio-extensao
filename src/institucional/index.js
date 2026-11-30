@@ -53,6 +53,17 @@ const MESES_PT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set',
 const MAXIMO_DE_TEXTO = 1500;
 const MAXIMO_NUMERO = 1e13;
 
+// "Hoje", para a universidade, é o dia de Belém. O servidor vive no horário
+// universal, três horas adiante: lido pelo relógio dele, o que se grava depois
+// das 21h saía carimbado com o dia seguinte — e, na noite de 31 de dezembro, com
+// o ano seguinte. Por isso o dia sai do instante, pelo fuso, e não do relógio.
+const DIA_EM_BELEM = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Belem', year: 'numeric', month: 'numeric', day: 'numeric' });
+function hojeEmBelem(agora) {
+  const p = {};
+  for (const { type, value } of DIA_EM_BELEM.formatToParts(agora)) p[type] = Number(value);
+  return { dia: p.day, mes: p.month - 1, ano: p.year };
+}
+
 class ErroInstitucional extends Error {
   constructor(mensagem, status = 400) { super(mensagem); this.status = status; this.paraQuemPediu = true; }
 }
@@ -141,7 +152,8 @@ function textoOuErro(rotulo, bruto) {
 function aplicar(json, { serie, ano, campos }, { agora = new Date() } = {}) {
   if (!tem(SERIES, serie) || !tem(json, serie) || !ehRegistro(json[serie])) throw new ErroInstitucional('Série desconhecida.');
   const anoTexto = String(ano ?? '').trim();
-  const limite = agora.getFullYear() + 1;
+  const hoje = hojeEmBelem(agora);
+  const limite = hoje.ano + 1;
   if (!/^\d{4}$/.test(anoTexto) || Number(anoTexto) < 2000 || Number(anoTexto) > limite) {
     throw new ErroInstitucional(`Ano inválido: use um ano entre 2000 e ${limite}.`);
   }
@@ -200,7 +212,7 @@ function aplicar(json, { serie, ano, campos }, { agora = new Date() } = {}) {
 
   const novo = {};
   for (const k of Object.keys(json)) novo[k] = k === serie ? novaSerie : json[k];
-  novo.atualizado = `${String(agora.getDate()).padStart(2, '0')} ${MESES_PT[agora.getMonth()]} ${agora.getFullYear()}`;
+  novo.atualizado = `${String(hoje.dia).padStart(2, '0')} ${MESES_PT[hoje.mes]} ${hoje.ano}`;
 
   return { novo, antes, depois, anoNovo: !existente, serie, ano: anoTexto, entraNoDados: ENTRAM_NO_DADOS.has(serie) };
 }

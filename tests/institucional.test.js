@@ -4,12 +4,15 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const express = require('express');
 
 const inst = require('../src/institucional');
 const rotas = require('../src/api/rotas/institucional');
 
-const AGORA = new Date(2026, 10, 30);   // 30 nov 2026
+// Um instante, e não "a meia-noite de onde o teste roda": meio-dia de 30 nov 2026 em Belém.
+const AGORA = new Date('2026-11-30T15:00:00Z');
 const arquivo = () => ({
   _leia_primeiro: 'explicação do arquivo',
   fonte: 'Relatórios de Gestão',
@@ -51,6 +54,25 @@ test('alterar um número: muda só aquilo, guarda o antes e o depois, e carimba 
   assert.equal(antes.matriculados['2025'].valor, 12220, 'o arquivo recebido não é alterado');
   assert.equal(r.entraNoDados, false);
   assert.equal(inst.aplicar(antes, { serie: 'estudantesAtivos', ano: 2025, campos: { valor: 12300 } }, { agora: AGORA }).entraNoDados, true);
+});
+
+test('o dia do carimbo e o ano-limite são os de Belém, seja qual for o relógio do servidor', () => {
+  // O servidor vive no horário universal, três horas adiante de Belém. Às 22h30
+  // de 30 de novembro daqui, o relógio dele já marca 1º de dezembro; às 22h30 de
+  // 31 de dezembro, já marca o ano seguinte.
+  const modulo = path.join(__dirname, '..', 'src', 'institucional', 'index.js');
+  const codigo = [
+    `const inst = require(${JSON.stringify(modulo)});`,
+    `const arquivo = ${JSON.stringify(arquivo())};`,
+    "const pedir = (ano, agora) => inst.aplicar(arquivo, { serie: 'matriculados', ano, campos: { valor: 8100, status: 'confirmado', fonte: 'PROEN' } }, { agora: new Date(agora) });",
+    "let recusa = '';",
+    "try { pedir(2099, '2027-01-01T01:30:00Z'); } catch (e) { recusa = e.message; }",
+    "process.stdout.write(pedir(2025, '2026-12-01T01:30:00Z').novo.atualizado + ' | ' + recusa);",
+  ].join(' ');
+  for (const TZ of ['America/Belem', 'UTC', 'Asia/Tokyo']) {
+    const saida = execFileSync(process.execPath, ['-e', codigo], { env: { ...process.env, TZ } }).toString();
+    assert.equal(saida, '30 nov 2026 | Ano inválido: use um ano entre 2000 e 2027.', TZ);
+  }
 });
 
 test('ano novo entra em ordem, e as notas da série continuam no fim', () => {
