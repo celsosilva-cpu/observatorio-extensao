@@ -40,6 +40,8 @@ test('resumo corrompido ou de formato desconhecido nunca confere — e não esto
 test('senha curta é recusada com explicação', () => {
   assert.equal(senha.problemaDaSenha('quatro-palavras-de-teste-aqui'), null);
   assert.match(senha.problemaDaSenha('curta'), /pelo menos/);
+  assert.match(senha.problemaDaSenha('setecar'), /pelo menos 8/, 'sete caracteres ainda é pouco');
+  assert.equal(senha.problemaDaSenha('oitocara'), null, 'oito caracteres passa');
   assert.match(senha.problemaDaSenha(''), /pelo menos/);
   assert.match(senha.problemaDaSenha(undefined), /pelo menos/);
 });

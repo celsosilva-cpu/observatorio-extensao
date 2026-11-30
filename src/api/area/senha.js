@@ -16,7 +16,7 @@ const scrypt = promisify(crypto.scrypt);
 
 const N = 16384, R = 8, P = 1;   // custo: ~16 MB de memória e dezenas de ms por conta
 const TAMANHO_RESUMO = 64;
-const TAMANHO_MINIMO = 10;
+const TAMANHO_MINIMO = 8;
 
 function problemaDaSenha(senha) {
   if (typeof senha !== 'string' || senha.length < TAMANHO_MINIMO) {
