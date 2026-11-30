@@ -3,7 +3,11 @@
 --
 -- ESTADO: escrita em 30/11/2026 a partir do que está no banco. A parte 1 só
 -- documenta (não muda nada: a tabela já existe exatamente assim). A parte 2 MUDA
--- permissões e ainda NÃO FOI APLICADA — aplicar pede autorização.
+-- permissões e FOI APLICADA em 30/11/2026, às 19h28 de Belém — no banco, é a
+-- migração `revoke_anon_authenticated_doze_tabelas`. Conferido antes e depois:
+-- as catorze tabelas sem nenhuma permissão para os papéis públicos, a regra de
+-- linhas ligada em todas, o serviço lendo como antes e as permissões de
+-- escrita dele intactas.
 --
 -- ── Parte 1: por que documentar ────────────────────────────────────────────────
 -- acao_pessoa guarda a lista NOMINAL de equipe e de público alvo de cada ação:
@@ -45,12 +49,13 @@ comment on table public.acao_pessoa is
 --
 -- Mas o Supabase, ao criar uma tabela, dá aos papéis públicos (`anon` e
 -- `authenticated`) TODAS as permissões sobre ela. Em doze das catorze essas
--- permissões continuam lá — só rh_servidores e perfil_discente tiveram o
--- `revoke`. Enquanto a regra de linhas estiver ligada, isso não abre nada. O
--- risco é o dia em que alguém desligar a regra de uma tabela, ou criar uma
--- política larga demais: sem a segunda tranca, a tabela fica legível e gravável
--- por qualquer pessoa com a chave pública, na hora. E há uma permissão que a
--- regra de linhas nunca cobriu: esvaziar a tabela (TRUNCATE).
+-- permissões continuavam lá até esta migração — só rh_servidores e
+-- perfil_discente tinham recebido o `revoke`. Enquanto a regra de linhas
+-- estiver ligada, isso não abre nada. O risco é o dia em que alguém desligar a
+-- regra de uma tabela, ou criar uma política larga demais: sem a segunda
+-- tranca, a tabela fica legível e gravável por qualquer pessoa com a chave
+-- pública, na hora. E há uma permissão que a regra de linhas nunca cobriu:
+-- esvaziar a tabela (TRUNCATE).
 --
 -- Tirar as permissões dos papéis públicos não afeta o serviço: ele usa a chave
 -- secreta (papel `service_role`), que não passa por aqui.
