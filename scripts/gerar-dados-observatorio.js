@@ -31,7 +31,8 @@ const { curriculo10 } = require('../src/historico/matrizes-extensao');
 const { CURSOS: CURSOS_PPC, MINIMO: MINIMO_EXT, pctExtensao, resumoCreditacao } = require('../src/historico/creditacao-curricular');
 const { fetchResiliente } = require('../src/historico/fetch-resiliente');
 const { foraDoEscopoPublico } = require('../src/historico/escopo-publicavel');
-const { ehAcaoDeExtensao, TIPOS_COM_CARGA_HORARIA } = require('../src/historico/tipos-acao');
+const { ehAcaoDeExtensao, ehCodigoProvisorio, TIPOS_COM_CARGA_HORARIA } = require('../src/historico/tipos-acao');
+const { calcularCobertura } = require('../src/historico/cobertura');
 const { tipoServico } = require('../src/historico/tipos-servico');
 const { mesDoInicio } = require('../src/historico/mes-do-inicio');
 // Tipos com vigência, turma e tela do SIGAA lidas (prestação de serviços entrou em 15/11/2026).
@@ -210,7 +211,7 @@ async function gerar() {
   const odsRows = await buscarTudo(client, 'bi_acoes_ods', 'codigo, ods');
   const munRows = await buscarTudo(client, 'bi_acoes_municipios', 'codigo, municipio');
   const pubRows = await buscarTudo(client, 'bi_acoes_publicos', 'codigo, publico, eixo');
-  const hist = await buscarTudo(client, 'acoes_historicas', 'ano, tipo, situacao, detalhes_coletados');
+  const hist = await buscarTudo(client, 'acoes_historicas', 'codigo, ano, tipo, situacao, detalhes_coletados');
   // VIGÊNCIA de programa e projeto (15/11/2026): eles duram anos e se medem por
   // período de execução, não por carga horária. O SIGAA grava "dd/mm/aaaa a
   // dd/mm/aaaa" em detalhes.periodoRealizacao; aqui vira [início, fim] em ISO.
@@ -457,17 +458,16 @@ async function gerar() {
   // rodapé do painel diz "N / N ações detalhadas" e tem de bater com o total
   // mostrado. Se produto continuasse aqui, o rodapé falaria de 798 enquanto o
   // indicador principal mostrasse 726.
-  const cobertura = {};          // as cinco modalidades de ação
-  const coberturaProducao = {};  // produtos (produção acadêmica decorrente)
-  hist.forEach(h => {
-    const ano = String(h.ano || '');
-    if (!ano) return;
-    if (foraDoEscopoPublico(h.tipo)) return;
-    if (!acaoValida(h.situacao)) return;
-    const alvo = ehAcaoDeExtensao(h.tipo) ? cobertura : coberturaProducao;
-    if (!alvo[ano]) alvo[ano] = { coletadas: 0, descoberto: 0 };
-    alvo[ano].descoberto++;
-    if (h.detalhes_coletados === true) alvo[ano].coletadas++;
+  //
+  // A conta mora em src/historico/cobertura.js (com teste). O ponto central: a
+  // situação que decide se a ação entra é a de `bi_acoes` — a mesma que filtra o
+  // painel, mais abaixo —, não a coluna que a descoberta carimba com o filtro da
+  // busca. Lendo de fontes diferentes, selo e painel discordavam (536 × 535 em
+  // 2024). De lá saem também as ações retiradas por situação e os códigos
+  // provisórios, para o site poder dizer quantos são.
+  const { cobertura, coberturaProducao, retiradas, aguardandoNumero } = calcularCobertura({
+    historicas: hist, bi: acoes, valida: acaoValida,
+    foraDoEscopo: foraDoEscopoPublico, ehAcao: ehAcaoDeExtensao, ehProvisorio: ehCodigoProvisorio,
   });
 
   // Só publica anos "recentes" (>= ANO_MINIMO) e com cobertura razoável (>= 50%).
@@ -620,9 +620,18 @@ async function gerar() {
   anos.forEach(a => { cobPub[a] = cobertura[a]; });
   const cobProdPub = {};
   anos.forEach(a => { cobProdPub[a] = coberturaProducao[a] || { coletadas: 0, descoberto: 0 }; });
+  // O que ficou FORA do painel, por ano publicado: ações detalhadas mas
+  // canceladas, removidas, devolvidas ou não aprovadas (`retiradas`), e códigos
+  // que o SIGAA ainda não numerou (`aguardandoNumero`). Só anos com algo a dizer.
+  const retiradasPub = {};
+  const aguardandoPub = {};
+  anos.forEach(a => {
+    if (retiradas[a]) retiradasPub[a] = retiradas[a];
+    if (aguardandoNumero[a]) aguardandoPub[a] = aguardandoNumero[a];
+  });
 
   const dados = { geradoEm: agora.toISOString(), atualizado, anos, anoPadrao, anoParcial,
-    cobertura: cobPub, coberturaProducao: cobProdPub, publicos,
+    cobertura: cobPub, coberturaProducao: cobProdPub, retiradas: retiradasPub, aguardandoNumero: aguardandoPub, publicos,
     envolvidosEventos, envolvidosCursos, envolvidosProgramas, envolvidosProgramasExec, envolvidosProjetos, envolvidosProjetosExec, envolvidosServicos, populacaoAnual,
     // A pós fica GUARDADA, não apagada: sai do indicador de graduação e segue
     // publicada aqui como informação própria, ano a ano.
