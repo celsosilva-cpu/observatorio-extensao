@@ -33,7 +33,7 @@
   .entrada h1{font-size:22px;font-weight:600;margin:6px 0 4px}
   .entrada p.sub{color:var(--slate);font-size:14px;margin-bottom:22px}
   label{display:block;font-size:12px;font-weight:600;color:var(--slate);margin:14px 0 6px;letter-spacing:.02em}
-  input[type=text],input[type=password],select{width:100%;border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;background:#fff}
+  input[type=text],input[type=password],input[type=number],select{width:100%;border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;background:#fff}
   input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--green-500);outline-offset:2px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--green-700);background:var(--green-700);color:#fff;border-radius:var(--radius-sm);padding:10px 16px;font-weight:600;cursor:pointer}
   .btn:hover{background:var(--green-800)}
@@ -73,7 +73,8 @@
   .tipos label{display:inline-flex;align-items:center;gap:6px;margin:0;border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;font-weight:500;font-size:13.5px;color:var(--ink);cursor:pointer}
   .tipos input{accent-color:var(--green-600)}
   .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .confirma{border:1.5px solid var(--amber-line);background:var(--amber-bg);border-radius:var(--radius-sm);padding:14px;margin-top:16px}
+  /* A confirmação acompanha a tela: os botões estão espalhados em vários cartões. */
+  .confirma{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:calc(100% - 36px);max-width:760px;z-index:20;border:1.5px solid var(--amber-line);background:var(--amber-bg);border-radius:var(--radius-sm);padding:14px;box-shadow:0 18px 40px -12px rgba(12,40,28,.45)}
   .confirma p{font-size:14px;margin-bottom:10px}
   table{width:100%;border-collapse:collapse;font-size:13.5px}
   th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);font-weight:600;padding:8px 10px;border-bottom:1.5px solid var(--line)}
@@ -81,6 +82,32 @@
   td.quando{white-space:nowrap;color:var(--slate)}
   td.det{color:var(--slate);word-break:break-word}
   .rolagem{overflow-x:auto}
+  .pessoa b{display:block;font-weight:600}
+  .pessoa small,.fraco{color:var(--muted);font-size:12.5px}
+  .marcas{display:grid;gap:4px}
+  .marcas label{display:flex;align-items:center;gap:6px;margin:0;font-weight:400;font-size:13px;color:var(--ink);letter-spacing:0}
+  .marcas input{accent-color:var(--green-600)}
+  .mini{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:600;color:var(--green-700);cursor:pointer;white-space:nowrap}
+  .mini:hover{background:var(--green-50)}
+  .mini[disabled]{opacity:.5;cursor:not-allowed}
+  .botoes-linha{display:flex;flex-wrap:wrap;gap:6px}
+  .linha-form{display:grid;grid-template-columns:200px 1fr auto;gap:0 12px;align-items:end;margin-top:6px}
+  .convite-caixa{border:1.5px solid var(--green-300);background:var(--green-50);border-radius:var(--radius-sm);padding:14px;margin-top:16px}
+  .convite-caixa p{font-size:14px;margin-bottom:8px}
+  .convite-caixa .par{display:flex;gap:8px}
+  .convite-caixa input{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12.5px}
+  .grade-campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 14px}
+  .grade-campos .largo{grid-column:1/-1}
+  textarea{width:100%;border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;background:#fff;font:inherit;color:inherit;resize:vertical;min-height:62px}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .selo-sit{display:inline-block;border-radius:20px;padding:2px 9px;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .selo-sit.confirmado{background:var(--green-100);color:var(--green-800)}
+  .selo-sit.a-confirmar{background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-line)}
+  .selo-sit.ilustrativo{background:var(--red-bg);color:var(--red);border:1px solid var(--red-line)}
+  h3{font-size:15px;font-weight:600;margin:18px 0 2px}
+  details{margin-top:16px}
+  summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--slate)}
+  @media (max-width:640px){.linha-form{grid-template-columns:1fr}}
   .dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
   .lista{margin:0 0 0 18px;font-size:14px;color:var(--slate);display:grid;gap:6px}
   .lista b{color:var(--ink);font-weight:600}
@@ -211,6 +238,63 @@
       </ul>
     </section>
 
+    <section class="cartao" aria-labelledby="t-inst">
+      <h2 id="t-inst">Dados institucionais</h2>
+      <p class="oque">Os números que o Observatório não coleta do SIGAA — matriculados, ingressantes, orçamento, bolsas. Servem de base para os indicadores. Cada número leva a fonte e a situação, e toda alteração fica registrada com o antes e o depois.</p>
+      <div id="inst-indisponivel" class="aviso nota" style="margin-top:0" hidden></div>
+      <div id="inst-corpo" hidden>
+        <div class="campos" style="grid-template-columns:minmax(220px,300px) 1fr">
+          <div><label for="i-serie">Série</label><select id="i-serie"></select></div>
+          <div><p class="dica" id="i-explicacao" style="margin-top:34px"></p></div>
+        </div>
+        <div class="rolagem" style="margin-top:14px">
+          <table><thead><tr id="i-cabeca"></tr></thead><tbody id="i-linhas"></tbody></table>
+        </div>
+        <div class="acoes"><button class="btn sec" type="button" id="btn-inst-novo" hidden>Acrescentar um ano</button></div>
+        <form id="form-inst" hidden>
+          <h3 id="i-titulo"></h3>
+          <div class="grade-campos" id="i-campos"></div>
+          <p class="dica" id="i-detalhes" hidden></p>
+          <div class="acoes">
+            <button class="btn" type="submit" id="btn-inst-gravar">Gravar</button>
+            <button class="btn sec" type="button" id="btn-inst-cancelar">Cancelar</button>
+          </div>
+        </form>
+        <div id="inst-aviso" class="aviso" role="status" hidden></div>
+        <details id="i-pend-caixa" hidden>
+          <summary id="i-pend-titulo">Pendências anotadas</summary>
+          <ul class="lista" id="i-pendencias" style="margin-top:10px"></ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="cartao" id="cartao-contas" aria-labelledby="t-contas" hidden>
+      <h2 id="t-contas">Contas</h2>
+      <p class="oque">Quem pode entrar na área e o que cada pessoa pode fazer além do básico. Não existe cadastro aberto: toda conta é criada aqui, e a própria pessoa define a senha pelo convite.</p>
+      <div class="rolagem">
+        <table>
+          <thead><tr><th>Pessoa</th><th>Situação</th><th>Último acesso</th><th>Pode também</th><th></th></tr></thead>
+          <tbody id="contas-corpo"><tr><td colspan="5" class="det">Carregando…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="convite-caixa" id="convite-caixa" hidden>
+        <p id="convite-texto"></p>
+        <div class="par">
+          <input type="text" id="convite-link" readonly aria-label="Link do convite">
+          <button class="btn" type="button" id="btn-copiar-convite">Copiar</button>
+          <button class="btn sec" type="button" id="btn-fechar-convite">Fechar</button>
+        </div>
+        <p class="dica" style="margin:8px 0 0">Este link aparece só agora e não fica guardado. Entregue só a essa pessoa, por um canal direto: quem tiver o link define a senha da conta.</p>
+      </div>
+      <h3>Nova conta</h3>
+      <form id="form-conta" class="linha-form" autocomplete="off">
+        <div><label for="nc-login">Login</label><input id="nc-login" type="text" autocapitalize="none" spellcheck="false" placeholder="nome.sobrenome" required></div>
+        <div><label for="nc-nome">Nome completo</label><input id="nc-nome" type="text" required></div>
+        <div><button class="btn" type="submit" id="btn-criar-conta">Criar conta</button></div>
+      </form>
+      <div id="contas-aviso" class="aviso" role="status" hidden></div>
+    </section>
+
     <section class="cartao" aria-labelledby="t-reg">
       <h2 id="t-reg">Registro de atividades</h2>
       <p class="oque">Quem fez o quê, do mais recente para o mais antigo. Este registro não pode ser alterado nem apagado.</p>
@@ -253,6 +337,9 @@
     'usuario.reativado': 'Conta reativada',
     'convite.recusado': 'Convite recusado',
     'rh.carregado': 'Registro do RH atualizado',
+    'institucional.pedido': 'Pediu para alterar um dado institucional',
+    'institucional.gravado': 'Dado institucional gravado no site',
+    'institucional.nao-gravado': 'Dado institucional NÃO foi gravado',
     'perfil-discente.carregado': 'Perfil dos estudantes atualizado',
     'coleta.iniciar.pedido': 'Pediu para iniciar a coleta',
     'coleta.iniciar.iniciada': 'Coleta iniciada',
@@ -331,6 +418,9 @@
     $('nome-da-pessoa').textContent = usuario.nome;
     permissoes = Array.isArray(usuario.permissoes) ? usuario.permissoes : [];
     mostrar($('membros-restrito'), !permissoes.includes('coleta.equipe'));
+    mostrar($('cartao-contas'), permissoes.includes('contas.gerir'));
+    if (permissoes.includes('contas.gerir')) carregarContas();
+    carregarInstitucional();
     mostrar($('tela-entrada'), false);
     mostrar($('tela-area'), true);
     atualizarColeta();
@@ -341,6 +431,8 @@
 
   function sessaoAcabou() {
     logado = false;
+    $('convite-link').value = ''; mostrar($('convite-caixa'), false);
+    inst = null; fecharEdicao();
     clearInterval(relogio);
     $('senha').value = '';
     telaDeEntrada('login');
@@ -504,7 +596,6 @@
     pendente = executar;
     $('confirma-texto').textContent = texto;
     mostrar($('confirma'), true);
-    $('confirma').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     $('btn-confirmar').focus({ preventScroll: true });
   }
   $('btn-cancelar').addEventListener('click', () => { pendente = null; mostrar($('confirma'), false); });
@@ -566,12 +657,262 @@
     });
   });
 
+  // ── dados institucionais ──────────────────────────────────────────────────
+  let inst = null;          // o que o servidor descreveu (séries, campos, versão)
+  let instEdicao = null;    // { serie, ano | null (ano novo) }
+  const nomeDaSerie = (chave) => (inst && inst.series.find((x) => x.chave === chave) || {}).nome || chave;
+  const rotuloDoCampo = (chave) => {
+    for (const x of (inst ? inst.series : [])) { const c = x.campos.find((k) => k.chave === chave); if (c) return c.rotulo; }
+    return chave;
+  };
+  const numero = (v) => (typeof v === 'number' ? v.toLocaleString('pt-BR') : '—');
+
+  function avisoDe(id, tipo, texto) {
+    const el = $(id);
+    el.className = 'aviso ' + tipo;
+    el.textContent = texto || '';
+    mostrar(el, Boolean(texto));
+  }
+
+  async function carregarInstitucional(manterSerie) {
+    if (!logado) return;
+    try {
+      const r = await api('GET', '/api/area/institucional');
+      if (!r.ok) throw new Error();
+      if (!r.dados.disponivel) {
+        $('inst-indisponivel').textContent = r.dados.mensagem || 'Os dados institucionais não estão disponíveis agora.';
+        mostrar($('inst-indisponivel'), true); mostrar($('inst-corpo'), false);
+        return;
+      }
+      inst = r.dados;
+      mostrar($('inst-indisponivel'), false); mostrar($('inst-corpo'), true);
+      const escolhida = manterSerie || $('i-serie').value;
+      $('i-serie').textContent = '';
+      for (const x of inst.series) {
+        const o = document.createElement('option'); o.value = x.chave; o.textContent = x.nome; $('i-serie').appendChild(o);
+      }
+      if (inst.series.some((x) => x.chave === escolhida)) $('i-serie').value = escolhida;
+      const pend = $('i-pendencias'); pend.textContent = '';
+      inst.pendencias.forEach((t) => { const li = document.createElement('li'); li.textContent = t; pend.appendChild(li); });
+      $('i-pend-titulo').textContent = `Pendências anotadas (${inst.pendencias.length})`;
+      mostrar($('i-pend-caixa'), inst.pendencias.length > 0);
+      mostrar($('btn-inst-novo'), Boolean(inst.podeEditar));
+      desenharSerie();
+    } catch (_) {
+      $('inst-indisponivel').textContent = 'Não foi possível ler os dados institucionais agora.';
+      mostrar($('inst-indisponivel'), true); mostrar($('inst-corpo'), false);
+    }
+  }
+
+  function desenharSerie() {
+    const x = inst.series.find((k) => k.chave === $('i-serie').value) || inst.series[0];
+    if (!x) return;
+    fecharEdicao();
+    $('i-explicacao').textContent = x.explicacao + (inst.podeEditar ? '' : (x.explicacao ? ' ' : '') + 'Você pode consultar; alterar depende de permissão.');
+    const numericos = x.campos.filter((c) => c.tipo === 'numero');
+    const cab = $('i-cabeca'); cab.textContent = '';
+    const th = (texto, classe) => { const e = document.createElement('th'); e.textContent = texto; if (classe) e.className = classe; cab.appendChild(e); };
+    th('Ano'); numericos.forEach((c) => th(c.rotulo, 'num')); th('Situação'); th('Fonte'); th('');
+    const corpo = $('i-linhas'); corpo.textContent = '';
+    Object.keys(x.anos).sort().reverse().forEach((ano) => {
+      const v = x.anos[ano].valores;
+      const tr = corpo.insertRow();
+      tr.insertCell().textContent = ano;
+      numericos.forEach((c) => { const td = tr.insertCell(); td.className = 'num'; td.textContent = numero(v[c.chave]); });
+      const sit = tr.insertCell(); const selo = document.createElement('span');
+      selo.className = 'selo-sit ' + (inst.situacoes[v.status] ? v.status : ''); selo.textContent = inst.situacoes[v.status] || v.status || '—';
+      sit.appendChild(selo);
+      const fonte = tr.insertCell(); fonte.className = 'det'; fonte.textContent = v.fonte || '—';
+      const acoes = tr.insertCell();
+      if (inst.podeEditar) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'mini'; b.textContent = 'Alterar';
+        b.addEventListener('click', () => abrirEdicao(x, ano));
+        acoes.appendChild(b);
+      }
+    });
+  }
+
+  function fecharEdicao() { instEdicao = null; mostrar($('form-inst'), false); }
+
+  function abrirEdicao(x, ano) {
+    instEdicao = { serie: x.chave, ano };
+    const registro = ano ? x.anos[ano] : { valores: { status: 'a-confirmar' }, detalhes: [] };
+    $('i-titulo').textContent = ano ? `${x.nome} — ${ano}` : `${x.nome} — acrescentar um ano`;
+    const grade = $('i-campos'); grade.textContent = '';
+    const campo = (rotulo, entrada, largo) => {
+      const d = document.createElement('div'); if (largo) d.className = 'largo';
+      const l = document.createElement('label'); l.textContent = rotulo; l.htmlFor = entrada.id;
+      d.appendChild(l); d.appendChild(entrada); grade.appendChild(d);
+    };
+    if (!ano) {
+      const e = document.createElement('input'); e.type = 'number'; e.id = 'ic-ano'; e.min = '2000'; e.max = String(new Date().getFullYear() + 1); e.required = true;
+      campo('Ano', e);
+    }
+    for (const c of x.campos) {
+      const atual = registro.valores[c.chave];
+      let e;
+      if (c.tipo === 'situacao') {
+        e = document.createElement('select');
+        Object.entries(inst.situacoes).forEach(([k, nome]) => { const o = document.createElement('option'); o.value = k; o.textContent = nome; e.appendChild(o); });
+        e.value = inst.situacoes[atual] ? atual : 'a-confirmar';
+      } else if (c.tipo === 'numero') {
+        e = document.createElement('input'); e.type = 'number'; e.step = 'any'; e.min = '0';
+        e.value = typeof atual === 'number' ? String(atual) : '';
+      } else if (c.chave === 'fonte' || c.chave === 'nota' || String(atual || '').length > 60) {
+        e = document.createElement('textarea'); e.value = atual || ''; e.maxLength = 1500;
+        if (c.chave === 'fonte') { e.required = true; e.placeholder = 'Documento e página de onde o número foi lido'; }
+      } else {
+        e = document.createElement('input'); e.type = 'text'; e.value = atual || ''; e.maxLength = 1500;
+      }
+      e.id = 'ic-' + c.chave; e.dataset.campo = c.chave; e.dataset.tipo = c.tipo;
+      campo(c.rotulo, e, e.tagName === 'TEXTAREA');
+    }
+    const det = registro.detalhes || [];
+    $('i-detalhes').textContent = det.length ? 'Este ano também tem um detalhamento que não é alterado por aqui e continua como está.' : '';
+    mostrar($('i-detalhes'), det.length > 0);
+    avisoDe('inst-aviso', '', '');
+    mostrar($('form-inst'), true);
+    $('form-inst').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  $('i-serie').addEventListener('change', () => { avisoDe('inst-aviso', '', ''); desenharSerie(); });
+  $('btn-inst-cancelar').addEventListener('click', fecharEdicao);
+  $('btn-inst-novo').addEventListener('click', () => {
+    const x = inst.series.find((k) => k.chave === $('i-serie').value);
+    if (x) abrirEdicao(x, null);
+  });
+
+  $('form-inst').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!instEdicao) return;
+    const ano = instEdicao.ano || ($('ic-ano') ? $('ic-ano').value : '');
+    const campos = {};
+    $('i-campos').querySelectorAll('[data-campo]').forEach((el) => {
+      campos[el.dataset.campo] = el.dataset.tipo === 'numero' ? (el.value === '' ? '' : Number(el.value)) : el.value;
+    });
+    const serie = instEdicao.serie;
+    pedirConfirmacao(`Gravar ${nomeDaSerie(serie)} de ${ano}? O site público passa a mostrar esses números, e a alteração fica registrada no seu nome.`, async () => {
+      const r = await api('POST', '/api/area/institucional', { serie, ano, campos, versao: inst.versao });
+      if (r.ok) {
+        const extra = r.dados.publicacao === 'iniciada' ? ' Este número entra nos indicadores: o site está sendo gerado de novo.'
+          : r.dados.publicacao === 'depois' ? ' Este número entra nos indicadores: o site será gerado de novo quando a coleta em andamento terminar.' : '';
+        await carregarInstitucional(serie);
+        avisoDe('inst-aviso', 'bom', 'Gravado. O site mostra o número novo em um ou dois minutos.' + extra);
+      } else {
+        if (r.status === 409) await carregarInstitucional(serie);
+        avisoDe('inst-aviso', r.status === 409 ? 'nota' : 'erro', r.dados.mensagem || 'Não foi possível gravar.');
+      }
+    });
+  });
+
+  // ── contas ────────────────────────────────────────────────────────────────
+  let nomesDasPermissoes = {};
+  const SITUACAO_DA_CONTA = { ativa: 'Ativa', desativada: 'Desativada', convidada: 'Convidada', 'sem acesso': 'Sem senha e sem convite' };
+
+  async function carregarContas() {
+    if (!logado || !permissoes.includes('contas.gerir')) return;
+    const corpo = $('contas-corpo');
+    try {
+      const r = await api('GET', '/api/area/contas');
+      if (!r.ok) throw new Error();
+      nomesDasPermissoes = r.dados.permissoes || {};
+      corpo.textContent = '';
+      for (const c of r.dados.contas) {
+        const tr = corpo.insertRow();
+        const pessoa = tr.insertCell(); pessoa.className = 'pessoa';
+        const b = document.createElement('b'); b.textContent = c.nome; const sm = document.createElement('small'); sm.textContent = c.login;
+        pessoa.appendChild(b); pessoa.appendChild(sm);
+        const sit = tr.insertCell();
+        sit.textContent = SITUACAO_DA_CONTA[c.situacao] + (c.situacao === 'convidada' ? ` (até ${dataHora(c.conviteAte)})` : '');
+        const ua = tr.insertCell(); ua.className = 'quando'; ua.textContent = c.ultimoAcesso ? dataHora(c.ultimoAcesso) : '—';
+        const pode = tr.insertCell(); const marcas = document.createElement('div'); marcas.className = 'marcas';
+        Object.entries(nomesDasPermissoes).forEach(([chave, descricao]) => {
+          const l = document.createElement('label'); const ch = document.createElement('input');
+          ch.type = 'checkbox'; ch.checked = c.permissoes.includes(chave);
+          ch.addEventListener('change', () => mudarPermissao(c, chave, descricao, ch));
+          l.appendChild(ch); l.appendChild(document.createTextNode(descricao)); marcas.appendChild(l);
+        });
+        pode.appendChild(marcas);
+        const acoes = tr.insertCell(); const linha = document.createElement('div'); linha.className = 'botoes-linha';
+        const botao = (texto, aoClicar) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'mini'; x.textContent = texto; x.addEventListener('click', aoClicar); linha.appendChild(x); };
+        if (c.situacao !== 'desativada') botao(c.situacao === 'ativa' ? 'Convite para trocar a senha' : 'Gerar convite', () => gerarConvite(c));
+        botao(c.situacao === 'desativada' ? 'Reativar' : 'Desativar', () => mudarAtiva(c, c.situacao === 'desativada'));
+        acoes.appendChild(linha);
+      }
+    } catch (_) {
+      corpo.textContent = '';
+      const tr = corpo.insertRow(); const td = tr.insertCell(); td.colSpan = 5; td.className = 'det'; td.textContent = 'Não foi possível ler as contas agora.';
+    }
+  }
+
+  async function depoisDeMexerEmConta(r, bom) {
+    avisoDe('contas-aviso', r.ok ? 'bom' : 'erro', r.ok ? bom : (r.dados.mensagem || 'Não foi possível concluir.'));
+    await carregarContas();
+    carregarRegistro();
+  }
+
+  function mudarPermissao(c, chave, descricao, caixa) {
+    const conceder = caixa.checked;
+    caixa.checked = !conceder;   // só muda na tela depois de o servidor confirmar
+    pedirConfirmacao(conceder ? `Dar a ${c.nome} o direito de ${descricao}?` : `Tirar de ${c.nome} o direito de ${descricao}?`, async () => {
+      const r = await api('POST', `/api/area/contas/${encodeURIComponent(c.login)}/permissao`, { permissao: chave, conceder });
+      await depoisDeMexerEmConta(r, conceder ? `${c.nome} agora pode ${descricao}.` : `${c.nome} não pode mais ${descricao}.`);
+    });
+  }
+
+  function mudarAtiva(c, ativa) {
+    pedirConfirmacao(ativa ? `Reativar a conta de ${c.nome}?` : `Desativar a conta de ${c.nome}? O acesso cai na hora, mesmo que a pessoa esteja usando a área.`, async () => {
+      const r = await api('POST', `/api/area/contas/${encodeURIComponent(c.login)}/ativa`, { ativa });
+      await depoisDeMexerEmConta(r, ativa ? `Conta de ${c.nome} reativada.` : `Conta de ${c.nome} desativada.`);
+    });
+  }
+
+  function gerarConvite(c) {
+    pedirConfirmacao(`Gerar um convite para ${c.nome}? O link serve uma única vez, por 7 dias, e substitui qualquer convite anterior.`, async () => {
+      const r = await api('POST', `/api/area/contas/${encodeURIComponent(c.login)}/convite`);
+      if (r.ok) {
+        const k = r.dados.convite;
+        $('convite-texto').textContent = `Convite para ${k.nome} (${k.login}), válido até ${dataHora(k.validade)}.`
+          + (k.jaTinhaSenha ? ' A senha atual continua valendo até a pessoa definir a nova.' : '');
+        $('convite-link').value = k.link;
+        mostrar($('convite-caixa'), true);
+        $('convite-link').focus(); $('convite-link').select();
+      }
+      await depoisDeMexerEmConta(r, 'Convite gerado: copie o link acima.');
+    });
+  }
+
+  $('btn-copiar-convite').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('convite-link').value); $('btn-copiar-convite').textContent = 'Copiado'; }
+    catch (_) { $('convite-link').focus(); $('convite-link').select(); }
+  });
+  $('btn-fechar-convite').addEventListener('click', () => {
+    $('convite-link').value = ''; $('btn-copiar-convite').textContent = 'Copiar'; mostrar($('convite-caixa'), false);
+  });
+
+  $('form-conta').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const login = $('nc-login').value.trim().toLowerCase(), nome = $('nc-nome').value.trim();
+    pedirConfirmacao(`Criar a conta "${login}" para ${nome}? Ela nasce sem senha e sem permissões extras; depois gere o convite.`, async () => {
+      const r = await api('POST', '/api/area/contas', { login, nome });
+      if (r.ok) { $('nc-login').value = ''; $('nc-nome').value = ''; }
+      await depoisDeMexerEmConta(r, `Conta "${login}" criada. Gere o convite para a pessoa poder entrar.`);
+    });
+  });
+
   // ── registro ──────────────────────────────────────────────────────────────
   function detalheLegivel(acao, d) {
     if (!d) return '';
     const partes = [];
     if (d.conta) partes.push(`conta ${d.conta}`);
-    if (d.permissao === 'coleta.equipe') partes.push('coletar membros das equipes');
+    if (d.serie) partes.push(`${nomeDaSerie(d.serie)} ${d.ano || ''}`.trim());
+    if (d.depois && typeof d.depois === 'object') {
+      const mostra = (v) => (v === null || v === undefined || v === '' ? 'vazio' : typeof v === 'number' ? v.toLocaleString('pt-BR') : String(v).length > 40 ? String(v).slice(0, 40) + '…' : String(v));
+      partes.push(Object.keys(d.depois).map((c) => `${rotuloDoCampo(c)}: ${mostra((d.antes || {})[c])} → ${mostra(d.depois[c])}`).join('; '));
+    }
+    if (d.nome && acao === 'usuario.criado') partes.push(d.nome);
+    if (d.para) partes.push(`agora "${d.para}"`);
+    if (d.permissao) partes.push({ 'coleta.equipe': 'coletar membros das equipes', 'contas.gerir': 'gerir contas', 'institucional.editar': 'alterar dados institucionais' }[d.permissao] || d.permissao);
     if (d.filtros) {
       const f = d.filtros;
       partes.push([f.ano, f.situacao, Array.isArray(f.tipos) ? f.tipos.join(', ').toLowerCase() : f.tipos].filter(Boolean).join(' · '));

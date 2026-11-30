@@ -298,7 +298,6 @@
   },
   "_pibex_leia_primeiro": "Programa Institucional de Bolsas de Extensão, criado pela Resolução nº 480, de 03/06/2019. É o único gasto que o conjunto dos documentos oficiais permite apontar como exclusivamente de extensão. O ciclo do edital atravessa dois exercícios (agosto a julho), então o total do edital não é o desembolso do ano civil.",
   "pibex": {
-    "_leia": "total = o que o edital do ano compromete em bolsas (nº de bolsas × valor mensal × 12 meses). O ciclo vai de agosto a julho, então atravessa dois exercícios. Os recursos saem da ação orçamentária 20GK (PI M20GKQ21FXN-PROEX), declarado no Relatório Anual de Atividades 2024 da PROEX.",
     "2021": {
       "bolsas": 87,
       "valorMensal": 400,
@@ -373,7 +372,8 @@
       "status": "confirmado",
       "fonte": "Edital PIBEX nº 01/2025-PROEX/UFRA, transcrito no Relatório Anual de Atividades 2025 da PROEX",
       "nota": "O edital ofertou 56 bolsas; o total subiu para 62 por incremento posterior. 2025 segue abaixo de 2021 (87) e 2022 (79)."
-    }
+    },
+    "_leia": "total = o que o edital do ano compromete em bolsas (nº de bolsas × valor mensal × 12 meses). O ciclo vai de agosto a julho, então atravessa dois exercícios. Os recursos saem da ação orçamentária 20GK (PI M20GKQ21FXN-PROEX), declarado no Relatório Anual de Atividades 2024 da PROEX."
   },
   "_ibeu_leia_primeiro": "Respostas INSTITUCIONAIS aos indicadores do IBEU cuja unidade de medida é 'sim ou não'. Não saem do SIGAA nem de coleta: são registradas pela unidade responsável, com a evidência ao lado. Cada resposta vale até ser revista — não é série anual, porque infraestrutura não muda de ano em ano como um número de ações.",
   "ibeuRespostas": {

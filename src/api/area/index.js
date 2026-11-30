@@ -29,6 +29,8 @@ const normalizarLogin = (login) => String(login ?? '').trim().toLowerCase();
 // mas quem decide é o servidor.
 const PERMISSOES = {
   'coleta.equipe': 'coletar os membros das equipes',
+  'contas.gerir': 'criar contas, gerar convites e dar permissões',
+  'institucional.editar': 'alterar os dados institucionais do site',
 };
 const permissoesDe = (u) => (Array.isArray(u?.permissoes) ? u.permissoes.filter((p) => typeof p === 'string') : []);
 const temPermissao = (usuario, permissao) => permissoesDe(usuario).includes(permissao);

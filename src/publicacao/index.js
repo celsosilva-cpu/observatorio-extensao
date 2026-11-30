@@ -39,6 +39,8 @@ const PASTA = 'site/observatorio';
 const SAIDAS_FIXAS = ['dados.json', 'curricularizacao.json', 'envolvidos.json', 'coordenacao.json',
   'perfil-equipes.json', 'pos-em-equipes.json'];
 const ehSaida = (relativo) => SAIDAS_FIXAS.includes(relativo) || /^resumos\/\d{4}\.json$/.test(relativo);
+// Arquivos do site mantidos por gente, que a área restrita pode ler e gravar.
+const EDITAVEIS = ['institucional.json'];
 
 // A ordem importa: o perfil dos estudantes é ENTRADA dos dados do site, e os
 // dados do site são entrada dos outros dois.
@@ -283,7 +285,49 @@ function criarPublicador({
     return resultado;
   }
 
-  return { situacao, publicar, estaPublicando: () => emAndamento !== null };
+  // ── arquivos editados pela área restrita ──────────────────────────────────
+  // Além das saídas dos geradores, há arquivos do site que são mantidos por
+  // gente (os dados institucionais). A área restrita os lê e grava por aqui,
+  // direto no repositório — que continua sendo o único lugar onde eles moram.
+  // Também é lista fechada.
+  const exigirEditavel = (relativo) => {
+    if (!EDITAVEIS.includes(relativo)) throw new Error(`"${relativo}" não é um arquivo editável pela área restrita`);
+    if (!token) {
+      const erro = new Error('falta GITHUB_TOKEN_SITE no servidor');
+      erro.semToken = true;
+      throw erro;
+    }
+  };
+
+  // Devolve o conteúdo e a VERSÃO (o identificador do git). Quem grava devolve
+  // a versão que leu: se o arquivo mudou no meio, a gravação é recusada.
+  async function lerEditavel(relativo) {
+    exigirEditavel(relativo);
+    const r = await gh('GET', `contents/${PASTA}/${relativo}?ref=${encodeURIComponent(ramo)}`);
+    return { conteudo: Buffer.from(r.content, r.encoding || 'base64'), versao: r.sha };
+  }
+
+  async function gravarEditavel(relativo, conteudo, { versao, mensagem }) {
+    exigirEditavel(relativo);
+    const assinatura = { name: 'Observatório da Extensão (servidor)', email: 'observatorio-servidor@users.noreply.github.com' };
+    try {
+      const r = await gh('PUT', `contents/${PASTA}/${relativo}`, {
+        message: mensagem,
+        content: Buffer.from(conteudo).toString('base64'),
+        sha: versao,
+        branch: ramo,
+        author: assinatura,
+        committer: assinatura,
+      });
+      return { commit: r.commit.sha, versao: r.content.sha };
+    } catch (e) {
+      // 409: a versão informada já não é a atual — alguém gravou antes.
+      if (e.status === 409 || e.status === 422) e.mudouNoMeio = true;
+      throw e;
+    }
+  }
+
+  return { situacao, publicar, estaPublicando: () => emAndamento !== null, lerEditavel, gravarEditavel, podeEditar: () => Boolean(token) };
 }
 
 module.exports = { ...criarPublicador(), criarPublicador, shaDeBlob, mesmoConteudo, ehSaida, PASTA, GERADORES };
