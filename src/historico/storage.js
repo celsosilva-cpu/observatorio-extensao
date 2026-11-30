@@ -110,8 +110,32 @@ async function buscarCodigosNaoDetalhados({ tipos = [], anos = [] } = {}) {
   return codigos;
 }
 
+// Colunas que podem sair deste serviço para fora. A lista é explícita, e o que
+// fica de fora é o que importa: `detalhes`, o JSONB cru da ficha do SIGAA, que
+// guarda o E-MAIL de quem coordena (preenchido em 3.711 das 3.716 ações) e o
+// resumo em texto livre. Até 30/11/2026 estas consultas faziam `select('*')` e
+// a rota GET /api/historico/acoes, que não pede login, entregava tudo isso a
+// qualquer pessoa na internet. Nenhum arquivo publicado jamais teve esse
+// e-mail; a API tinha.
+const COLUNAS_PUBLICAS = [
+  'codigo', 'sigaa_id', 'titulo', 'ano', 'tipo', 'prefixo_codigo', 'situacao',
+  'coordenacao', 'unidade', 'bolsas_solicitadas', 'valor_faex',
+  'detalhes_coletados', 'detalhes_coletados_em', 'primeira_coleta_em', 'ultima_atualizacao_em',
+].join(', ');
+
+// Uma ação, sem o JSONB cru — é esta que a API serve.
+async function buscarAcaoPublica(codigo) {
+  const { data, error } = await cliente()
+    .from('acoes_historicas')
+    .select(COLUNAS_PUBLICAS)
+    .eq('codigo', codigo)
+    .maybeSingle();
+  if (error) throw new Error(`buscarAcaoPublica: ${error.message}`);
+  return data;
+}
+
 async function listarAcoes({ pagina = 1, porPagina = 50, ano, situacao, tipo } = {}) {
-  let q = cliente().from('acoes_historicas').select('*', { count: 'exact' });
+  let q = cliente().from('acoes_historicas').select(COLUNAS_PUBLICAS, { count: 'exact' });
   if (ano)      q = q.eq('ano', ano);
   if (situacao) q = q.eq('situacao', situacao);
   if (tipo)     q = q.eq('tipo', tipo);
@@ -398,6 +422,7 @@ module.exports = {
   upsertAcao,
   upsertAcoes,
   buscarAcaoPorCodigo,
+  buscarAcaoPublica,
   buscarCodigosPorFiltro,
   buscarCodigosNaoDetalhados,
   listarAcoes,

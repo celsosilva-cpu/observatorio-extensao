@@ -152,8 +152,10 @@ function registrar(app) {
   // Query: ?pagina=1&porPagina=50&ano=2025&situacao=EM+EXECUÇÃO&tipo=EVENTO
   app.get('/api/historico/acoes', async (req, res) => {
     try {
-      const pagina    = parseInt(req.query.pagina)    || 1;
-      const porPagina = parseInt(req.query.porPagina) || 50;
+      const pagina    = Math.max(1, parseInt(req.query.pagina) || 1);
+      // Teto de página: sem ele, "?porPagina=99999" baixava a base inteira numa
+      // tacada. 200 é o mesmo teto que a leitura do registro de atividades já usa.
+      const porPagina = Math.min(200, Math.max(1, parseInt(req.query.porPagina) || 50));
       const { ano, situacao, tipo } = req.query;
 
       const { acoes, total } = await storage.listarAcoes({
@@ -165,19 +167,23 @@ function registrar(app) {
 
       res.json({ ok: true, acoes, total, pagina, porPagina });
     } catch (err) {
-      res.status(500).json({ ok: false, mensagem: err.message });
+      // Rota aberta: o motivo vai para o log do servidor, não para quem perguntou.
+      // O texto do PostgREST descreve colunas e restrições do banco.
+      console.error('[historico] listarAcoes:', err.message);
+      res.status(500).json({ ok: false, mensagem: 'Não foi possível consultar as ações agora.' });
     }
   });
 
   // GET /api/historico/acoes/:codigo
-  // Detalhe completo de uma ação histórica (chave = código institucional)
+  // Uma ação, pelos campos públicos (sem o JSONB cru: ver COLUNAS_PUBLICAS).
   app.get('/api/historico/acoes/:codigo', async (req, res) => {
     try {
-      const acao = await storage.buscarAcaoPorCodigo(req.params.codigo);
+      const acao = await storage.buscarAcaoPublica(req.params.codigo);
       if (!acao) return res.status(404).json({ ok: false, mensagem: 'Ação não encontrada' });
       res.json({ ok: true, acao });
     } catch (err) {
-      res.status(500).json({ ok: false, mensagem: err.message });
+      console.error('[historico] buscarAcaoPublica:', err.message);
+      res.status(500).json({ ok: false, mensagem: 'Não foi possível consultar a ação agora.' });
     }
   });
 
@@ -185,11 +191,12 @@ function registrar(app) {
   // Histórico das execuções de coleta
   app.get('/api/historico/execucoes', async (req, res) => {
     try {
-      const limite = parseInt(req.query.limite) || 20;
+      const limite = Math.min(200, Math.max(1, parseInt(req.query.limite) || 20));
       const execucoes = await storage.listarExecucoes(limite);
       res.json({ ok: true, execucoes });
     } catch (err) {
-      res.status(500).json({ ok: false, mensagem: err.message });
+      console.error('[historico] listarExecucoes:', err.message);
+      res.status(500).json({ ok: false, mensagem: 'Não foi possível consultar as execuções agora.' });
     }
   });
 
@@ -200,7 +207,8 @@ function registrar(app) {
       const contagem = await storage.contarFila();
       res.json({ ok: true, fila: contagem });
     } catch (err) {
-      res.status(500).json({ ok: false, mensagem: err.message });
+      console.error('[historico] contarFila:', err.message);
+      res.status(500).json({ ok: false, mensagem: 'Não foi possível consultar a fila agora.' });
     }
   });
 }
