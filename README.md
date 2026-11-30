@@ -126,6 +126,12 @@ só rodam com `EU_SEI_QUE_ESCREVE_EM_PRODUCAO=1`. O teste
 `tests/descoberta-de-testes.test.js` falha se um arquivo com nome de teste
 aparecer fora de `tests/`.
 
+Os mesmos testes rodam sozinhos no GitHub a cada mudança que chega na `main`
+— inclusive a cada publicação automática de dados, porque parte deles confere
+o que está publicado (nenhum CPF nos relatórios, todo município com região).
+A receita está em `.github/workflows/testes.yml`. O resultado é um aviso: não
+segura o servidor nem o site.
+
 ## O que ficou de fora desta primeira separação
 
 Este repositório é **público**, porque é assim que o GitHub Pages sai de graça.

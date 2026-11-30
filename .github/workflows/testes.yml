@@ -1,0 +1,52 @@
+name: Testes
+
+# A cada mudança que chega na main (e a cada proposta de mudança), a suíte de
+# testes roda sozinha num computador do GitHub. Nada aqui abre o SIGAA nem toca
+# no banco: os testes usam dublês, e `npm test` só enxerga a pasta tests/
+# (tests/descoberta-de-testes.test.js mantém essa porta fechada).
+#
+# Vale também para a publicação automática dos dados: parte dos testes confere
+# o que está publicado em site/observatorio/ — que nenhum relatório traz CPF ou
+# coluna de dado pessoal, que a lista de equipe só tem quem exerce função
+# pública, que todo município cai em alguma região, que o dados.json mantém o
+# formato. Uma coleta que publique algo fora disso acende aqui em um minuto.
+#
+# Este resultado não segura nada: o servidor e o site são atualizados do mesmo
+# jeito. É um aviso, não uma cancela.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Em proposta de mudança, um envio novo cancela a conferência do anterior. Na
+# main cada envio é conferido até o fim.
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # A mesma versão do Node que o servidor usa (.nvmrc e "engines").
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Só as bibliotecas, na versão exata do package-lock.json. Nenhum
+      # navegador é baixado: os testes não abrem robô.
+      - name: Instalar as bibliotecas
+        run: npm ci --no-audit --no-fund
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+
+      - name: Rodar os testes
+        run: npm test
