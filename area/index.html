@@ -326,9 +326,12 @@
   const $ = (id) => document.getElementById(id);
   const mostrar = (el, sim) => { el.hidden = !sim; };
 
-  // As mesmas modalidades que a tela Histórico do painel da DEC oferece: são as
-  // que a busca do SIGAA aceita por este caminho.
-  const TIPOS = ['CURSO', 'EVENTO', 'PRODUTO', 'PROGRAMA', 'PROJETO'];
+  // As seis modalidades que o SIGAA registra, escritas como lá: a busca escolhe
+  // a opção pelo rótulo, então o texto não pode ser embelezado (tipos-acao.js é
+  // a fonte, e tests/area-modalidades.test.js confere que esta lista a segue).
+  // Vêm marcadas as três do dia a dia; programa, projeto e prestação duram anos
+  // e costumam ser coletados de propósito, não toda semana.
+  const TIPOS = ['CURSO', 'EVENTO', 'PRODUTO', 'PROGRAMA', 'PROJETO', 'PRESTAÇÃO DE SERVIÇOS'];
   const TIPOS_MARCADOS = ['CURSO', 'EVENTO', 'PRODUTO'];
   // Só o que o site publica: ação concluída e, em alguns casos, em execução.
   // Proposta ainda em análise não entra no Observatório.
@@ -503,6 +506,8 @@
       const l = document.createElement('label');
       const c = document.createElement('input');
       c.type = 'checkbox'; c.value = t; c.checked = TIPOS_MARCADOS.includes(t);
+      // "PRESTAÇÃO DE SERVIÇOS" → "Prestação de serviços" (o valor enviado ao
+      // servidor continua sendo o rótulo exato do SIGAA, em c.value).
       l.appendChild(c); l.appendChild(document.createTextNode(t.charAt(0) + t.slice(1).toLowerCase()));
       $('c-tipos').appendChild(l);
     }
