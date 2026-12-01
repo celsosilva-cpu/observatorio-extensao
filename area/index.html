@@ -280,6 +280,30 @@
       </div>
     </section>
 
+    <section class="cartao" aria-labelledby="t-listas">
+      <h2 id="t-listas">Listas com nome</h2>
+      <p class="oque">A relação das pessoas de cada ação, com nome, para instruir processo e conferir certificação. O site público traz só a contagem dessas pessoas — aqui elas saem nomeadas porque o acesso é por login, depende de permissão e cada emissão fica no registro de atividades com o nome de quem emitiu.</p>
+      <p class="dica" id="listas-participantes" hidden></p>
+      <p class="dica" id="listas-nivel" hidden></p>
+      <form id="form-listas">
+        <div class="grade-campos">
+          <div><label for="l-lista">Lista</label><select id="l-lista"></select></div>
+          <div><label for="l-ano">Ano</label><select id="l-ano"></select></div>
+          <div><label for="l-tipo">Modalidade</label><select id="l-tipo"></select></div>
+          <div><label for="l-categoria">Categoria</label><select id="l-categoria"></select></div>
+          <div class="largo"><label for="l-codigos">Códigos das ações (opcional, separados por vírgula)</label><input id="l-codigos" type="text" autocapitalize="characters" spellcheck="false" placeholder="EV001-2025, PJ112-2025"></div>
+        </div>
+        <p class="dica" id="l-oque-e"></p>
+        <label style="display:block;margin-top:10px"><input type="checkbox" id="l-tudo"> Quero a lista inteira, de todos os anos</label>
+        <div id="l-previa" class="aviso nota" role="status">Escolha o recorte para ver o tamanho da lista.</div>
+        <div class="acoes">
+          <button class="btn" type="submit" id="btn-listas" data-acao>Baixar CSV</button>
+        </div>
+        <p class="dica" id="listas-restrito" hidden>Você pode ver o tamanho da lista; emitir com os nomes depende de permissão.</p>
+      </form>
+      <div id="listas-aviso" class="aviso" role="status" hidden></div>
+    </section>
+
     <section class="cartao" id="cartao-contas" aria-labelledby="t-contas" hidden>
       <h2 id="t-contas">Contas</h2>
       <p class="oque">Quem pode entrar na área e o que cada pessoa pode fazer além do básico. Não existe cadastro aberto: toda conta é criada aqui, e a própria pessoa define a senha pelo convite.</p>
@@ -356,6 +380,7 @@
     'institucional.gravado': 'Dado institucional gravado no site',
     'institucional.nao-gravado': 'Dado institucional NÃO foi gravado',
     'perfil-discente.carregado': 'Perfil dos estudantes atualizado',
+    'listas.emitiu': 'Emitiu uma lista com nome das pessoas',
     'coleta.iniciar.pedido': 'Pediu para iniciar a coleta',
     'coleta.iniciar.iniciada': 'Coleta iniciada',
     'coleta.iniciar.recusada': 'Coleta não iniciada',
@@ -436,6 +461,7 @@
     mostrar($('cartao-contas'), permissoes.includes('contas.gerir'));
     if (permissoes.includes('contas.gerir')) carregarContas();
     carregarInstitucional();
+    carregarListas();
     mostrar($('tela-entrada'), false);
     mostrar($('tela-area'), true);
     atualizarColeta();
@@ -869,6 +895,132 @@
       }
     });
   });
+
+  // ── listas com nome ───────────────────────────────────────────────────────
+  // A prévia (quantas linhas, ações e pessoas) vem do servidor SEM nome nenhum:
+  // dá para medir o recorte antes de puxar os nomes, e um filtro digitado errado
+  // aparece como "130 mil linhas" em vez de virar um arquivo.
+  let listasOpcoes = null;
+  let contandoAgora = 0;
+
+  function recorteDasListas() {
+    const p = new URLSearchParams();
+    p.set('lista', $('l-lista').value);
+    if ($('l-ano').value) p.set('ano', $('l-ano').value);
+    if ($('l-tipo').value) p.set('tipo', $('l-tipo').value);
+    if ($('l-categoria').value) p.set('categoria', $('l-categoria').value);
+    const cod = $('l-codigos').value.trim();
+    if (cod) p.set('codigo', cod);
+    if ($('l-tudo').checked) p.set('tudo', '1');
+    return p;
+  }
+
+  function opcao(valor, rotulo) {
+    const o = document.createElement('option');
+    o.value = valor; o.textContent = rotulo;
+    return o;
+  }
+
+  async function carregarListas() {
+    if (!logado) return;
+    const r = await api('GET', '/api/area/listas');
+    if (!r.ok) { avisoDe('listas-aviso', 'erro', r.dados.mensagem || 'Não foi possível ler as opções das listas.'); return; }
+    listasOpcoes = r.dados;
+
+    const sel = $('l-lista');
+    sel.replaceChildren(...listasOpcoes.listas.map((l) => opcao(l.chave, l.rotulo)));
+    $('l-ano').replaceChildren(opcao('', 'Todos os anos'), ...listasOpcoes.anos.map((a) => opcao(a, a)));
+    $('l-tipo').replaceChildren(opcao('', 'Todas as modalidades'), ...listasOpcoes.modalidades.map((t) => opcao(t, t)));
+    $('l-categoria').replaceChildren(opcao('', 'Todas as categorias'), ...listasOpcoes.categorias.map((c) => opcao(c.chave, c.rotulo)));
+
+    // Dito na tela, não só no código: a terceira lista do SIGAA não tem nome
+    // guardado, e quem procura por ela precisa saber onde ela não está.
+    $('listas-participantes').textContent = listasOpcoes.semNomeGuardado || '';
+    mostrar($('listas-participantes'), Boolean(listasOpcoes.semNomeGuardado));
+
+    // A coluna Nível depende da chave do perfil estar neste servidor. Quando
+    // não está, é melhor dizer do que entregar uma coluna vazia.
+    $('listas-nivel').textContent = listasOpcoes.nivelDisponivel
+      ? 'Cada discente sai com a coluna Nível: graduação, pós-graduação, "fora do cadastro" (procurado nos dois módulos do SIGAA e não encontrado) ou "não verificado" (ainda não procurado).'
+      : 'A coluna Nível (graduação ou pós) não sai: este servidor está sem a chave do perfil de estudantes.';
+    mostrar($('listas-nivel'), true);
+
+    mostrar($('listas-restrito'), !listasOpcoes.podeBaixar);
+    $('btn-listas').disabled = !listasOpcoes.podeBaixar;
+    descreverLista();
+    contarListas();
+  }
+
+  function descreverLista() {
+    const atual = (listasOpcoes ? listasOpcoes.listas : []).find((l) => l.chave === $('l-lista').value);
+    $('l-oque-e').textContent = atual ? atual.oQueE : '';
+  }
+
+  // A contagem por nível, em uma frase. "Não verificado" é dito de propósito:
+  // é quem nunca foi procurado no cadastro acadêmico, e no público-alvo isso é
+  // quase todo mundo — misturar com "fora do cadastro" esconderia justamente o
+  // que se quer saber.
+  function fraseDoNivel(n) {
+    if (!n) return '';
+    const total = n.graduacao + n.pos + n.foraDoCadastro + n.naoVerificado;
+    if (!total) return '';
+    const mil = (v) => v.toLocaleString('pt-BR');
+    const partes = [`${mil(n.graduacao)} da graduação`, `${mil(n.pos)} da pós`];
+    if (n.foraDoCadastro) partes.push(`${mil(n.foraDoCadastro)} fora do cadastro`);
+    if (n.naoVerificado) partes.push(`${mil(n.naoVerificado)} não verificados`);
+    return ` Dos ${mil(total)} discentes: ${partes.join(' · ')}.`;
+  }
+
+  async function contarListas() {
+    if (!logado || !listasOpcoes) return;
+    const p = recorteDasListas();
+    const meu = ++contandoAgora;
+    $('l-previa').className = 'aviso nota';
+    $('l-previa').textContent = 'Contando…';
+    const r = await api('GET', '/api/area/listas/previa?' + p.toString());
+    // Chegou atrasada: quem mexeu no filtro depois já pediu outra contagem.
+    if (meu !== contandoAgora) return;
+    if (!r.ok) {
+      $('l-previa').className = 'aviso ' + (r.status === 400 ? 'nota' : 'erro');
+      $('l-previa').textContent = r.dados.mensagem || 'Não foi possível contar agora.';
+      return;
+    }
+    const d = r.dados;
+    $('l-previa').className = 'aviso nota';
+    // Linhas e pessoas, os dois: confundir participação com pessoa é o erro
+    // mais comum de quem lê estas listas.
+    $('l-previa').textContent = d.linhas === 0
+      ? 'Nenhuma pessoa neste recorte.'
+      : `${d.linhas.toLocaleString('pt-BR')} linhas · ${d.acoes.toLocaleString('pt-BR')} ações · ${d.pessoas.toLocaleString('pt-BR')} pessoas diferentes (quem entrou em várias ações aparece em várias linhas).`
+        + (d.linhas ? fraseDoNivel(d.pessoasPorNivel) : '');
+  }
+
+  async function baixarLista() {
+    avisoDe('listas-aviso', 'nota', 'Gerando a lista…');
+    const r = await fetch('/api/area/listas/csv?' + recorteDasListas().toString(), { credentials: 'same-origin', cache: 'no-store' });
+    if (r.status === 401 && logado) { sessaoAcabou(); return; }
+    // Recusa vem em JSON; a lista vem em CSV. É assim que a mensagem do
+    // servidor chega à tela em vez de o navegador baixar um arquivo de erro.
+    if (!r.ok || (r.headers.get('content-type') || '').includes('json')) {
+      const d = await r.json().catch(() => ({}));
+      avisoDe('listas-aviso', 'erro', d.mensagem || 'Não foi possível gerar a lista.');
+      return;
+    }
+    const nome = (r.headers.get('content-disposition') || '').match(/filename="([^"]+)"/);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(await r.blob());
+    a.download = nome ? nome[1] : 'lista.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    avisoDe('listas-aviso', 'bom', 'Lista baixada. A emissão ficou no registro de atividades com o seu nome.');
+    carregarRegistro();
+  }
+
+  ['l-lista', 'l-ano', 'l-tipo', 'l-categoria', 'l-tudo'].forEach((id) => {
+    $(id).addEventListener('change', () => { if (id === 'l-lista') descreverLista(); contarListas(); });
+  });
+  $('l-codigos').addEventListener('change', contarListas);
+  $('form-listas').addEventListener('submit', (e) => { e.preventDefault(); baixarLista(); });
 
   // ── contas ────────────────────────────────────────────────────────────────
   let nomesDasPermissoes = {};

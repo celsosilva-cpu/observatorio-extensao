@@ -30,6 +30,7 @@ const historico = require('./api/rotas/historico');
 const publicacao = require('./api/rotas/publicacao');
 const contas = require('./api/rotas/contas');
 const institucional = require('./api/rotas/institucional');
+const listas = require('./api/rotas/listas');
 const area = require('./api/area');
 const orquestrador = require('./historico/orquestrador');
 
@@ -65,6 +66,7 @@ historico.registrar(app);
 publicacao.registrar(app);
 contas.registrar(app);          // quem pode entrar e o que cada um pode (/api/area/contas)
 institucional.registrar(app);   // dados institucionais do site (/api/area/institucional)
+listas.registrar(app);          // listas nominais de equipe e público-alvo (/api/area/listas)
 
 // A tela da área restrita. São arquivos sem segredo nenhum (o repositório é
 // público): o que protege é o login na frente de toda rota que age.

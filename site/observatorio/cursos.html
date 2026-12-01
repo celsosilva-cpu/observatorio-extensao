@@ -1398,6 +1398,7 @@
 </aside>
 
 <script src="escala-painel.js"></script>
+<script src="nivel-pos.js"></script>
 <script src="fotos-coordenacao.js"></script>
 <script src="regioes.js"></script>
 <script src="mapa-ri.js"></script>
@@ -1635,7 +1636,10 @@
     const temEnv = !porQueNao && !!U;
     setText('kpi-env', temEnv ? fmt(U) : '—');
     $('kpi-env-un').style.display = temEnv ? '' : 'none';
-    mudo('kpi-env-delta', porQueNao || `${pctBR(U / pop.valor * 100)} dos ${fmt(pop.valor)} estudantes de graduação`);
+    // A pós sai do indicador, mas sai DITA (ver nivel-pos.js).
+    const posCur = posDaModalidade(DADOS, 'cursos', ano);
+    const posCurFrase = posFraseCurta(posCur);
+    mudo('kpi-env-delta', porQueNao || `${pctBR(U / pop.valor * 100)} dos ${fmt(pop.valor)} estudantes de graduação${posCurFrase ? ` · ${posCurFrase}` : ''}`);
     fichaNota('nota-env', {
       objetivo: 'Identificar quantos estudantes de graduação atuaram nas equipes que ofereceram os cursos — o elemento da definição que diz que o curso “vincula-se à formação dos estudantes”.',
       unidade: 'estudantes e percentual (%)',
@@ -1643,7 +1647,7 @@
       fonte: 'SIGAA · tela Membros da Equipe + Consulta Geral de Discente',
       metodo: porQueNao
         ? `<b>Sem resultado neste recorte:</b> ${porQueNao}.`
-        : `<b>Adaptado do PA6 do IBEU/FORPROEX (2017)</b>, a mesma régua do cartão de Eventos, só que sobre as equipes de cursos.<br><b>${fmt(U)}</b> estudantes distintos ÷ <b>${fmt(pop.valor)}</b> com vínculo ativo. Quem esteve em cinco equipes conta uma vez. A pós-graduação fica fora.<ul><li><b>Ouvinte e expositor ficam de fora:</b> a tela "Membros da Equipe" do SIGAA mistura plateia com execução.</li></ul>`,
+        : `<b>Adaptado do PA6 do IBEU/FORPROEX (2017)</b>, a mesma régua do cartão de Eventos, só que sobre as equipes de cursos.<br><b>${fmt(U)}</b> estudantes distintos ÷ <b>${fmt(pop.valor)}</b> com vínculo ativo. Quem esteve em cinco equipes conta uma vez.<ul><li><b>Ouvinte e expositor ficam de fora:</b> a tela "Membros da Equipe" do SIGAA mistura plateia com execução.</li>${posFraseDaFicha(posCur)}</ul>`,
       alerta: 'A lista de equipe não traz matrícula nem CPF: a chave é o <b>nome</b>. Homônimo vira uma pessoa só; grafia diferente vira duas — erro medido em <b>0,09%</b> contra a Consulta Geral de Discente (12/11/2026).',
     });
 

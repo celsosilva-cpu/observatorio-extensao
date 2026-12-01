@@ -113,11 +113,15 @@ function cruzarCoordenacao(acoes, rh, publicos) {
   const negras = (raca['Parda'] || 0) + (raca['Preta'] || 0);
 
   // Recorte por vínculo: publica-se SÓ o que a página usa — quantas pessoas
-  // (n) e quantas negras. A repartição por categoria ("fatias") deixou de sair
-  // em 30/11/2026: nenhuma página a lia, e publicar partes de um total ao lado
-  // do total permite recompor, por subtração, a parte que a supressão de grupos
-  // pequenos escondia — dentro de um vínculo e entre vínculos (são só dois: um é
-  // sempre o complemento do outro). O que não é publicado não pode ser recomposto.
+  // (n) e quantas negras. Até 30/11/2026 saía também a repartição por categoria
+  // ("fatias"), com as menores que 5 somadas em "Outras". A intenção era
+  // proteger, mas a conta voltava por subtração, de dois jeitos:
+  //   - dentro do vínculo: negras 9 − Parda 8 = Preta 1;
+  //   - entre vínculos: total do ano − Docentes = Técnicos, categoria a categoria
+  //     (só há dois vínculos, então um é sempre o complemento do outro).
+  // Com 17 técnicos coordenando e o nome de todos publicado, isso reduzia cor ou
+  // raça — dado sensível — a um grupo de uma pessoa. Nenhuma página lia as
+  // fatias; saíram. O que não é publicado não pode ser recomposto.
   //
   // `negras` de 1 a 4 também não sai. E como o total do ano é público, esconder
   // um vínculo só e mostrar o outro devolveria o escondido: se um precisa de

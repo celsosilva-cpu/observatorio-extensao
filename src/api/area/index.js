@@ -31,6 +31,11 @@ const PERMISSOES = {
   'coleta.equipe': 'coletar os membros das equipes',
   'contas.gerir': 'criar contas, gerar convites e dar permissões',
   'institucional.editar': 'alterar os dados institucionais do site',
+  // Emitir lista COM NOME de membro de equipe e de público-alvo. Fica fora do
+  // básico porque o site público não publica esses nomes (ver src/listas-
+  // nominais.js): aqui eles saem, e cada emissão fica no registro com o nome de
+  // quem emitiu.
+  'listas.nominais': 'emitir listas com o nome das pessoas das ações',
 };
 const permissoesDe = (u) => (Array.isArray(u?.permissoes) ? u.permissoes.filter((p) => typeof p === 'string') : []);
 const temPermissao = (usuario, permissao) => permissoesDe(usuario).includes(permissao);
