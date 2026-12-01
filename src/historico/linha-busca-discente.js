@@ -108,6 +108,47 @@ function nivelDoTexto(texto) {
   return null;
 }
 
+// ── o campo "Curso" da pós carrega QUATRO informações ──────────────────────
+// Visto na tela em 01/12/2026. Dois formatos reais:
+//   MESTRADO EM AGRONOMIA/PPGAGRO - BELÉM
+//   MESTRADO PROFISSIONAL EM ADMINISTRAÇÃO PÚBLICA - PROFIAP/PROFIAP - TOMÉ-AÇU
+// Ou seja: <nível e nome do programa>/<sigla> - <campus>.
+//
+// Contar a string crua separa o que deveria somar: mestrado e doutorado do
+// mesmo PPGAGRO viram duas linhas sem jeito de juntar por programa ou por
+// campus. Daí esta função.
+//
+// O campus sai pelo ÚLTIMO " - " (com espaços). "TOMÉ-AÇU" não se parte porque
+// o hífen dele não tem espaço em volta — foi o caso que mostrou que separar
+// por hífen simples quebraria.
+function partesDoCurso(texto) {
+  const t = String(texto || '').replace(/\s+/g, ' ').trim();
+  if (!t) return null;
+
+  let resto = t;
+  let campus = null;
+  const corte = resto.lastIndexOf(' - ');
+  if (corte > 0) {
+    campus = resto.slice(corte + 3).trim() || null;
+    resto = resto.slice(0, corte).trim();
+  }
+
+  let sigla = null;
+  const barra = resto.lastIndexOf('/');
+  if (barra > 0) {
+    sigla = resto.slice(barra + 1).trim() || null;
+    resto = resto.slice(0, barra).trim();
+  }
+
+  // O que sobra é "<NÍVEL> EM <NOME>" — ou só o nome, quando o nível não é dito.
+  const nivel = nivelDoTexto(resto);
+  let nome = resto;
+  const m = resto.match(/\bEM\s+(.+)$/i);
+  if (nivel && m) nome = m[1].trim();
+
+  return { nivel, nome: nome || null, sigla, campus, texto: t };
+}
+
 /** O nível olhando o programa e, se ele não disser, as outras colunas. */
 function nivelDaLinha(linha) {
   const cols = colunasPublicaveis(linha);
@@ -116,5 +157,5 @@ function nivelDaLinha(linha) {
 
 module.exports = {
   RECUSADAS, PERMITIDAS, ROTULOS_DE_PROGRAMA,
-  lerLinhaDaBusca, lerCursoDaFicha, colunasPublicaveis, programaDaLinha, nivelDoTexto, nivelDaLinha,
+  lerLinhaDaBusca, lerCursoDaFicha, colunasPublicaveis, programaDaLinha, partesDoCurso, nivelDoTexto, nivelDaLinha,
 };

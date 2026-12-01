@@ -115,3 +115,41 @@ test('rótulo que ninguém autorizou não sai, mesmo sem parecer identificador',
   assert.deepEqual(L.colunasPublicaveis(linha), { Curso: 'AGRONOMIA - MESTRADO' },
     'o que não está na lista de permitidas fica de fora por padrão');
 });
+
+// ── o campo "Curso" carrega quatro informações ──────────────────────────────
+// Os dois formatos abaixo são reais, vistos na tela em 01/12/2026.
+
+test('separa nível, programa, sigla e campus do campo Curso', () => {
+  assert.deepEqual(L.partesDoCurso('MESTRADO EM AGRONOMIA/PPGAGRO - BELÉM'), {
+    nivel: 'MESTRADO', nome: 'AGRONOMIA', sigla: 'PPGAGRO', campus: 'BELÉM',
+    texto: 'MESTRADO EM AGRONOMIA/PPGAGRO - BELÉM',
+  });
+});
+
+test('o campus com hífen no nome não se parte ao meio', () => {
+  // Tomé-Açu foi o caso que mostrou que separar por hífen simples quebraria:
+  // o corte é no " - " com espaços, e o hífen de TOMÉ-AÇU não tem espaço.
+  const p = L.partesDoCurso('MESTRADO PROFISSIONAL EM ADMINISTRAÇÃO PÚBLICA - PROFIAP/PROFIAP - TOMÉ-AÇU');
+  assert.equal(p.campus, 'TOMÉ-AÇU');
+  assert.equal(p.sigla, 'PROFIAP');
+  assert.equal(p.nivel, 'MESTRADO');
+  assert.equal(p.nome, 'ADMINISTRAÇÃO PÚBLICA - PROFIAP');
+});
+
+test('mestrado e doutorado do mesmo programa passam a somar', () => {
+  const m = L.partesDoCurso('MESTRADO EM AGRONOMIA/PPGAGRO - BELÉM');
+  const d = L.partesDoCurso('DOUTORADO EM AGRONOMIA/PPGAGRO - BELÉM');
+  assert.equal(m.sigla, d.sigla, 'é o mesmo programa');
+  assert.notEqual(m.nivel, d.nivel, 'em níveis diferentes');
+  assert.equal(d.campus, 'BELÉM');
+});
+
+test('curso sem sigla, sem campus ou vazio não inventa campo', () => {
+  assert.deepEqual(L.partesDoCurso('MESTRADO EM CIÊNCIAS FLORESTAIS'),
+    { nivel: 'MESTRADO', nome: 'CIÊNCIAS FLORESTAIS', sigla: null, campus: null, texto: 'MESTRADO EM CIÊNCIAS FLORESTAIS' });
+  const so = L.partesDoCurso('PPGAD');
+  assert.equal(so.nivel, null, 'sigla sozinha não diz o nível');
+  assert.equal(so.nome, 'PPGAD');
+  assert.equal(L.partesDoCurso(''), null);
+  assert.equal(L.partesDoCurso(null), null);
+});
