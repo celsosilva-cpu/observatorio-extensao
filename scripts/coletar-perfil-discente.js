@@ -39,6 +39,11 @@
  *   node scripts/coletar-perfil-discente.js --ano=todos           # eventos de TODOS os ciclos
  *   node scripts/coletar-perfil-discente.js --ano=todos --tudo    # tudo, todas as modalidades
  *   node scripts/coletar-perfil-discente.js --ano=2026 --limite=50
+ *
+ *   # o PÚBLICO ALVO, com a pós na mesma passada e amostra sorteada (30/11/2026)
+ *   node scripts/coletar-perfil-discente.js --lista=publico --ano=todos --tudo \
+ *        --com-pos --sorteio --limite=30
+ *
  * Retomável: quem já está no arquivo é pulado. Pode parar e continuar depois.
  */
 require('dotenv').config();
@@ -60,6 +65,34 @@ const tem = (n) => process.argv.includes('--' + n);
 const ANO = arg('ano', '2026');
 const LIMITE = Number(arg('limite', '0')) || Infinity;
 const TUDO = tem('tudo');
+
+// ── QUEM ENTRA NA FILA (--lista) ─────────────────────────────────────────────
+// Até 30/11/2026 esta coleta só olhava a lista de EQUIPE ('membros'). O público
+// alvo ficou de fora porque o perfil nasceu para o indicador de estudantes
+// ENVOLVIDOS na execução. Só que a mesma pergunta — quem aqui é da pós? — vale
+// para o público, e lá não há nenhuma resposta: das 37.015 pessoas distintas do
+// público, 28.781 nunca tiveram ficha (medido em 30/11/2026).
+// O padrão segue 'membros' para nada mudar em quem já chamava sem a opção.
+const LISTA = (arg('lista', 'membros') || '').toLowerCase();
+if (!['membros', 'publico', 'ambas'].includes(LISTA)) {
+  console.error(`[perfil] --lista só aceita membros, publico ou ambas (veio "${LISTA}")`);
+  process.exit(1);
+}
+
+// ── A PÓS NA MESMA PASSADA (--com-pos) ───────────────────────────────────────
+// A busca da Graduação não vê quem é da pós, e vice-versa. Até aqui a pós era
+// uma SEGUNDA varredura (repescar-perfil-discente.js --pos), o que custava um
+// segundo login e uma segunda visita a cada nome não achado. Com 28 mil nomes
+// pela frente isso deixa de ser detalhe: quando a Graduação devolve zero, esta
+// opção procura o mesmo nome no módulo Stricto ali mesmo. Grava no FORMATO JÁ
+// EXISTENTE da repescagem (por: 'nome-pos', nivel: 'pos-graduacao'), senão os
+// dois caminhos produziriam registros que não se somam.
+const COM_POS = tem('com-pos');
+
+// Amostra SORTEADA (--sorteio). Sem isso, --limite pega os primeiros nomes na
+// ordem do banco, que é a ordem dos códigos de ação: um teste cairia quase todo
+// em 2021 e mediria o acerto das ações mais velhas, não o do conjunto.
+const SORTEIO = tem('sorteio');
 
 const log = (m) => console.log(`[perfil] ${m}`);
 
@@ -83,8 +116,9 @@ function lerAtivos() {
 async function alvos(client) {
   let de = 0, L = [], passo = 1000;
   for (;;) {
-    const { data, error } = await client.from('acao_pessoa').select('codigo,nome')
-      .eq('lista', 'membros').eq('categoria', 'discente').range(de, de + passo - 1);
+    let q = client.from('acao_pessoa').select('codigo,nome').eq('categoria', 'discente');
+    if (LISTA !== 'ambas') q = q.eq('lista', LISTA);
+    const { data, error } = await q.range(de, de + passo - 1);
     if (error) throw new Error(error.message);
     L = L.concat(data || []);
     if (!data || data.length < passo) break;
@@ -104,8 +138,11 @@ async function alvos(client) {
   const ativos = lerAtivos();
   const todos = await alvos(client);
   const pendentes = todos.filter((n) => !feitos[n]);
-  const fila = pendentes.slice(0, LIMITE);
-  log(`${todos.length} discentes no recorte (${ANO === 'todos' ? 'todos os ciclos' : ANO}${TUDO ? ', todas as modalidades' : ', eventos'}) · ${todos.length - pendentes.length} já coletados · ${pendentes.length} pendentes · ${fila.length} nesta rodada`);
+  // O sorteio embaralha uma CÓPIA: a fila completa (sem --limite) não muda de
+  // conteúdo, só de ordem, e o arquivo de saída é o mesmo de qualquer jeito.
+  const sacola = SORTEIO ? pendentes.slice().sort(() => Math.random() - 0.5) : pendentes;
+  const fila = sacola.slice(0, LIMITE);
+  log(`${todos.length} discentes no recorte (lista ${LISTA}, ${ANO === 'todos' ? 'todos os ciclos' : ANO}${TUDO ? ', todas as modalidades' : ', eventos'}) · ${todos.length - pendentes.length} já coletados · ${pendentes.length} pendentes · ${fila.length} nesta rodada${SORTEIO ? ' (sorteados)' : ''}${COM_POS ? ' · com 2ª tentativa na pós' : ''}`);
   if (!fila.length) return;
 
   const { browser, page } = await login();
@@ -113,7 +150,7 @@ async function alvos(client) {
   await page.evaluate(() => { const d = document.getElementById('sigaa-cookie-consent'); if (d) { try { d.close(); } catch (e) {} d.remove(); } }).catch(() => {});
 
   const t0 = Date.now();
-  let ok = 0, ambiguos = 0, ausentes = 0, erros = 0, i = 0;
+  let ok = 0, ambiguos = 0, ausentes = 0, erros = 0, i = 0, naPos = 0;
   const gravar = () => fs.writeFileSync(SAIDA, JSON.stringify(feitos, null, 1), 'utf8');
   try {
     for (const nome of fila) {
@@ -123,8 +160,30 @@ async function alvos(client) {
       try {
         await buscar(page, matricula ? { matricula } : { nome });
         const n = await abrirFicha(page);
-        if (n === 0) { feitos[nome] = { estado: 'nao-encontrado' }; ausentes++; }
-        else if (n !== 1) { feitos[nome] = { estado: 'homonimo', quantos: n }; ambiguos++; }
+        if (n === 0) {
+          // Zero na Graduação é o sinal de "talvez seja da pós" — e só com
+          // --com-pos vamos olhar. Sem a opção, nada muda: fica 'nao-encontrado'
+          // e a repescagem resolve depois, como sempre.
+          let achadoNaPos = false;
+          if (COM_POS) {
+            await buscar(page, { nome, modulo: 'stricto' });
+            const m = await abrirFicha(page);
+            if (m === 1) {
+              const p = await lerPerfil(page);
+              feitos[nome] = Object.assign({ estado: 'ok', por: 'nome-pos', nivel: 'pos-graduacao' }, p);
+              ok++; naPos++; achadoNaPos = true;
+            } else if (m > 1) {
+              feitos[nome] = { estado: 'homonimo-pos', quantos: m, antes: 'fora-da-graduacao' };
+              ambiguos++; achadoNaPos = true;
+            }
+          }
+          // Não está em nenhum dos dois módulos. Anotar `pos: 'nao-achado'` é o
+          // que impede a repescagem de ir procurar de novo onde já se procurou.
+          if (!achadoNaPos) {
+            feitos[nome] = COM_POS ? { estado: 'nao-encontrado', pos: 'nao-achado' } : { estado: 'nao-encontrado' };
+            ausentes++;
+          }
+        } else if (n !== 1) { feitos[nome] = { estado: 'homonimo', quantos: n }; ambiguos++; }
         else {
           const p = await lerPerfil(page);
           feitos[nome] = Object.assign({ estado: 'ok', por: matricula ? 'matricula' : 'nome' }, p);
@@ -137,13 +196,13 @@ async function alvos(client) {
       if (i % 25 === 0 || i === fila.length) {
         gravar();
         const seg = (Date.now() - t0) / 1000;
-        log(`${i}/${fila.length} · ok ${ok} · homônimos ${ambiguos} · ausentes ${ausentes} · erros ${erros} · ${(seg / i).toFixed(1)}s por pessoa · faltam ~${Math.round((fila.length - i) * seg / i / 60)} min`);
+        log(`${i}/${fila.length} · ok ${ok}${COM_POS ? ` (${naPos} na pós)` : ''} · homônimos ${ambiguos} · ausentes ${ausentes} · erros ${erros} · ${(seg / i).toFixed(1)}s por pessoa · faltam ~${Math.round((fila.length - i) * seg / i / 60)} min`);
       }
     }
   } finally {
     gravar();
     await browser.close().catch(() => {});
   }
-  log(`── fim ── ok ${ok} · homônimos ${ambiguos} · ausentes ${ausentes} · erros ${erros}`);
+  log(`── fim ── ok ${ok}${COM_POS ? ` · dos quais ${naPos} achados na pós (${ok ? Math.round(100 * naPos / ok) : 0}%)` : ''} · homônimos ${ambiguos} · ausentes ${ausentes} · erros ${erros}`);
   log(`gravado em ${SAIDA} (fora do git)`);
 })();

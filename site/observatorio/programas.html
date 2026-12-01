@@ -1447,6 +1447,7 @@
 </aside>
 
 <script src="escala-painel.js"></script>
+<script src="nivel-pos.js"></script>
 <script src="fotos-coordenacao.js"></script>
 <script src="regioes.js"></script>
 <script src="mapa-ri.js"></script>
@@ -1662,14 +1663,18 @@
     const temEnv = !porQueNao && U != null;
     setText('kpi-env', temEnv ? fmt(U) : '—');
     $('kpi-env-un').style.display = temEnv ? '' : 'none';
-    mudo('kpi-env-delta', porQueNao || `${pctBR(U / pop.valor * 100)} dos ${fmt(pop.valor)} estudantes de graduação`);
+    // A pós sai do indicador, mas sai DITA (ver nivel-pos.js). Aqui a
+    // modalidade muda com o modo da página: cadastrados × em execução.
+    const posPrg = posDaModalidade(DADOS, d.modo === 'exec' ? 'programasExec' : 'programas', ano);
+    const posPrgFrase = posFraseCurta(posPrg);
+    mudo('kpi-env-delta', porQueNao || `${pctBR(U / pop.valor * 100)} dos ${fmt(pop.valor)} estudantes de graduação${posPrgFrase ? ` · ${posPrgFrase}` : ''}`);
     fichaNota('nota-env', {
       objetivo: 'Identificar quantos estudantes de graduação atuam nas equipes dos programas — o elemento da definição que diz que o programa “vincula-se à formação dos estudantes”.',
       unidade: 'estudantes e percentual (%)',
       formula: 'Estudantes de graduação distintos nas equipes dos programas ÷ estudantes de graduação × 100.',
       fonte: 'SIGAA · tela Membros da Equipe + Consulta Geral de Discente',
       metodo: porQueNao ? `<b>Sem resultado neste recorte:</b> ${porQueNao}.`
-        : `<b>Adaptado do PA6 do IBEU/FORPROEX (2017)</b>, a mesma régua de Eventos e Cursos, sobre as equipes ${d.modo === 'exec' ? `dos programas <b>em execução</b> em ${ano}` : `dos programas <b>cadastrados</b> em ${ano}`}.<br><b>${fmt(U)}</b> estudantes distintos ÷ <b>${fmt(pop.valor)}</b> com vínculo ativo. Quem está em dois programas conta uma vez. A pós-graduação fica fora.`,
+        : `<b>Adaptado do PA6 do IBEU/FORPROEX (2017)</b>, a mesma régua de Eventos e Cursos, sobre as equipes ${d.modo === 'exec' ? `dos programas <b>em execução</b> em ${ano}` : `dos programas <b>cadastrados</b> em ${ano}`}.<br><b>${fmt(U)}</b> estudantes distintos ÷ <b>${fmt(pop.valor)}</b> com vínculo ativo. Quem está em dois programas conta uma vez.${posPrg ? `<ul>${posFraseDaFicha(posPrg)}</ul>` : ''}`,
       alerta: 'A lista de equipe não traz matrícula nem CPF: a chave é o <b>nome</b> — erro medido em <b>0,09%</b> contra a Consulta Geral de Discente (12/11/2026).',
     });
 

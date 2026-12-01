@@ -2,12 +2,12 @@
  "oQueE": "Alunos de PÓS-GRADUAÇÃO dentro das equipes executoras de eventos, contados por ano. Serve para tirar a pós do indicador \"estudantes de graduação envolvidos em extensão\", cujo denominador é só a população de graduação. Contagem apenas: nenhum nome, nenhum dado de pessoa.",
  "fonte": "data-privado/perfil-discente.json (fora do git), cruzado com acao_pessoa",
  "comoRefazer": "node scripts/nivel-perfil-discente.js --exportar",
- "gerado": "2026-11-16",
+ "gerado": "2026-11-30",
  "pessoas": {
-  "comPerfil": 10645,
-  "graduacao": 10560,
-  "posGraduacao": 85,
-  "semPerfil": 71
+  "comPerfil": 10911,
+  "graduacao": 10821,
+  "posGraduacao": 90,
+  "semPerfil": 101
  },
  "emEquipesDeEventos": {
   "2020": 3,
@@ -69,7 +69,7 @@
   "2023": 1,
   "2024": 4,
   "2025": 3,
-  "2026": 0
+  "2026": 5
  },
  "totalEmEquipesDeProjetos": {
   "2021": 463,
@@ -80,7 +80,7 @@
   "2026": 1146
  },
  "emProjetosEmExecucao": {
-  "2026": 12
+  "2026": 17
  },
  "totalEmProjetosEmExecucao": {
   "2026": 3604

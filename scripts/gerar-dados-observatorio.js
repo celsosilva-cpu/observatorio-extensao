@@ -163,26 +163,11 @@ function titulo(s) {
     .join(' ');
 }
 
-// Maiúsculas sem acento, para casar nomes de unidade de forma robusta.
-function semAcento(s) {
-  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
-}
-
-// Mapeia a "Unidade Proponente" do SIGAA para um dos 6 campi da UFRA.
-// Os 5 campi do interior aparecem com o nome da cidade na unidade; tudo o que
-// fica em Belém (institutos ISPA/ICIBE/ICA/ISARH, pró-reitorias, hospital
-// veterinário, administrativo) é agrupado em "Belém" — a sede registra ações
-// pelo nome do instituto, não como "Campus Belém". (Decisão validada com a
-// Pró-Reitoria de Extensão.)
-function campusDeUnidade(u) {
-  const t = semAcento(u);
-  if (t.includes('TOME')) return 'Tomé-Açu';
-  if (t.includes('CAPANEMA')) return 'Capanema';
-  if (t.includes('PARAUAPEBAS')) return 'Parauapebas';
-  if (t.includes('CAPITAO')) return 'Capitão Poço';
-  if (t.includes('PARAGOMINAS')) return 'Paragominas';
-  return 'Belém';
-}
+// A regra de campus saiu daqui para src/historico/campus.js em 30/11/2026: o
+// servidor passou a precisar dela (as listas nominais da área restrita trazem a
+// coluna Campus) e não pode carregar este gerador inteiro só por isso. Segue
+// reexportada no fim do arquivo, para os scripts que já a importavam daqui.
+const { semAcento, campusDeUnidade } = require('../src/historico/campus');
 
 // 'FINANCIAMENTO INTERNO , FINANCIAMENTO EXTERNO' -> 'IE'. Lemos o TEXTO do
 // SIGAA em vez de casar com uma lista fechada: fonte nova aparece como null,
@@ -590,14 +575,48 @@ async function gerar() {
   Object.keys(nomesProj).forEach((a) => { envolvidosProjetos[a] = Math.max(0, nomesProj[a].size - (Number(posProj[a]) || 0)); });
   const projExec = new Set(projValidos.filter((p) => vigenciaCruzaAno(vigPorCodigo[p.cod], anoAtual)).map((p) => p.cod));
   const posExecProj = (posEmEquipes && posEmEquipes.emProjetosEmExecucao) || {};
-  const envolvidosProjetosExec = { [anoAtual]: Math.max(0, nomesDiscentesDeCodigos(equipe, projExec).size - (Number(posExecProj[anoAtual]) || 0)) };
+  const totalProjExec = nomesDiscentesDeCodigos(equipe, projExec).size;
+  const envolvidosProjetosExec = { [anoAtual]: Math.max(0, totalProjExec - (Number(posExecProj[anoAtual]) || 0)) };
   // E sobre as equipes de PRESTAÇÃO DE SERVIÇOS (15/11/2026), por ano do cadastro.
   const servValidos = dataset.filter((a) => a.tipo === 'PRESTAÇÃO DE SERVIÇOS' && acaoValida(a.sit));
   const envolvidosServicos = {};
   const nomesServ = nomesDiscentesPorAno(equipe, servValidos, 'PRESTAÇÃO DE SERVIÇOS');
   const posServ = (posEmEquipes && posEmEquipes.emEquipesDeServicos) || {};
   Object.keys(nomesServ).forEach((a) => { envolvidosServicos[a] = Math.max(0, nomesServ[a].size - (Number(posServ[a]) || 0)); });
-  const envolvidosProgramasExec = { [anoAtual]: Math.max(0, nomesDiscentesDeCodigos(equipe, emExecucao).size - (Number(posExec[anoAtual]) || 0)) };
+  const totalProgExec = nomesDiscentesDeCodigos(equipe, emExecucao).size;
+  const envolvidosProgramasExec = { [anoAtual]: Math.max(0, totalProgExec - (Number(posExec[anoAtual]) || 0)) };
+
+  // ── a pós deixa de ser desconto silencioso e passa a ser número na tela ───
+  // Pedido de Celso Cardoso Silva em 30/11/2026. Até aqui a pós era subtraída em
+  // seis lugares e o resultado saía como se a pós não existisse; o número já
+  // estava no pos-em-equipes.json, só não chegava à página.
+  //
+  // De cada modalidade sai o PAR: `pos` (quantos da pós) e `total` (quantas
+  // pessoas na equipe antes da subtração). O par é o que permite à página dizer
+  // "3 da pós entre 1.559" sem recalcular nada — e `total - pos` é exatamente o
+  // envolvidos* publicado ao lado, então os três números sempre fecham.
+  const parDeNivel = (contagensPos, totais) => {
+    const pos = {}, total = {};
+    Object.keys(totais).forEach((a) => {
+      const p = Number((contagensPos || {})[a]) || 0;
+      const t = Number(totais[a]) || 0;
+      // Mais pós do que gente na equipe não acontece, mas se acontecesse seria
+      // sinal de arquivo desencontrado: não publicar número impossível.
+      pos[a] = Math.min(p, t);
+      total[a] = t;
+    });
+    return { pos, total };
+  };
+  const tamanhos = (porAno) => Object.fromEntries(Object.keys(porAno).map((a) => [a, porAno[a].size]));
+  const posPorModalidade = posEmEquipes ? {
+    eventos: parDeNivel(posPorAno, tamanhos(nomesPorAno)),
+    cursos: parDeNivel(posCursos, tamanhos(nomesCursos)),
+    programas: parDeNivel(posProg, tamanhos(nomesProg)),
+    programasExec: parDeNivel(posExec, { [anoAtual]: totalProgExec }),
+    projetos: parDeNivel(posProj, tamanhos(nomesProj)),
+    projetosExec: parDeNivel(posExecProj, { [anoAtual]: totalProjExec }),
+    servicos: parDeNivel(posServ, tamanhos(nomesServ)),
+  } : null;
 
   // ── denominador: POPULAÇÃO ANUAL, não matrícula de um semestre ────────────
   // Decisão de 12/11/2026. O IBEU escreve "matriculados", mas matrícula é uma
@@ -660,7 +679,7 @@ async function gerar() {
     envolvidosEventos, envolvidosCursos, envolvidosProgramas, envolvidosProgramasExec, envolvidosProjetos, envolvidosProjetosExec, envolvidosServicos, populacaoAnual,
     // A pós fica GUARDADA, não apagada: sai do indicador de graduação e segue
     // publicada aqui como informação própria, ano a ano.
-    posEmEquipes: posEmEquipes ? { aplicado: true, porAno: posPorAno, pessoas: posEmEquipes.pessoas || null, fonte: posEmEquipes.fonte || '', gerado: posEmEquipes.gerado || '' } : { aplicado: false },
+    posEmEquipes: posEmEquipes ? { aplicado: true, porAno: posPorAno, porModalidade: posPorModalidade, pessoas: posEmEquipes.pessoas || null, fonte: posEmEquipes.fonte || '', gerado: posEmEquipes.gerado || '' } : { aplicado: false },
     perfilEquipes: perfilEquipes ? { anos: perfilEquipes.anos || {}, reguas: perfilEquipes.reguas || {}, limiar: perfilEquipes.limiar || 5, gerado: perfilEquipes.gerado || '' } : null,
     perfilEquipesProgramas: perfilEquipes && perfilEquipes.programas ? { anos: perfilEquipes.programas.anos || {}, exec: perfilEquipes.programas.exec || {}, reguas: perfilEquipes.reguas || {}, limiar: perfilEquipes.limiar || 5, gerado: perfilEquipes.gerado || '' } : null,
     // Todas as modalidades juntas, sem repetir pessoa (página Quem Faz e Para Quem).

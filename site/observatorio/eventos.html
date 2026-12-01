@@ -1253,6 +1253,7 @@
 </aside>
 
 <script src="escala-painel.js"></script>
+<script src="nivel-pos.js"></script>
 <script src="fotos-coordenacao.js"></script>
 <script src="regioes.js"></script>
 <script src="mapa-ri.js"></script>
@@ -1505,7 +1506,11 @@
     const temEnv = !porQueNao && !!U;
     setText('kpi-env', temEnv ? fmt(U) : '—');
     $('kpi-env-un').style.display = temEnv ? '' : 'none';
-    mudo('kpi-env-delta', porQueNao || `${pctBR(U / pop.valor * 100)} dos ${fmt(pop.valor)} estudantes de graduação`);
+    // A pós sai do indicador (o denominador é a população de graduação), mas
+    // agora sai DITA: ver nivel-pos.js.
+    const posEv = posDaModalidade(DADOS, 'eventos', ano);
+    const posEvFrase = posFraseCurta(posEv);
+    mudo('kpi-env-delta', porQueNao || `${pctBR(U / pop.valor * 100)} dos ${fmt(pop.valor)} estudantes de graduação${posEvFrase ? ` · ${posEvFrase}` : ''}`);
     fichaNota('nota-env', {
       objetivo: 'Identificar a proporção dos estudantes de graduação que atuaram nas equipes executoras dos eventos.',
       unidade: 'percentual (%)',
@@ -1513,7 +1518,7 @@
       fonte: 'SIGAA · tela Membros da Equipe + Consulta Geral de Discente',
       metodo: porQueNao
         ? `<b>Sem resultado neste recorte:</b> ${porQueNao}.`
-        : `<b>Adaptado do PA6 do IBEU/FORPROEX (2017).</b><br><b>${fmt(U)}</b> estudantes distintos nas equipes ÷ <b>${fmt(pop.valor)}</b> com vínculo ativo. Quem entrou em cinco equipes conta uma vez.<ul><li><b>Ouvinte e expositor ficam de fora:</b> a tela "Membros da Equipe" do SIGAA mistura plateia com execução, e o indicador fala em equipe <b>executora</b>.</li></ul>`,
+        : `<b>Adaptado do PA6 do IBEU/FORPROEX (2017).</b><br><b>${fmt(U)}</b> estudantes distintos nas equipes ÷ <b>${fmt(pop.valor)}</b> com vínculo ativo. Quem entrou em cinco equipes conta uma vez.<ul><li><b>Ouvinte e expositor ficam de fora:</b> a tela "Membros da Equipe" do SIGAA mistura plateia com execução, e o indicador fala em equipe <b>executora</b>.</li>${posFraseDaFicha(posEv)}</ul>`,
       alerta: 'A lista de equipe não traz matrícula nem CPF: a única chave é o <b>nome</b>. Homônimo vira uma pessoa só; grafia diferente vira duas. O erro foi <b>medido</b> em 12/11/2026 contra a Consulta Geral de Discente — entre 12.584 estudantes ativos há 12.573 nomes distintos, ou seja <b>0,09%</b> se fundiriam. É estimativa, mas com margem conhecida.',
     });
 
