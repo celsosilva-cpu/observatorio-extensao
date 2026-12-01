@@ -51,7 +51,7 @@ const { ehDiscentePorCpf } = require('../src/historico/participantes/consultor-d
 const { normalizarCpf } = require('../src/historico/participantes/normalizar-cpf');
 const { hashCpf, hashCpfLegado } = require('../src/historico/participantes/cache-classificacao');
 const { carregarCacheSupabase } = require('../src/historico/participantes/cache-supabase');
-const { abrirFicha } = require('../src/historico/perfil-discente');
+const { abrirFicha, abrirFichaDoCandidato } = require('../src/historico/perfil-discente');
 const { lerCursoDaFicha, nivelDoTexto, partesDoCurso } = require('../src/historico/linha-busca-discente');
 
 const PROGRESSO = path.join(__dirname, '..', 'data-privado', 'externos-na-pos.json');
@@ -106,7 +106,8 @@ function resumir(decisoes) {
     porCampus[p.campus || '(campus não dito)'] = (porCampus[p.campus || '(campus não dito)'] || 0) + 1;
     porNivel[p.nivel || nivelDoTexto(bruto) || '(o curso não diz o nível)']++;
   });
-  return { conferidos: vals.length, naPos: naPos.length, porPrograma, porCampus, porNivel };
+  const doisVinculos = naPos.filter((d) => Array.isArray(d.vinculos) && d.vinculos.length > 1).length;
+  return { conferidos: vals.length, naPos: naPos.length, doisVinculos, porPrograma, porCampus, porNivel };
 }
 
 function imprimirRelatorio(prog, totalAcoes) {
@@ -117,7 +118,8 @@ function imprimirRelatorio(prog, totalAcoes) {
   const parq = Object.values(prog.falhas || {}).filter((n) => n >= 3).length;
   console.log(`Ações lidas: ${prog.acoesFeitas.length}${totalAcoes ? ' de ' + totalAcoes : ''}`
     + (parq ? ` · ${parq} sem leitura após 3 tentativas (pendência, não resultado)` : ''));
-  console.log(`Pessoas conferidas: ${r.conferidos} · na pós: ${r.naPos} (${taxa.toFixed(1)}%)`);
+  console.log(`Pessoas conferidas: ${r.conferidos} · na pós: ${r.naPos} (${taxa.toFixed(1)}%)`
+    + (r.doisVinculos ? ` · ${r.doisVinculos} com dois vínculos na pós (contados uma vez, pelo mais adiantado)` : ''));
   if (r.naPos) {
     console.log('');
     console.log('Por nível:');
@@ -228,11 +230,37 @@ function imprimirRelatorio(prog, totalAcoes) {
           if (!naPos) { prog.decisoes[h] = { pos: false }; conferidos++; continue; }
           // Achou: a tela está na linha de resultado. O programa está na FICHA,
           // campo "Curso" — não existe coluna de curso na busca da pós.
+          //
+          // DUAS LINHAS PARA UM CPF NÃO SÃO DUAS PESSOAS (corrigido em
+          // 01/12/2026, com a varredura em 40%). Na busca por NOME, duas linhas
+          // podem ser homônimos, e por isso `abrirFicha` se recusa a escolher.
+          // Por CPF não: o CPF é único, então n linhas são n VÍNCULOS da mesma
+          // pessoa — quase sempre o mestrado e depois o doutorado. Devolver
+          // "nome repetido" aqui deixava 28% dos achados sem programa por uma
+          // cautela que, nesta busca, não protege de nada.
           let programa = null;
+          let vinculos = null;
           const n = await abrirFicha(sessao.page).catch(() => 0);
-          if (n === 1) programa = await lerCursoDaFicha(sessao.page).catch(() => null);
-          else if (n > 1) programa = '(nome repetido na pós)';
+          if (n === 1) {
+            programa = await lerCursoDaFicha(sessao.page).catch(() => null);
+          } else if (n > 1) {
+            const cursos = [];
+            for (let k = 0; k < n; k++) {
+              // k=0 não precisa voltar: `abrirFicha` devolve n sem clicar em
+              // nada quando n != 1, então a lista ainda está na tela.
+              if (k > 0) await ehDiscentePorCpf(sessao.page, cpf, { modulo: 'stricto' }).catch(() => null);
+              if (await abrirFichaDoCandidato(sessao.page, k).catch(() => 0) !== 1) continue;
+              const c = await lerCursoDaFicha(sessao.page).catch(() => null);
+              if (c) cursos.push(c);
+            }
+            vinculos = [...new Set(cursos)];
+            // A pessoa conta UMA vez. Entre dois vínculos vale o mais adiantado
+            // (o doutorado), que é onde ela está hoje; somar os dois inflaria o
+            // total além do número de pessoas achadas.
+            programa = vinculos.find((c) => nivelDoTexto(c) === 'DOUTORADO') || vinculos[0] || null;
+          }
           prog.decisoes[h] = { pos: true, programa: programa || '(a ficha não trouxe o curso)' };
+          if (vinculos && vinculos.length > 1) prog.decisoes[h].vinculos = vinculos;
           conferidos++; achados++;
         } catch (e) {
           erros++;
