@@ -52,7 +52,8 @@ const { fetchResiliente } = require('../src/historico/fetch-resiliente');
 const { coletarParticipantes } = require('../src/historico/participantes/coletor-participantes');
 const { ehDiscentePorCpf } = require('../src/historico/participantes/consultor-discente');
 const { normalizarCpf } = require('../src/historico/participantes/normalizar-cpf');
-const { lerLinhaDaBusca, colunasPublicaveis, programaDaLinha, nivelDaLinha } = require('../src/historico/linha-busca-discente');
+const { abrirFicha } = require('../src/historico/perfil-discente');
+const { lerCursoDaFicha, nivelDoTexto } = require('../src/historico/linha-busca-discente');
 const { hashCpf, hashCpfLegado } = require('../src/historico/participantes/cache-classificacao');
 const { carregarCacheSupabase } = require('../src/historico/participantes/cache-supabase');
 
@@ -151,25 +152,21 @@ const embaralhar = (a) => a.slice().sort(() => Math.random() - 0.5);
     const t0 = Date.now();
     let naPos = 0, fora = 0, erros = 0, i = 0;
     const porPrograma = {};     // programa → quantos
-    const porNivel = { MESTRADO: 0, DOUTORADO: 0, '(não dito na linha)': 0 };
-    let colunasVistas = null;   // o cabeçalho real da busca, impresso uma vez
+    const porNivel = { MESTRADO: 0, DOUTORADO: 0, '(o curso não diz o nível)': 0 };
     for (const cpf of sorteados) {
       i++;
       try {
         if (await ehDiscentePorCpf(page, cpf, { modulo: 'stricto' })) {
           naPos++;
-          // Achou: a tela está na linha de resultado, então é aqui que o
-          // programa pode ser lido — sem abrir a ficha e sem segunda busca.
-          const linha = await lerLinhaDaBusca(page).catch(() => null);
-          const cols = colunasPublicaveis(linha);
-          if (!colunasVistas && linha) {
-            colunasVistas = linha.cabecalho;
-            log(`  colunas da busca na pós: ${linha.cabecalho.join(' | ')}`);
-            log(`  (publicáveis: ${Object.keys(cols).join(', ') || 'nenhuma'})`);
-          }
-          const programa = programaDaLinha(linha) || '(a linha não trouxe o programa)';
+          // Achou. O programa NÃO está na linha de resultado — o cabeçalho da
+          // busca na pós é Matrícula | Aluno | Nome Social | Status. Está na
+          // ficha, campo "Curso", e a tela já está na linha certa: basta abrir.
+          let programa = '(ficha não aberta)';
+          const n = await abrirFicha(page).catch(() => 0);
+          if (n === 1) programa = (await lerCursoDaFicha(page).catch(() => null)) || '(a ficha não trouxe o curso)';
+          else if (n > 1) programa = '(nome repetido na pós)';
           porPrograma[programa] = (porPrograma[programa] || 0) + 1;
-          porNivel[nivelDaLinha(linha) || '(não dito na linha)']++;
+          porNivel[nivelDoTexto(programa) || '(o curso não diz o nível)']++;
         } else fora++;
       } catch (e) {
         erros++;
