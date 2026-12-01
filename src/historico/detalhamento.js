@@ -6,6 +6,7 @@ const storage   = require('./storage');
 const { parsearTurmasCurricularizacao } = require('./parsear-turmas');
 const { parsearPlanoCurso, cursoPorCodigoComponente } = require('./parsear-plano-curso');
 const { parsearVersaoImpressao } = require('./parsear-impressao');
+const { guardarAmostra } = require('./amostras-ficha');
 const { tipoDoCodigo, anoDoCodigo, ehCodigoProvisorio } = require('./tipos-acao');
 
 const URL_PORTAL = 'https://sigaa.ufra.edu.br/sigaa/extensao/menu.jsf';
@@ -392,10 +393,12 @@ async function listagemTemResultado(page, codigo) {
 // ── Abre a ação na listagem e extrai detalhes via página de impressão ───────
 // Lê a página de impressão já aberta. Separado para que os dois caminhos de
 // localização (por código e por linha da listagem) compartilhem a extração.
-async function lerPaginaImpressao(page) {
+async function lerPaginaImpressao(page, codigo) {
   await page.waitForLoadState('domcontentloaded', { timeout: 20000 });
   await page.waitForTimeout(1500);
   const texto = await extrairTextoImpressao(page);
+  // Só grava se AMOSTRAS_FICHA_DIR estiver definida — ver amostras-ficha.js.
+  guardarAmostra(codigo, texto);
   return parsearVersaoImpressao(texto);
 }
 
@@ -451,7 +454,7 @@ async function abrirEExtrairDetalhesDaLinha(page, codigo, log) {
       + `(pode estar em outra página da listagem)`);
   }
   if (achado.sigaa_id) log(`  sigaa_id interno = ${achado.sigaa_id}`);
-  return { sigaa_id: achado.sigaa_id, detalhes: await lerPaginaImpressao(page) };
+  return { sigaa_id: achado.sigaa_id, detalhes: await lerPaginaImpressao(page, codigo) };
 }
 
 async function abrirEExtrairDetalhes(page, codigo, log) {
@@ -485,7 +488,7 @@ async function abrirEExtrairDetalhes(page, codigo, log) {
     await iconeImpressora.click();
   }
 
-  return { sigaa_id, detalhes: await lerPaginaImpressao(page) };
+  return { sigaa_id, detalhes: await lerPaginaImpressao(page, codigo) };
 }
 
 // ── Extração de texto da página de impressão (mesma lógica do Robô 1) ───────

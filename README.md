@@ -130,6 +130,25 @@ só rodam com `EU_SEI_QUE_ESCREVE_EM_PRODUCAO=1`. O teste
 `tests/descoberta-de-testes.test.js` falha se um arquivo com nome de teste
 aparecer fora de `tests/`.
 
+### Amostras da ficha do SIGAA
+
+Os testes do leitor da ficha (`src/historico/parsear-impressao.js`) usam textos
+escritos à mão, imitando o SIGAA. Eles pegam regressão nossa, mas não pegam
+mudança NA TELA do SIGAA — se ela mudar, todos passam e a coleta vem vazia.
+
+Para guardar amostras de verdade, rode uma coleta pequena com a pasta de
+destino definida:
+
+```
+AMOSTRAS_FICHA_DIR=data-privado/amostras-ficha
+```
+
+A pasta precisa existir e estar dentro de `data-privado/` (que não vai para o
+git): o texto sai como o leitor o recebe, com nome de coordenação, e-mail e
+resumo. Guarda no máximo 12 arquivos, um por ação, e nunca derruba a coleta.
+Sem a variável, nada é gravado. Para virar teste, o texto precisa ser
+anonimizado à mão.
+
 Os mesmos testes rodam sozinhos no GitHub a cada mudança que chega na `main`
 — inclusive a cada publicação automática de dados, porque parte deles confere
 o que está publicado (nenhum CPF nos relatórios, todo município com região).
