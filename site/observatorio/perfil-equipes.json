@@ -12,41 +12,41 @@
  "fonte": "data-privado/perfil-discente.json (fora do git), cruzado com acao_pessoa",
  "comoRefazer": "node scripts/nivel-perfil-discente.js --exportar",
  "limiar": 5,
- "gerado": "2026-11-16",
+ "gerado": "2026-12-01",
  "anos": {
   "2020": {
-   "base": 494,
+   "base": 495,
    "foraDaBase": {
     "pos": 3,
-    "semPerfil": 5
+    "semPerfil": 4
    },
    "vulnerabilidade": {
     "sim": 22,
     "nao": 24,
-    "sem": 448
+    "sem": 449
    },
    "indigena": {
     "sim": 0,
-    "nao": 492,
+    "nao": 493,
     "sem": 2
    },
    "quilombola": {
     "sim": 0,
     "nao": 4,
-    "sem": 490
+    "sem": 491
    },
    "pcd": {
     "sim": 8,
-    "nao": 486,
+    "nao": 487,
     "sem": 0
    },
    "mulher": {
-    "sim": 296,
+    "sim": 297,
     "nao": 198,
     "sem": 0
    },
    "negro": {
-    "sim": 407,
+    "sim": 408,
     "nao": 85,
     "sem": 2
    },
@@ -60,7 +60,7 @@
      "forma_para": null,
      "pse": 5,
      "especifico": null,
-     "sem_registro": 74
+     "sem_registro": 75
     }
    }
   },
@@ -115,15 +115,15 @@
    }
   },
   "2022": {
-   "base": 1144,
+   "base": 1155,
    "foraDaBase": {
     "pos": 7,
-    "semPerfil": 16
+    "semPerfil": 5
    },
    "vulnerabilidade": {
-    "sim": 176,
+    "sim": 178,
     "nao": 166,
-    "sem": 802
+    "sem": 811
    },
    "indigena": {
     "protegido": true,
@@ -136,17 +136,17 @@
     "pctSem": 98
    },
    "pcd": {
-    "sim": 18,
-    "nao": 1126,
+    "sim": 20,
+    "nao": 1135,
     "sem": 0
    },
    "mulher": {
-    "sim": 737,
-    "nao": 407,
+    "sim": 746,
+    "nao": 409,
     "sem": 0
    },
    "negro": {
-    "sim": 933,
+    "sim": 944,
     "nao": 211,
     "sem": 0
    },
@@ -158,22 +158,22 @@
      "ampla": null,
      "ampla_deduzida": 31,
      "forma_para": null,
-     "pse": 6,
+     "pse": 5,
      "especifico": 0,
      "sem_registro": 33
     }
    }
   },
   "2023": {
-   "base": 1175,
+   "base": 1191,
    "foraDaBase": {
     "pos": 3,
-    "semPerfil": 16
+    "semPerfil": 0
    },
    "vulnerabilidade": {
-    "sim": 228,
-    "nao": 251,
-    "sem": 696
+    "sim": 233,
+    "nao": 257,
+    "sem": 701
    },
    "indigena": {
     "protegido": true,
@@ -182,34 +182,34 @@
    },
    "quilombola": {
     "sim": 6,
-    "nao": 68,
-    "sem": 1101
+    "nao": 69,
+    "sem": 1116
    },
    "pcd": {
     "sim": 27,
-    "nao": 1148,
+    "nao": 1164,
     "sem": 0
    },
    "mulher": {
-    "sim": 756,
-    "nao": 419,
+    "sim": 764,
+    "nao": 427,
     "sem": 0
    },
    "negro": {
-    "sim": 918,
-    "nao": 255,
+    "sim": 931,
+    "nao": 258,
     "sem": 2
    },
    "ingresso": {
     "contagem": {
-     "renda": 228,
-     "ep": 192,
+     "renda": 233,
+     "ep": 198,
      "ampla": 59,
-     "ampla_deduzida": 422,
+     "ampla_deduzida": 426,
      "forma_para": 60,
      "pse": 68,
      "especifico": 39,
-     "sem_registro": 107
+     "sem_registro": 108
     }
    }
   },
@@ -312,15 +312,15 @@
    }
   },
   "2026": {
-   "base": 2621,
+   "base": 2791,
    "foraDaBase": {
     "pos": 21,
-    "semPerfil": 188
+    "semPerfil": 18
    },
    "vulnerabilidade": {
-    "sim": 629,
-    "nao": 1128,
-    "sem": 864
+    "sim": 673,
+    "nao": 1210,
+    "sem": 908
    },
    "indigena": {
     "protegido": true,
@@ -328,35 +328,35 @@
     "pctSem": 1
    },
    "quilombola": {
-    "sim": 37,
-    "nao": 260,
-    "sem": 2324
+    "sim": 42,
+    "nao": 284,
+    "sem": 2465
    },
    "pcd": {
-    "sim": 52,
-    "nao": 2569,
+    "sim": 57,
+    "nao": 2734,
     "sem": 0
    },
    "mulher": {
-    "sim": 1619,
-    "nao": 1000,
+    "sim": 1703,
+    "nao": 1086,
     "sem": 2
    },
    "negro": {
-    "sim": 1994,
-    "nao": 604,
-    "sem": 23
+    "sim": 2115,
+    "nao": 652,
+    "sem": 24
    },
    "ingresso": {
     "contagem": {
-     "renda": 629,
-     "ep": 513,
-     "ampla": 615,
-     "ampla_deduzida": 193,
-     "forma_para": 427,
-     "pse": 152,
-     "especifico": 34,
-     "sem_registro": 58
+     "renda": 673,
+     "ep": 549,
+     "ampla": 661,
+     "ampla_deduzida": 200,
+     "forma_para": 428,
+     "pse": 157,
+     "especifico": 63,
+     "sem_registro": 60
     }
    }
   }
@@ -612,14 +612,14 @@
     }
    },
    "2026": {
-    "base": 495,
+    "base": 529,
     "foraDaBase": {
      "pos": 5,
-     "semPerfil": 42
+     "semPerfil": 8
     },
     "vulnerabilidade": {
-     "sim": 90,
-     "nao": 198,
+     "sim": 100,
+     "nao": 222,
      "sem": 207
     },
     "indigena": {
@@ -628,30 +628,30 @@
      "pctSem": 0
     },
     "quilombola": {
-     "sim": 5,
-     "nao": 43,
-     "sem": 447
+     "sim": 6,
+     "nao": 55,
+     "sem": 468
     },
     "pcd": {
-     "sim": 10,
-     "nao": 485,
+     "sim": 11,
+     "nao": 518,
      "sem": 0
     },
     "mulher": {
-     "sim": 309,
-     "nao": 186,
+     "sim": 331,
+     "nao": 198,
      "sem": 0
     },
     "negro": {
-     "sim": 372,
-     "nao": 121,
+     "sim": 397,
+     "nao": 130,
      "sem": 2
     },
     "ingresso": {
      "contagem": {
-      "renda": 90,
-      "ep": 94,
-      "ampla": 104,
+      "renda": 100,
+      "ep": 110,
+      "ampla": 112,
       "ampla_deduzida": 38,
       "forma_para": 122,
       "pse": 28,
@@ -1216,15 +1216,15 @@
     }
    },
    "2026": {
-    "base": 1125,
+    "base": 1130,
     "foraDaBase": {
-     "pos": 0,
-     "semPerfil": 21
+     "pos": 5,
+     "semPerfil": 11
     },
     "vulnerabilidade": {
      "sim": 269,
      "nao": 564,
-     "sem": 292
+     "sem": 297
     },
     "indigena": {
      "protegido": true,
@@ -1234,20 +1234,20 @@
     "quilombola": {
      "sim": 22,
      "nao": 110,
-     "sem": 993
+     "sem": 998
     },
     "pcd": {
      "sim": 25,
-     "nao": 1100,
+     "nao": 1105,
      "sem": 0
     },
     "mulher": {
      "sim": 670,
-     "nao": 455,
+     "nao": 460,
      "sem": 0
     },
     "negro": {
-     "sim": 839,
+     "sim": 844,
      "nao": 284,
      "sem": 2
     },
@@ -1256,49 +1256,49 @@
       "renda": 269,
       "ep": 243,
       "ampla": 321,
-      "ampla_deduzida": 80,
+      "ampla_deduzida": 81,
       "forma_para": 99,
       "pse": 82,
       "especifico": 5,
-      "sem_registro": 26
+      "sem_registro": 30
      }
     }
    }
   },
   "exec": {
    "2026": {
-    "base": 3560,
+    "base": 3565,
     "foraDaBase": {
-     "pos": 12,
-     "semPerfil": 32
+     "pos": 17,
+     "semPerfil": 22
     },
     "vulnerabilidade": {
      "sim": 764,
      "nao": 1312,
-     "sem": 1484
+     "sem": 1489
     },
     "indigena": {
      "sim": 8,
-     "nao": 3540,
+     "nao": 3545,
      "sem": 12
     },
     "quilombola": {
      "sim": 48,
      "nao": 274,
-     "sem": 3238
+     "sem": 3243
     },
     "pcd": {
      "sim": 67,
-     "nao": 3492,
+     "nao": 3497,
      "sem": 1
     },
     "mulher": {
      "sim": 2122,
-     "nao": 1436,
+     "nao": 1441,
      "sem": 2
     },
     "negro": {
-     "sim": 2711,
+     "sim": 2716,
      "nao": 836,
      "sem": 13
     },
@@ -1307,11 +1307,11 @@
       "renda": 764,
       "ep": 655,
       "ampla": 657,
-      "ampla_deduzida": 675,
+      "ampla_deduzida": 676,
       "forma_para": 232,
       "pse": 236,
       "especifico": 73,
-      "sem_registro": 268
+      "sem_registro": 272
      }
     }
    }
@@ -1570,15 +1570,15 @@
     }
    },
    "2026": {
-    "base": 446,
+    "base": 450,
     "foraDaBase": {
      "pos": 0,
-     "semPerfil": 5
+     "semPerfil": 1
     },
     "vulnerabilidade": {
-     "sim": 117,
-     "nao": 237,
-     "sem": 92
+     "sim": 118,
+     "nao": 239,
+     "sem": 93
     },
     "indigena": {
      "protegido": true,
@@ -1591,18 +1591,18 @@
      "pctSem": 88
     },
     "pcd": {
-     "sim": 11,
-     "nao": 435,
+     "sim": 12,
+     "nao": 438,
      "sem": 0
     },
     "mulher": {
-     "sim": 284,
-     "nao": 162,
+     "sim": 286,
+     "nao": 164,
      "sem": 0
     },
     "negro": {
-     "sim": 319,
-     "nao": 127,
+     "sim": 322,
+     "nao": 128,
      "sem": 0
     },
     "ingresso": {
@@ -1615,7 +1615,7 @@
       "forma_para": 8,
       "pse": 7,
       "especifico": null,
-      "sem_registro": null
+      "sem_registro": 1
      }
     }
    }
@@ -1924,38 +1924,38 @@
  "todas": {
   "anos": {
    "2020": {
-    "base": 494,
+    "base": 495,
     "foraDaBase": {
      "pos": 3,
-     "semPerfil": 5
+     "semPerfil": 4
     },
     "vulnerabilidade": {
      "sim": 22,
      "nao": 24,
-     "sem": 448
+     "sem": 449
     },
     "indigena": {
      "sim": 0,
-     "nao": 492,
+     "nao": 493,
      "sem": 2
     },
     "quilombola": {
      "sim": 0,
      "nao": 4,
-     "sem": 490
+     "sem": 491
     },
     "pcd": {
      "sim": 8,
-     "nao": 486,
+     "nao": 487,
      "sem": 0
     },
     "mulher": {
-     "sim": 296,
+     "sim": 297,
      "nao": 198,
      "sem": 0
     },
     "negro": {
-     "sim": 407,
+     "sim": 408,
      "nao": 85,
      "sem": 2
     },
@@ -1969,7 +1969,7 @@
       "forma_para": null,
       "pse": 5,
       "especifico": null,
-      "sem_registro": 74
+      "sem_registro": 75
      }
     }
    },
@@ -2023,15 +2023,15 @@
     }
    },
    "2022": {
-    "base": 1543,
+    "base": 1554,
     "foraDaBase": {
      "pos": 10,
-     "semPerfil": 17
+     "semPerfil": 6
     },
     "vulnerabilidade": {
-     "sim": 235,
+     "sim": 237,
      "nao": 246,
-     "sem": 1062
+     "sem": 1071
     },
     "indigena": {
      "protegido": true,
@@ -2044,17 +2044,17 @@
      "pctSem": 98
     },
     "pcd": {
-     "sim": 25,
-     "nao": 1518,
+     "sim": 27,
+     "nao": 1527,
      "sem": 0
     },
     "mulher": {
-     "sim": 948,
-     "nao": 595,
+     "sim": 957,
+     "nao": 597,
      "sem": 0
     },
     "negro": {
-     "sim": 1242,
+     "sim": 1253,
      "nao": 300,
      "sem": 1
     },
@@ -2073,51 +2073,51 @@
     }
    },
    "2023": {
-    "base": 2121,
+    "base": 2137,
     "foraDaBase": {
      "pos": 7,
-     "semPerfil": 19
+     "semPerfil": 3
     },
     "vulnerabilidade": {
-     "sim": 410,
-     "nao": 492,
-     "sem": 1219
+     "sim": 415,
+     "nao": 498,
+     "sem": 1224
     },
     "indigena": {
      "sim": 8,
-     "nao": 2108,
+     "nao": 2124,
      "sem": 5
     },
     "quilombola": {
      "sim": 13,
-     "nao": 112,
-     "sem": 1996
+     "nao": 113,
+     "sem": 2011
     },
     "pcd": {
      "sim": 38,
-     "nao": 2083,
+     "nao": 2099,
      "sem": 0
     },
     "mulher": {
-     "sim": 1325,
-     "nao": 796,
+     "sim": 1333,
+     "nao": 804,
      "sem": 0
     },
     "negro": {
-     "sim": 1666,
-     "nao": 450,
+     "sim": 1679,
+     "nao": 453,
      "sem": 5
     },
     "ingresso": {
      "contagem": {
-      "renda": 410,
-      "ep": 363,
+      "renda": 415,
+      "ep": 369,
       "ampla": 129,
-      "ampla_deduzida": 690,
+      "ampla_deduzida": 694,
       "forma_para": 146,
       "pse": 108,
       "especifico": 52,
-      "sem_registro": 223
+      "sem_registro": 224
      }
     }
    },
@@ -2220,51 +2220,51 @@
     }
    },
    "2026": {
-    "base": 3614,
+    "base": 3827,
     "foraDaBase": {
-     "pos": 25,
-     "semPerfil": 242
+     "pos": 30,
+     "semPerfil": 24
     },
     "vulnerabilidade": {
-     "sim": 875,
-     "nao": 1585,
-     "sem": 1154
+     "sim": 930,
+     "nao": 1693,
+     "sem": 1204
     },
     "indigena": {
      "sim": 9,
-     "nao": 3580,
-     "sem": 25
+     "nao": 3792,
+     "sem": 26
     },
     "quilombola": {
-     "sim": 54,
-     "nao": 356,
-     "sem": 3204
+     "sim": 60,
+     "nao": 392,
+     "sem": 3375
     },
     "pcd": {
-     "sim": 86,
-     "nao": 3528,
+     "sim": 93,
+     "nao": 3734,
      "sem": 0
     },
     "mulher": {
-     "sim": 2203,
-     "nao": 1409,
+     "sim": 2311,
+     "nao": 1514,
      "sem": 2
     },
     "negro": {
-     "sim": 2718,
-     "nao": 871,
-     "sem": 25
+     "sim": 2872,
+     "nao": 929,
+     "sem": 26
     },
     "ingresso": {
      "contagem": {
-      "renda": 875,
-      "ep": 703,
-      "ampla": 882,
-      "ampla_deduzida": 261,
-      "forma_para": 541,
-      "pse": 226,
-      "especifico": 41,
-      "sem_registro": 85
+      "renda": 930,
+      "ep": 756,
+      "ampla": 937,
+      "ampla_deduzida": 269,
+      "forma_para": 542,
+      "pse": 231,
+      "especifico": 70,
+      "sem_registro": 92
      }
     }
    }
