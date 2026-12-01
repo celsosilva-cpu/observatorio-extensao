@@ -22,6 +22,7 @@ const { ehDiscentePorCpf } = require('../src/historico/participantes/consultor-d
 const { alunoEmQualquerModulo, MODULOS_PADRAO } = require('../src/historico/participantes/aluno-em-modulos');
 const { vinculoPorNome } = require('../src/historico/participantes/vinculo-por-nome');
 const { carregarBaseRH } = require('../src/historico/base-rh');
+const { inicioDaRodada, fimDaRodada } = require('../src/historico/participantes/registro-execucao');
 const { hashCpf, hashCpfLegado } = require('../src/historico/participantes/cache-classificacao');
 const { carregarCacheSupabase, salvarCategoria, migrarParaHmac } = require('../src/historico/participantes/cache-supabase');
 const { gravarContagens } = require('../src/historico/participantes/gravar-classificacao');
@@ -357,6 +358,20 @@ async function main() {
   let erros = 0;
   // Quanto do "Externo" desta rodada é gente sem CPF — isto é, não conferida.
   const resumoSemCpf = { participantes: 0, externos: 0, passaporte: 0, semDocumento: 0, naPos: 0, porNome: 0 };
+  // Rastro da rodada em execucoes_coleta. É conveniência: se falhar, a
+  // classificação segue — mas aí ninguém saberá que ela aconteceu.
+  let execucaoId = null;
+  try {
+    const { data, error } = await supa.from('execucoes_coleta')
+      .insert(inicioDaRodada({ ano: ANO, codigos: CODIGOS, modulos: MODULOS.length ? MODULOS : MODULOS_PADRAO, acoes: acoes.length }))
+      .select('id').single();
+    if (error) throw new Error(error.message);
+    execucaoId = data.id;
+    console.log(`Rodada registrada: execução nº ${execucaoId}`);
+  } catch (e) {
+    console.warn(`  ! não deu para registrar a rodada (${e.message.split('\n')[0]}) — seguindo sem rastro`);
+  }
+
   for (const acao of acoes) {
     let ok = false;
     for (let tent = 0; tent < 2 && !ok; tent++) {
@@ -385,6 +400,16 @@ async function main() {
   }
   await sessaoBusca.browser.close().catch(() => {});
   if (sessaoColeta !== sessaoBusca) await sessaoColeta.browser.close().catch(() => {});
+  if (execucaoId) {
+    const fecho = fimDaRodada({
+      feitas: acoes.length - erros, puladas: erros,
+      participantes: resumoSemCpf.participantes, externos: resumoSemCpf.externos,
+      naPos: resumoSemCpf.naPos, porNome: resumoSemCpf.porNome, semDocumento: resumoSemCpf.semDocumento,
+    });
+    const { error } = await supa.from('execucoes_coleta').update(fecho).eq('id', execucaoId);
+    if (error) console.warn(`  ! não deu para fechar o registro da rodada: ${error.message}`);
+  }
+
   console.log(`\nPronto. Ações puladas (re-rodar resolve): ${erros}`);
   // A medida que faltava: dos externos desta rodada, quantos NÃO foram
   // conferidos por CPF. Passaporte é estrangeiro; "sem documento" é sobra.
