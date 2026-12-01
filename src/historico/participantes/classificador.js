@@ -6,16 +6,24 @@ const { normalizarCpf } = require('./normalizar-cpf');
 // Retorna { categoria, vinculos } — `vinculos` guarda TODAS as detecções
 // (para o registro de multi-vínculo).
 //
-// SEM CPF não há como conferir vínculo, e a pessoa é contada como Externo. São
-// dois casos de naturezas diferentes, e `motivo` diz qual:
-//   'passaporte'    — a lista traz passaporte: é estrangeiro, e contá-lo como
-//                     externo tem fundamento;
-//   'sem-documento' — nem CPF nem passaporte: cai em Externo por falta de
-//                     alternativa. "Externo" é o indicador que distingue
-//                     extensão de ensino; enquanto esse resto não for medido,
-//                     não se sabe quanto do indicador é medida e quanto é sobra.
-// Quem tem CPF sai sem `motivo`. A categoria gravada NÃO mudou — isto só
-// permite contar (ver scripts/classificar-participantes.js).
+// DOIS CAMINHOS LEVAM A "Externo", e os dois estão certos: quem traz CPF e não é
+// achado em nenhuma base, e quem entra na lista sem CPF nenhum. Nos dois não há
+// vínculo detectado, que é o que a categoria diz — ela se define por EXCLUSÃO.
+// Participante da comunidade não tem por que ter matrícula ou registro funcional,
+// e é dele que a extensão fala. Decisão de 01/12/2026, depois de se considerar (e
+// descartar) uma categoria "Não identificado" para quem entra sem CPF: ela
+// separaria por qualidade do registro o que a definição une por vínculo.
+// Ver docs/conceitos-observatorio.md, no repositório interno.
+//
+// `motivo` fica, só para o resumo da rodada saber de onde veio cada Externo:
+//   'passaporte'    — a lista traz passaporte (estrangeiro);
+//   'sem-documento' — nem CPF nem passaporte.
+// Quem tem CPF sai sem `motivo`. Nenhum dos dois muda a categoria.
+//
+// A ressalva que CONTINUA de pé é outra: toda lacuna nas bases infla a categoria,
+// e por isso a cobertura delas é o que determina a qualidade da medida. A lacuna
+// conhecida é a PÓS-GRADUAÇÃO — ehDiscentePorCpf já sabe abrir o módulo Stricto
+// (desde 01/12/2026), mas quem classifica ainda pergunta só à graduação.
 function classificarParticipante(participante, bases, ehAluno) {
   const cpf = normalizarCpf(participante.cpf);
   if (!cpf) {
