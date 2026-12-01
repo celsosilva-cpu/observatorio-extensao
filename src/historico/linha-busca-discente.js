@@ -1,0 +1,83 @@
+// A LINHA DE RESULTADO da busca de discente do SIGAA — e o que pode sair dela.
+//
+// POR QUE EXISTE
+// "Está na pós" responde metade da pergunta. Para corrigir um número e para
+// conversar com a Propesp interessa QUAL programa e se é mestrado ou doutorado.
+// Isso não está na ficha: a ficha da pós traz matrícula, sexo, cor/raça, forma
+// de ingresso e deficiência, e não traz o curso. Está na linha da tabela de
+// resultado da busca — aquela com a seta de "selecionar" —, que até 01/12/2026
+// era lida só para contar quantas linhas havia.
+//
+// A REGRA DE QUE SAI E QUE NÃO SAI
+// A linha inteira tem nome e matrícula. Daqui sai SÓ o que não identifica:
+// curso/programa, nível e situação, escolhidos pelo RÓTULO da coluna. Nome,
+// matrícula, CPF, e-mail e documento são recusados pela lista `RECUSADAS`, e
+// não por confiar na ordem das colunas — o SIGAA já mudou ordem de coluna antes.
+//
+// Programa é vínculo acadêmico, não dado sensível do art. 5º II: entra em
+// contagem agregada, como o nível. Nada disto sai ao lado de um nome.
+
+// Colunas que nunca saem desta função.
+const RECUSADAS = /nome|matr[íi]cula|cpf|e-?mail|identidade|documento|passaporte/i;
+
+// Rótulos que, quando existem, carregam o programa. Em ordem de preferência.
+const ROTULOS_DE_PROGRAMA = ['Curso', 'Programa', 'Curso/Programa', 'Curso / Programa'];
+
+/**
+ * Lê a linha de resultado da página (precisa de uma page do Playwright).
+ * Devolve { cabecalho: [...], valores: [...] } ou null se não houver resultado.
+ */
+function lerLinhaDaBusca(page) {
+  return page.evaluate(() => {
+    const limpa = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+    const seta = document.querySelector('input[type=image][src*="seta.gif"]');
+    const tabela = seta && seta.closest('table');
+    if (!tabela) return null;
+    const cabecalho = [...tabela.querySelectorAll('th')].map((c) => limpa(c.innerText));
+    const linha = seta.closest('tr');
+    const valores = [...linha.querySelectorAll(':scope > td')].map((c) => limpa(c.innerText));
+    return { cabecalho, valores };
+  });
+}
+
+/** Só as colunas publicáveis, como { rótulo: valor }. */
+function colunasPublicaveis(linha) {
+  if (!linha || !Array.isArray(linha.cabecalho)) return {};
+  const fora = {};
+  linha.cabecalho.forEach((rot, i) => {
+    if (!rot || RECUSADAS.test(rot)) return;
+    const v = (linha.valores || [])[i];
+    if (v) fora[rot] = v;
+  });
+  return fora;
+}
+
+/** O programa, pelo rótulo que existir. Sem rótulo conhecido, devolve null. */
+function programaDaLinha(linha) {
+  const cols = colunasPublicaveis(linha);
+  for (const r of ROTULOS_DE_PROGRAMA) if (cols[r]) return cols[r];
+  return null;
+}
+
+/**
+ * MESTRADO ou DOUTORADO a partir do texto do programa.
+ * null quando a linha não diz — e null tem de ser dito, não virar "mestrado"
+ * por ser o caso mais comum.
+ */
+function nivelDoTexto(texto) {
+  const t = String(texto || '').toUpperCase();
+  if (/DOUTORAD/.test(t)) return 'DOUTORADO';
+  if (/MESTRAD/.test(t)) return 'MESTRADO';
+  return null;
+}
+
+/** O nível olhando o programa e, se ele não disser, as outras colunas. */
+function nivelDaLinha(linha) {
+  const cols = colunasPublicaveis(linha);
+  return nivelDoTexto(programaDaLinha(linha)) || nivelDoTexto(Object.values(cols).join(' '));
+}
+
+module.exports = {
+  RECUSADAS, ROTULOS_DE_PROGRAMA,
+  lerLinhaDaBusca, colunasPublicaveis, programaDaLinha, nivelDoTexto, nivelDaLinha,
+};

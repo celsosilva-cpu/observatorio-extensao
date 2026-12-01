@@ -1,0 +1,78 @@
+// O que pode sair da linha de resultado da busca de discente.
+//
+// O risco aqui não é quebrar: é VAZAR. A linha tem nome e matrícula ao lado do
+// curso, e a função existe para devolver o curso sem levar o resto. O segundo
+// risco é ler pela POSIÇÃO da coluna — o SIGAA já mudou ordem de coluna antes,
+// e aí a função devolveria o nome da pessoa no lugar do programa, calada.
+
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const L = require('../src/historico/linha-busca-discente');
+
+const LINHA = {
+  cabecalho: ['Matrícula', 'Nome', 'Curso', 'Nível', 'Situação'],
+  valores: ['2024100001', 'MARIA DE TESTE', 'AGRONOMIA', 'MESTRADO', 'ATIVO'],
+};
+
+test('nome e matrícula não saem da linha', () => {
+  const cols = L.colunasPublicaveis(LINHA);
+  assert.deepEqual(Object.keys(cols), ['Curso', 'Nível', 'Situação']);
+  const texto = JSON.stringify(cols);
+  assert.ok(!texto.includes('MARIA'), 'o nome não pode sair');
+  assert.ok(!texto.includes('2024100001'), 'a matrícula não pode sair');
+});
+
+test('CPF, e-mail, documento e passaporte também são recusados', () => {
+  const linha = {
+    cabecalho: ['CPF', 'E-mail', 'Documento', 'Passaporte', 'Identidade', 'Curso'],
+    valores: ['000.000.000-00', 'a@b.c', 'RG 1', 'XX1', 'ID', 'ZOOTECNIA - DOUTORADO'],
+  };
+  assert.deepEqual(L.colunasPublicaveis(linha), { Curso: 'ZOOTECNIA - DOUTORADO' });
+});
+
+test('o programa é achado pelo rótulo, não pela posição da coluna', () => {
+  assert.equal(L.programaDaLinha(LINHA), 'AGRONOMIA');
+  // Mesma linha com as colunas em outra ordem: tem de dar o mesmo resultado.
+  const trocada = {
+    cabecalho: ['Curso', 'Matrícula', 'Nome', 'Situação'],
+    valores: ['AGRONOMIA', '2024100001', 'MARIA DE TESTE', 'ATIVO'],
+  };
+  assert.equal(L.programaDaLinha(trocada), 'AGRONOMIA');
+  // E "Programa" vale como rótulo alternativo.
+  assert.equal(L.programaDaLinha({ cabecalho: ['Programa'], valores: ['SAÚDE ANIMAL'] }), 'SAÚDE ANIMAL');
+});
+
+test('sem rótulo conhecido devolve null em vez de chutar a primeira coluna', () => {
+  const sem = { cabecalho: ['Algo', 'Outra coisa'], valores: ['X', 'Y'] };
+  assert.equal(L.programaDaLinha(sem), null);
+});
+
+test('mestrado e doutorado são lidos do texto; o que não diz fica null', () => {
+  assert.equal(L.nivelDoTexto('AGRONOMIA - MESTRADO'), 'MESTRADO');
+  assert.equal(L.nivelDoTexto('Mestrado Profissional em Rede'), 'MESTRADO');
+  assert.equal(L.nivelDoTexto('DOUTORADO EM SAÚDE ANIMAL'), 'DOUTORADO');
+  assert.equal(L.nivelDoTexto('Doutorado'), 'DOUTORADO');
+  // Sigla de programa não diz o nível — e inventar "mestrado" porque é o mais
+  // comum seria publicar palpite como medida.
+  assert.equal(L.nivelDoTexto('PPGAD'), null);
+  assert.equal(L.nivelDoTexto(''), null);
+  assert.equal(L.nivelDoTexto(null), null);
+});
+
+test('o nível pode vir de outra coluna quando o nome do curso não diz', () => {
+  const linha = { cabecalho: ['Curso', 'Nível'], valores: ['PPGAD', 'DOUTORADO'] };
+  assert.equal(L.programaDaLinha(linha), 'PPGAD');
+  assert.equal(L.nivelDaLinha(linha), 'DOUTORADO');
+});
+
+test('linha ausente ou vazia não explode', () => {
+  assert.deepEqual(L.colunasPublicaveis(null), {});
+  assert.deepEqual(L.colunasPublicaveis({}), {});
+  assert.equal(L.programaDaLinha(null), null);
+  assert.equal(L.nivelDaLinha(null), null);
+});
+
+test('coluna com rótulo mas sem valor não entra', () => {
+  const linha = { cabecalho: ['Curso', 'Nível', 'Situação'], valores: ['AGRONOMIA', '', undefined] };
+  assert.deepEqual(L.colunasPublicaveis(linha), { Curso: 'AGRONOMIA' });
+});
