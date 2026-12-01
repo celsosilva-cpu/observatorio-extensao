@@ -54,11 +54,20 @@ async function coletarParticipantes(page, codigo) {
   await page.waitForLoadState('domcontentloaded');
   await page.waitForTimeout(1200);
 
-  // Gerenciar Participantes (ícone da linha da atividade). Idem: sem atividade
-  // para gerenciar, devolve 0.
-  const gerenciar = page.locator('td a:has(img)').last();
+  // Gerenciar Participantes. Procura o link PELO TÍTULO; só se não achar é que
+  // cai no último ícone da tela.
+  //
+  // Por que isso importa (01/12/2026): o último ícone nem sempre é este. Em
+  // EV395-2025 e EV445-2025 o `.last()` pegava um elemento que não respondia ao
+  // clique, a função devolvia lista vazia e a classificação gravava ZERO numa
+  // ação com 200 participantes — todos com CPF na tela. A falha era silenciosa:
+  // ação marcada como classificada, público inteiro fora da conta.
+  const porTitulo = page.locator('td a[title*="articipante" i]').first();
+  const gerenciar = (await porTitulo.isVisible({ timeout: 5000 }).catch(() => false))
+    ? porTitulo
+    : page.locator('td a:has(img)').last();
   if (!(await gerenciar.isVisible({ timeout: 10000 }).catch(() => false))) return [];
-  await gerenciar.click();
+  if (!(await gerenciar.click({ timeout: 15000 }).then(() => true).catch(() => false))) return [];
   await page.waitForLoadState('domcontentloaded');
   await page.waitForTimeout(1200);
 
