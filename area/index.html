@@ -235,7 +235,9 @@
       <p class="dica" id="pub-ultima" hidden></p>
       <div class="acoes">
         <button class="btn sec" type="button" id="btn-publicar" data-acao disabled>Publicar agora</button>
+        <button class="btn sec" type="button" id="btn-refazer-bi" data-acao>Refazer os dados do BI</button>
       </div>
+      <p class="dica">“Refazer os dados do BI” reprocessa a base inteira para a tabela que o Power BI e o site leem, sem abrir o SIGAA, e publica o site ao terminar. Leva cerca de meia hora. Use depois de uma correção nas regras; no dia a dia, a coleta já faz isso sozinha.</p>
     </section>
 
     <section class="cartao" aria-labelledby="t-outras">
@@ -703,6 +705,15 @@
       const r = await api('POST', '/api/area/publicar');
       if (r.ok || r.status === 202) avisoDaColeta('bom', r.dados.mensagem || 'Publicação iniciada.');
       else avisoDaColeta('nota', r.dados.mensagem || 'A publicação não foi iniciada.');
+    });
+  });
+
+  $('btn-refazer-bi').addEventListener('click', () => {
+    avisoDaColeta('', '');
+    pedirConfirmacao('Refazer os dados do BI com o que está na base? Não abre o SIGAA, leva cerca de meia hora, publica o site ao terminar e ficará registrado no seu nome.', async () => {
+      const r = await api('POST', '/api/historico/bi/exportar');
+      if (r.ok) avisoDaColeta('bom', 'Os dados do BI estão sendo refeitos.');
+      else avisoDaColeta('erro', r.dados.mensagem || 'Não foi possível começar.');
     });
   });
 

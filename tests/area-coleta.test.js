@@ -36,7 +36,10 @@ trocar('historico/orquestrador.js', {
     dubles.orquestrador.chamadas.push(['retomar']);
     throw new Error('Nenhuma execução para retomar');
   },
-  executarBITransform: async () => ({ execucaoId: 78 }),
+  executarBITransform: async (opcoes) => {
+    dubles.orquestrador.chamadas.push(['bi', opcoes?.pedidaPor?.usuario?.login ?? null]);
+    return { execucaoId: 78 };
+  },
   executarEquipe: async (filtros, opcoes) => {
     dubles.orquestrador.chamadas.push(['equipe', filtros, opcoes?.pedidaPor?.usuario?.login ?? null]);
     return { execucaoId: 79, pendentes: 15, noRecorte: 600 };
@@ -199,4 +202,28 @@ test('com uma coleta já rodando, o segundo pedido é barrado antes de tudo', as
     assert.deepEqual(dubles.orquestrador.chamadas, []);
     assert.deepEqual(dubles.area.linhas, []);
   } finally { await t.fechar(); }
+});
+
+test('refazer os dados do BI pela área restrita: fica no nome de quem pediu', async () => {
+  const t = await montar();
+  try {
+    const r = await t.pedir('/api/historico/bi/exportar', { cabecalhos: comoAna });
+    assert.equal(r.status, 200);
+    assert.equal(r.corpo.execucao_id, 78);
+    assert.deepEqual(resumo(), ['bi.reexportar.pedido:ana.teste', 'bi.reexportar.iniciada:ana.teste']);
+    assert.deepEqual(dubles.orquestrador.chamadas, [['bi', 'ana.teste']]);
+    assert.equal((await t.pedir('/api/historico/bi/exportar')).status, 401, 'sem login nem token, não');
+  } finally { await t.fechar(); }
+});
+
+// O botão existe na tela da área restrita — até 30/11/2026 só o painel da DEC,
+// que é outro sistema, tinha como pedir isto.
+test('a tela da área restrita tem o botão de refazer o BI, com confirmação', () => {
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'area', 'index.html'), 'utf8');
+  assert.match(html, /<button[^>]*id="btn-refazer-bi"[^>]*data-acao/);
+  const trecho = html.slice(html.indexOf("$('btn-refazer-bi').addEventListener"));
+  assert.ok(trecho.length > 50, 'o botão precisa de um tratador de clique');
+  const ateOFim = trecho.slice(0, 700);
+  assert.match(ateOFim, /pedirConfirmacao\(/);
+  assert.match(ateOFim, /'\/api\/historico\/bi\/exportar'/);
 });
