@@ -63,7 +63,9 @@ npm start                 # sobe em http://localhost:3002
 | `POST /api/historico/bi/exportar` | refaz a tabela do BI sem tocar no SIGAA |
 | `GET /api/historico/acoes` | consulta o que já foi coletado |
 
-As rotas `POST` exigem `Authorization: Bearer <API_TOKEN>`.
+As rotas `POST` exigem login na área restrita (`/area`). O `API_TOKEN` não vale
+mais como credencial (01/12/2026): continua obrigatório porque assina as
+sessões da área restrita.
 
 ### Criar o serviço no Railway
 

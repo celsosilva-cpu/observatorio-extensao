@@ -70,13 +70,13 @@ test('anônimo recebe a ação pelas colunas públicas, sem o JSONB cru', async 
   } finally { await t.fechar(); }
 });
 
-test('com o token (o painel da DEC, pela ponte) recebe a ficha completa', async () => {
+test('o token compartilhado não identifica mais ninguém: recebe só o público', async () => {
   const t = await montar();
   try {
     const r = await t.ler('/api/historico/acoes/EV001-2025', { Authorization: `Bearer ${TOKEN}` });
     assert.equal(r.status, 200);
-    assert.deepEqual(chamadas, [['completa', 'EV001-2025']]);
-    assert.equal(r.corpo.acao.detalhes.resumo, 'Texto livre da ficha.');
+    assert.deepEqual(chamadas, [['publica', 'EV001-2025']]);
+    assert.ok(!('detalhes' in r.corpo.acao));
   } finally { await t.fechar(); }
 });
 

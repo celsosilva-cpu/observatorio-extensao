@@ -1,15 +1,14 @@
 const orquestrador = require('../../historico/orquestrador');
 const storage      = require('../../historico/storage');
-const { exigirToken, identificarPedido } = require('../auth');
+const { exigirLogin, identificarPedido } = require('../auth');
 const area = require('../area');
 const publicador = require('../../publicacao');
 
-// De onde veio o pedido. Pela área restrita há uma pessoa com nome; pelo painel
-// da DEC há só o token compartilhado — o registro diz isso com todas as letras,
-// em vez de inventar um autor.
+// De onde veio o pedido: da área restrita, onde há uma pessoa com nome. (Até
+// 01/12/2026 havia também o token compartilhado do painel da DEC; registros
+// antigos trazem essa origem.)
 function origemDoPedido(req) {
   if (req.autor?.tipo === 'usuario') return 'área restrita';
-  if (req.autor?.tipo === 'token') return 'token compartilhado (painel da DEC)';
   return 'sem autenticação (servidor local)';
 }
 
@@ -84,7 +83,7 @@ function registrar(app) {
   // POST /api/historico/executar
   // Inicia coleta completa (descoberta → detalhamento → BI)
   // Body: { filtros: { ano, situacao, tipo } }
-  app.post('/api/historico/executar', exigirToken, async (req, res) => {
+  app.post('/api/historico/executar', exigirLogin, async (req, res) => {
     const filtros = req.body?.filtros ?? {};
     await dispararComRegistro(req, res, {
       acao: 'coleta.iniciar',
@@ -98,16 +97,15 @@ function registrar(app) {
   // POST /api/historico/equipe
   // Coleta de MEMBROS: a lista nominal de equipe das ações que ainda não têm.
   // Body: { filtros: { ano? } } — sem ano, todos os anos.
-  app.post('/api/historico/equipe', exigirToken, async (req, res) => {
+  app.post('/api/historico/equipe', exigirLogin, async (req, res) => {
     const bruto = req.body?.filtros ?? {};
     const ano = bruto.ano === undefined || bruto.ano === null || bruto.ano === '' ? null : Number(bruto.ano);
     if (ano !== null && (!Number.isInteger(ano) || ano < 2000 || ano > 2100)) {
       return res.status(400).json({ ok: false, mensagem: 'Ano inválido.' });
     }
     const filtros = { ano };
-    // Liberada por enquanto só para quem recebeu a permissão — e só para PESSOA:
-    // o token compartilhado do painel da DEC não dispara esta coleta. A
-    // tentativa de quem não pode fica no registro.
+    // Liberada por enquanto só para quem recebeu a permissão. A tentativa de
+    // quem não pode fica no registro, no nome de quem tentou.
     if (!area.temPermissao(req.usuario, 'coleta.equipe')) {
       await area.registrar({ req, usuario: req.usuario || null, acao: 'coleta.equipe.recusada',
         detalhes: { motivo: 'sem permissão para esta coleta', origem: origemDoPedido(req) } });
@@ -129,7 +127,7 @@ function registrar(app) {
 
   // POST /api/historico/retomar
   // Retoma o detalhamento de uma execução pausada/com erro
-  app.post('/api/historico/retomar', exigirToken, async (req, res) => {
+  app.post('/api/historico/retomar', exigirLogin, async (req, res) => {
     await dispararComRegistro(req, res, {
       acao: 'coleta.retomar',
       statusDeErro: 400,
@@ -140,7 +138,7 @@ function registrar(app) {
 
   // POST /api/historico/bi/exportar
   // Força re-transformação BI sem coletar do SIGAA
-  app.post('/api/historico/bi/exportar', exigirToken, async (req, res) => {
+  app.post('/api/historico/bi/exportar', exigirLogin, async (req, res) => {
     await dispararComRegistro(req, res, {
       acao: 'bi.reexportar',
       statusDeErro: 500,

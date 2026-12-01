@@ -17,8 +17,7 @@
 //   POST /api/historico/bi/exportar   → refaz a tabela do BI sem tocar no SIGAA
 //   GET  /api/historico/acoes[...]    → consulta o que já foi coletado
 //
-// As rotas POST exigem login na área restrita ou o cabeçalho
-// "Authorization: Bearer <API_TOKEN>".
+// As rotas POST exigem login na área restrita.
 //
 // Ao fim de cada coleta o servidor PUBLICA o site sozinho (src/publicacao):
 // gera os arquivos e grava no repositório. /api/area/publicar faz o mesmo a pedido.
@@ -35,7 +34,8 @@ const institucional = require('./api/rotas/institucional');
 const area = require('./api/area');
 const orquestrador = require('./historico/orquestrador');
 
-// Falha fechada: sem API_TOKEN (e sem PERMITIR_SEM_TOKEN=1) o processo termina
+// Falha fechada: sem API_TOKEN — que assina as sessões da área restrita — (e
+// sem PERMITIR_SEM_TOKEN=1) o processo termina
 // aqui, antes de abrir a porta. Ver o comentário em api/auth.js.
 require('./api/auth').exigirTokenConfigurado();
 

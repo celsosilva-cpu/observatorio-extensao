@@ -114,13 +114,18 @@ test('pela área restrita: o pedido e o início ficam no nome de quem pediu', as
   } finally { await t.fechar(); }
 });
 
-test('pelo token compartilhado: age, e o registro diz que não há nome', async () => {
+// Até 01/12/2026 o token compartilhado (o do painel da DEC) também disparava
+// coleta, sem nome no registro. O painel deixou de chamar este serviço; agora só
+// age quem tem conta — e toda ação tem autor.
+test('o token compartilhado não dispara mais nada: só pessoa com login', async () => {
   const t = await montar();
   try {
-    const r = await t.pedir('/api/historico/executar', { corpo: { filtros: { ano: 2024 } }, cabecalhos: comToken });
-    assert.equal(r.status, 200);
-    assert.deepEqual(resumo(), ['coleta.iniciar.pedido:-', 'coleta.iniciar.iniciada:-']);
-    assert.match(dubles.area.linhas[0].detalhes.origem, /token compartilhado/);
+    for (const caminho of ['/api/historico/executar', '/api/historico/retomar', '/api/historico/bi/exportar', '/api/historico/equipe']) {
+      const r = await t.pedir(caminho, { corpo: { filtros: { ano: 2024 } }, cabecalhos: comToken });
+      assert.equal(r.status, 401, caminho);
+    }
+    assert.deepEqual(dubles.orquestrador.chamadas, [], 'o robô não foi chamado');
+    assert.deepEqual(resumo(), [], 'pedido de quem não é ninguém não vira linha no registro');
   } finally { await t.fechar(); }
 });
 
@@ -174,17 +179,15 @@ test('coleta de membros: registra, leva o ano e diz quantas ações faltam', asy
   } finally { await t.fechar(); }
 });
 
-test('coleta de membros é só para quem tem a permissão — nem outra conta, nem o token', async () => {
+test('coleta de membros é só para quem tem a permissão — outra conta não dispara', async () => {
   const t = await montar();
   try {
     const bia = await t.pedir('/api/historico/equipe', { corpo: { filtros: { ano: 2025 } }, cabecalhos: { Cookie: 'area_sessao=bia' } });
     assert.equal(bia.status, 403);
     assert.match(bia.corpo.mensagem, /só para quem administra/);
-    const peloToken = await t.pedir('/api/historico/equipe', { corpo: {}, cabecalhos: comToken });
-    assert.equal(peloToken.status, 403, 'o token compartilhado não dispara esta coleta');
     assert.deepEqual(dubles.orquestrador.chamadas, [], 'o robô não foi chamado');
-    // As duas tentativas ficam no registro; a da Bia, no nome dela.
-    assert.deepEqual(resumo(), ['coleta.equipe.recusada:bia.teste', 'coleta.equipe.recusada:-']);
+    // A tentativa fica no registro, no nome dela.
+    assert.deepEqual(resumo(), ['coleta.equipe.recusada:bia.teste']);
     assert.equal(dubles.area.linhas[0].detalhes.motivo, 'sem permissão para esta coleta');
 
     // A Bia continua podendo o básico: coletar ações.
