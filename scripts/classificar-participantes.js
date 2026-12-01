@@ -20,6 +20,8 @@ const { classificarParticipante } = require('../src/historico/participantes/clas
 const { coletarParticipantes } = require('../src/historico/participantes/coletor-participantes');
 const { ehDiscentePorCpf } = require('../src/historico/participantes/consultor-discente');
 const { alunoEmQualquerModulo, MODULOS_PADRAO } = require('../src/historico/participantes/aluno-em-modulos');
+const { vinculoPorNome } = require('../src/historico/participantes/vinculo-por-nome');
+const { carregarBaseRH } = require('../src/historico/base-rh');
 const { hashCpf, hashCpfLegado } = require('../src/historico/participantes/cache-classificacao');
 const { carregarCacheSupabase, salvarCategoria, migrarParaHmac } = require('../src/historico/participantes/cache-supabase');
 const { gravarContagens } = require('../src/historico/participantes/gravar-classificacao');
@@ -170,6 +172,8 @@ async function processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa
   const semCpf = { passaporte: 0, semDocumento: 0 };
   // Quantos foram achados SÓ na pós: é o que a mudança de 01/12/2026 recupera.
   let naPos = 0;
+  // Quantos tiveram o vínculo achado pelo NOME (sem CPF na lista).
+  let porNome = 0;
   let quedas = 0;
   for (const p of participantes) {
     const cpfN = normalizarCpf(p.cpf);
@@ -224,7 +228,18 @@ async function processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa
       const aluno = achado.aluno;
       if (achado.modulo === 'stricto') naPos++;
       const classificado = classificarParticipante(p, bases, () => aluno);
-      const categoria = classificado.categoria;
+      let categoria = classificado.categoria;
+      // Sem CPF não houve o que conferir, e a pessoa caiu em Externo. Último
+      // recurso: procurar o NOME na base de servidores (ver vinculo-por-nome.js).
+      // Só serve para docente e técnico — discente exigiria consulta ao SIGAA
+      // por nome, com risco de homônimo bem maior.
+      if (!cpfN && bases.rhPorNome) {
+        const achadoNome = vinculoPorNome(p.nome, bases.rhPorNome);
+        if (achadoNome.vinculo) {
+          categoria = achadoNome.vinculo === 'Docente' ? 'Docente' : 'Servidor';
+          porNome++;
+        }
+      }
       if (classificado.motivo === 'passaporte') semCpf.passaporte++;
       else if (classificado.motivo === 'sem-documento') semCpf.semDocumento++;
       if (h) {
@@ -263,7 +278,7 @@ async function processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa
   if (participantes.length > 0 && quedas === participantes.length) {
     throw new Error(`todos os ${quedas} participantes falharam em ${acao.codigo} — relogar`);
   }
-  return { participantes, cont, quedas, semCpf, naPos };
+  return { participantes, cont, quedas, semCpf, naPos, porNome };
 }
 
 async function main() {
@@ -273,6 +288,17 @@ async function main() {
     throw new Error('Faltam os relatórios de servidores (docente/tae) em data-privado/.');
   }
   const bases = lerBasesReferencia({ docentesPath, taesPath });
+  // Base de servidores POR NOME, para o último recurso de quem vem sem CPF.
+  // Se não der para carregar, segue sem ela: é melhoria, não requisito.
+  try {
+    const base = await carregarBaseRH({ client: supa });
+    const porNomeMapa = new Map(Object.entries(base.rh || {}).map(([nome, reg]) => [nome, reg.vinculo]));
+    if (!porNomeMapa.size) throw new Error('base de nomes veio vazia');
+    bases.rhPorNome = porNomeMapa;
+    console.log(`Base de nomes do RH (${base.origem}): ${porNomeMapa.size} servidores`);
+  } catch (e) {
+    console.warn(`  ! sem base de nomes do RH (${e.message.split('\n')[0]}) — quem vier sem CPF ficará como externo`);
+  }
   console.log(`Bases: ${bases.docentesCPF.size} docentes, ${bases.taesCPF.size} TAEs`);
 
   const supa = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY, { global: { fetch: fetchResiliente } });
@@ -330,22 +356,24 @@ async function main() {
 
   let erros = 0;
   // Quanto do "Externo" desta rodada é gente sem CPF — isto é, não conferida.
-  const resumoSemCpf = { participantes: 0, externos: 0, passaporte: 0, semDocumento: 0, naPos: 0 };
+  const resumoSemCpf = { participantes: 0, externos: 0, passaporte: 0, semDocumento: 0, naPos: 0, porNome: 0 };
   for (const acao of acoes) {
     let ok = false;
     for (let tent = 0; tent < 2 && !ok; tent++) {
       try {
-        const { participantes, cont, quedas, semCpf, naPos } = await processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa, renovar);
+        const { participantes, cont, quedas, semCpf, naPos, porNome } = await processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa, renovar);
         await gravarContagens(supa, acao.codigo, cont);
         resumoSemCpf.participantes += participantes.length;
         resumoSemCpf.externos += cont.Externo;
         resumoSemCpf.passaporte += semCpf.passaporte;
         resumoSemCpf.semDocumento += semCpf.semDocumento;
         resumoSemCpf.naPos += naPos;
+        resumoSemCpf.porNome += porNome;
         console.log(`[${acao.codigo}] ${participantes.length} → Ext ${cont.Externo} Doc ${cont.Docente} Dis ${cont.Discente} Serv ${cont.Servidor}`
           + (quedas ? ` (${quedas} dropados)` : '')
           + (semCpf.passaporte || semCpf.semDocumento ? ` (externos sem CPF: ${semCpf.passaporte} com passaporte, ${semCpf.semDocumento} sem documento)` : '')
-          + (naPos ? ` (${naPos} achado(s) só na pós)` : ''));
+          + (naPos ? ` (${naPos} achado(s) só na pós)` : '')
+          + (porNome ? ` (${porNome} vínculo(s) achado(s) pelo nome)` : ''));
         ok = true;
       } catch (e) {
         console.error(`  [${acao.codigo}] falha (tent ${tent + 1}/2): ${e.message.split('\n')[0]} → relogando`);
