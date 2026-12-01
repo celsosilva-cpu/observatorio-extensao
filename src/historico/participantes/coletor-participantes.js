@@ -1,3 +1,5 @@
+const { filtrarPessoas } = require('./linhas-de-participante');
+
 const URL_PORTAL = 'https://sigaa.ufra.edu.br/sigaa/extensao/menu.jsf';
 
 // A "Lista de Participantes" é PAGINADA (50 por página por padrão). Até 08/2026 o
@@ -81,10 +83,14 @@ async function coletarParticipantes(page, codigo) {
 
   // ── Percorre as páginas acumulando as linhas ────────────────────────────────
   const out = [];
+  let semDocumento = 0;
   let assinaturaAnterior = null;
 
   for (let pag = 1; pag <= MAX_PAGINAS; pag++) {
-    const linhas = await lerPaginaAtual(page);
+    const pagina = await lerPaginaAtual(page);
+    const filtrado = filtrarPessoas(pagina.linhas, pagina.colunas);
+    const linhas = filtrado.pessoas;
+    semDocumento += filtrado.semDocumento;
 
     // Guarda contra clique que não avançou: se a página repetiu, para.
     const assinatura = linhas.length + '|' + (linhas[0]?.cpf || '') + '|' + (linhas[linhas.length - 1]?.cpf || '');
@@ -108,6 +114,11 @@ async function coletarParticipantes(page, codigo) {
     console.warn(
       `  ! ${codigo}: lidos ${out.length} participantes, rodapé informa ${totalEsperado}`
     );
+  }
+  // Quem veio só com o nome entra na lista (antes era descartado em silêncio) e
+  // é anunciado: a classificação não terá CPF para conferir o vínculo dessa gente.
+  if (semDocumento) {
+    console.warn(`  ! ${codigo}: ${semDocumento} participante(s) sem CPF e sem passaporte`);
   }
 
   return out;
@@ -164,20 +175,29 @@ async function lerPaginaAtual(page) {
         break;
       }
     }
-    if (!alvo) return [];
+    if (!alvo) return { colunas: [], linhas: [] };
     const iPass = idxPorTitulo(alvo, /passaporte/i);
     const iNome = idxPorTitulo(alvo, /nome/i);
-    const out = [];
+    // Os TÍTULOS das colunas saem junto: quem decide o que é pessoa precisa
+    // deles para reconhecer a linha de cabeçalho (ver linhas-de-participante.js).
+    let colunas = [];
+    for (const tr of alvo.querySelectorAll('tr')) {
+      const textos = Array.from(tr.querySelectorAll('th, td')).map((c) => c.innerText.trim());
+      if (textos.some((x) => /^cpf$/i.test(x))) { colunas = textos; break; }
+    }
+    const linhas = [];
     for (const tr of alvo.querySelectorAll('tr')) {
       const tds = Array.from(tr.querySelectorAll(':scope > td'));
-      if (tds.length <= iCpf) continue; // pula cabeçalho/linha-título
-      const cpf = (tds[iCpf]?.innerText || '').trim();
-      const passaporte = iPass >= 0 ? (tds[iPass]?.innerText || '').trim() : '';
-      const nome = iNome >= 0 ? (tds[iNome]?.innerText || '').trim() : '';
-      if (!cpf && !passaporte) continue; // linha sem identificador
-      out.push({ cpf, passaporte, nome });
+      if (tds.length <= iCpf) continue; // linha curta demais para ter CPF
+      linhas.push({
+        cpf: (tds[iCpf]?.innerText || '').trim(),
+        passaporte: iPass >= 0 ? (tds[iPass]?.innerText || '').trim() : '',
+        nome: iNome >= 0 ? (tds[iNome]?.innerText || '').trim() : '',
+      });
     }
-    return out;
+    // NÃO filtra aqui: o navegador devolve tudo, e a regra de "isto é pessoa"
+    // fica em módulo testável, fora daqui.
+    return { colunas, linhas };
   });
 }
 
