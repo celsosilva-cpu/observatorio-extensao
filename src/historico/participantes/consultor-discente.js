@@ -1,4 +1,18 @@
-const URL_MENU_GRADUACAO = 'https://sigaa.ufra.edu.br/sigaa/verMenuGraduacao.do';
+// DOIS MÓDULOS, A MESMA TELA DE BUSCA.
+// A busca da Graduação NÃO vê quem é da pós, e vice-versa: são duas populações
+// separadas no SIGAA (conferido em 14/11/2026 com nomes de controle). Até
+// 01/12/2026 este consultor só olhava a Graduação, e a consequência estava
+// escrita no comentário de `ehDiscentePorCpf`: aluno de mestrado ou doutorado
+// que participa de ação cai em "Externo", porque a regra é residual.
+// Quem chama escolhe o módulo; o padrão segue a Graduação, para nada mudar em
+// quem já chamava sem a opção.
+//
+// Especialização (lato sensu) é um TERCEIRO módulo e continua fora dos dois.
+const MENUS = {
+  graduacao: 'https://sigaa.ufra.edu.br/sigaa/verMenuGraduacao.do',
+  stricto: 'https://sigaa.ufra.edu.br/sigaa/verMenuStricto.do',
+};
+const URL_MENU_GRADUACAO = MENUS.graduacao;
 
 // Lê o estado da tela de resultado da busca de discente.
 // Retorna: 'achou' | 'nao' | 'erro' | 'indefinido'.
@@ -86,14 +100,14 @@ async function reescolherVinculo(page) {
 // Abre o formulário de busca de discente (Graduação → Alunos). Ir direto à URL
 // busca_discente.jsf quebra o fluxo JSF; por isso navegamos o menu.
 // Se a sessão tiver perdido o vínculo, reescolhe e refaz a navegação.
-async function abrirBuscaDiscente(page, jaRestaurou) {
-  await page.goto(URL_MENU_GRADUACAO, { waitUntil: 'domcontentloaded', timeout: 30000 });
+async function abrirBuscaDiscente(page, jaRestaurou, modulo = 'graduacao') {
+  await page.goto(MENUS[modulo] || URL_MENU_GRADUACAO, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await page.waitForTimeout(800);
 
   if (await naTelaDeVinculos(page)) {
     if (jaRestaurou) throw new Error('sessão caiu em vinculos.jsf mesmo após reescolher o vínculo');
     await reescolherVinculo(page);
-    return abrirBuscaDiscente(page, true);
+    return abrirBuscaDiscente(page, true, modulo);
   }
 
   await page.getByRole('link', { name: 'Alunos', exact: true }).first().click().catch(() => {});
@@ -104,22 +118,22 @@ async function abrirBuscaDiscente(page, jaRestaurou) {
   if (await naTelaDeVinculos(page)) {
     if (jaRestaurou) throw new Error('sessão caiu em vinculos.jsf ao abrir a busca de discente');
     await reescolherVinculo(page);
-    return abrirBuscaDiscente(page, true);
+    return abrirBuscaDiscente(page, true, modulo);
   }
 }
 
 // Preenche o CPF e envia UMA vez; devolve o estado lido da tela.
 // Se `forcarNavegar`, abre o formulário do zero (fresh) antes de buscar.
-async function tentarBusca(page, cpfFmt, forcarNavegar) {
+async function tentarBusca(page, cpfFmt, forcarNavegar, modulo = 'graduacao') {
   const temForm = forcarNavegar ? 0 : await page.locator('input[name="formulario:cpfDiscente"]').count().catch(() => 0);
-  if (!temForm) await abrirBuscaDiscente(page);
+  if (!temForm) await abrirBuscaDiscente(page, false, modulo);
   await page.uncheck('input[name="formulario:checkMatricula"]').catch(() => {});
   await page.check('input[name="formulario:checkCpf"]').catch(() => {});
   try {
     await page.fill('input[name="formulario:cpfDiscente"]', cpfFmt, { timeout: 5000 });
   } catch (e) {
     // Campo ausente/instável (ex.: página não é a de busca) → renavega e refaz.
-    await abrirBuscaDiscente(page);
+    await abrirBuscaDiscente(page, false, modulo);
     await page.uncheck('input[name="formulario:checkMatricula"]').catch(() => {});
     await page.check('input[name="formulario:checkCpf"]').catch(() => {});
     await page.fill('input[name="formulario:cpfDiscente"]', cpfFmt);
@@ -136,8 +150,13 @@ async function tentarBusca(page, cpfFmt, forcarNavegar) {
   return estado;
 }
 
-// Busca o discente por CPF na Graduação. Retorna true se houver ao menos um
-// discente. Pós-graduação NÃO aparece aqui (limitação conhecida → cai Externo).
+// Busca o discente por CPF no módulo pedido (padrão: Graduação). Retorna true
+// se houver ao menos um discente.
+//
+// ATENÇÃO, e é o ponto que importa para quem lê os números: com o padrão, quem
+// é da PÓS responde false aqui — e, como a classificação é residual, cai em
+// "Externo". Era limitação sem alternativa; desde 01/12/2026 há `modulo:
+// 'stricto'`, e quem classifica precisa decidir se consulta os dois.
 //
 // HISTÓRICO/CORREÇÃO (2026-08): o SIGAA responde "Não foram encontrados
 // discentes" quando o CPF não é aluno. Antes o robô não reconhecia essa frase,
@@ -152,13 +171,15 @@ async function tentarBusca(page, cpfFmt, forcarNavegar) {
 // cheios de externos) e renavegamos depois de um "achou". Se ainda assim vier
 // erro/indefinido, AUTO-CURA: renavega e tenta 1x; persistindo, LANÇA para o
 // comRetry refazer do zero — nunca classificar silenciosamente como Externo.
-async function ehDiscentePorCpf(page, cpf) {
+async function ehDiscentePorCpf(page, cpf, { modulo = 'graduacao' } = {}) {
   const digitos = String(cpf).replace(/\D/g, '').padStart(11, '0');
   const cpfFmt = digitos.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
 
   // Só reutiliza o formulário se o ÚLTIMO resultado foi "não" (página segura).
-  const forcarNavegar = page.__discReusavel !== true;
-  let estado = await tentarBusca(page, cpfFmt, forcarNavegar);
+  // O formulário reusável é POR MÓDULO: reusar o da Graduação para buscar na
+  // pós devolveria o resultado do módulo errado, calado.
+  const forcarNavegar = page.__discReusavel !== modulo;
+  let estado = await tentarBusca(page, cpfFmt, forcarNavegar, modulo);
 
   if (estado === 'erro' || estado === 'indefinido') {
     // "Comportamento Inesperado" quase sempre significa SESSÃO SEM VÍNCULO, e
@@ -172,9 +193,9 @@ async function ehDiscentePorCpf(page, cpf) {
       await page.waitForTimeout(600);
       if (await naTelaDeVinculos(page)) await reescolherVinculo(page);
     }
-    estado = await tentarBusca(page, cpfFmt, true); // auto-cura: fresh + 1 retry
+    estado = await tentarBusca(page, cpfFmt, true, modulo); // auto-cura: fresh + 1 retry
   }
-  page.__discReusavel = estado === 'nao';
+  page.__discReusavel = estado === 'nao' ? modulo : null;
 
   if (estado === 'erro') {
     throw new Error('SIGAA respondeu "Comportamento Inesperado" na busca de discente (retry)');
@@ -192,4 +213,4 @@ async function ehDiscentePorCpf(page, cpf) {
   return estado === 'achou';
 }
 
-module.exports = { ehDiscentePorCpf, lerEstado, naTelaDeVinculos };
+module.exports = { ehDiscentePorCpf, lerEstado, naTelaDeVinculos, MENUS };
