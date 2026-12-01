@@ -101,8 +101,16 @@ function resumir(decisoes) {
   naPos.forEach((d) => {
     const bruto = d.programa || '(programa não lido)';
     const p = partesDoCurso(bruto) || {};
-    const chave = p.sigla ? `${p.sigla} — ${p.nome || ''}`.trim() : bruto;
-    porPrograma[chave] = (porPrograma[chave] || 0) + 1;
+    // Agrupa pela SIGLA, não pelo nome. O SIGAA escreve o mesmo programa de
+    // jeitos diferentes conforme o nível — PPGSPAA é "SAÚDE E PRODUÇÃO ANIMAL
+    // NA AMAZÔNIA" no mestrado e "DA AMAZÔNIA" no doutorado —, e agrupar pelo
+    // nome partia um programa em dois (19 + 17 em vez de 36, visto em
+    // 01/12/2026). A sigla é o identificador estável; os nomes vistos saem ao
+    // lado, porque esconder a variação seria esconder que ela existe.
+    const chave = p.sigla || bruto;
+    porPrograma[chave] = porPrograma[chave] || { n: 0, nomes: new Set() };
+    porPrograma[chave].n += 1;
+    if (p.nome) porPrograma[chave].nomes.add(p.nome);
     porCampus[p.campus || '(campus não dito)'] = (porCampus[p.campus || '(campus não dito)'] || 0) + 1;
     porNivel[p.nivel || nivelDoTexto(bruto) || '(o curso não diz o nível)']++;
   });
@@ -125,7 +133,10 @@ function imprimirRelatorio(prog, totalAcoes) {
     console.log('Por nível:');
     Object.entries(r.porNivel).filter(([, v]) => v).forEach(([k, v]) => console.log(`  ${k}: ${v}`));
     console.log('Por programa (mestrado e doutorado do mesmo PPG somados):');
-    Object.entries(r.porPrograma).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => console.log(`  ${String(v).padStart(4)}× ${k}`));
+    Object.entries(r.porPrograma).sort((a, b) => b[1].n - a[1].n).forEach(([k, v]) => {
+      const nomes = [...v.nomes].filter((n) => n !== k);
+      console.log(`  ${String(v.n).padStart(4)}× ${k}${nomes.length ? ' — ' + nomes.join(' / ') : ''}`);
+    });
     console.log('Por campus:');
     Object.entries(r.porCampus).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => console.log(`  ${String(v).padStart(4)}× ${k}`));
   }
