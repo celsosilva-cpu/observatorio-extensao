@@ -24,7 +24,6 @@
 
 require('dotenv').config();
 const express = require('express');
-const cors = require('cors');
 
 const path = require('path');
 const historico = require('./api/rotas/historico');
@@ -42,19 +41,9 @@ require('./api/auth').exigirTokenConfigurado();
 const app = express();
 const PORT = process.env.PORT || 3002;
 
-// Quais sites podem chamar esta API pelo navegador. FRONTEND_ORIGIN aceita uma
-// ou mais URLs separadas por vírgula; sem ela, aceita qualquer origem e avisa.
-const origensPermitidas = (process.env.FRONTEND_ORIGIN || '')
-  .split(',')
-  .map((o) => o.trim())
-  .filter(Boolean);
-
-if (origensPermitidas.length === 0) {
-  console.warn('[cors] FRONTEND_ORIGIN não definido — aceitando chamadas de qualquer origem.');
-  app.use(cors());
-} else {
-  app.use(cors({ origin: origensPermitidas }));
-}
+// Quais sites de fora podem chamar esta API pelo navegador: só os de
+// FRONTEND_ORIGIN; sem ela, nenhum. Ver api/cors.js.
+require('./api/cors').aplicarCors(app);
 
 app.use(express.json());
 
