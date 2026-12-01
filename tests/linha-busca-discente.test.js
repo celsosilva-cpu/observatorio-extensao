@@ -76,3 +76,42 @@ test('coluna com rótulo mas sem valor não entra', () => {
   const linha = { cabecalho: ['Curso', 'Nível', 'Situação'], valores: ['AGRONOMIA', '', undefined] };
   assert.deepEqual(L.colunasPublicaveis(linha), { Curso: 'AGRONOMIA' });
 });
+
+// ── o cabeçalho real da pós, visto em 01/12/2026 ────────────────────────────
+// A busca no módulo Stricto devolve isto (duas colunas sem rótulo incluídas):
+//     | Matrícula | | Aluno | Nome Social | Status |
+// Dois aprendizados ficaram guardados aqui: a coluna do nome NÃO se chama
+// "Nome", e o programa NÃO está na linha de resultado — está na ficha.
+
+const CABECALHO_REAL_DA_POS = ['', 'Matrícula', '', 'Aluno', 'Nome Social', 'Status'];
+
+test('a coluna "Aluno" é o nome e não sai — foi o defeito achado rodando', () => {
+  const linha = {
+    cabecalho: CABECALHO_REAL_DA_POS,
+    valores: ['', '2024200002', '', 'JOÃO DE TESTE', 'JOANA DE TESTE', 'ATIVO'],
+  };
+  const cols = L.colunasPublicaveis(linha);
+  const texto = JSON.stringify(cols);
+  assert.ok(!texto.includes('JOÃO'), 'o nome vem sob o rótulo "Aluno" e não pode sair');
+  assert.ok(!texto.includes('JOANA'), 'nome social também é nome');
+  assert.ok(!texto.includes('2024200002'));
+  assert.deepEqual(Object.keys(cols), ['Status']);
+});
+
+test('na busca da pós não há programa: a função diz null em vez de pegar outra coluna', () => {
+  const linha = {
+    cabecalho: CABECALHO_REAL_DA_POS,
+    valores: ['', '2024200002', '', 'JOÃO DE TESTE', '', 'ATIVO'],
+  };
+  assert.equal(L.programaDaLinha(linha), null, 'sem coluna de curso, nada a devolver');
+  assert.equal(L.nivelDaLinha(linha), null, 'e nada de deduzir nível do nome da pessoa');
+});
+
+test('rótulo que ninguém autorizou não sai, mesmo sem parecer identificador', () => {
+  const linha = {
+    cabecalho: ['Curso', 'Coluna Nova do SIGAA', 'Observação'],
+    valores: ['AGRONOMIA - MESTRADO', 'qualquer coisa', 'outra coisa'],
+  };
+  assert.deepEqual(L.colunasPublicaveis(linha), { Curso: 'AGRONOMIA - MESTRADO' },
+    'o que não está na lista de permitidas fica de fora por padrão');
+});

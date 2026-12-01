@@ -18,7 +18,24 @@
 // contagem agregada, como o nível. Nada disto sai ao lado de um nome.
 
 // Colunas que nunca saem desta função.
-const RECUSADAS = /nome|matr[íi]cula|cpf|e-?mail|identidade|documento|passaporte/i;
+//
+// "ALUNO" ENTROU DEPOIS, E ERA O NOME (01/12/2026). Eu escrevi esta lista
+// supondo que a coluna do nome se chamasse "Nome". Ao rodar de verdade, o
+// cabeçalho da busca na pós veio assim:
+//     | Matrícula | | Aluno | Nome Social | Status |
+// Ou seja: a coluna do nome chama-se "Aluno", passava pela peneira, e a função
+// a devolvia como coluna publicável. Não vazou — quem chama pede o programa, e
+// programa não casa com "Aluno" —, mas a função prometia o que não cumpria.
+//
+// A lição ficou na lista: recusar por SEMELHANÇA de rótulo é frágil, porque
+// depende de adivinhar como o SIGAA chama as coisas. Por isso, além da peneira,
+// `colunasPublicaveis` passou a aceitar só os rótulos que estão em PERMITIDAS.
+const RECUSADAS = /nome|aluno|discente|matr[íi]cula|cpf|e-?mail|identidade|documento|passaporte/i;
+
+// A lista do que PODE sair. Rótulo desconhecido fica de fora por padrão: é o
+// contrário da peneira, e é o que impede uma coluna nova do SIGAA de sair sem
+// ninguém ter decidido que ela pode.
+const PERMITIDAS = /^(curso|programa|curso\s*\/\s*programa|n[íi]vel|situa[çc][ãa]o|status)$/i;
 
 // Rótulos que, quando existem, carregam o programa. Em ordem de preferência.
 const ROTULOS_DE_PROGRAMA = ['Curso', 'Programa', 'Curso/Programa', 'Curso / Programa'];
@@ -40,12 +57,32 @@ function lerLinhaDaBusca(page) {
   });
 }
 
+// ── o programa está na FICHA, campo "Curso" ────────────────────────────────
+// Descoberto olhando os rótulos da ficha da pós em 01/12/2026 (modo --rotulos
+// de scripts/sondar-programas-pos.js). A linha de resultado não tem curso
+// nenhum; a ficha tem "Curso:" — e tem também RG, título de eleitor, nome dos
+// pais, endereço e telefone, que esta função NÃO lê. Lê um campo, pelo rótulo.
+const RX_CURSO = /^Curso$/i;
+
+function lerCursoDaFicha(page) {
+  return page.evaluate((fonte) => {
+    const limpa = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+    const rx = new RegExp(fonte, 'i');
+    const cels = [...document.querySelectorAll('td, th')];
+    const rot = cels.find((c) => rx.test(limpa(c.innerText).replace(/:$/, '')));
+    const prox = rot && rot.nextElementSibling;
+    const v = prox ? limpa(prox.innerText).slice(0, 160) : null;
+    return v || null;
+  }, RX_CURSO.source);
+}
+
 /** Só as colunas publicáveis, como { rótulo: valor }. */
 function colunasPublicaveis(linha) {
   if (!linha || !Array.isArray(linha.cabecalho)) return {};
   const fora = {};
   linha.cabecalho.forEach((rot, i) => {
     if (!rot || RECUSADAS.test(rot)) return;
+    if (!PERMITIDAS.test(rot)) return;   // o que não foi autorizado não sai
     const v = (linha.valores || [])[i];
     if (v) fora[rot] = v;
   });
@@ -78,6 +115,6 @@ function nivelDaLinha(linha) {
 }
 
 module.exports = {
-  RECUSADAS, ROTULOS_DE_PROGRAMA,
-  lerLinhaDaBusca, colunasPublicaveis, programaDaLinha, nivelDoTexto, nivelDaLinha,
+  RECUSADAS, PERMITIDAS, ROTULOS_DE_PROGRAMA,
+  lerLinhaDaBusca, lerCursoDaFicha, colunasPublicaveis, programaDaLinha, nivelDoTexto, nivelDaLinha,
 };
