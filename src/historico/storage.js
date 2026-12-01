@@ -474,6 +474,10 @@ async function salvarBiAcoesAuxiliares(codigo, odsList, municipiosList) {
 }
 
 module.exports = {
+  // Exportado para quem precisa de uma consulta que não cabe numa função daqui
+  // (hoje: as listas nominais da área restrita). É o MESMO cliente, com o fetch
+  // resiliente — abrir um segundo perderia essa tolerância a soluço de rede.
+  cliente,
   usarCliente,
   upsertAcao,
   upsertAcoes,
