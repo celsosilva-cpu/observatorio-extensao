@@ -19,6 +19,7 @@ const { lerBasesReferencia } = require('../src/historico/participantes/leitor-ba
 const { classificarParticipante } = require('../src/historico/participantes/classificador');
 const { coletarParticipantes } = require('../src/historico/participantes/coletor-participantes');
 const { ehDiscentePorCpf } = require('../src/historico/participantes/consultor-discente');
+const { alunoEmQualquerModulo, MODULOS_PADRAO } = require('../src/historico/participantes/aluno-em-modulos');
 const { hashCpf, hashCpfLegado } = require('../src/historico/participantes/cache-classificacao');
 const { carregarCacheSupabase, salvarCategoria, migrarParaHmac } = require('../src/historico/participantes/cache-supabase');
 const { gravarContagens } = require('../src/historico/participantes/gravar-classificacao');
@@ -30,6 +31,9 @@ const ANO = Number(process.env.ANO) || 2025;
 const LIMITE = Number(process.env.LIMITE) || null;
 const CODIGOS = (process.env.CODIGOS || '').split(',').map((s) => s.trim()).filter(Boolean);
 const REPROCESSAR = process.env.REPROCESSAR === '1';
+// Módulos consultados para saber se a pessoa é aluna. Padrão: graduação e pós.
+// MODULOS=graduacao volta ao comportamento de antes de 01/12/2026.
+const MODULOS = (process.env.MODULOS || '').split(',').map((x) => x.trim()).filter(Boolean);
 const JANELA_FEITO_MS = 24 * 3600 * 1000; // "já feito neste run" = atualizado nas últimas 24h
 
 function acharServidor(catRegex) {
@@ -164,6 +168,8 @@ async function processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa
   // Quem entrou em "Externo" SEM ter sido conferido, por não trazer CPF (ver
   // classificador.js). Só contagem para o resumo: nada disto é gravado.
   const semCpf = { passaporte: 0, semDocumento: 0 };
+  // Quantos foram achados SÓ na pós: é o que a mudança de 01/12/2026 recupera.
+  let naPos = 0;
   let quedas = 0;
   for (const p of participantes) {
     const cpfN = normalizarCpf(p.cpf);
@@ -207,7 +213,16 @@ async function processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa
 
     try {
       consultas++;
-      const aluno = cpfN ? await comRetry(() => ehDiscentePorCpf(sessaoBusca.page, cpfN)) : false;
+      // Pergunta à graduação e, se não achar, à pós. Quem é da graduação custa
+      // uma consulta, como antes; quem não é custa duas — é o preço de não
+      // contar aluno de mestrado e doutorado como gente de fora.
+      const achado = cpfN
+        ? await comRetry(() => alunoEmQualquerModulo(cpfN,
+            (cpf, opc) => ehDiscentePorCpf(sessaoBusca.page, cpf, opc),
+            MODULOS.length ? { modulos: MODULOS } : {}))
+        : { aluno: false, modulo: null };
+      const aluno = achado.aluno;
+      if (achado.modulo === 'stricto') naPos++;
       const classificado = classificarParticipante(p, bases, () => aluno);
       const categoria = classificado.categoria;
       if (classificado.motivo === 'passaporte') semCpf.passaporte++;
@@ -248,7 +263,7 @@ async function processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa
   if (participantes.length > 0 && quedas === participantes.length) {
     throw new Error(`todos os ${quedas} participantes falharam em ${acao.codigo} — relogar`);
   }
-  return { participantes, cont, quedas, semCpf };
+  return { participantes, cont, quedas, semCpf, naPos };
 }
 
 async function main() {
@@ -315,20 +330,22 @@ async function main() {
 
   let erros = 0;
   // Quanto do "Externo" desta rodada é gente sem CPF — isto é, não conferida.
-  const resumoSemCpf = { participantes: 0, externos: 0, passaporte: 0, semDocumento: 0 };
+  const resumoSemCpf = { participantes: 0, externos: 0, passaporte: 0, semDocumento: 0, naPos: 0 };
   for (const acao of acoes) {
     let ok = false;
     for (let tent = 0; tent < 2 && !ok; tent++) {
       try {
-        const { participantes, cont, quedas, semCpf } = await processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa, renovar);
+        const { participantes, cont, quedas, semCpf, naPos } = await processarAcao(sessaoColeta, sessaoBusca, acao, bases, cache, supa, renovar);
         await gravarContagens(supa, acao.codigo, cont);
         resumoSemCpf.participantes += participantes.length;
         resumoSemCpf.externos += cont.Externo;
         resumoSemCpf.passaporte += semCpf.passaporte;
         resumoSemCpf.semDocumento += semCpf.semDocumento;
+        resumoSemCpf.naPos += naPos;
         console.log(`[${acao.codigo}] ${participantes.length} → Ext ${cont.Externo} Doc ${cont.Docente} Dis ${cont.Discente} Serv ${cont.Servidor}`
           + (quedas ? ` (${quedas} dropados)` : '')
-          + (semCpf.passaporte || semCpf.semDocumento ? ` (externos sem CPF: ${semCpf.passaporte} com passaporte, ${semCpf.semDocumento} sem documento)` : ''));
+          + (semCpf.passaporte || semCpf.semDocumento ? ` (externos sem CPF: ${semCpf.passaporte} com passaporte, ${semCpf.semDocumento} sem documento)` : '')
+          + (naPos ? ` (${naPos} achado(s) só na pós)` : ''));
         ok = true;
       } catch (e) {
         console.error(`  [${acao.codigo}] falha (tent ${tent + 1}/2): ${e.message.split('\n')[0]} → relogando`);
@@ -345,6 +362,8 @@ async function main() {
   // conferidos por CPF. Passaporte é estrangeiro; "sem documento" é sobra.
   console.log(`Externos nesta rodada: ${resumoSemCpf.externos} de ${resumoSemCpf.participantes} participações — `
     + `${resumoSemCpf.passaporte} com passaporte e ${resumoSemCpf.semDocumento} sem documento nenhum (não conferidos por CPF)`);
+  console.log(`Achados na PÓS (seriam externos antes de 01/12/2026): ${resumoSemCpf.naPos}`
+    + ` — módulos consultados: ${(MODULOS.length ? MODULOS : MODULOS_PADRAO).join(', ')}`);
   console.log(`Cache legado migrado para HMAC nesta execução: ${migrados} pessoas`);
 }
 

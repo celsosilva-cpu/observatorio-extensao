@@ -22,8 +22,9 @@ const { normalizarCpf } = require('./normalizar-cpf');
 //
 // A ressalva que CONTINUA de pé é outra: toda lacuna nas bases infla a categoria,
 // e por isso a cobertura delas é o que determina a qualidade da medida. A lacuna
-// conhecida é a PÓS-GRADUAÇÃO — ehDiscentePorCpf já sabe abrir o módulo Stricto
-// (desde 01/12/2026), mas quem classifica ainda pergunta só à graduação.
+// da PÓS-GRADUAÇÃO foi fechada em 01/12/2026: a classificação pergunta à
+// graduação e, se não achar, ao Stricto (ver aluno-em-modulos.js). Lato sensu e
+// técnico seguem fora.
 function classificarParticipante(participante, bases, ehAluno) {
   const cpf = normalizarCpf(participante.cpf);
   if (!cpf) {
