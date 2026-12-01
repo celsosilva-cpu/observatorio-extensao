@@ -11,6 +11,7 @@ const assert = require('node:assert/strict');
 
 const detalhamento = require('../src/historico/detalhamento');
 const lupa = require('../src/historico/detalhamento-lupa');
+const navegacao = require('../src/historico/detalhamento-navegacao');
 
 test('detalhamento continua oferecendo o que os scripts e módulos pedem', () => {
   for (const nome of ['executar', 'coletarDetalhesAcao', 'extrairContagensMembros',
@@ -25,13 +26,21 @@ test('a lupa é um módulo com as três funções da sua viagem ao SIGAA', () =>
   }
 });
 
+test('a navegação é um módulo com os dois caminhos até a ação', () => {
+  for (const nome of ['abrirBuscarAcoes', 'aplicarFiltroCodigo', 'marcarFiltro', 'aplicarFiltroAnoTipo',
+    'abrirListagemComAcao', 'listagemTemResultado', 'marcarLinkDaLinha', 'clicarAlvoMarcado', 'clicarImpressoraDaLinha']) {
+    assert.equal(typeof navegacao[nome], 'function', nome);
+  }
+});
+
 test('o arquivo grande está encolhendo, e o que saiu não ficou duplicado', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const ler = (n) => fs.readFileSync(path.join(__dirname, '..', 'src', 'historico', n), 'utf8');
   const original = ler('detalhamento.js');
   assert.ok(original.split('\n').length < 1000, 'detalhamento.js deve ficar abaixo de mil linhas');
-  for (const nome of ['abrirLupaUnica', 'abrirLupaDaLinha', 'extrairCamposLupa']) {
+  for (const nome of ['abrirLupaUnica', 'abrirLupaDaLinha', 'extrairCamposLupa',
+    'abrirBuscarAcoes', 'aplicarFiltroCodigo', 'marcarLinkDaLinha', 'clicarAlvoMarcado']) {
     assert.ok(!original.includes(`function ${nome}`), `${nome} saiu daqui: não pode ter ficado uma cópia`);
   }
 });
