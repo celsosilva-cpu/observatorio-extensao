@@ -1186,8 +1186,6 @@
 .pg .leg .vd{color:#3E9E6E;font-weight:700;}
 
 .g-pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:stretch;}
-.esp-nota{margin-top:8px;font-size:11.5px;line-height:1.45;color:var(--slate);}
-.esp-nota b{color:var(--ink);font-weight:700;}
 .campi{display:flex;flex-wrap:wrap;gap:6px;}
 .campi span{display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px;border-radius:999px;background:#F4F8F6;border:1px solid var(--line-2);font-size:11px;color:var(--slate);}
 .campi span b{font-size:12.5px;font-weight:800;color:var(--ink);}
@@ -3644,6 +3642,9 @@
     var cob = POSX && POSX.cobertura;
     var daPos = POSX && POSX.pessoas ? POSX.pessoas.daPos : null;
     var semPrograma = POSX && POSX.pessoas ? POSX.pessoas.semPrograma : 0;
+    // Veio do cartão para cá em 02/12/2026: é explicação de leitura, lugar dela
+    // é no ícone de informação, não ao lado do número.
+    var especiais = POSX && POSX.pessoas ? (POSX.pessoas.especiais || 0) : 0;
 
     fichaNota('nota-pos', {
       objetivo: 'Mostrar a presença da pós-graduação na extensão pelas <b>duas portas</b> por onde ela entra: '
@@ -3667,6 +3668,9 @@
             + 'O programa é agrupado pela <b>sigla</b>, nunca pelo nome: o SIGAA escreve o mesmo programa de jeitos diferentes conforme o nível '
             + '(o PPGSPAA é "da Amazônia" no doutorado e "na Amazônia" no mestrado), e agrupar pelo nome partiria um programa em dois. '
             + (semPrograma ? fmt(semPrograma) + ' pessoas ficaram fora da lista de programas porque a ficha veio sem o curso. ' : '')
+            + (especiais ? '<b>' + fmt(especiais) + '</b> ' + (especiais === 1 ? 'é aluno especial' : 'são alunos especiais')
+                + ': matriculados numa <b>disciplina</b> da pós, não no programa. Já estão contados no nível, '
+                + 'mas o programa deles vem da busca e por isso não traz campus. ' : '')
             + 'O campus é o do <b>programa</b> de pós, não o lugar da ação: quem estuda em Belém pode ter participado de uma ação em Capanema.</p>' : ''),
       alerta: '<p><b>' + (cob && cob.completa ? 'Cobertura da varredura:' : 'A varredura de participantes não terminou:') + '</b> '
         + (cob ? coberturaEmPalavras(cob) : 'Cobertura ainda não publicada')
@@ -3690,7 +3694,6 @@
     // alerta apontaria um problema que já não existe.
     if (nv.semInformacao) blocos.push(['Sem informação', nv.semInformacao, 'a ficha veio sem o campo do curso', true]);
 
-    var especiais = (pes.especiais) || 0;
     $('pos-niveis').innerHTML = blocos.map(function (b) {
       return '<div class="deg-n' + (b[3] ? ' alerta' : '') + '">'
         + '<div class="deg-cap">' + esc(b[0]) + '</div>'
@@ -3698,11 +3701,11 @@
         + '<div class="deg-sub"><span>' + esc(b[2]) + '</span><span class="deg-tag">'
         + (total ? pctBR(b[1] / total * 100) : '—') + '</span></div>'
         + '</div>';
-    }).join('') + (especiais
-      ? '<div class="esp-nota"><b>' + fmt(especiais) + '</b> ' + (especiais === 1 ? 'é aluno especial' : 'são alunos especiais')
-        + ': matriculados numa <b>disciplina</b> da pós, não no programa. Já estão contados no nível acima; '
-        + 'o programa deles vem da busca, e por isso não traz campus.</div>'
-      : '');
+    }).join('');
+    // A explicação dos alunos especiais saiu daqui para o ícone de informação
+    // da seção (nota-pos). Ela responde "por que esse número é assim", que é a
+    // pergunta de quem vai citar — não a de quem está lendo os cartões. No meio
+    // dos blocos, competia com o número que o cartão existe para mostrar.
 
     $('pos-campi').innerHTML = campi.length
       ? campi.map(function (c) {
@@ -3791,8 +3794,11 @@
     const cats = [['dis', 'Discentes', '#15683E'], ['ext', 'Externos', '#C9A227'], ['doc', 'Docentes', '#2E9F64'], ['serv', 'Técnicos', '#7CC59C']];
     setText('part-sub', `${fmt(pt.total)} participações em ${plural(t.comLista, 'ação com lista', 'ações com lista')} · ${pctBR(t.comLista / d.filt.length * 100)} das ações do recorte`);
     $('part-body').innerHTML = `<div class="qf-duo">`
-      + `<div><b class="num">${fmt(pt.ext)}</b><span>de fora da universidade</span><i>${pctBR(pt.ext / pt.total * 100)} das participações</i></div>`
+      // Estudantes primeiro, porque a barra logo abaixo começa por discentes: os
+      // dois cartões são a leitura das duas primeiras fatias, e inverter a ordem
+      // fazia o olho ler 19,9% onde a barra mostra 78%.
       + `<div><b class="num">${fmt(pt.dis)}</b><span>estudantes</span><i>${pctBR(pt.dis / pt.total * 100)} das participações</i></div>`
+      + `<div><b class="num">${fmt(pt.ext)}</b><span>de fora da universidade</span><i>${pctBR(pt.ext / pt.total * 100)} das participações</i></div>`
       + `</div>`
       + `<div class="fmt-barra">${cats.filter(c => pt[c[0]]).map(c => { const pc = pt[c[0]] / pt.total * 100; return `<div style="width:${pc.toFixed(1)}%;background:${c[2]};color:${c[0]==='dis'||c[0]==='doc'?'#fff':'#0C3B24'}">${pc >= 12 ? '<span>' + pctBR(pc) + '</span>' : ''}</div>`; }).join('')}</div>`
       + `<div class="faixa-leg">${cats.filter(c => pt[c[0]]).map(c => `<span><span class="sq" style="background:${c[2]}"></span>${c[1]} ${fmt(pt[c[0]])}</span>`).join('')}</div>`;
