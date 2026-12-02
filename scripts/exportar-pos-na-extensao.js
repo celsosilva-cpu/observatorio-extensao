@@ -63,8 +63,12 @@ function agregar(varredura) {
     if (nivel) porNivel[nivel] += 1; else porNivel.semInformacao += 1;
 
     if (p.sigla) {
-      const atual = porSigla.get(p.sigla) || { sigla: p.sigla, nome: p.nome, campus: p.campus, n: 0, nomes: new Set() };
+      const atual = porSigla.get(p.sigla)
+        || { sigla: p.sigla, nome: p.nome, campus: p.campus, n: 0, nomes: new Set(), Mestrado: 0, Doutorado: 0, semNivel: 0 };
       atual.n += 1;
+      // o mesmo PPG costuma ter mestrado E doutorado: guardar os dois, para a
+      // página poder dizer de onde vem cada pessoa em vez de só somar
+      if (nivel) atual[nivel] += 1; else atual.semNivel += 1;
       if (p.nome) atual.nomes.add(p.nome);
       // o campus da sigla é estável; se divergir, fica o primeiro visto
       if (!atual.campus && p.campus) atual.campus = p.campus;
@@ -83,6 +87,9 @@ function agregar(varredura) {
       grafias: x.nomes.size,
       campus: x.campus,
       pessoas: x.n,
+      mestrado: x.Mestrado,
+      doutorado: x.Doutorado,
+      semNivel: x.semNivel,
     }))
     .sort((a, b) => b.pessoas - a.pessoas || a.sigla.localeCompare(b.sigla));
 
