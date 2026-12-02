@@ -4,22 +4,22 @@
   "comoRefazer": "node scripts/varrer-externos-pos.js && node scripts/exportar-pos-na-extensao.js",
   "gerado": "2026-12-02",
   "cobertura": {
-    "listasConferidas": 1062,
+    "listasConferidas": 1572,
     "listasNoEscopo": 1572,
     "falhas": 16,
-    "completa": false,
+    "completa": true,
     "escopo": "todas as listas de participantes",
     "passadaEmCurso": null
   },
   "pessoas": {
-    "analisadas": 9921,
-    "daPos": 230,
-    "semPrograma": 21
+    "analisadas": 11189,
+    "daPos": 262,
+    "semPrograma": 22
   },
   "porNivel": {
-    "Mestrado": 128,
-    "Doutorado": 81,
-    "semInformacao": 21
+    "Mestrado": 153,
+    "Doutorado": 87,
+    "semInformacao": 22
   },
   "programas": [
     {
@@ -27,9 +27,9 @@
       "nome": "AGRONOMIA",
       "grafias": 1,
       "campus": "BELÉM",
-      "pessoas": 64,
-      "mestrado": 31,
-      "doutorado": 33,
+      "pessoas": 68,
+      "mestrado": 33,
+      "doutorado": 35,
       "semNivel": 0
     },
     {
@@ -37,9 +37,9 @@
       "nome": "SAÚDE E PRODUÇÃO ANIMAL DA AMAZÔNIA",
       "grafias": 2,
       "campus": "BELÉM",
-      "pessoas": 42,
-      "mestrado": 20,
-      "doutorado": 22,
+      "pessoas": 51,
+      "mestrado": 28,
+      "doutorado": 23,
       "semNivel": 0
     },
     {
@@ -47,19 +47,9 @@
       "nome": "CIÊNCIAS FLORESTAIS",
       "grafias": 1,
       "campus": "BELÉM",
-      "pessoas": 29,
-      "mestrado": 23,
+      "pessoas": 31,
+      "mestrado": 25,
       "doutorado": 6,
-      "semNivel": 0
-    },
-    {
-      "sigla": "PPGBAA",
-      "nome": "BIOTECNOLOGIA APLICADA À AGROPECUÁRIA",
-      "grafias": 1,
-      "campus": "BELÉM",
-      "pessoas": 15,
-      "mestrado": 15,
-      "doutorado": 0,
       "semNivel": 0
     },
     {
@@ -67,19 +57,19 @@
       "nome": "AQUICULTURA E RECURSOS AQUÁTICOS TROPICAIS",
       "grafias": 1,
       "campus": "BELÉM",
-      "pessoas": 13,
-      "mestrado": 13,
+      "pessoas": 18,
+      "mestrado": 18,
       "doutorado": 0,
       "semNivel": 0
     },
     {
-      "sigla": "REPROAMAZON",
-      "nome": "REPRODUÇÃO ANIMAL NA AMAZÔNIA",
+      "sigla": "PPGBAA",
+      "nome": "BIOTECNOLOGIA APLICADA À AGROPECUÁRIA",
       "grafias": 1,
       "campus": "BELÉM",
-      "pessoas": 11,
-      "mestrado": 3,
-      "doutorado": 8,
+      "pessoas": 16,
+      "mestrado": 16,
+      "doutorado": 0,
       "semNivel": 0
     },
     {
@@ -87,9 +77,19 @@
       "nome": "CIÊNCIAS BIOLÓGICAS",
       "grafias": 1,
       "campus": "BELÉM",
-      "pessoas": 10,
-      "mestrado": 8,
-      "doutorado": 2,
+      "pessoas": 16,
+      "mestrado": 12,
+      "doutorado": 4,
+      "semNivel": 0
+    },
+    {
+      "sigla": "REPROAMAZON",
+      "nome": "REPRODUÇÃO ANIMAL NA AMAZÔNIA",
+      "grafias": 1,
+      "campus": "BELÉM",
+      "pessoas": 12,
+      "mestrado": 3,
+      "doutorado": 9,
       "semNivel": 0
     },
     {
@@ -97,8 +97,8 @@
       "nome": "ZOOTECNIA NOS TRÓPICOS",
       "grafias": 2,
       "campus": "PARAUAPEBAS",
-      "pessoas": 8,
-      "mestrado": 6,
+      "pessoas": 11,
+      "mestrado": 9,
       "doutorado": 2,
       "semNivel": 0
     },
@@ -136,11 +136,11 @@
   "campi": [
     {
       "campus": "BELÉM",
-      "pessoas": 192
+      "pessoas": 220
     },
     {
       "campus": "PARAUAPEBAS",
-      "pessoas": 8
+      "pessoas": 11
     },
     {
       "campus": "CAPANEMA",
