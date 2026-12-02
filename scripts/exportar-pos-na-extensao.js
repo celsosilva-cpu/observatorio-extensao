@@ -29,7 +29,32 @@ const { partesDoCurso } = require('../src/historico/linha-busca-discente');
 const NIVEL_ESCRITO = { MESTRADO: 'Mestrado', DOUTORADO: 'Doutorado' };
 
 const ENTRADA = path.join(__dirname, '..', 'data-privado', 'externos-na-pos.json');
+const BACKUP = path.join(__dirname, '..', 'data-privado', 'externos-na-pos.backup.json');
 const SAIDA = path.join(__dirname, '..', 'site', 'observatorio', 'pos-na-extensao.json');
+
+// QUANTAS LISTAS JÁ FORAM CONFERIDAS, de verdade.
+//
+// `acoesFeitas` conta a passada ATUAL, e a varredura pode recomeçar do zero —
+// foi o que aconteceu em 02/12/2026: o arquivo mostrava 377 de 1.052 enquanto
+// o backup provava que as 1.052 já tinham sido conferidas horas antes. A
+// página então dizia que faltava um terço quando faltava zero.
+//
+// As DECISÕES são cumulativas: a nova passada começa com todas as de antes. Se
+// o backup não tem ninguém que o atual não tenha, o conhecimento de hoje
+// inclui o daquela passada, e a cobertura é a MAIOR já alcançada. Se tiver
+// alguém a mais, não dá para somar — aí vale só a passada atual, e o aviso sai
+// no terminal.
+function coberturaReal(atual, backup) {
+  const agora = (atual.acoesFeitas || []).length;
+  if (!backup) return { conferidas: agora, passadaAtual: agora };
+  const perdidos = Object.keys(backup.decisoes || {}).filter((k) => !(atual.decisoes || {})[k]);
+  if (perdidos.length) {
+    console.warn(`  ! o backup tem ${perdidos.length} pessoas que o arquivo atual não tem: cobertura só da passada atual`);
+    return { conferidas: agora, passadaAtual: agora };
+  }
+  const antes = (backup.acoesFeitas || []).length;
+  return { conferidas: Math.max(agora, antes), passadaAtual: agora };
+}
 
 async function universoDeListas() {
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_KEY) return null;
@@ -110,8 +135,10 @@ function agregar(varredura) {
 
 async function principal() {
   const varredura = JSON.parse(fs.readFileSync(ENTRADA, 'utf8'));
+  let backup = null;
+  try { backup = JSON.parse(fs.readFileSync(BACKUP, 'utf8')); } catch (e) { /* sem backup, sem problema */ }
   const dados = agregar(varredura);
-  const conferidas = (varredura.acoesFeitas || []).length;
+  const { conferidas, passadaAtual } = coberturaReal(varredura, backup);
   const falhas = Object.keys(varredura.falhas || {}).length;
   const universo = await universoDeListas();
 
@@ -127,6 +154,9 @@ async function principal() {
       listasComExterno: universo,
       falhas,
       completa: universo != null && conferidas >= universo,
+      // quando uma nova passada está em curso, dizer isso em vez de parecer
+      // que a varredura nunca terminou
+      passadaEmCurso: passadaAtual < conferidas ? passadaAtual : null,
     },
     ...dados,
   };
@@ -136,7 +166,8 @@ async function principal() {
   console.log(`  ${dados.pessoas.daPos} da pós em ${dados.pessoas.analisadas} analisadas`);
   console.log(`  mestrado ${dados.porNivel.Mestrado} · doutorado ${dados.porNivel.Doutorado} · sem informação ${dados.porNivel.semInformacao}`);
   console.log(`  ${dados.programas.length} programas · ${dados.campi.length} campi`);
-  console.log(`  cobertura: ${conferidas}${universo ? ' de ' + universo : ''} listas${falhas ? ` · ${falhas} falhas` : ''}`);
+  console.log(`  cobertura: ${conferidas}${universo ? ' de ' + universo : ''} listas${falhas ? ` · ${falhas} falhas` : ''}`
+    + (passadaAtual < conferidas ? ` · nova passada em curso: ${passadaAtual}` : ''));
 }
 
 if (require.main === module) {

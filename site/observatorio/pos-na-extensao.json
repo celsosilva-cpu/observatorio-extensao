@@ -4,10 +4,11 @@
   "comoRefazer": "node scripts/varrer-externos-pos.js && node scripts/exportar-pos-na-extensao.js",
   "gerado": "2026-12-02",
   "cobertura": {
-    "listasConferidas": 581,
+    "listasConferidas": 1052,
     "listasComExterno": 1052,
     "falhas": 16,
-    "completa": false
+    "completa": true,
+    "passadaEmCurso": 730
   },
   "pessoas": {
     "analisadas": 9920,

@@ -3614,10 +3614,17 @@
   //    dizem isso, em vez de parecerem filtrados.
   function coberturaEmPalavras(c) {
     if (!c) return '';
-    if (c.completa) return 'todas as ' + fmt(c.listasConferidas) + ' listas com externo declarado já foram conferidas';
-    if (!c.listasComExterno) return fmt(c.listasConferidas) + ' listas conferidas até agora';
+    // "nova passada em curso" é diferente de "nunca terminou": a primeira volta
+    // já cobriu tudo, e a segunda existe para pegar quem foi classificado
+    // depois. Dizer só o número da passada atual faria parecer que falta
+    // conferir o que já foi conferido.
+    var revisao = c.passadaEmCurso
+      ? ' · uma nova passada está em curso (' + fmt(c.passadaEmCurso) + ' até agora), para alcançar quem foi classificado depois'
+      : '';
+    if (c.completa) return 'todas as ' + fmt(c.listasConferidas) + ' listas com externo declarado já foram conferidas' + revisao;
+    if (!c.listasComExterno) return fmt(c.listasConferidas) + ' listas conferidas até agora' + revisao;
     return fmt(c.listasConferidas) + ' de ' + fmt(c.listasComExterno) + ' listas conferidas ('
-      + pctBR(c.listasConferidas / c.listasComExterno * 100) + ') — a varredura continua';
+      + pctBR(c.listasConferidas / c.listasComExterno * 100) + ') — a varredura continua' + revisao;
   }
 
   function semPosx(ids) {
@@ -3658,8 +3665,9 @@
             + '(o PPGSPAA é "da Amazônia" no doutorado e "na Amazônia" no mestrado), e agrupar pelo nome partiria um programa em dois. '
             + (semPrograma ? fmt(semPrograma) + ' pessoas ficaram fora da lista de programas porque a ficha veio sem o curso. ' : '')
             + 'O campus é o do <b>programa</b> de pós, não o lugar da ação: quem estuda em Belém pode ter participado de uma ação em Capanema.</p>' : ''),
-      alerta: '<p><b>A varredura de participantes não terminou.</b> ' + (cob ? coberturaEmPalavras(cob) : 'Cobertura ainda não publicada')
-        + '. A ordem dos programas pode mudar até o fim.</p>'
+      alerta: '<p><b>' + (cob && cob.completa ? 'Cobertura da varredura:' : 'A varredura de participantes não terminou:') + '</b> '
+        + (cob ? coberturaEmPalavras(cob) : 'Cobertura ainda não publicada')
+        + '. ' + (cob && cob.completa ? 'Os números mudam quando a revisão alcança gente classificada depois.' : 'A ordem dos programas pode mudar até o fim.') + '</p>'
         + '<p><b>Os cartões de quem participa ignoram o ano escolhido no topo</b>, e não é falha do filtro: a varredura guarda quem é a pessoa, '
         + 'não em que lista ela apareceu. Só o cartão da equipe responde ao ano.</p>'
         + '<p>O público das ações ainda não é separado por nível: isso depende da próxima classificação por CPF.</p>',
