@@ -8,7 +8,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { juntarAchados, listasJaLidas, ordemDeBusca } = require('../src/historico/participantes/achados-sem-curso');
+const { juntarAchados, listasJaLidas, ordemDeBusca, ehSessaoMorta, deveSalvar } = require('../src/historico/participantes/achados-sem-curso');
 
 const a1 = { acao: 'EV055-2021', cpf: '11111111111', nome: 'A' };
 const a2 = { acao: 'CR008-2023', cpf: '22222222222', nome: 'B' };
@@ -91,4 +91,38 @@ test('a ordem não perde nem duplica ação', () => {
   const fila = ordemDeBusca(entrada);
   assert.equal(fila.length, entrada.length);
   assert.deepEqual(fila.map((a) => a.codigo).sort(), entrada.map((a) => a.codigo).sort());
+});
+
+// DUAS FALHAS REAIS, de 02/12/2026. A busca rodou 5h10 e não entregou nada:
+//   · o navegador morreu no meio e o programa ficou pendurado esperando uma
+//     resposta que nunca vinha, segurando a trava do SIGAA à toa;
+//   · como só gravava no fim, interromper significava perder tudo.
+// As duas viraram regra testada, porque repetir a corrida sem consertá-las
+// seria repetir o mesmo erro por mais cinco horas.
+
+test('reconhece a queda do navegador pelo texto do erro', () => {
+  for (const m of [
+    'Target page, context or browser has been closed',
+    'Protocol error (Runtime.callFunctionOn): Target closed',
+    'browserContext.newPage: Browser closed',
+    'Execution context was destroyed',
+  ]) assert.equal(ehSessaoMorta(m), true, m);
+});
+
+test('erro comum de página não é queda de navegador', () => {
+  for (const m of ['Timeout 15000ms exceeded', 'locator.click: element not visible', '']) {
+    assert.equal(ehSessaoMorta(m), false, m);
+  }
+  assert.equal(ehSessaoMorta(null), false);
+});
+
+test('grava sempre que acha alguém', () => {
+  assert.equal(deveSalvar(7, true, 25), true, 'achou: grava na hora, qualquer que seja a contagem');
+});
+
+test('sem achar, grava de tempos em tempos', () => {
+  assert.equal(deveSalvar(25, false, 25), true);
+  assert.equal(deveSalvar(50, false, 25), true);
+  assert.equal(deveSalvar(24, false, 25), false);
+  assert.equal(deveSalvar(0, false, 25), false, 'no começo não há o que gravar');
 });

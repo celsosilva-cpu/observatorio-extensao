@@ -52,4 +52,26 @@ function ordemDeBusca(acoes) {
   });
 }
 
-module.exports = { juntarAchados, listasJaLidas, ordemDeBusca };
+// O NAVEGADOR MORREU? Em 02/12/2026 a busca rodou 5h10 sem entregar nada: o
+// Chromium caiu no meio e o programa ficou pendurado esperando uma resposta que
+// nunca vinha — 0,5% de CPU, nenhum navegador aberto, e a trava do SIGAA presa
+// à toa. Uma corrida longa precisa saber a diferença entre "esta página falhou"
+// (segue adiante) e "não há mais navegador" (levanta outro).
+const RX_SESSAO_MORTA = /target.*clos|browser.*clos|context.*(clos|destroy)|session.*clos|disconnected/i;
+
+function ehSessaoMorta(mensagem) {
+  return RX_SESSAO_MORTA.test(String(mensagem || ''));
+}
+
+// QUANDO GRAVAR. Gravar só no fim significa perder tudo ao interromper — e, numa
+// corrida de horas, também significa não poder acompanhar o progresso. Grava
+// sempre que acha alguém, e de tempos em tempos mesmo sem achar, para que o
+// número de listas já lidas não se perca.
+function deveSalvar(lidas, achouAgora, intervalo = 25) {
+  if (achouAgora) return true;
+  const n = Number(lidas) || 0;
+  const passo = Number(intervalo) || 25;
+  return n > 0 && n % passo === 0;
+}
+
+module.exports = { juntarAchados, listasJaLidas, ordemDeBusca, ehSessaoMorta, deveSalvar };

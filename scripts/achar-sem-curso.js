@@ -30,7 +30,7 @@ const { coletarParticipantes } = require('../src/historico/participantes/coletor
 const { hashCpf } = require('../src/historico/participantes/cache-classificacao');
 const { normalizarCpf } = require('../src/historico/participantes/normalizar-cpf');
 const { semCurso } = require('../src/historico/participantes/repescar-sem-curso');
-const { juntarAchados, listasJaLidas, ordemDeBusca } = require('../src/historico/participantes/achados-sem-curso');
+const { juntarAchados, listasJaLidas, ordemDeBusca, ehSessaoMorta, deveSalvar } = require('../src/historico/participantes/achados-sem-curso');
 const { fetchResiliente } = require('../src/historico/fetch-resiliente');
 
 const arg = (nome, padrao) => {
@@ -66,17 +66,43 @@ async function principal() {
   if (jaAchados.length) log(`${jaAchados.length} já achado(s) em rodadas anteriores · ${jaLidas.size} listas já lidas · faltam ${procurados.size}`);
 
   const supa = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY, { global: { fetch: fetchResiliente } });
-  const { data: brutas, error } = await supa
-    .from('bi_acoes').select('codigo, part_total').gt('part_total', 0);
-  if (error) throw new Error(error.message);
+  // PAGINAR. O Supabase devolve no máximo 1.000 linhas por consulta, e são 1.572
+  // ações com lista: sem paginar, 572 delas nunca eram olhadas — e os que
+  // faltavam podiam estar justamente ali. Descoberto em 02/12/2026, quando o
+  // próprio log do script dizia "1000 ações com lista".
+  const brutas = [];
+  for (let de = 0; ; de += 1000) {
+    const { data, error } = await supa
+      .from('bi_acoes').select('codigo, part_total').gt('part_total', 0).range(de, de + 999);
+    if (error) throw new Error(error.message);
+    brutas.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
   const acoes = ordemDeBusca(brutas);
   const cursos = acoes.filter((a) => String(a.codigo).startsWith('CR')).length;
   log(`${acoes.length} ações com lista. CURSOS primeiro (${cursos}): aluno especial cursa disciplina, e ali a chance é 5,6x maior.`);
 
-  const sessao = await login();
+  let sessao = await login();
   const achados = [];
   let lidas = 0;
   const lidasAgora = [];
+
+  // Grava DURANTE a corrida, não só no fim: cinco horas de trabalho não podem
+  // depender de o processo chegar vivo ao final.
+  const salvar = () => {
+    const parciais = juntarAchados(jaAchados, achados);
+    fs.writeFileSync(SAIDA, JSON.stringify({
+      oQueE: 'Pessoas que a varredura marcou como da pós sem conseguir ler o curso na ficha. '
+        + 'Para conferência humana na tela do SIGAA. NÃO vai para o git, para o site nem para o banco.',
+      gerado: new Date().toISOString(),
+      emAndamento: parciais.length < QUANTOS,
+      comoConferir: 'No SIGAA, módulo Stricto Sensu: Discente > Buscar Discente, procurar pelo CPF, '
+        + 'abrir a ficha e olhar o campo "Curso".',
+      achados: parciais,
+      listasLidas: listasJaLidas(antes.listasLidas, lidasAgora),
+      faltam: procurados.size - achados.length,
+    }, null, 2) + '\n', 'utf8');
+  };
   try {
     for (const acao of acoes) {
       if (achados.length + jaAchados.length >= QUANTOS || lidas >= LIMITE_ACOES) break;
@@ -84,17 +110,30 @@ async function principal() {
       lidas++;
       lidasAgora.push(acao.codigo);
       let lista = [];
-      try { lista = await coletarParticipantes(sessao.page, acao.codigo) || []; } catch (e) { continue; }
+      try {
+        lista = await coletarParticipantes(sessao.page, acao.codigo) || [];
+      } catch (e) {
+        if (!ehSessaoMorta(e.message)) continue;   // página ruim: segue adiante
+        log(`  ↻ o navegador caiu (${String(e.message).split('\n')[0].slice(0, 60)}) — levantando outro`);
+        try { await sessao.browser.close(); } catch (e2) { /* já morreu */ }
+        sessao = await login();
+        continue;
+      }
+      let achouNestaAcao = false;
       for (const p of lista) {
         const cpf = normalizarCpf(p.cpf);
         if (!cpf) continue;
         const h = hashCpf(cpf);
         if (!procurados.has(h)) continue;
         achados.push({ acao: acao.codigo, nome: p.nome || '(a lista não trouxe o nome)', cpf, motivoGravado: procurados.get(h) });
+        achouNestaAcao = true;
         procurados.delete(h);
         if (achados.length >= QUANTOS) break;
       }
-      if (lidas % 25 === 0) log(`${lidas} listas lidas · ${achados.length} achado(s)`);
+      if (deveSalvar(lidas, achouNestaAcao, 25)) {
+        salvar();
+        log(`${lidas} listas lidas · ${achados.length + jaAchados.length} de ${QUANTOS} achado(s) · gravado`);
+      }
     }
   } finally {
     try { await sessao.browser.close(); } catch (e) { /* noop */ }

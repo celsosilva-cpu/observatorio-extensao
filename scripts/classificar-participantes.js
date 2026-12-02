@@ -306,8 +306,19 @@ async function main() {
   const cache = await carregarCacheSupabase(supa);
   console.log(`Cache: ${Object.keys(cache).length} pessoas já classificadas`);
 
-  const { data: acoesTodas, error } = await supa.from('bi_acoes').select('codigo, part_atualizado_em').eq('ano', ANO);
-  if (error) throw new Error('bi_acoes (select): ' + error.message);
+  // PAGINAR, mesmo que hoje caiba. O Supabase devolve no máximo 1.000 linhas por
+  // consulta e NÃO avisa quando corta. O maior ano tem 801 ações (2025, em
+  // 02/12/2026): cabe — e a 199 de uma falha silenciosa, que chegaria sem erro
+  // nenhum, só com ações deixadas de fora da classificação. Custa três linhas
+  // evitar isso agora em vez de descobrir depois.
+  const acoesTodas = [];
+  for (let de = 0; ; de += 1000) {
+    const { data, error } = await supa.from('bi_acoes')
+      .select('codigo, part_atualizado_em').eq('ano', ANO).range(de, de + 999);
+    if (error) throw new Error('bi_acoes (select): ' + error.message);
+    acoesTodas.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
   let acoes;
   if (CODIGOS.length) {
     acoes = acoesTodas.filter((a) => CODIGOS.includes(a.codigo));
