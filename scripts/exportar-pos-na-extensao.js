@@ -1,0 +1,135 @@
+// Transforma a varredura da pós (arquivo privado) em CONTAGENS que podem ir
+// para o site.
+//
+// A varredura lê, ação por ação, as listas de participantes marcados "Externo"
+// e pergunta ao módulo Stricto do SIGAA se aquela pessoa é aluna da pós da
+// UFRA. O resultado mora em data-privado/externos-na-pos.json, com uma linha
+// por PESSOA (chave = resumo do CPF, nunca o CPF) e o programa dela.
+//
+// Daqui sai um arquivo com SÓ NÚMEROS — nenhum resumo de CPF, nenhum nome —
+// e por isso versionado e servido junto da página, como pos-em-equipes.json.
+//
+// Por que o programa pode ser publicado: é um dado institucional ("quantos
+// alunos do PPGAGRO apareceram em extensão"), não um atributo da pessoa. Por
+// isso não leva o piso de 5 que protege cor/raça e deficiência no perfil.
+//
+//   node scripts/exportar-pos-na-extensao.js
+//
+// O universo da varredura (quantas listas existem para conferir) vem do banco.
+// Sem banco, o arquivo sai mesmo assim, com o universo em null — e a página
+// diz "cobertura desconhecida" em vez de inventar uma.
+
+require('dotenv').config();
+const fs = require('node:fs');
+const path = require('node:path');
+const { createClient } = require('@supabase/supabase-js');
+const { decompoePrograma } = require('../src/historico/participantes/programa-da-pos');
+
+const ENTRADA = path.join(__dirname, '..', 'data-privado', 'externos-na-pos.json');
+const SAIDA = path.join(__dirname, '..', 'site', 'observatorio', 'pos-na-extensao.json');
+
+async function universoDeListas() {
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_KEY) return null;
+  try {
+    const supa = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
+    const { count, error } = await supa
+      .from('bi_acoes')
+      .select('codigo', { count: 'exact', head: true })
+      .gt('part_total', 0)
+      .gt('part_externo', 0);
+    if (error) throw new Error(error.message);
+    return count;
+  } catch (e) {
+    console.warn(`  ! não deu para medir o universo no banco (${e.message}) — cobertura sai em branco`);
+    return null;
+  }
+}
+
+function agregar(varredura) {
+  const decisoes = varredura.decisoes || {};
+  const pessoas = Object.values(decisoes);
+  const daPos = pessoas.filter((p) => p && p.pos === true);
+
+  const porNivel = { Mestrado: 0, Doutorado: 0, semInformacao: 0 };
+  const porSigla = new Map();
+  const porCampus = new Map();
+
+  for (const pessoa of daPos) {
+    const p = decompoePrograma(pessoa.programa);
+    if (p.nivel) porNivel[p.nivel] += 1; else porNivel.semInformacao += 1;
+
+    if (p.sigla) {
+      const atual = porSigla.get(p.sigla) || { sigla: p.sigla, nome: p.nome, campus: p.campus, n: 0, nomes: new Set() };
+      atual.n += 1;
+      if (p.nome) atual.nomes.add(p.nome);
+      // o campus da sigla é estável; se divergir, fica o primeiro visto
+      if (!atual.campus && p.campus) atual.campus = p.campus;
+      porSigla.set(p.sigla, atual);
+    }
+    const campus = p.campus || null;
+    if (campus) porCampus.set(campus, (porCampus.get(campus) || 0) + 1);
+  }
+
+  const programas = [...porSigla.values()]
+    .map((x) => ({
+      sigla: x.sigla,
+      // o nome mais curto entre as grafias: é o que cabe na tela, e as outras
+      // variam só no "NA/DA Amazônia"
+      nome: [...x.nomes].sort((a, b) => a.length - b.length)[0] || null,
+      grafias: x.nomes.size,
+      campus: x.campus,
+      pessoas: x.n,
+    }))
+    .sort((a, b) => b.pessoas - a.pessoas || a.sigla.localeCompare(b.sigla));
+
+  const campi = [...porCampus.entries()]
+    .map(([campus, pessoas]) => ({ campus, pessoas }))
+    .sort((a, b) => b.pessoas - a.pessoas || a.campus.localeCompare(b.campus));
+
+  // quantas das pessoas da pós ficaram sem programa na ficha
+  const semPrograma = daPos.length - programas.reduce((s, p) => s + p.pessoas, 0);
+
+  return {
+    pessoas: { analisadas: pessoas.length, daPos: daPos.length, semPrograma },
+    porNivel,
+    programas,
+    campi,
+  };
+}
+
+async function principal() {
+  const varredura = JSON.parse(fs.readFileSync(ENTRADA, 'utf8'));
+  const dados = agregar(varredura);
+  const conferidas = (varredura.acoesFeitas || []).length;
+  const falhas = Object.keys(varredura.falhas || {}).length;
+  const universo = await universoDeListas();
+
+  const saida = {
+    oQueE: 'Participantes marcados "Externo" nas listas do SIGAA que são, na verdade, alunos da pós-graduação da UFRA. '
+      + 'Contagem de PESSOAS distintas, de todos os anos juntos: a varredura não guarda o ano de cada lista. '
+      + 'Nenhum nome, nenhum CPF — só números.',
+    fonte: 'data-privado/externos-na-pos.json (fora do git), produzido por scripts/varrer-externos-pos.js',
+    comoRefazer: 'node scripts/varrer-externos-pos.js && node scripts/exportar-pos-na-extensao.js',
+    gerado: new Date().toISOString().slice(0, 10),
+    cobertura: {
+      listasConferidas: conferidas,
+      listasComExterno: universo,
+      falhas,
+      completa: universo != null && conferidas >= universo,
+    },
+    ...dados,
+  };
+
+  fs.writeFileSync(SAIDA, JSON.stringify(saida, null, 2) + '\n', 'utf8');
+  console.log(`Escrito: ${path.relative(process.cwd(), SAIDA)}`);
+  console.log(`  ${dados.pessoas.daPos} da pós em ${dados.pessoas.analisadas} analisadas`);
+  console.log(`  mestrado ${dados.porNivel.Mestrado} · doutorado ${dados.porNivel.Doutorado} · sem informação ${dados.porNivel.semInformacao}`);
+  console.log(`  ${dados.programas.length} programas · ${dados.campi.length} campi`);
+  console.log(`  cobertura: ${conferidas}${universo ? ' de ' + universo : ''} listas${falhas ? ` · ${falhas} falhas` : ''}`);
+}
+
+if (require.main === module) {
+  principal().catch((e) => { console.error(e.message); process.exit(1); });
+}
+
+module.exports = { agregar };

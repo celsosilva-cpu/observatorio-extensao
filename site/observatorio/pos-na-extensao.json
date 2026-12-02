@@ -1,0 +1,119 @@
+{
+  "oQueE": "Participantes marcados \"Externo\" nas listas do SIGAA que são, na verdade, alunos da pós-graduação da UFRA. Contagem de PESSOAS distintas, de todos os anos juntos: a varredura não guarda o ano de cada lista. Nenhum nome, nenhum CPF — só números.",
+  "fonte": "data-privado/externos-na-pos.json (fora do git), produzido por scripts/varrer-externos-pos.js",
+  "comoRefazer": "node scripts/varrer-externos-pos.js && node scripts/exportar-pos-na-extensao.js",
+  "gerado": "2026-12-02",
+  "cobertura": {
+    "listasConferidas": 377,
+    "listasComExterno": 1052,
+    "falhas": 16,
+    "completa": false
+  },
+  "pessoas": {
+    "analisadas": 9918,
+    "daPos": 230,
+    "semPrograma": 21
+  },
+  "porNivel": {
+    "Mestrado": 128,
+    "Doutorado": 81,
+    "semInformacao": 21
+  },
+  "programas": [
+    {
+      "sigla": "PPGAGRO",
+      "nome": "AGRONOMIA",
+      "grafias": 1,
+      "campus": "BELÉM",
+      "pessoas": 64
+    },
+    {
+      "sigla": "PPGSPAA",
+      "nome": "SAÚDE E PRODUÇÃO ANIMAL DA AMAZÔNIA",
+      "grafias": 2,
+      "campus": "BELÉM",
+      "pessoas": 42
+    },
+    {
+      "sigla": "PPGCF",
+      "nome": "CIÊNCIAS FLORESTAIS",
+      "grafias": 1,
+      "campus": "BELÉM",
+      "pessoas": 29
+    },
+    {
+      "sigla": "PPGBAA",
+      "nome": "BIOTECNOLOGIA APLICADA À AGROPECUÁRIA",
+      "grafias": 1,
+      "campus": "BELÉM",
+      "pessoas": 15
+    },
+    {
+      "sigla": "PPGAQRAT",
+      "nome": "AQUICULTURA E RECURSOS AQUÁTICOS TROPICAIS",
+      "grafias": 1,
+      "campus": "BELÉM",
+      "pessoas": 13
+    },
+    {
+      "sigla": "REPROAMAZON",
+      "nome": "REPRODUÇÃO ANIMAL NA AMAZÔNIA",
+      "grafias": 1,
+      "campus": "BELÉM",
+      "pessoas": 11
+    },
+    {
+      "sigla": "PPGBOT",
+      "nome": "CIÊNCIAS BIOLÓGICAS",
+      "grafias": 1,
+      "campus": "BELÉM",
+      "pessoas": 10
+    },
+    {
+      "sigla": "PPGIZT",
+      "nome": "ZOOTECNIA NOS TRÓPICOS",
+      "grafias": 2,
+      "campus": "PARAUAPEBAS",
+      "pessoas": 8
+    },
+    {
+      "sigla": "PPGMCA",
+      "nome": "CIÊNCIAS AGRÁRIAS",
+      "grafias": 1,
+      "campus": "BELÉM",
+      "pessoas": 8
+    },
+    {
+      "sigla": "PPGDRSA",
+      "nome": "DESENVOLVIMENTO REGIONAL E SUSTENTABILIDADE NA AMAZÔNIA",
+      "grafias": 1,
+      "campus": "CAPANEMA",
+      "pessoas": 6
+    },
+    {
+      "sigla": "PROFIAP",
+      "nome": "ADMINISTRAÇÃO PÚBLICA - PROFIAP",
+      "grafias": 1,
+      "campus": "TOMÉ-AÇU",
+      "pessoas": 3
+    }
+  ],
+  "campi": [
+    {
+      "campus": "BELÉM",
+      "pessoas": 192
+    },
+    {
+      "campus": "PARAUAPEBAS",
+      "pessoas": 8
+    },
+    {
+      "campus": "CAPANEMA",
+      "pessoas": 6
+    },
+    {
+      "campus": "TOMÉ-AÇU",
+      "pessoas": 3
+    }
+  ]
+}
