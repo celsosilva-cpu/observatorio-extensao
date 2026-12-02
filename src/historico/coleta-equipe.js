@@ -141,7 +141,12 @@ async function coletar({ client, fila, log = () => {}, onProgresso = () => {}, d
         seguidas = 0;
         const grav = await gravar(client, codigo, r.linhas || []);
         resumo.pessoas += grav.gravadas;
-        if (grav.gravadas === 0) { resumo.semLista++; log(`${prefixo} — sem ninguém nas duas listas`); }
+        if (grav.gravadas === 0) {
+          resumo.semLista++;
+          // `preservado` quer dizer que havia (ou podia haver) lista gravada e
+          // nada foi apagado. Ver gravar-equipe.js: vazio não apaga.
+          log(`${prefixo} — sem ninguém nas duas listas${grav.preservado ? ' (o que havia foi preservado)' : ''}`);
+        }
         else { resumo.ok++; log(`${prefixo} — equipe ${grav.membros} · público ${grav.publico}`); }
       } catch (e) {
         resumo.erro++;
