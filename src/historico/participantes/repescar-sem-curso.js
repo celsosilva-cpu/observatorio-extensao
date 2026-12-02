@@ -43,4 +43,19 @@ function marcarFeita(feitas, codigo) {
   return feitas;
 }
 
-module.exports = { semCurso, devePerguntar, deveLerAcao, marcarFeita };
+// POR QUE a pessoa ficou sem curso. Em 02/12/2026 a repescagem reperguntou
+// pelas 21 e nenhuma se resolveu — e não deu para saber se o SIGAA não tem o
+// dado ou se o robô não conseguiu abrir a ficha, porque a frase gravada era a
+// mesma nos dois casos. São problemas diferentes: "não abriu" é do robô e vale
+// insistir; "abriu e não tinha" é do SIGAA e insistir não adianta.
+//
+// `n` é quantas fichas o robô achou para aquele CPF (0 = não abriu nenhuma,
+// 1 = uma, mais de 1 = vários vínculos).
+function motivoSemCurso(n, programa) {
+  if (programa) return null;
+  if (!n) return '(a ficha não abriu)';
+  if (n === 1) return '(a ficha não trouxe o curso)';
+  return `(nenhum dos ${n} vínculos trouxe o curso)`;
+}
+
+module.exports = { semCurso, devePerguntar, deveLerAcao, marcarFeita, motivoSemCurso };

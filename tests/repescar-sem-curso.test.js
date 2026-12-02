@@ -8,7 +8,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { semCurso, devePerguntar, deveLerAcao, marcarFeita } = require('../src/historico/participantes/repescar-sem-curso');
+const { semCurso, devePerguntar, deveLerAcao, marcarFeita, motivoSemCurso } = require('../src/historico/participantes/repescar-sem-curso');
 
 test('"é da pós mas a ficha não trouxe o curso" é resposta pela metade', () => {
   assert.equal(semCurso({ pos: true, programa: '(a ficha não trouxe o curso)' }), true);
@@ -88,4 +88,32 @@ test('o código é comparado como veio, sem truques de caixa', () => {
   const feitas = ['EV001-2025'];
   marcarFeita(feitas, 'ev001-2025');
   assert.equal(feitas.length, 2, 'caixa diferente é outro código: quem normaliza é quem monta a lista');
+});
+
+// Em 02/12/2026 a repescagem reperguntou pelas 21 sem curso e nenhuma se
+// resolveu. Não deu para saber por quê: o robô gravava a MESMA frase quando
+// não conseguia abrir a ficha e quando abria e não achava o campo. São
+// problemas diferentes — um é do robô, o outro é do SIGAA — e só um deles
+// vale insistir.
+test('ficha que não abriu não é ficha sem o campo', () => {
+  assert.equal(motivoSemCurso(0, null), '(a ficha não abriu)');
+  assert.equal(motivoSemCurso(1, null), '(a ficha não trouxe o curso)');
+});
+
+test('vários vínculos e nenhum com curso tem motivo próprio', () => {
+  assert.equal(motivoSemCurso(3, null), '(nenhum dos 3 vínculos trouxe o curso)');
+  assert.equal(motivoSemCurso(2, null), '(nenhum dos 2 vínculos trouxe o curso)');
+});
+
+test('com curso lido, não há motivo nenhum a registrar', () => {
+  assert.equal(motivoSemCurso(1, 'MESTRADO EM AGRONOMIA/PPGAGRO - BELÉM'), null);
+  assert.equal(motivoSemCurso(0, 'MESTRADO EM AGRONOMIA/PPGAGRO - BELÉM'), null);
+});
+
+test('todos os motivos continuam sendo reconhecidos como "sem curso"', () => {
+  for (const n of [0, 1, 2]) {
+    const motivo = motivoSemCurso(n, null);
+    assert.equal(semCurso({ pos: true, programa: motivo }), true, motivo);
+    assert.equal(devePerguntar({ pos: true, programa: motivo }, true), true, motivo);
+  }
 });

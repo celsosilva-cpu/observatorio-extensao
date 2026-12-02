@@ -78,7 +78,7 @@ const CODIGOS = (arg('codigos', '') || '').split(/[\s,;]+/).map((c) => c.toUpper
 // conserto que ensinou o robô a ler VÁRIOS vínculos do mesmo CPF: é provável
 // que boa parte deles se resolva só por perguntar outra vez.
 const REPESCAR = ['1', 'true', 'sim'].includes(String(arg('repescar', '')).toLowerCase()) || process.argv.includes('--repescar');
-const { devePerguntar, deveLerAcao, marcarFeita } = require('../src/historico/participantes/repescar-sem-curso');
+const { devePerguntar, deveLerAcao, marcarFeita, motivoSemCurso } = require('../src/historico/participantes/repescar-sem-curso');
 const SO_RELATORIO = tem('relatorio');
 const POR_SESSAO = Number(process.env.CONSULTAS_POR_SESSAO || 60);
 
@@ -307,7 +307,7 @@ function imprimirRelatorio(prog, totalAcoes) {
             // total além do número de pessoas achadas.
             programa = vinculos.find((c) => nivelDoTexto(c) === 'DOUTORADO') || vinculos[0] || null;
           }
-          prog.decisoes[h] = { pos: true, programa: programa || '(a ficha não trouxe o curso)' };
+          prog.decisoes[h] = { pos: true, programa: programa || motivoSemCurso(n, programa) };
           if (vinculos && vinculos.length > 1) prog.decisoes[h].vinculos = vinculos;
           conferidos++; achados++;
         } catch (e) {
