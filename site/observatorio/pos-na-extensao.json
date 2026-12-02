@@ -14,13 +14,13 @@
   "pessoas": {
     "analisadas": 11189,
     "daPos": 262,
-    "semPrograma": 19,
-    "especiais": 3
+    "semPrograma": 10,
+    "especiais": 12
   },
   "porNivel": {
-    "Mestrado": 156,
-    "Doutorado": 87,
-    "semInformacao": 19
+    "Mestrado": 162,
+    "Doutorado": 90,
+    "semInformacao": 10
   },
   "programas": [
     {
@@ -28,9 +28,9 @@
       "nome": "AGRONOMIA",
       "grafias": 1,
       "campus": "BELÉM",
-      "pessoas": 68,
-      "mestrado": 33,
-      "doutorado": 35,
+      "pessoas": 72,
+      "mestrado": 35,
+      "doutorado": 37,
       "semNivel": 0
     },
     {
@@ -58,8 +58,8 @@
       "nome": "AQUICULTURA E RECURSOS AQUÁTICOS TROPICAIS",
       "grafias": 1,
       "campus": "BELÉM",
-      "pessoas": 20,
-      "mestrado": 20,
+      "pessoas": 21,
+      "mestrado": 21,
       "doutorado": 0,
       "semNivel": 0
     },
@@ -68,8 +68,8 @@
       "nome": "BIOTECNOLOGIA APLICADA À AGROPECUÁRIA",
       "grafias": 1,
       "campus": "BELÉM",
-      "pessoas": 16,
-      "mestrado": 16,
+      "pessoas": 19,
+      "mestrado": 19,
       "doutorado": 0,
       "semNivel": 0
     },
@@ -78,9 +78,9 @@
       "nome": "CIÊNCIAS BIOLÓGICAS",
       "grafias": 1,
       "campus": "BELÉM",
-      "pessoas": 16,
+      "pessoas": 17,
       "mestrado": 12,
-      "doutorado": 4,
+      "doutorado": 5,
       "semNivel": 0
     },
     {
