@@ -1474,13 +1474,13 @@
           <div id="pos-rows"></div>
         </div>
         <div class="card">
-          <div class="head"><div><div class="card-tt">Mestrado e doutorado</div></div></div>
+          <div class="head"><div><div class="card-tt">No público: mestrado e doutorado</div></div></div>
           <div class="deg" id="pos-niveis"></div>
           <div class="pos-campi-tit">De que campus vêm</div>
           <div class="campi" id="pos-campi"></div>
         </div>
         <div class="card">
-          <div class="head"><div><div class="card-tt">Os maiores programas</div><div class="card-sub" id="pos-prog-sub">—</div></div></div>
+          <div class="head"><div><div class="card-tt">No público: os maiores programas</div><div class="card-sub" id="pos-prog-sub">—</div></div></div>
           <div id="pos-prog-rows"></div>
         </div>
       </div>
@@ -3716,8 +3716,8 @@
     var progs = POSX.programas;
     var max = Math.max(1, ...progs.map(function (p) { return p.pessoas; }));
     var maior = progs[0];
-    setText('pos-prog-sub', progs.length + ' programas aparecem na extensão; o maior é o '
-      + maior.sigla + ', com ' + fmt(maior.pessoas) + ' estudantes');
+    setText('pos-prog-sub', 'De onde vêm os estudantes de pós que aparecem nas listas de participantes: '
+      + progs.length + ' programas, o maior deles o ' + maior.sigla + ', com ' + fmt(maior.pessoas) + ' pessoas');
 
     // A barra é bipartida: a parte escura é mestrado, a clara é doutorado, e as
     // duas juntas medem o programa contra o MAIOR — assim a mesma barra compara
