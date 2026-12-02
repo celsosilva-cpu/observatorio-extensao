@@ -1404,7 +1404,7 @@
       </div>
       <div class="g-carteira">
         <div class="card serie-card">
-          <div class="card-tt">Estudantes na extensão, ano a ano<span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="serie-metodo"></span></span></div>
+          <div class="card-tt">Estudantes na equipe, ano a ano<span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="serie-metodo"></span></span></div>
           <div class="serie-leg" id="serie-leg"></div>
           <svg id="qf-serie" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
@@ -3338,7 +3338,7 @@
     const pcUfra = (nEst && d.ativos) ? nEst / d.ativos * 100 : null;
     setText('hl-eyebrow', 'Ciclo ' + ano + (parcial ? ' · em andamento' : ''));
     setText('hl-frase', !nEst ? `Perfil dos estudantes ainda não disponível para ${ano}.`
-      : `Em ${ano}, ${plural(nEst, 'estudante fez', 'estudantes fizeram')} extensão na UFRA${pcUfra ? ` — ${pctBR(pcUfra)} dos ${fmt(d.ativos)} estudantes ativos` : ''}. ${d.co ? plural(d.co.coordenadores, 'pessoa coordenou', 'pessoas coordenaram') + ' as ações' : ''}.`);
+      : `Em ${ano}, ${plural(nEst, 'estudante esteve', 'estudantes estiveram')} em equipes de extensão na UFRA${pcUfra ? ` — ${pctBR(pcUfra)} dos ${fmt(d.ativos)} estudantes ativos` : ''}. ${d.co ? plural(d.co.coordenadores, 'pessoa coordenou', 'pessoas coordenaram') + ' as ações' : ''}.`);
     $('hl-right').innerHTML = (() => {
       const prev = (DADOS.perfilEquipesTodas.anos || {})[String(Number(ano) - 1)];
       if (!prev || !nEst) return '';
@@ -3348,12 +3348,12 @@
     const mo = $('modo-ano'); if (mo) mo.classList.remove('on');
 
     // hero
-    setText('hero-lab', 'Estudantes na extensão');
+    setText('hero-lab', 'Estudantes na equipe');
     setText('hero-num', nEst ? fmt(nEst) : '—');
     setText('hero-chip', pcUfra ? pctBR(pcUfra) + ' dos estudantes da UFRA' : 'sem contagem de estudantes ativos');
     setText('hero-vinc', d.co ? fmt(d.co.coordenadores) : '—');
     const hd = $('hero-delta'); if (hd) hd.style.display = 'none';
-    setText('hero-foot', 'pessoas distintas no ano, não registros de equipe · a pós-graduação fica fora');
+    setText('hero-foot', 'quem EXECUTA, não quem assiste: pessoas distintas na equipe, sem ouvinte nem expositor · a pós fica fora');
 
     // KPI 1 — pretos e pardos
     const g = p ? valGrupo(p.negro, p.base) : null;
@@ -3427,8 +3427,8 @@
       if (x.ano === DADOS.anoParcial) s += `<text x="${cx(i).toFixed(1)}" y="${Y_SUB}" text-anchor="middle" font-size="13" font-weight="600" fill="#7D8F87">em andamento</text>`;
     });
     svg.innerHTML = s;
-    $('serie-leg').innerHTML = '<span><span class="sq" style="background:#15683E"></span>estudantes distintos no ano</span>';
-    setText('serie-metodo', 'Cada barra conta as pessoas, não os registros: o estudante que participou de cinco ações conta uma vez. Soma todas as modalidades. A série não acompanha os recortes da página — o perfil é anual e da UFRA inteira.');
+    $('serie-leg').innerHTML = '<span><span class="sq" style="background:#15683E"></span>estudantes distintos na equipe executora</span>';
+    setText('serie-metodo', 'São os estudantes que EXECUTAM a extensão: estão na equipe da ação, não na plateia. Quem apenas assistiu ou recebeu a ação NÃO entra aqui — isso é a seção \"Para quem\". Nem toda pessoa que o SIGAA lista como membro executa: OUVINTE e EXPOSITOR ficam fora, porque a tela de membros mistura plateia com execução (em 2025 eram 425 ouvintes e 826 expositores entre os registros de discente). Cada barra conta as pessoas, não os registros: quem esteve em cinco equipes conta uma vez. Soma todas as modalidades, e a pós-graduação fica fora — o denominador do indicador é a população de graduação. A série não acompanha os recortes da página: o perfil é anual e da UFRA inteira.');
 
     // a equipe: pessoas distintas (estudantes e coordenação) e registros por categoria
     const t = d.t, m = t.mem, p = d.perfil;
