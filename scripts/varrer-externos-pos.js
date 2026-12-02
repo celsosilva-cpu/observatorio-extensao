@@ -70,6 +70,15 @@ const TODAS = tem('todas');
 // invisíveis para ele. Reler tudo custaria 5 h; reler as 36 ações que o banco
 // aponta como classificadas naquele dia custa minutos.
 const CODIGOS = (arg('codigos', '') || '').split(/[\s,;]+/).map((c) => c.toUpperCase()).filter(Boolean);
+// --repescar : pergunta DE NOVO por quem ficou sem o curso na ficha.
+// A decisão "é da pós, mas a ficha não trouxe o curso" é uma resposta pela
+// metade: diz que a pessoa existe e não diz de onde ela é. O robô nunca
+// repergunta — quem tem decisão é pulado —, então esses casos ficam parados
+// para sempre. Em 02/12/2026 eram 21 de 230 (9,1%), todos anteriores ao
+// conserto que ensinou o robô a ler VÁRIOS vínculos do mesmo CPF: é provável
+// que boa parte deles se resolva só por perguntar outra vez.
+const REPESCAR = ['1', 'true', 'sim'].includes(String(arg('repescar', '')).toLowerCase()) || process.argv.includes('--repescar');
+const { devePerguntar, deveLerAcao } = require('../src/historico/participantes/repescar-sem-curso');
 const SO_RELATORIO = tem('relatorio');
 const POR_SESSAO = Number(process.env.CONSULTAS_POR_SESSAO || 60);
 
@@ -189,7 +198,7 @@ function imprimirRelatorio(prog, totalAcoes) {
   const feitas = new Set(prog.acoesFeitas);
   const TENTATIVAS = 3;
   const parqueadas = new Set(Object.entries(prog.falhas).filter(([, n]) => n >= TENTATIVAS).map(([c]) => c));
-  const fila = alvo.filter((a) => !feitas.has(a.codigo) && !parqueadas.has(a.codigo)).slice(0, LIMITE_ACOES);
+  const fila = alvo.filter((a) => deveLerAcao(feitas.has(a.codigo), REPESCAR) && !parqueadas.has(a.codigo)).slice(0, LIMITE_ACOES);
   log(`${alvo.length} ações ${CODIGOS.length ? 'pedidas por código' : 'com lista' + (TODAS ? '' : ' e externo declarado')} · ${feitas.size} já feitas`
     + `${parqueadas.size ? ` · ${parqueadas.size} parqueadas após ${TENTATIVAS} falhas` : ''} · ${fila.length} nesta rodada`);
   if (!fila.length) { imprimirRelatorio(prog, alvo.length); return; }
@@ -257,7 +266,7 @@ function imprimirRelatorio(prog, totalAcoes) {
         if (!cpf) continue;
         if (categoriaDe(cpf) !== 'Externo') continue;
         const h = hashCpf(cpf);
-        if (prog.decisoes[h]) continue;
+        if (!devePerguntar(prog.decisoes[h], REPESCAR)) continue;
         if (!pendentes.has(h)) pendentes.set(h, cpf);
       }
 
