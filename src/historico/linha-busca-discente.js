@@ -63,6 +63,9 @@ function lerLinhaDaBusca(page) {
 // nenhum; a ficha tem "Curso:" — e tem também RG, título de eleitor, nome dos
 // pais, endereço e telefone, que esta função NÃO lê. Lê um campo, pelo rótulo.
 const RX_CURSO = /^Curso$/i;
+// A forma de ingresso diz se a pessoa é ALUNO ESPECIAL — matriculada em
+// disciplina, não no programa, e por isso com o campo "Curso" em branco.
+const RX_INGRESSO = /^Forma de Ingresso$/i;
 
 function lerCursoDaFicha(page) {
   return page.evaluate((fonte) => {
@@ -74,6 +77,19 @@ function lerCursoDaFicha(page) {
     const v = prox ? limpa(prox.innerText).slice(0, 160) : null;
     return v || null;
   }, RX_CURSO.source);
+}
+
+/** A forma de ingresso, pelo rótulo. Um campo, como o curso — nada mais. */
+function lerFormaDeIngressoDaFicha(page) {
+  return page.evaluate((fonte) => {
+    const limpa = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+    const rx = new RegExp(fonte, 'i');
+    const cels = [...document.querySelectorAll('td, th')];
+    const rot = cels.find((c) => rx.test(limpa(c.innerText).replace(/:$/, '')));
+    const prox = rot && rot.nextElementSibling;
+    const v = prox ? limpa(prox.innerText).slice(0, 80) : null;
+    return v || null;
+  }, RX_INGRESSO.source);
 }
 
 /** Só as colunas publicáveis, como { rótulo: valor }. */
@@ -157,5 +173,5 @@ function nivelDaLinha(linha) {
 
 module.exports = {
   RECUSADAS, PERMITIDAS, ROTULOS_DE_PROGRAMA,
-  lerLinhaDaBusca, lerCursoDaFicha, colunasPublicaveis, programaDaLinha, partesDoCurso, nivelDoTexto, nivelDaLinha,
+  lerLinhaDaBusca, lerCursoDaFicha, lerFormaDeIngressoDaFicha, colunasPublicaveis, programaDaLinha, partesDoCurso, nivelDoTexto, nivelDaLinha,
 };

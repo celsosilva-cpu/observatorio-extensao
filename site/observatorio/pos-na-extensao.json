@@ -14,12 +14,13 @@
   "pessoas": {
     "analisadas": 11189,
     "daPos": 262,
-    "semPrograma": 22
+    "semPrograma": 19,
+    "especiais": 3
   },
   "porNivel": {
-    "Mestrado": 153,
+    "Mestrado": 156,
     "Doutorado": 87,
-    "semInformacao": 22
+    "semInformacao": 19
   },
   "programas": [
     {
@@ -57,8 +58,8 @@
       "nome": "AQUICULTURA E RECURSOS AQUÁTICOS TROPICAIS",
       "grafias": 1,
       "campus": "BELÉM",
-      "pessoas": 18,
-      "mestrado": 18,
+      "pessoas": 20,
+      "mestrado": 20,
       "doutorado": 0,
       "semNivel": 0
     },
@@ -83,6 +84,16 @@
       "semNivel": 0
     },
     {
+      "sigla": "PPGIZT",
+      "nome": "ZOOTECNIA NOS TRÓPICOS",
+      "grafias": 2,
+      "campus": "PARAUAPEBAS",
+      "pessoas": 12,
+      "mestrado": 10,
+      "doutorado": 2,
+      "semNivel": 0
+    },
+    {
       "sigla": "REPROAMAZON",
       "nome": "REPRODUÇÃO ANIMAL NA AMAZÔNIA",
       "grafias": 1,
@@ -90,16 +101,6 @@
       "pessoas": 12,
       "mestrado": 3,
       "doutorado": 9,
-      "semNivel": 0
-    },
-    {
-      "sigla": "PPGIZT",
-      "nome": "ZOOTECNIA NOS TRÓPICOS",
-      "grafias": 2,
-      "campus": "PARAUAPEBAS",
-      "pessoas": 11,
-      "mestrado": 9,
-      "doutorado": 2,
       "semNivel": 0
     },
     {

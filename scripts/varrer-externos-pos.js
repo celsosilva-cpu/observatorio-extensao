@@ -52,7 +52,7 @@ const { normalizarCpf } = require('../src/historico/participantes/normalizar-cpf
 const { hashCpf, hashCpfLegado } = require('../src/historico/participantes/cache-classificacao');
 const { carregarCacheSupabase } = require('../src/historico/participantes/cache-supabase');
 const { abrirFicha, abrirFichaDoCandidato } = require('../src/historico/perfil-discente');
-const { lerCursoDaFicha, nivelDoTexto, partesDoCurso } = require('../src/historico/linha-busca-discente');
+const { lerCursoDaFicha, lerFormaDeIngressoDaFicha, lerLinhaDaBusca, nivelDoTexto, partesDoCurso } = require('../src/historico/linha-busca-discente');
 
 const PROGRESSO = path.join(__dirname, '..', 'data-privado', 'externos-na-pos.json');
 
@@ -79,6 +79,7 @@ const CODIGOS = (arg('codigos', '') || '').split(/[\s,;]+/).map((c) => c.toUpper
 // que boa parte deles se resolva só por perguntar outra vez.
 const REPESCAR = ['1', 'true', 'sim'].includes(String(arg('repescar', '')).toLowerCase()) || process.argv.includes('--repescar');
 const { devePerguntar, deveLerAcao, marcarFeita, motivoSemCurso } = require('../src/historico/participantes/repescar-sem-curso');
+const { programaEntreParenteses, ehAlunoEspecial, siglaPeloNome } = require('../src/historico/participantes/aluno-especial');
 const SO_RELATORIO = tem('relatorio');
 const POR_SESSAO = Number(process.env.CONSULTAS_POR_SESSAO || 60);
 
@@ -286,8 +287,16 @@ function imprimirRelatorio(prog, totalAcoes) {
           // pessoa — quase sempre o mestrado e depois o doutorado. Devolver
           // "nome repetido" aqui deixava 28% dos achados sem programa por uma
           // cautela que, nesta busca, não protege de nada.
+          // ALUNO ESPECIAL (achado em 02/12/2026): quem é matriculado numa
+          // DISCIPLINA da pós, não no programa, tem o campo "Curso" da ficha em
+          // branco — e o programa aparece na LINHA DE BUSCA, entre parênteses
+          // depois do nome. A linha está na tela agora, antes de abrir a ficha.
+          const linhaDaBusca = await lerLinhaDaBusca(sessao.page).catch(() => null);
+          const programaDaBusca = programaEntreParenteses(linhaDaBusca);
+
           let programa = null;
           let vinculos = null;
+          let especial = false;
           const n = await abrirFicha(sessao.page).catch(() => 0);
           if (n === 1) {
             programa = await lerCursoDaFicha(sessao.page).catch(() => null);
@@ -307,7 +316,17 @@ function imprimirRelatorio(prog, totalAcoes) {
             // total além do número de pessoas achadas.
             programa = vinculos.find((c) => nivelDoTexto(c) === 'DOUTORADO') || vinculos[0] || null;
           }
+          // Sem curso na ficha: a forma de ingresso diz se é aluno especial, e
+          // aí o programa do parêntese vale. Deixar isso como "sem informação"
+          // seria descartar um dado que o SIGAA tem, só em outro lugar.
+          if (!programa && n === 1) {
+            const forma = await lerFormaDeIngressoDaFicha(sessao.page).catch(() => null);
+            especial = ehAlunoEspecial(forma);
+            if (especial && programaDaBusca) programa = programaDaBusca;
+          }
+
           prog.decisoes[h] = { pos: true, programa: programa || motivoSemCurso(n, programa) };
+          if (especial) prog.decisoes[h].especial = true;
           if (vinculos && vinculos.length > 1) prog.decisoes[h].vinculos = vinculos;
           conferidos++; achados++;
         } catch (e) {
