@@ -2,7 +2,7 @@
  "oQueE": "Alunos de PÓS-GRADUAÇÃO dentro das equipes executoras de eventos, contados por ano. Serve para tirar a pós do indicador \"estudantes de graduação envolvidos em extensão\", cujo denominador é só a população de graduação. Contagem apenas: nenhum nome, nenhum dado de pessoa.",
  "fonte": "data-privado/perfil-discente.json (fora do git), cruzado com acao_pessoa",
  "comoRefazer": "node scripts/nivel-perfil-discente.js --exportar",
- "gerado": "2026-12-01",
+ "gerado": "2026-12-02",
  "pessoas": {
   "comPerfil": 10911,
   "graduacao": 10821,
@@ -11,21 +11,21 @@
  },
  "emEquipesDeEventos": {
   "2020": 3,
-  "2021": 7,
+  "2021": 8,
   "2022": 7,
   "2023": 3,
-  "2024": 15,
-  "2025": 25,
+  "2024": 24,
+  "2025": 26,
   "2026": 21
  },
  "totalEmEquipesDeEventos": {
   "2020": 502,
-  "2021": 642,
-  "2022": 1167,
-  "2023": 1194,
-  "2024": 3066,
-  "2025": 3426,
-  "2026": 2830
+  "2021": 691,
+  "2022": 1411,
+  "2023": 1304,
+  "2024": 3404,
+  "2025": 3767,
+  "2026": 3101
  },
  "emEquipesDeCursos": {
   "2021": 0,
@@ -36,12 +36,12 @@
   "2026": 5
  },
  "totalEmEquipesDeCursos": {
-  "2021": 167,
+  "2021": 177,
   "2022": 153,
   "2023": 227,
   "2024": 503,
   "2025": 530,
-  "2026": 542
+  "2026": 544
  },
  "emEquipesDeProgramas": {
   "2021": 0,
@@ -76,14 +76,14 @@
   "2022": 429,
   "2023": 1135,
   "2024": 1019,
-  "2025": 1559,
-  "2026": 1146
+  "2025": 1606,
+  "2026": 1170
  },
  "emProjetosEmExecucao": {
   "2026": 17
  },
  "totalEmProjetosEmExecucao": {
-  "2026": 3604
+  "2026": 3654
  },
  "emEquipesDeServicos": {
   "2021": 0,
@@ -97,7 +97,7 @@
   "2021": 4,
   "2022": 68,
   "2023": 91,
-  "2024": 198,
+  "2024": 235,
   "2025": 240,
   "2026": 451
  }

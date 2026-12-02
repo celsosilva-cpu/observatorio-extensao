@@ -21,10 +21,21 @@
 const { normalizarNome } = require('./coordenacao');
 const { norm } = require('./perfil-discente');
 
-// OUVINTE e EXPOSITOR ficam FORA: a tela "Membros da Equipe" do SIGAA mistura
-// plateia com execução (em 2025 eram 425 ouvintes e 826 expositores entre os
-// 7.339 registros de discente). O indicador fala em equipe EXECUTORA.
-const FUNCAO_PLATEIA = new Set(['OUVINTE', 'EXPOSITOR', 'EXPOSITOR (A)']);
+// OUVINTE fica FORA: a tela "Membros da Equipe" do SIGAA mistura plateia com
+// execução, e o indicador fala em equipe EXECUTORA. Em 2025 eram 425 ouvintes
+// entre os registros de discente.
+//
+// EXPOSITOR CONTA (decisão do Celso em 02/12/2026). Até então os dois estavam
+// no mesmo balde, o que era um atalho: ouvinte ASSISTE, expositor É ASSISTIDO.
+// Numa mostra ou feira é o expositor quem entrega o conteúdo a quem visita —
+// apresenta, explica, responde —, e portanto está do lado de quem faz a ação
+// acontecer, não do lado de quem a recebe. Ele não organiza o evento, mas
+// executa a parte dele.
+//
+// Peso medido ANTES de mudar: 273 estudantes de 2025 apareciam só como
+// expositores e sumiam da conta (5,9% a mais); entre 2021 e 2026, de 45 a 273
+// por ano. A decisão está registrada em docs/conceitos-observatorio.md.
+const FUNCAO_PLATEIA = new Set(['OUVINTE']);
 
 /**
  * Devolve { ano: Map<chaveDoPainel, Set<chaveDePerfil>> }.
