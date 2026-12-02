@@ -1474,7 +1474,7 @@
           <div id="pos-rows"></div>
         </div>
         <div class="card">
-          <div class="head"><div><div class="card-tt">Mestrado e doutorado</div><div class="card-sub" id="pos-niv-sub">—</div></div></div>
+          <div class="head"><div><div class="card-tt">Mestrado e doutorado</div></div></div>
           <div class="deg" id="pos-niveis"></div>
           <div class="pos-campi-tit">De que campus vêm</div>
           <div class="campi" id="pos-campi"></div>
@@ -3675,9 +3675,8 @@
   }
 
   function renderPosNivel() {
-    if (!POSX || !POSX.porNivel) { setText('pos-niv-sub', '—'); semPosx(['pos-niveis', 'pos-campi']); return; }
+    if (!POSX || !POSX.porNivel) { semPosx(['pos-niveis', 'pos-campi']); return; }
     var nv = POSX.porNivel, pes = POSX.pessoas || {}, campi = POSX.campi || [];
-    setText('pos-niv-sub', fmt(pes.daPos || 0) + ' estudantes de pós encontrados entre quem a lista marcava como "externo"');
 
     var total = (nv.Mestrado || 0) + (nv.Doutorado || 0) + (nv.semInformacao || 0);
     var blocos = [
