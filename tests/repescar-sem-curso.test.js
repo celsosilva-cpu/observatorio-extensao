@@ -8,7 +8,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { semCurso, devePerguntar, deveLerAcao } = require('../src/historico/participantes/repescar-sem-curso');
+const { semCurso, devePerguntar, deveLerAcao, marcarFeita } = require('../src/historico/participantes/repescar-sem-curso');
 
 test('"é da pós mas a ficha não trouxe o curso" é resposta pela metade', () => {
   assert.equal(semCurso({ pos: true, programa: '(a ficha não trouxe o curso)' }), true);
@@ -67,4 +67,25 @@ test('na corrida normal, ação já feita é pulada', () => {
 test('na repescagem, a ação já feita é lida de novo', () => {
   assert.equal(deveLerAcao(true, true), true);
   assert.equal(deveLerAcao(false, true), true);
+});
+
+// A repescagem relê ações JÁ marcadas como feitas. Se cada releitura empurrar
+// o código de novo, a lista cresce além do número de ações que existem — e a
+// cobertura publicada ("X de 1.052") passa de 100%, afirmando o impossível.
+test('reler uma ação não a marca duas vezes', () => {
+  const feitas = ['EV001-2025', 'CR002-2024'];
+  marcarFeita(feitas, 'EV001-2025');
+  assert.deepEqual(feitas, ['EV001-2025', 'CR002-2024'], 'já estava lá: a lista não muda');
+});
+
+test('ação nova entra na lista', () => {
+  const feitas = ['EV001-2025'];
+  marcarFeita(feitas, 'PJ009-2023');
+  assert.deepEqual(feitas, ['EV001-2025', 'PJ009-2023']);
+});
+
+test('o código é comparado como veio, sem truques de caixa', () => {
+  const feitas = ['EV001-2025'];
+  marcarFeita(feitas, 'ev001-2025');
+  assert.equal(feitas.length, 2, 'caixa diferente é outro código: quem normaliza é quem monta a lista');
 });

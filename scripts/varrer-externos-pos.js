@@ -78,7 +78,7 @@ const CODIGOS = (arg('codigos', '') || '').split(/[\s,;]+/).map((c) => c.toUpper
 // conserto que ensinou o robô a ler VÁRIOS vínculos do mesmo CPF: é provável
 // que boa parte deles se resolva só por perguntar outra vez.
 const REPESCAR = ['1', 'true', 'sim'].includes(String(arg('repescar', '')).toLowerCase()) || process.argv.includes('--repescar');
-const { devePerguntar, deveLerAcao } = require('../src/historico/participantes/repescar-sem-curso');
+const { devePerguntar, deveLerAcao, marcarFeita } = require('../src/historico/participantes/repescar-sem-curso');
 const SO_RELATORIO = tem('relatorio');
 const POR_SESSAO = Number(process.env.CONSULTAS_POR_SESSAO || 60);
 
@@ -316,7 +316,7 @@ function imprimirRelatorio(prog, totalAcoes) {
         }
       }
 
-      prog.acoesFeitas.push(acao.codigo);
+      marcarFeita(prog.acoesFeitas, acao.codigo);
       gravarProgresso(prog);
       const seg = (Date.now() - t0) / 1000;
       const faltam = fila.length - a;

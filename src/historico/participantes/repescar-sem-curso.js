@@ -33,4 +33,14 @@ function deveLerAcao(jaFeita, repescar) {
   return !!repescar || !jaFeita;
 }
 
-module.exports = { semCurso, devePerguntar, deveLerAcao };
+// Marca a ação como lida SEM repetir. Na corrida normal nunca repetiria — ação
+// feita é pulada —, mas a repescagem relê de propósito, e um push cego faria a
+// lista passar do número de ações que existem. A cobertura publicada sairia
+// acima de 100%: um número impossível com cara de medida.
+function marcarFeita(feitas, codigo) {
+  if (!Array.isArray(feitas) || !codigo) return feitas;
+  if (!feitas.includes(codigo)) feitas.push(codigo);
+  return feitas;
+}
+
+module.exports = { semCurso, devePerguntar, deveLerAcao, marcarFeita };
