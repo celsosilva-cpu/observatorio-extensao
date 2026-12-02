@@ -30,7 +30,7 @@ const { coletarParticipantes } = require('../src/historico/participantes/coletor
 const { hashCpf } = require('../src/historico/participantes/cache-classificacao');
 const { normalizarCpf } = require('../src/historico/participantes/normalizar-cpf');
 const { semCurso } = require('../src/historico/participantes/repescar-sem-curso');
-const { juntarAchados, listasJaLidas } = require('../src/historico/participantes/achados-sem-curso');
+const { juntarAchados, listasJaLidas, ordemDeBusca } = require('../src/historico/participantes/achados-sem-curso');
 const { fetchResiliente } = require('../src/historico/fetch-resiliente');
 
 const arg = (nome, padrao) => {
@@ -66,10 +66,12 @@ async function principal() {
   if (jaAchados.length) log(`${jaAchados.length} já achado(s) em rodadas anteriores · ${jaLidas.size} listas já lidas · faltam ${procurados.size}`);
 
   const supa = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY, { global: { fetch: fetchResiliente } });
-  const { data: acoes, error } = await supa
-    .from('bi_acoes').select('codigo, part_total').gt('part_total', 0).order('part_total', { ascending: false });
+  const { data: brutas, error } = await supa
+    .from('bi_acoes').select('codigo, part_total').gt('part_total', 0);
   if (error) throw new Error(error.message);
-  log(`${acoes.length} ações com lista. Começando pelas maiores, que é onde a chance de bater é maior.`);
+  const acoes = ordemDeBusca(brutas);
+  const cursos = acoes.filter((a) => String(a.codigo).startsWith('CR')).length;
+  log(`${acoes.length} ações com lista. CURSOS primeiro (${cursos}): aluno especial cursa disciplina, e ali a chance é 5,6x maior.`);
 
   const sessao = await login();
   const achados = [];

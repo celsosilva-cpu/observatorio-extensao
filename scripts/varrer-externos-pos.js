@@ -327,6 +327,11 @@ function imprimirRelatorio(prog, totalAcoes) {
 
           prog.decisoes[h] = { pos: true, programa: programa || motivoSemCurso(n, programa) };
           if (especial) prog.decisoes[h].especial = true;
+          // Quando a resposta sai pela metade, guardar ONDE a pessoa foi vista.
+          // Sem isso, reencontrá-la depois custa reler as listas — foi o que
+          // aconteceu com as 22 de 02/12/2026: o robô passou por todas elas e
+          // não deixou rastro de onde. É um código de ação, nada de pessoal.
+          if (!programa) prog.decisoes[h].vistoEm = acao.codigo;
           if (vinculos && vinculos.length > 1) prog.decisoes[h].vinculos = vinculos;
           conferidos++; achados++;
         } catch (e) {

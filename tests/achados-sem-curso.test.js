@@ -8,7 +8,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { juntarAchados, listasJaLidas } = require('../src/historico/participantes/achados-sem-curso');
+const { juntarAchados, listasJaLidas, ordemDeBusca } = require('../src/historico/participantes/achados-sem-curso');
 
 const a1 = { acao: 'EV055-2021', cpf: '11111111111', nome: 'A' };
 const a2 = { acao: 'CR008-2023', cpf: '22222222222', nome: 'B' };
@@ -45,4 +45,50 @@ test('as listas lidas se somam, sem repetir', () => {
 test('retomada sem histórico começa do zero', () => {
   assert.deepEqual(listasJaLidas(null, ['EV1-2021']), ['EV1-2021']);
   assert.deepEqual(listasJaLidas(undefined, undefined), []);
+});
+
+// A ORDEM MUDA O TEMPO. Medido em 02/12/2026, sobre os 12 primeiros achados:
+// curso rendeu 19,4 por mil listas e evento 3,4 — curso é 5,6x mais denso.
+// Faz sentido: aluno especial cursa uma DISCIPLINA, e curso de extensão se
+// parece com disciplina (inscrição, carga horária) muito mais que evento.
+// Varrer os 412 cursos leva ~55 min; varrer as 1.572 leva ~3h30.
+test('curso vem antes de evento', () => {
+  const fila = ordemDeBusca([
+    { codigo: 'EV100-2024', part_total: 900 },
+    { codigo: 'CR001-2024', part_total: 10 },
+  ]);
+  assert.deepEqual(fila.map((a) => a.codigo), ['CR001-2024', 'EV100-2024'],
+    'o curso pequeno ainda assim vem antes do evento grande');
+});
+
+test('dentro do mesmo tipo, a lista maior vem antes', () => {
+  const fila = ordemDeBusca([
+    { codigo: 'CR001-2024', part_total: 10 },
+    { codigo: 'CR002-2024', part_total: 500 },
+  ]);
+  assert.deepEqual(fila.map((a) => a.codigo), ['CR002-2024', 'CR001-2024']);
+});
+
+test('tipo desconhecido vai para o fim, sem quebrar', () => {
+  const fila = ordemDeBusca([
+    { codigo: 'XX001-2024', part_total: 999 },
+    { codigo: 'EV001-2024', part_total: 1 },
+    { codigo: 'CR001-2024', part_total: 1 },
+  ]);
+  assert.deepEqual(fila.map((a) => a.codigo), ['CR001-2024', 'EV001-2024', 'XX001-2024']);
+});
+
+test('lista vazia ou ausente não quebra', () => {
+  assert.deepEqual(ordemDeBusca([]), []);
+  assert.deepEqual(ordemDeBusca(null), []);
+});
+
+test('a ordem não perde nem duplica ação', () => {
+  const entrada = [
+    { codigo: 'EV1-2021', part_total: 5 }, { codigo: 'CR1-2021', part_total: 7 },
+    { codigo: 'EV2-2022', part_total: 3 }, { codigo: 'CR2-2022', part_total: 9 },
+  ];
+  const fila = ordemDeBusca(entrada);
+  assert.equal(fila.length, entrada.length);
+  assert.deepEqual(fila.map((a) => a.codigo).sort(), entrada.map((a) => a.codigo).sort());
 });

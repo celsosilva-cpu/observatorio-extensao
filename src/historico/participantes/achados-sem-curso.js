@@ -26,4 +26,30 @@ function listasJaLidas(anteriores, agora) {
   return [...new Set([...(anteriores || []), ...(agora || [])])];
 }
 
-module.exports = { juntarAchados, listasJaLidas };
+// EM QUE ORDEM VARRER AS LISTAS.
+//
+// Procurar sem ordem custa ~3h30 (1.572 listas a uns 8s). Medido sobre os 12
+// primeiros achados, em 02/12/2026: curso rendeu 19,4 achados por mil listas e
+// evento 3,4 — curso é 5,6x mais denso. Varrer os 412 cursos primeiro leva
+// ~55min e deve resolver a maior parte.
+//
+// A razão é do mundo, não da estatística: aluno especial cursa uma DISCIPLINA,
+// e um curso de extensão se parece com disciplina — inscrição, carga horária,
+// frequência — muito mais do que um evento.
+//
+// Dentro do mesmo tipo, a lista maior vem antes: mais gente, mais chance.
+const PESO_DO_TIPO = { CR: 0, EV: 1 };
+
+function ordemDeBusca(acoes) {
+  const peso = (c) => {
+    const p = PESO_DO_TIPO[String(c || '').slice(0, 2).toUpperCase()];
+    return p === undefined ? 9 : p;   // tipo que não conheço vai para o fim
+  };
+  return [...(acoes || [])].sort((a, b) => {
+    const d = peso(a.codigo) - peso(b.codigo);
+    if (d) return d;
+    return (Number(b.part_total) || 0) - (Number(a.part_total) || 0);
+  });
+}
+
+module.exports = { juntarAchados, listasJaLidas, ordemDeBusca };
