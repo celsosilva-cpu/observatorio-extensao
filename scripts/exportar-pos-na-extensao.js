@@ -56,21 +56,42 @@ function coberturaReal(atual, backup) {
   return { conferidas: Math.max(agora, antes), passadaAtual: agora };
 }
 
-async function universoDeListas() {
+// O UNIVERSO DEPENDE DO ESCOPO COM QUE A VARREDURA RODOU.
+//
+// Sem `--todas`, ela percorre só as listas que declaram externo (1.052 em
+// 02/12/2026). Com `--todas`, percorre toda lista que exista (1.572). O
+// arquivo de progresso não diz qual foi — então o número de ações já feitas é
+// que denuncia: passou do menor, foi no escopo largo.
+//
+// Isso importa porque a página divide um pelo outro. Em 02/12 a corrida larga
+// estava em 1.056 e o denominador usado era 1.052: a tela dizia "completa" com
+// um terço do caminho por andar.
+async function universosDeListas() {
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_KEY) return null;
   try {
     const supa = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
-    const { count, error } = await supa
-      .from('bi_acoes')
-      .select('codigo', { count: 'exact', head: true })
-      .gt('part_total', 0)
-      .gt('part_externo', 0);
-    if (error) throw new Error(error.message);
-    return count;
+    const conta = async (f) => {
+      const { count, error } = await f(supa.from('bi_acoes').select('codigo', { count: 'exact', head: true }));
+      if (error) throw new Error(error.message);
+      return count;
+    };
+    const comExterno = await conta((q) => q.gt('part_total', 0).gt('part_externo', 0));
+    const comLista = await conta((q) => q.gt('part_total', 0));
+    return { comExterno, comLista };
   } catch (e) {
     console.warn(`  ! não deu para medir o universo no banco (${e.message}) — cobertura sai em branco`);
     return null;
   }
+}
+
+// Qual dos dois vale para esta varredura: o menor que ainda comporte o que já
+// foi lido. Quem leu mais do que o escopo estreito permite estava no largo.
+function universoDe(conferidas, universos) {
+  if (!universos) return { universo: null, escopo: null };
+  if (universos.comExterno != null && conferidas <= universos.comExterno) {
+    return { universo: universos.comExterno, escopo: 'listas com externo declarado' };
+  }
+  return { universo: universos.comLista, escopo: 'todas as listas de participantes' };
 }
 
 function agregar(varredura) {
@@ -140,7 +161,8 @@ async function principal() {
   const dados = agregar(varredura);
   const { conferidas, passadaAtual } = coberturaReal(varredura, backup);
   const falhas = Object.keys(varredura.falhas || {}).length;
-  const universo = await universoDeListas();
+  const universos = await universosDeListas();
+  const { universo, escopo } = universoDe(conferidas, universos);
 
   const saida = {
     oQueE: 'Participantes marcados "Externo" nas listas do SIGAA que são, na verdade, alunos da pós-graduação da UFRA. '
@@ -151,9 +173,10 @@ async function principal() {
     gerado: new Date().toISOString().slice(0, 10),
     cobertura: {
       listasConferidas: conferidas,
-      listasComExterno: universo,
+      listasNoEscopo: universo,
       falhas,
       completa: universo != null && conferidas >= universo,
+      escopo,
       // quando uma nova passada está em curso, dizer isso em vez de parecer
       // que a varredura nunca terminou
       passadaEmCurso: passadaAtual < conferidas ? passadaAtual : null,
@@ -167,6 +190,7 @@ async function principal() {
   console.log(`  mestrado ${dados.porNivel.Mestrado} · doutorado ${dados.porNivel.Doutorado} · sem informação ${dados.porNivel.semInformacao}`);
   console.log(`  ${dados.programas.length} programas · ${dados.campi.length} campi`);
   console.log(`  cobertura: ${conferidas}${universo ? ' de ' + universo : ''} listas${falhas ? ` · ${falhas} falhas` : ''}`
+    + (escopo ? ` (${escopo})` : '')
     + (passadaAtual < conferidas ? ` · nova passada em curso: ${passadaAtual}` : ''));
 }
 

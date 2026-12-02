@@ -3621,10 +3621,11 @@
     var revisao = c.passadaEmCurso
       ? ' · uma nova passada está em curso (' + fmt(c.passadaEmCurso) + ' até agora), para alcançar quem foi classificado depois'
       : '';
-    if (c.completa) return 'todas as ' + fmt(c.listasConferidas) + ' listas com externo declarado já foram conferidas' + revisao;
-    if (!c.listasComExterno) return fmt(c.listasConferidas) + ' listas conferidas até agora' + revisao;
-    return fmt(c.listasConferidas) + ' de ' + fmt(c.listasComExterno) + ' listas conferidas ('
-      + pctBR(c.listasConferidas / c.listasComExterno * 100) + ') — a varredura continua' + revisao;
+    var oQue = c.escopo || 'listas de participantes';
+    if (c.completa) return 'já foram conferidas ' + oQue + ' (' + fmt(c.listasConferidas) + ')' + revisao;
+    if (!c.listasNoEscopo) return fmt(c.listasConferidas) + ' listas conferidas até agora' + revisao;
+    return fmt(c.listasConferidas) + ' de ' + fmt(c.listasNoEscopo) + ' (' + oQue + ') conferidas — '
+      + pctBR(c.listasConferidas / c.listasNoEscopo * 100) + ', a varredura continua' + revisao;
   }
 
   function semPosx(ids) {
