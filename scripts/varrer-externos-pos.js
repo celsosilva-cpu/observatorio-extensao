@@ -63,6 +63,13 @@ const arg = (n, padrao) => {
 const tem = (n) => process.argv.includes('--' + n);
 const LIMITE_ACOES = Number(arg('acoes', '0')) || Infinity;
 const TODAS = tem('todas');
+// --codigos=EV001-2025,CR002-2024 : relê SÓ estas ações.
+// Nasceu de um caso concreto (01/12/2026): uma classificação rodada em paralelo
+// pôs 1.336 pessoas novas em "Externo" DEPOIS que o robô já tinha lido as listas
+// delas — e o robô carrega as categorias uma vez, no início, então elas eram
+// invisíveis para ele. Reler tudo custaria 5 h; reler as 36 ações que o banco
+// aponta como classificadas naquele dia custa minutos.
+const CODIGOS = (arg('codigos', '') || '').split(/[\s,;]+/).map((c) => c.toUpperCase()).filter(Boolean);
 const SO_RELATORIO = tem('relatorio');
 const POR_SESSAO = Number(process.env.CONSULTAS_POR_SESSAO || 60);
 
@@ -151,7 +158,14 @@ function imprimirRelatorio(prog, totalAcoes) {
 
   const supa = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY,
     { global: { fetch: fetchResiliente } });
-  const cache = await carregarCacheSupabase(supa);
+  // A LISTA DE CATEGORIAS ENVELHECE DENTRO DA PRÓPRIA CORRIDA (01/12/2026).
+  // Carregada uma vez só, ela não enxerga quem foi classificado DEPOIS — e numa
+  // corrida de 10 h isso aconteceu: outra classificação pôs 1.336 pessoas em
+  // "Externo" no meio, e o robô passou ao lado delas lendo as listas em que
+  // estavam. Recarregar de tempos em tempos faz a corrida se auto-corrigir.
+  let cache = await carregarCacheSupabase(supa);
+  let lidoEm = Date.now();
+  const VALIDADE_CACHE = 30 * 60 * 1000;
   const quantosExternos = Object.values(cache).filter((v) => v === 'Externo').length;
   log(`${Object.keys(cache).length} pessoas classificadas · ${quantosExternos} marcadas Externo`);
 
@@ -169,12 +183,14 @@ function imprimirRelatorio(prog, totalAcoes) {
     if (!data || data.length < 1000) break;
     de += 1000;
   }
-  const alvo = acoes.filter((a) => a.part_total > 0 && (TODAS || a.part_externo > 0));
+  const alvo = CODIGOS.length
+    ? acoes.filter((a) => CODIGOS.includes(String(a.codigo).toUpperCase()))
+    : acoes.filter((a) => a.part_total > 0 && (TODAS || a.part_externo > 0));
   const feitas = new Set(prog.acoesFeitas);
   const TENTATIVAS = 3;
   const parqueadas = new Set(Object.entries(prog.falhas).filter(([, n]) => n >= TENTATIVAS).map(([c]) => c));
   const fila = alvo.filter((a) => !feitas.has(a.codigo) && !parqueadas.has(a.codigo)).slice(0, LIMITE_ACOES);
-  log(`${alvo.length} ações com lista${TODAS ? '' : ' e externo declarado'} · ${feitas.size} já feitas`
+  log(`${alvo.length} ações ${CODIGOS.length ? 'pedidas por código' : 'com lista' + (TODAS ? '' : ' e externo declarado')} · ${feitas.size} já feitas`
     + `${parqueadas.size ? ` · ${parqueadas.size} parqueadas após ${TENTATIVAS} falhas` : ''} · ${fila.length} nesta rodada`);
   if (!fila.length) { imprimirRelatorio(prog, alvo.length); return; }
 
@@ -207,6 +223,18 @@ function imprimirRelatorio(prog, totalAcoes) {
   try {
     for (const acao of fila) {
       a++;
+      // Antes de cada ação, a lista de categorias ainda é recente?
+      if (Date.now() - lidoEm > VALIDADE_CACHE) {
+        try {
+          const antes = Object.values(cache).filter((v) => v === 'Externo').length;
+          cache = await carregarCacheSupabase(supa);
+          lidoEm = Date.now();
+          const depois = Object.values(cache).filter((v) => v === 'Externo').length;
+          log(`  ↻ lista de categorias recarregada: ${antes} → ${depois} marcados Externo`);
+        } catch (e) {
+          log(`  (segui com a lista anterior: ${e.message.split('\n')[0].slice(0, 50)})`);
+        }
+      }
       let lista;
       try {
         lista = await coletarParticipantes(sessao.page, acao.codigo);
