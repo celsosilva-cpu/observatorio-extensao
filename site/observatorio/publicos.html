@@ -579,8 +579,8 @@
   .mun-nota{display:flex;align-items:center;gap:7px;margin-top:9px;padding-top:9px;border-top:1px solid var(--line-2);font-size:11.5px;font-weight:500;color:var(--muted);}
   .mun-nota .ic{width:14px;height:14px;border-radius:50%;border:1px solid var(--line-3);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex:none;}
   /* O campo de busca da 05 mora no cabeçalho da seção, encostado à direita. */
-  #s-05 .sec-head{display:flex;align-items:center;gap:12px;}
-  #s-05 .sec-head .tit{flex:1;min-width:0;}
+  #s-04 .sec-head{display:flex;align-items:center;gap:12px;}
+  #s-04 .sec-head .tit{flex:1;min-width:0;}
   .busca-coord{margin-left:auto;}
   .busca-coord input{width:164px;}
   .coord-aviso{grid-column:1 / -1;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:-4px;}
@@ -1169,6 +1169,18 @@
 .pub-l .nm{font-size:12.5px;font-weight:600;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pub-l.social .nm{color:var(--ink);}
 .pub-l .nm .vt-tag{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#8A6A00;background:#FBF3DD;border:1px solid #E8CF86;border-radius:5px;padding:1px 5px;margin-left:6px;}
+.g-pos{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:stretch;}
+.pos-l{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 54px 96px;align-items:center;gap:12px;padding:5px 0;}
+.pos-l .rot{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pos-l.zero .rot{color:var(--slate);font-weight:500;}
+.pos-l .pista{height:10px;border-radius:5px;background:var(--green-50);overflow:hidden;}
+.pos-l .pista > span{display:block;height:100%;border-radius:5px;background:#22965A;}
+.pos-l > b{font-size:14px;font-weight:700;color:var(--ink);text-align:right;}
+.pos-l.zero > b{color:var(--slate);font-weight:600;}
+.pos-l > i{font-style:normal;font-size:11.5px;color:var(--slate);text-align:right;}
+@media (max-width: 700px){.pos-l{grid-template-columns:minmax(0,1fr) 46px 84px;gap:8px;}.pos-l .pista{display:none;}.pos-l > i{font-size:11px;}}
+.pub-mais{margin-top:10px;align-self:flex-start;background:none;border:0;padding:4px 0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--green-600);text-decoration:underline;text-underline-offset:3px;}
+.pub-mais:hover{color:var(--ink);}
 .pub-l .bar{height:8px;border-radius:4px;background:#EEF3F0;overflow:hidden;}
 .pub-l .bar > span{display:block;height:100%;border-radius:4px;background:#9ED3B5;}
 .pub-l.social .bar > span{background:var(--green-700,#15683E);}
@@ -1201,6 +1213,7 @@
 .base-nota a{color:var(--green-700,#15683E);font-weight:700;text-decoration:none;}
 .base-nota a:hover{text-decoration:underline;}
 @media (max-width: 1100px){
+  .g-pos{grid-template-columns:minmax(0,1fr);}
   .g-inc{grid-template-columns:repeat(2,minmax(0,1fr));}
   .pub-lista{grid-template-columns:minmax(0,1fr);}
 }
@@ -1225,7 +1238,7 @@
 /* 17/11/2026: estes cartões estavam com recheio ZERO — o texto encostava na
    borda, ao contrário dos das seções 01, 03 e 06 (20px nas laterais). Mesmo
    recheio deles aqui e no cartão da seção 05. */
-.g-inc > .card,.g-vul > .card,#s-05 > .card{display:flex;flex-direction:column;padding:16px 20px 14px;}
+.g-inc > .card,.g-vul > .card,#s-04 > .card{display:flex;flex-direction:column;padding:16px 20px 14px;}
 .inc-tiles{grid-template-columns:repeat(3,minmax(0,1fr));}
 .inc-t b{font-size:20px;}
 .inc-t > span{font-size:11.5px;}
@@ -1408,19 +1421,13 @@
     <!-- 03 -->
     <section id="s-03" class="sec-quebra">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">03</span><h2>Para quem</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">O público-alvo que a coordenação declara no cadastro da ação. É <strong>intenção</strong>, não presença: diz para quem a ação foi pensada. Uma ação pode declarar vários públicos, por isso a soma das etiquetas passa do número de ações.<br><br>O vocabulário tem 26 categorias e está em <code>src/historico/classificador-publicos.js</code>. O eixo separa o público <strong>social</strong> (gente de fora) do <strong>acadêmico</strong> (a própria universidade).</span></span></div>
+        <div class="tit"><span class="sec-num">03</span><h2>Para quem</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">O público-alvo que a coordenação declara no cadastro da ação. É <strong>intenção</strong>, não presença: diz para quem a ação foi pensada. Uma ação pode declarar vários públicos, por isso a soma das etiquetas passa do número de ações. O vocabulário tem 27 categorias e está em <code>src/historico/classificador-publicos.js</code>; o eixo separa o público <strong>social</strong> (gente de fora) do <strong>acadêmico</strong> (a própria universidade).<br><br>A inclusão é medida por duas réguas dos Indicadores Brasileiros de Extensão (IBEU/FORPROEX, 2017): <strong>RUS12</strong>, inclusão de população vulnerável, e <strong>RUS10</strong>, ações dirigidas às escolas públicas. A lista de públicos vulneráveis é <strong>fechada</strong> e ancorada no CadÚnico (Grupos Populacionais Tradicionais e Específicos), mais pessoas com deficiência e idosos. Não basta a ação falar do tema: o público tem de estar declarado.</span></span></div>
       </div>
       <div class="card pub-card">
         <div class="head"><div><div class="card-tt">Públicos declarados</div><div class="card-sub" id="pub-sub">—</div></div><div class="pub-eixo" id="pub-eixo"></div></div>
         <div class="pub-lista" id="pub-rows"></div>
+        <button class="pub-mais" id="pub-mais" type="button" hidden aria-expanded="false"></button>
         <div class="base-nota" id="pub-foot">—</div>
-      </div>
-    </section>
-
-    <!-- 04 -->
-    <section id="s-04" class="sec-quebra">
-      <div class="sec-head">
-        <div class="tit"><span class="sec-num">04</span><h2>Inclusão no público</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">Duas réguas dos Indicadores Brasileiros de Extensão (IBEU/FORPROEX, 2017): <strong>RUS12</strong>, inclusão de população vulnerável, e <strong>RUS10</strong>, ações dirigidas às escolas públicas.<br><br>A lista de públicos vulneráveis é <strong>fechada</strong> e ancorada no CadÚnico (Grupos Populacionais Tradicionais e Específicos), mais pessoas com deficiência e idosos. Não basta a ação falar do tema: o público tem de estar declarado.</span></span></div>
       </div>
       <div class="g-vul">
         <div class="card">
@@ -1437,7 +1444,26 @@
     </section>
 
     <!-- 05 -->
-    <section id="s-05" class="sec-quebra">
+    <section id="s-pos" class="sec-quebra">
+      <div class="sec-head">
+        <div class="tit"><span class="sec-num">04</span><h2>A pós-graduação na extensão</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-controls="nota-pos" title="Como este número é apurado">i</button></span></div>
+      </div>
+      <div class="ficha" id="nota-pos" hidden></div>
+      <div class="g-pos">
+        <div class="card">
+          <div class="head"><div><div class="card-tt">Estudantes de pós nas equipes</div><div class="card-sub" id="pos-sub">—</div></div></div>
+          <div id="pos-rows"></div>
+          <div class="base-nota" id="pos-foot">—</div>
+        </div>
+        <div class="card">
+          <div class="head"><div><div class="card-tt">De onde sai este número</div><div class="card-sub">Cada nome de estudante em equipe, procurado nos dois módulos do SIGAA</div></div></div>
+          <div class="deg" id="pos-base"></div>
+          <div class="base-nota" id="pos-base-foot">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s-04" class="sec-quebra">
       <div class="sec-head">
         <div class="tit"><span class="sec-num">05</span><h2>Quem participa</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">As listas de certificação do SIGAA, verificadas por CPF. Contam <strong>participações</strong>, não pessoas: quem foi a três eventos conta três vezes. Só evento e curso têm lista; programa, projeto e prestação de serviços não têm.</span></span></div>
       </div>
@@ -1449,7 +1475,7 @@
     </section>
 
     <!-- 06 -->
-    <section id="s-06" class="sec-quebra">
+    <section id="s-05" class="sec-quebra">
       <div class="sec-head">
         <div class="tit"><span class="sec-num">06</span><h2>O que ainda não medimos</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">A diversidade da participação é o indicador <em>ii</em> do documento de referência "Extensão em Participação Social" (MEC/SESu e Secretaria Nacional de Participação Social, 2025), ancorado no Decreto nº 11.785/2023. Esta seção mostra o que dele conseguimos medir hoje.</span></span></div>
       </div>
@@ -1509,6 +1535,7 @@
 <script src="eventos.js"></script>
 <script src="programas.js"></script>
 <script src="publico.js"></script>
+<script src="nivel-pos.js"></script>
 <script>
   // PÁGINA QUEM FAZ E PARA QUEM (16/11/2026). Nasceu de projetos.html só pela
   // casca (gerar-quemfaz-html.js); o render e as seções são próprios e ficam
@@ -3336,7 +3363,7 @@
     });
 
     renderQuemFaz(d); renderInclusao(d); renderParaQuem(d);
-    renderVulneravel(d); renderParticipa(d); renderAssimetria(d);
+    renderVulneravel(d); renderPos(d); renderParticipa(d); renderAssimetria(d);
 
     setText('cov-pct', pctBR(d.covPct)); $('cov-fill').style.width = Math.round(d.covPct)+'%';
     setText('cov-meta', `${fmt(d.c.coletadas)} / ${fmt(d.c.descoberto)} ações do ciclo ${ano}`);
@@ -3432,17 +3459,144 @@
   }
 
   // ---- 03 · para quem ----
+  // O cartão mostra SEIS categorias — três em cada coluna do grid — e guarda o
+  // resto atrás de um botão. Antes vinham as 27 de uma vez, e o cartão tomava a
+  // seção inteira. Nenhuma categoria se perde: "ver todas" abre a lista
+  // completa, e a soma do rodapé sempre fala das 27.
+  var PUB_VISIVEIS = 6;
+  var pubAberto = false;
+
+  function linhaPublico(p, max) {
+    var vul = VUL.includes(p.nome);
+    return `<div class="pub-l${p.eixo === 'Social' ? ' social' : ''}" title="${esc(p.nome)}: ${p.acoes} ações${vul ? ' · população vulnerável (RUS12)' : ''}"><span class="nm" title="${esc(p.nome)}">${esc(p.nome)}${vul ? '<i class="vt-tag">vulnerável</i>' : ''}</span><div class="bar"><span style="width:${Math.max(2, p.acoes / max * 100)}%"></span></div><b>${fmt(p.acoes)}</b></div>`;
+  }
+
+  function pintarPublicos(lista) {
+    var max = lista.length ? lista[0].acoes : 1;
+    var mostradas = pubAberto ? lista : lista.slice(0, PUB_VISIVEIS);
+    $('pub-rows').innerHTML = lista.length
+      ? mostradas.map(function (p) { return linhaPublico(p, max); }).join('')
+      : '<div class="empty">Sem público declarado no recorte.</div>';
+    var bt = $('pub-mais');
+    var sobram = lista.length - PUB_VISIVEIS;
+    bt.hidden = sobram <= 0;
+    bt.setAttribute('aria-expanded', pubAberto ? 'true' : 'false');
+    bt.textContent = pubAberto
+      ? 'mostrar só as ' + PUB_VISIVEIS + ' maiores'
+      : 'ver todas as ' + lista.length + ' categorias';
+  }
+
   function renderParaQuem(d){
     const t = d.t, lista = t.publicos;
     const et = t.etiquetas || {}, tot = (et['Social'] || 0) + (et['Acadêmico'] || 0);
-    setText('pub-sub', `${plural(lista.length, 'categoria declarada', 'categorias declaradas')} em ${plural(t.acoesComPublico, 'ação', 'ações')} · ${fmt(d.filt.length - t.acoesComPublico)} sem público reconhecido`);
+    setText('pub-sub', `${plural(lista.length, 'categoria declarada', 'categorias declaradas')} em ${plural(t.acoesComPublico, 'ação', 'ações')} · ${fmt(t.semPublico)} sem público reconhecido`);
     $('pub-eixo').innerHTML = tot ? `<span class="pe-s"><b class="num">${pctBR((et['Social'] || 0) / tot * 100)}</b> social</span><span class="pe-a"><b class="num">${pctBR((et['Acadêmico'] || 0) / tot * 100)}</b> acadêmico</span>` : '';
-    const max = lista.length ? lista[0].acoes : 1;
-    $('pub-rows').innerHTML = lista.length ? lista.map(p => {
-      const vul = VUL.includes(p.nome);
-      return `<div class="pub-l${p.eixo === 'Social' ? ' social' : ''}" title="${esc(p.nome)}: ${p.acoes} ações${vul ? ' · população vulnerável (RUS12)' : ''}"><span class="nm">${esc(p.nome)}${vul ? '<i class="vt-tag">vulnerável</i>' : ''}</span><span class="bar"><span style="width:${(p.acoes / max * 100).toFixed(1)}%"></span></span><span class="n num">${fmt(p.acoes)}</span></div>`;
-    }).join('') : '<div class="empty">Sem público declarado no recorte.</div>';
+    // Trocar de recorte fecha a lista: o número de categorias muda, e um botão
+    // dizendo "ver todas as 27" sobre uma lista de 9 seria mentira.
+    pubAberto = false;
+    pintarPublicos(lista);
+    $('pub-mais').onclick = function () { pubAberto = !pubAberto; pintarPublicos(lista); };
     setText('pub-foot', 'Uma ação pode declarar vários públicos, por isso a soma passa do número de ações. Verde-escuro = eixo social (gente de fora da universidade); verde-claro = acadêmico. A etiqueta "vulnerável" marca as categorias que entram no RUS12.');
+  }
+
+  // ---- 04 · a pós-graduação na extensão ----
+  // De onde vem: posEmEquipes, publicado pelo gerador a partir do perfil
+  // discente cruzado com a lista de equipe. Conta PESSOAS DISTINTAS por ano e
+  // modalidade — não registros de participação. Por isso este cartão não divide
+  // as barras do cartão "Membros de equipe", que conta registros: seriam duas
+  // bases diferentes somadas, e o número sairia errado parecendo exato.
+  //
+  // A pós NÃO é somada aos indicadores de graduação: o denominador deles é a
+  // população de graduação. Aqui ela aparece com a sua própria base.
+  var POS_MODALIDADES = [
+    ['eventos', 'Eventos'], ['cursos', 'Cursos'], ['projetos', 'Projetos'],
+    ['projetosExec', 'Projetos em execução'], ['programas', 'Programas'],
+    ['programasExec', 'Programas em execução'], ['servicos', 'Prestação de serviços'],
+  ];
+
+  function renderPos(d) {
+    var ano = String(d.ano);
+    var raiz = DADOS.posEmEquipes;
+    var linhas = POS_MODALIDADES
+      .map(function (par) {
+        var v = typeof posDaModalidade === 'function' ? posDaModalidade(DADOS, par[0], ano) : null;
+        return v ? { nome: par[1], pos: v.pos, total: v.total } : null;
+      })
+      .filter(Boolean);
+
+    renderPosBase(raiz);
+
+    if (!raiz || raiz.aplicado !== true || !linhas.length) {
+      setText('pos-sub', '—');
+      $('pos-rows').innerHTML = '<div class="empty">Sem contagem de pós-graduação para este ano.</div>';
+      setText('pos-foot', 'O número vem do perfil de cada estudante da equipe, buscado nos dois módulos do SIGAA. Anos sem coleta de perfil não aparecem aqui.');
+      return;
+    }
+
+    // NÃO somar as modalidades: a contagem é de pessoas DISTINTAS dentro de
+    // cada uma, e quem está numa equipe de evento e numa de projeto seria
+    // contado duas vezes. O subtítulo fala da maior, e cada linha fala de si.
+    var maior = linhas.slice().sort(function (a2, b2) { return b2.pos - a2.pos; })[0];
+    setText('pos-sub', maior && maior.pos
+      ? 'Em ' + ano + ', o maior número está em ' + maior.nome.toLowerCase() + ': ' + fmt(maior.pos)
+        + ' de ' + fmt(maior.total) + ' estudantes na equipe (' + pctBR(maior.pos / maior.total * 100) + ')'
+      : 'Em ' + ano + ', nenhum estudante de pós-graduação nas equipes deste recorte');
+
+    // A barra mede a PÓS, não o tamanho da equipe: é disto que o cartão fala.
+    // Com a escala no total, eventos (25 de 3.426) apareceria como uma barra
+    // cheia ao lado de um número pequeno — bonito e sem sentido. O tamanho da
+    // equipe fica à direita, em texto, que é onde ele serve de base.
+    var maxPos = Math.max(1, ...linhas.map(function (l) { return l.pos; }));
+    $('pos-rows').innerHTML = linhas.map(function (l) {
+      var pc = l.total ? l.pos / l.total * 100 : 0;
+      return '<div class="pos-l' + (l.pos ? '' : ' zero') + '" title="' + esc(l.nome) + ': ' + fmt(l.pos)
+        + ' da pós em ' + fmt(l.total) + ' estudantes na equipe' + (l.total ? ' (' + pctBR(pc) + ')' : '') + '">'
+        + '<span class="rot">' + esc(l.nome) + '</span>'
+        + '<span class="pista"><span style="width:' + (l.pos ? Math.max(3, l.pos / maxPos * 100) : 0) + '%"></span></span>'
+        + '<b>' + fmt(l.pos) + '</b>'
+        + '<i>de ' + fmt(l.total) + (l.total ? ' · ' + pctBR(pc) : '') + '</i>'
+        + '</div>';
+    }).join('');
+
+    setText('pos-foot', 'Conta PESSOAS distintas por modalidade, não participações — por isso não divide as barras do cartão de equipe, que conta registros. '
+      + 'A pós não entra nos indicadores de estudantes de graduação, cujo denominador é a população de graduação. '
+      + 'As modalidades não se somam: quem está em duas equipes aparece nas duas linhas. '
+      + 'O público das ações ainda não é separado por nível: isso depende da próxima classificação por CPF.');
+  }
+
+  // O cartão ao lado responde "dá para confiar nesse número?": quantos nomes
+  // foram procurados, quantos o SIGAA reconheceu e quantos ficaram sem
+  // resposta. Sem ele, um 25 pequeno poderia ser leitura de uma busca que
+  // falhou. Fala da base inteira, não do ano escolhido no topo — por isso é
+  // desenhado mesmo quando o ano não tem contagem.
+  function renderPosBase(raiz) {
+    var pess = (raiz && raiz.pessoas) || null;
+    if (!pess || !pess.comPerfil) {
+      $('pos-base').innerHTML = '<div class="empty">Sem cruzamento de perfil publicado.</div>';
+      setText('pos-base-foot', 'A contagem por nível depende da coleta de perfil de cada estudante da equipe.');
+      return;
+    }
+    var comPerfil = Number(pess.comPerfil) || 0;
+    var semPerfil = Number(pess.semPerfil) || 0;
+    var pos = Number(pess.posGraduacao) || 0;
+    var grad = Number(pess.graduacao) || 0;
+    var procurados = comPerfil + semPerfil;
+    var blocos = [
+      ['Nomes procurados', procurados, 'estudantes que apareceram em alguma equipe', 'BASE', false],
+      ['Nível identificado', comPerfil, pctBR(comPerfil / procurados * 100) + ' · achados na Graduação ou no Stricto Sensu', 'COBERTURA', false],
+      ['Da pós-graduação', pos, pctBR(pos / comPerfil * 100) + ' dos identificados · ' + fmt(grad) + ' da graduação', 'PÓS', false],
+      ['Sem perfil', semPerfil, pctBR(semPerfil / procurados * 100) + ' · não achados em nenhum dos dois módulos', 'A CONFERIR', true],
+    ];
+    $('pos-base').innerHTML = blocos.map(function (b) {
+      return '<div class="deg-n' + (b[4] ? ' alerta' : '') + '">'
+        + '<div class="deg-cap">' + esc(b[0]) + '</div>'
+        + '<div class="deg-val num">' + fmt(b[1]) + '</div>'
+        + '<div class="deg-sub"><span>' + esc(b[2]) + '</span><span class="deg-tag">' + esc(b[3]) + '</span></div>'
+        + '</div>';
+    }).join('');
+    setText('pos-base-foot', 'Cada nome da equipe é procurado nos dois módulos do SIGAA, Graduação e Stricto Sensu; o nível vem da ficha encontrada. '
+      + 'São pessoas distintas de todos os anos e modalidades, por isso o total não é a soma das linhas ao lado. '
+      + 'A lista de nomes não sai daqui: o site recebe só a contagem.');
   }
 
   // ---- 04 · inclusão no público ----
