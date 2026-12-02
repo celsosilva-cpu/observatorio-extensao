@@ -23,7 +23,10 @@ require('dotenv').config();
 const fs = require('node:fs');
 const path = require('node:path');
 const { createClient } = require('@supabase/supabase-js');
-const { decompoePrograma } = require('../src/historico/participantes/programa-da-pos');
+const { partesDoCurso } = require('../src/historico/linha-busca-discente');
+
+// partesDoCurso devolve 'MESTRADO'/'DOUTORADO'; a página escreve por extenso.
+const NIVEL_ESCRITO = { MESTRADO: 'Mestrado', DOUTORADO: 'Doutorado' };
 
 const ENTRADA = path.join(__dirname, '..', 'data-privado', 'externos-na-pos.json');
 const SAIDA = path.join(__dirname, '..', 'site', 'observatorio', 'pos-na-extensao.json');
@@ -55,8 +58,9 @@ function agregar(varredura) {
   const porCampus = new Map();
 
   for (const pessoa of daPos) {
-    const p = decompoePrograma(pessoa.programa);
-    if (p.nivel) porNivel[p.nivel] += 1; else porNivel.semInformacao += 1;
+    const p = partesDoCurso(pessoa.programa) || { nivel: null, nome: null, sigla: null, campus: null };
+    const nivel = NIVEL_ESCRITO[p.nivel] || null;
+    if (nivel) porNivel[nivel] += 1; else porNivel.semInformacao += 1;
 
     if (p.sigla) {
       const atual = porSigla.get(p.sigla) || { sigla: p.sigla, nome: p.nome, campus: p.campus, n: 0, nomes: new Set() };

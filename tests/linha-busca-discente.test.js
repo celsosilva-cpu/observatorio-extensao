@@ -136,6 +136,23 @@ test('o campus com hífen no nome não se parte ao meio', () => {
   assert.equal(p.nome, 'ADMINISTRAÇÃO PÚBLICA - PROFIAP');
 });
 
+// Visto na varredura de 01/12/2026, em 9 pessoas: o nível vem com um
+// qualificador no meio. Mestrado profissional é mestrado, e integrado também —
+// um leitor que exija o nível colado ao "EM" joga essa gente em "sem nível".
+test('qualificador entre o nível e o "EM" não apaga o nível', () => {
+  const i = L.partesDoCurso('MESTRADO INTEGRADO EM ZOOTECNIA NOS TRÓPICOS/PPGIZT - PARAUAPEBAS');
+  assert.equal(i.nivel, 'MESTRADO');
+  assert.equal(i.nome, 'ZOOTECNIA NOS TRÓPICOS');
+  assert.equal(L.partesDoCurso('DOUTORADO INTEGRADO EM ZOOTECNIA NOS TRÓPICOS/PPGIZT - PARAUAPEBAS').nivel, 'DOUTORADO');
+});
+
+// Quando a ficha vem sem o campo, o coletor grava esta frase. Ela não pode
+// virar um programa com nome esquisito: sem sigla, quem agrupa a ignora.
+test('a frase de ficha sem curso não vira programa', () => {
+  assert.equal(L.partesDoCurso('(a ficha não trouxe o curso)').sigla, null);
+  assert.equal(L.partesDoCurso('(a ficha não trouxe o curso)').nivel, null);
+});
+
 test('mestrado e doutorado do mesmo programa passam a somar', () => {
   const m = L.partesDoCurso('MESTRADO EM AGRONOMIA/PPGAGRO - BELÉM');
   const d = L.partesDoCurso('DOUTORADO EM AGRONOMIA/PPGAGRO - BELÉM');
