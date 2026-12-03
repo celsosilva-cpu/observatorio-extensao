@@ -165,11 +165,16 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .linha i{flex:0 0 16px;height:16px;opacity:.85;font-style:normal;display:flex;align-items:center;justify-content:center}
 .linha svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .linha .div{width:1px;height:15px;background:rgba(225,245,238,.28);margin:0 3px;flex:none}
-.caixa{background:var(--verde);border-radius:9px;padding:8px 10px;margin-top:10px}
-.caixa p{font-size:10px;color:var(--medio)}
-.caixa b{font-size:14px;font-weight:600;display:block;margin-top:2px}
-.barra{height:5px;background:var(--fundo);border-radius:3px;overflow:hidden;margin-bottom:6px}
-.barra div{height:100%;background:var(--medio)}
+/* AS VAGAS SAEM DA CAIXA. A caixa verde cobrava 10 px de cada lado — o único
+   trecho do cartão mais estreito que os outros — e duas linhas de altura para
+   dizer dois números. Vira UMA linha, da largura do resto, com o número em
+   destaque e o resto em voz baixa; o fio fino embaixo mostra quanto já foi. */
+.conta{margin-top:11px}
+.conta p{font-size:13px;color:var(--claro);line-height:1.3}
+.conta b{font-size:16px;font-weight:700;color:#fff;margin-right:4px}
+.conta .dito{color:var(--medio)}
+.barra{height:3px;background:rgba(225,245,238,.22);border-radius:2px;overflow:hidden;margin-top:7px}
+.barra div{height:100%;background:var(--medio);border-radius:2px}
 .acao{padding:13px 0 7px}
 .botao{
   display:block;width:100%;text-align:center;font-size:13.5px;font-weight:600;
@@ -202,7 +207,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   .estado{margin-top:6px;padding:6px 12px;font-size:11.5px}
   .linhas{margin-top:7px;gap:4px}
   .equipe{margin-top:8px}
-  .caixa{padding:5px 10px;margin-top:6px}
+  .conta{margin-top:8px}
   .acao{padding:6px 0 3px}
   .lado{gap:6px;padding-bottom:8px}
   .lado button,.lado .lado-link{padding:6px 0 5px}
@@ -210,7 +215,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   .quem b{font-size:13px}
   .ava.chefe{width:38px;height:38px;font-size:12px}
   .ava{width:28px;height:28px}
-  .caixa b{font-size:13px}
+  .conta b{font-size:15px}
 }
 /* Tela muito baixa: o aviso de deslizar sai, que o gesto se descobre sozinho. */
 @media (max-height:620px){
@@ -384,17 +389,20 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     if (aberta && a.vagas && a.vagas.total) {
       var restam = a.vagas.restantes == null ? null : a.vagas.restantes;
       var pct = restam == null ? 0 : Math.round((a.vagas.total - restam) * 100 / a.vagas.total);
-      caixa = '<div class="caixa"><div class="barra"><div style="width:' + pct + '%"></div></div>'
-        + '<p>' + a.vagas.total + ' vagas oferecidas</p>'
-        + (restam == null ? '' : '<b>' + restam + ' ainda abertas</b>') + '</div>';
+      // Quem decide se vai quer saber se ainda cabe; o total é contexto.
+      caixa = '<div class="conta"><p>'
+        + (restam == null
+            ? '<b>' + a.vagas.total + '</b><span class="dito">vagas oferecidas</span>'
+            : '<b>' + restam + '</b><span class="dito">de ' + a.vagas.total + ' vagas ainda abertas</span>')
+        + '</p><div class="barra"><div style="width:' + pct + '%"></div></div></div>';
     } else if (a.part) {
       // Participação CONFERIDA: a ação já passou pela coleta detalhada.
-      caixa = '<div class="caixa"><p>Já conferido pela coleta do Observatório</p>'
-        + '<b>' + a.part + ' participações</b></div>';
+      caixa = '<div class="conta"><p><b>' + a.part + '</b>'
+        + '<span class="dito">participações conferidas pelo Observatório</span></p></div>';
     } else if (a.pubEst) {
       // Expectativa de quem cadastrou, e dito como tal — não é medição.
-      caixa = '<div class="caixa"><p>Público estimado no cadastro</p>'
-        + '<b>' + a.pubEst + ' pessoas</b></div>';
+      caixa = '<div class="conta"><p><b>' + a.pubEst + '</b>'
+        + '<span class="dito">pessoas · estimativa do cadastro</span></p></div>';
     }
 
     var botao = aberta
