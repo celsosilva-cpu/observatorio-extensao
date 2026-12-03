@@ -28,14 +28,18 @@ body{
 /* No computador a página não vira grade: fica uma coluna com proporção de
    celular, centralizada, como um player de reels. */
 .telefone{
-  max-width:430px;margin:0 auto;height:100dvh;
+  position:relative;max-width:430px;margin:0 auto;height:100dvh;
   display:flex;flex-direction:column;background:var(--fundo);
   box-shadow:0 0 60px rgba(0,0,0,.5);
 }
-header{flex:0 0 auto;padding:calc(10px + var(--topo)) 15px 9px;background:var(--fundo);z-index:3}
-.marca{font-size:10px;letter-spacing:.09em;color:var(--fraco);text-transform:uppercase}
+/* O topo NÃO ocupa altura: ele flutua sobre a capa, para o cartão ser a tela
+   inteira do celular. O degradê escuro é o que segura a leitura dos
+   controles quando a imagem de baixo for clara. */
+header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(10px + var(--topo)) 15px 16px;background:linear-gradient(180deg,rgba(4,52,44,.80) 0%,rgba(4,52,44,.62) 48%,rgba(4,52,44,.30) 80%,rgba(4,52,44,0) 100%);pointer-events:none}
+header > *{pointer-events:auto}
+.marca{font-size:10px;letter-spacing:.09em;color:var(--fraco);text-transform:uppercase;text-shadow:0 1px 5px rgba(4,33,28,.7)}
 .titulo-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 11px}
-.titulo-topo h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.titulo-topo h1{font-size:19px;font-weight:600;letter-spacing:-.01em;text-shadow:0 1px 6px rgba(4,33,28,.65)}
 #busca{
   width:0;min-width:0;flex:1;background:var(--verde);border:0;border-radius:18px;
   color:var(--claro);font:inherit;font-size:13px;padding:7px 12px;transition:width .2s;
@@ -44,28 +48,35 @@ header{flex:0 0 auto;padding:calc(10px + var(--topo)) 15px 9px;background:var(--
 #busca:focus{outline:2px solid var(--medio)}
 .abas{display:flex;gap:5px;margin-bottom:9px}
 .aba{
-  background:none;border:0;color:var(--fraco);font:inherit;font-size:11px;
+  background:rgba(4,52,44,.45);border:0;color:var(--claro);font:inherit;font-size:11px;
   padding:5px 11px;border-radius:20px;cursor:pointer;white-space:nowrap;
 }
 .aba[aria-selected="true"]{background:var(--claro);color:var(--fundo);font-weight:600}
 .aba .n{opacity:.65;margin-left:4px}
 .filtros{display:flex;gap:7px}
+/* Os filtros ganham fundo próprio porque flutuam sobre a imagem. */
+.filtros select,#busca{background:rgba(15,110,86,.92);backdrop-filter:blur(3px)}
 .filtros select{
   flex:1;min-width:0;background:var(--verde);border:0;border-radius:var(--r,8px);
   color:var(--claro);font:inherit;font-size:11px;padding:6px 8px;cursor:pointer;
 }
 #feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
 #feed::-webkit-scrollbar{display:none}
-.card{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding-bottom:var(--base)}
-.capa{position:relative;flex:0 0 auto;height:32%;min-height:150px;overflow:hidden;background:var(--fundo-2)}
+/* O cartão é UMA TELA. A capa ocupa o fundo inteiro e o texto vem por cima,
+   como num reels — não uma faixa de imagem no alto com o texto embaixo. */
+.card{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.capa{position:absolute;inset:0;z-index:0;background:var(--fundo-2)}
 .capa img{width:100%;height:100%;object-fit:cover;display:block}
 .capa svg{width:100%;height:100%;display:block}
+/* O véu: sem ele o texto branco some em cima de uma capa clara. Começa quase
+   transparente no alto, para a imagem respirar, e fecha embaixo, onde lê-se. */
+.veu{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,52,44,.05) 0%,rgba(4,52,44,.22) 26%,rgba(4,52,44,.72) 48%,rgba(4,52,44,.94) 68%,rgba(4,52,44,.99) 100%)}
 .selo{
-  position:absolute;right:7px;bottom:7px;background:rgba(4,52,44,.88);color:var(--medio);
+  position:absolute;right:9px;top:calc(150px + var(--topo));z-index:2;background:rgba(4,52,44,.72);color:var(--medio);
   font-size:9px;padding:3px 7px;border-radius:6px;letter-spacing:.02em;
 }
-.corpo{flex:1;display:flex;gap:10px;padding:11px 15px 0;min-height:0}
-.texto{flex:1;min-width:0;display:flex;flex-direction:column}
+.corpo{position:relative;z-index:2;height:100%;display:flex;align-items:flex-end;gap:10px;padding:0 15px calc(6px + var(--base))}
+.texto{flex:1;min-width:0}
 .equipe{display:flex;align-items:center;gap:8px;margin-bottom:9px}
 .pilha{display:flex;flex:0 0 auto}
 .ava{
@@ -96,22 +107,23 @@ h2{font-size:17px;font-weight:600;line-height:1.22;letter-spacing:-.01em;
 .caixa b{font-size:14px;font-weight:600;display:block;margin-top:2px}
 .barra{height:5px;background:var(--fundo);border-radius:3px;overflow:hidden;margin-bottom:6px}
 .barra div{height:100%;background:var(--medio)}
-.acao{margin-top:auto;padding:11px 0 9px}
+.acao{padding:13px 0 7px}
 .botao{
   display:block;width:100%;text-align:center;font-size:13.5px;font-weight:600;
   padding:11px;border-radius:24px;background:var(--claro);color:var(--fundo);
   text-decoration:none;border:0;cursor:pointer;font-family:inherit;
 }
 .botao.vazado{background:none;color:var(--claro);border:1px solid var(--fraco)}
-.lado{display:flex;flex-direction:column;gap:13px;align-items:center;padding-top:46px;flex:0 0 auto}
+/* Os ícones ficam à direita, acima do botão, como no reels. */
+.lado{display:flex;flex-direction:column;gap:13px;align-items:center;padding-bottom:72px;flex:0 0 auto}
 .lado button{background:none;border:0;color:var(--medio);cursor:pointer;font:inherit;
   display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;width:46px}
 .lado button[aria-pressed="true"]{color:#FAC775}
 .lado svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
 .lado span{font-size:8px}
-.dica{flex:0 0 auto;text-align:center;font-size:10px;color:var(--fraco);padding:0 0 11px}
-.vazio{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+.dica{text-align:center;font-size:10px;color:var(--fraco);padding:0}
+.vazio{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:11px;padding:30px;text-align:center}
 .vazio h2{font-size:17px;-webkit-line-clamp:none}
 .vazio p{font-size:12.5px;color:var(--medio);line-height:1.55;max-width:300px}
@@ -178,17 +190,20 @@ h2{font-size:17px;font-weight:600;line-height:1.22;letter-spacing:-.01em;
     ['#4B1528', '#993556', '#D4537E', '#F4C0D1']
   ];
 
+  // A tela do celular é quase o dobro de alta do que larga, e a capa ocupa a
+  // tela inteira. Por isso o desenho é composto EM PÉ (100 x 190): quando era
+  // quadrado, metade dele era cortada nas laterais e o sol ficava espremido.
   function desenharCapa(acao) {
     var s = window.semente ? window.semente(acao.sid) : 0;
     var p = PALETAS[s % PALETAS.length];
-    var a = 30 + (s % 23), b = 58 + ((s >> 3) % 19);
-    var cx = 18 + ((s >> 5) % 64), cy = 20 + ((s >> 7) % 40), r = 14 + ((s >> 9) % 16);
-    return '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Capa decorativa">'
-      + '<rect width="100" height="100" fill="' + p[3] + '"/>'
+    var a = 78 + (s % 34), b = 124 + ((s >> 3) % 30);
+    var cx = 20 + ((s >> 5) % 60), cy = 30 + ((s >> 7) % 46), r = 20 + ((s >> 9) % 20);
+    return '<svg viewBox="0 0 100 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Capa decorativa">'
+      + '<rect width="100" height="190" fill="' + p[3] + '"/>'
       + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + p[2] + '"/>'
-      + '<path d="M0 ' + a + ' Q30 ' + (a - 9) + ' 55 ' + a + ' T100 ' + (a - 4) + ' V100 H0 Z" fill="' + p[2] + '"/>'
-      + '<path d="M0 ' + b + ' Q34 ' + (b - 7) + ' 62 ' + b + ' T100 ' + (b - 3) + ' V100 H0 Z" fill="' + p[1] + '"/>'
-      + '<path d="M0 ' + (b + 20) + ' Q40 ' + (b + 13) + ' 70 ' + (b + 21) + ' T100 ' + (b + 17) + ' V100 H0 Z" fill="' + p[0] + '"/>'
+      + '<path d="M0 ' + a + ' Q30 ' + (a - 14) + ' 55 ' + a + ' T100 ' + (a - 7) + ' V190 H0 Z" fill="' + p[2] + '"/>'
+      + '<path d="M0 ' + b + ' Q34 ' + (b - 11) + ' 62 ' + b + ' T100 ' + (b - 5) + ' V190 H0 Z" fill="' + p[1] + '"/>'
+      + '<path d="M0 ' + (b + 30) + ' Q40 ' + (b + 20) + ' 70 ' + (b + 32) + ' T100 ' + (b + 26) + ' V190 H0 Z" fill="' + p[0] + '"/>'
       + '</svg>';
   }
 
@@ -284,7 +299,7 @@ h2{font-size:17px;font-weight:600;line-height:1.22;letter-spacing:-.01em;
       : '';
 
     return '<article class="card" data-sid="' + esc(a.sid) + '">'
-      + '<div class="capa">' + visual + selo + '</div>'
+      + '<div class="capa">' + visual + '</div><div class="veu"></div>' + selo
       + '<div class="corpo"><div class="texto">'
       + (nomes ? '<div class="equipe">' + nomes + '</div>' : '')
       + '<div><span class="estado ' + estadoClasse + '">' + esc(estadoRotulo) + '</span></div>'
@@ -293,12 +308,12 @@ h2{font-size:17px;font-weight:600;line-height:1.22;letter-spacing:-.01em;
       + '<div class="linhas">' + linhas + '</div>'
       + caixa
       + '<div class="acao">' + botao + '</div>'
+      + '<p class="dica">Deslize para a próxima ↑</p>'
       + '</div><div class="lado">'
       + '<button class="salvar" aria-pressed="' + salvo + '" aria-label="Salvar">' + icone(I_SALVAR) + '<span>Salvar</span></button>'
       + '<button class="compartilhar" aria-label="Compartilhar">' + icone(I_COMPARTILHAR) + '<span>Compartilhar</span></button>'
       + (link ? '<a class="lado-link" href="' + esc(link) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:46px">' + icone(I_DETALHES) + '<span style="font-size:8px">Detalhes</span></a>' : '')
       + '</div></div>'
-      + '<p class="dica">Deslize para a próxima ↑</p>'
       + '</article>';
   }
 
