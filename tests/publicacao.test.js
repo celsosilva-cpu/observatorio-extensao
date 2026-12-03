@@ -9,7 +9,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const { criarPublicador, shaDeBlob, mesmoConteudo, ehSaida, PASTA } = require('../src/publicacao');
+const { criarPublicador, shaDeBlob, mesmoConteudo, ehSaida, PASTA, GERADORES } = require('../src/publicacao');
 const { depoisDaColeta, aPedido } = require('../src/publicacao/automatica');
 
 const quieto = { log() {}, warn() {}, error() {} };
@@ -106,9 +106,9 @@ test('coleta nova: gera, grava UM commit só com o que mudou, e o site passa a t
     assert.deepEqual(t.repo.estado.commits[0].arquivos, [`${PASTA}/dados.json`]);
     assert.equal(t.repo.estado.commits[0].mensagem, 'mensagem de teste');
     assert.equal(JSON.parse(t.repo.conteudo(`${PASTA}/dados.json`)).acoes.length, 103);
-    // Os quatro geradores, na ordem, lendo das tabelas e exigindo o RH.
+    // Os cinco geradores, na ordem, lendo das tabelas e exigindo o RH.
     assert.deepEqual(t.rodadas.map((x) => x.args), ['scripts/nivel-perfil-discente.js --exportar',
-      'scripts/gerar-dados-observatorio.js', 'scripts/gerar-envolvidos.js', 'scripts/gerar-coordenacao.js']);
+      'scripts/gerar-dados-observatorio.js', 'scripts/gerar-envolvidos.js', 'scripts/gerar-coordenacao.js', 'scripts/gerar-feed.js']);
     assert.deepEqual(t.rodadas[1].ambiente, { RH_FONTE: 'tabela', PERFIL_FONTE: 'tabela', OBSERVATORIO_EXIGIR_RH: '1', TZ: 'America/Belem' });
     assert.equal(t.publicador.situacao().ultima.publicado, true);
     // A situação mostra a impressão da chave — e nunca a chave.
@@ -220,7 +220,7 @@ test('alguém gravou no repositório no meio do caminho: refaz uma vez e publica
     const r = await t.publicador.publicar({ motivo: 'teste' });
     assert.equal(r.publicado, true);
     assert.equal(t.repo.estado.commits.length, 1);
-    assert.equal(t.rodadas.length, 8, 'gerou de novo, do começo');
+    assert.equal(t.rodadas.length, GERADORES.length * 2, 'gerou de novo, do começo');
   } finally { t.limpar(); }
 });
 

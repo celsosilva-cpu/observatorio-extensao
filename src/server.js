@@ -33,6 +33,7 @@ const institucional = require('./api/rotas/institucional');
 const listas = require('./api/rotas/listas');
 const area = require('./api/area');
 const orquestrador = require('./historico/orquestrador');
+const agendaDiaria = require('./agenda/diaria');
 
 // Falha fechada: sem API_TOKEN — que assina as sessões da área restrita — (e
 // sem PERMITIR_SEM_TOKEN=1) o processo termina
@@ -56,6 +57,7 @@ app.get('/api/status', (_req, res) => {
     servico: 'observatorio-coleta',
     executando: orquestrador.estaRodando(),
     publicacaoLigada: require('./publicacao').situacao().ligada,
+    proximaAgenda: despertador ? despertador.proxima : null,
   });
 });
 
@@ -74,6 +76,17 @@ app.use('/area', express.static(path.join(__dirname, '..', 'area'), {
   setHeaders: (res) => res.set('Cache-Control', 'no-store'),
 }));
 app.get('/', (_req, res) => res.redirect('/area/'));
+
+// O despertador da agenda: todo dia às 8h de Belém, varre o portal público do
+// SIGAA e republica o feed. AGENDA_DIARIA=0 desliga (serve para rodar o servidor
+// na máquina de quem programa sem sair varrendo o SIGAA).
+let despertador = null;
+if (process.env.AGENDA_DIARIA !== '0') {
+  despertador = agendaDiaria.ligar({
+    rodar: (motivo) => require('./agenda/passada').passar(motivo),
+    ultimoDia: () => require('./historico/storage').ultimoDiaDaAgenda(),
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`Coleta do Observatório ouvindo em http://localhost:${PORT}`);

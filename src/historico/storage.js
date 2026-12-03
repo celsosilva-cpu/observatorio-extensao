@@ -492,12 +492,31 @@ async function salvarBiAcoesAuxiliares(codigo, odsList, municipiosList) {
   }
 }
 
+// Em que DIA de Belém a agenda do portal público foi varrida pela última vez.
+// Serve ao despertador: se o serviço subiu depois das 8h e a agenda não foi
+// varrida hoje, ele roda logo em vez de esperar amanhã.
+// Devolve "AAAA-MM-DD" ou null. O carimbo vem em horário universal e é
+// convertido para o dia de Belém por subtração — não por fuso da máquina.
+async function ultimoDiaDaAgenda() {
+  const { data, error } = await cliente()
+    .from('agenda_publica')
+    .select('visto_em')
+    .order('visto_em', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw new Error(`ultimoDiaDaAgenda: ${error.message}`);
+  if (!data || !data.visto_em) return null;
+  const belem = new Date(Date.parse(data.visto_em) - 3 * 3600 * 1000);
+  return belem.toISOString().slice(0, 10);
+}
+
 module.exports = {
   // Exportado para quem precisa de uma consulta que não cabe numa função daqui
   // (hoje: as listas nominais da área restrita). É o MESMO cliente, com o fetch
   // resiliente — abrir um segundo perderia essa tolerância a soluço de rede.
   cliente,
   usarCliente,
+  ultimoDiaDaAgenda,
   upsertAcao,
   upsertAcoes,
   buscarAcaoPorCodigo,

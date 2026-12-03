@@ -1,0 +1,117 @@
+// Cálculo do feed (site/observatorio/feed.js).
+
+const test = require('node:test');
+const assert = require('node:assert');
+const {
+  ABAS, abaDaAcao, separarAbas, rotuloDeData, rotuloDePrazo, situacaoNoTempo,
+  escolherCapa, iniciais, nomeCurto, linkDoSigaa, filtrar, diasEntre, semente,
+} = require('../site/observatorio/feed');
+
+const HOJE = '2026-12-03';
+const acao = (extra) => ({ sid: '5831', tit: 'Teste', ...extra });
+
+test('a aba responde, nesta ordem: posso entrar? está acontecendo? já foi?', () => {
+  // Inscrição aberta ganha de tudo, mesmo que a ação só aconteça em março.
+  assert.strictEqual(abaDaAcao(acao({ inscAte: '2026-12-20', ini: '2027-03-01' }), HOJE), 'abertas');
+  assert.strictEqual(abaDaAcao(acao({ inscAte: '2026-12-03' }), HOJE), 'abertas', 'o prazo de hoje ainda está aberto');
+  // Prazo vencido, mas a ação é hoje: está em cartaz.
+  assert.strictEqual(abaDaAcao(acao({ inscAte: '2026-11-30', ini: HOJE, fim: HOJE }), HOJE), 'cartaz');
+  assert.strictEqual(abaDaAcao(acao({ ini: '2026-12-10', fim: '2026-12-12' }), HOJE), 'cartaz');
+  assert.strictEqual(abaDaAcao(acao({ ini: '2026-10-01', fim: '2026-11-30' }), HOJE), 'passou');
+  // O que não se sabe não vira passado por omissão.
+  assert.strictEqual(abaDaAcao(acao({ ini: null, fim: null }), HOJE), 'cartaz');
+});
+
+test('data é texto, nunca relógio', () => {
+  // Em Belém, new Date('2026-12-01') cai em 30/11 às 21h. Se alguém trocar a
+  // comparação de texto por Date, este teste cai.
+  assert.strictEqual(diasEntre('2026-12-01', '2026-12-04'), 3);
+  assert.strictEqual(diasEntre('2026-12-31', '2027-01-01'), 1);
+  assert.strictEqual(diasEntre('2026-02-28', '2026-03-01'), 1, '2026 não é bissexto');
+  assert.strictEqual(diasEntre('mês que vem', '2026-12-04'), null);
+});
+
+test('cada aba vem na ordem que a tela precisa', () => {
+  const lista = [
+    acao({ sid: 'A', inscAte: '2026-12-20' }),
+    acao({ sid: 'B', inscAte: '2026-12-10' }),
+    acao({ sid: 'C', ini: '2026-12-20', fim: '2026-12-21' }),
+    acao({ sid: 'D', ini: '2026-12-05', fim: '2026-12-06' }),
+    acao({ sid: 'E', ini: null, fim: null }),
+    acao({ sid: 'F', ini: '2026-09-01', fim: '2026-09-02' }),
+    acao({ sid: 'G', ini: '2026-11-20', fim: '2026-11-21' }),
+  ];
+  const abas = separarAbas(lista, HOJE);
+  assert.deepStrictEqual(abas.abertas.map((a) => a.sid), ['B', 'A'], 'prazo que vence antes primeiro');
+  assert.deepStrictEqual(abas.cartaz.map((a) => a.sid), ['D', 'C', 'E'], 'quem começa antes primeiro, sem data por último');
+  assert.deepStrictEqual(abas.passou.map((a) => a.sid), ['G', 'F'], 'mais recente primeiro');
+  assert.deepStrictEqual(ABAS.map(([k]) => k), ['abertas', 'cartaz', 'passou']);
+});
+
+test('rótulo de data cobre um dia, um mês e a virada de ano', () => {
+  assert.strictEqual(rotuloDeData('2026-12-04', '2026-12-04'), '4 de dezembro de 2026');
+  assert.strictEqual(rotuloDeData('2023-08-17', '2023-08-21'), '17 a 21 de agosto de 2023');
+  assert.strictEqual(rotuloDeData('2025-11-28', '2025-12-02'), '28 de novembro a 2 de dezembro de 2025');
+  assert.strictEqual(rotuloDeData('2025-12-30', '2026-01-05'), '30 de dezembro de 2025 a 5 de janeiro de 2026');
+  assert.strictEqual(rotuloDeData(null, null), null);
+});
+
+test('o prazo avisa quando está em cima da hora', () => {
+  assert.strictEqual(rotuloDePrazo('2026-12-03', HOJE).urgencia, 'encerra hoje');
+  assert.strictEqual(rotuloDePrazo('2026-12-04', HOJE).urgencia, 'encerra amanhã');
+  assert.strictEqual(rotuloDePrazo('2026-12-06', HOJE).urgencia, 'faltam 3 dias');
+  assert.strictEqual(rotuloDePrazo('2026-12-30', HOJE).urgencia, null);
+  assert.strictEqual(rotuloDePrazo('2026-12-30', HOJE).data, '30 de dezembro');
+});
+
+test('o selo diz onde a ação está no tempo', () => {
+  assert.strictEqual(situacaoNoTempo({ ini: HOJE, fim: HOJE }, HOJE), 'acontecendo agora');
+  assert.strictEqual(situacaoNoTempo({ ini: '2026-12-01', fim: '2026-12-10' }, HOJE), 'acontecendo agora');
+  assert.strictEqual(situacaoNoTempo({ ini: '2026-12-04', fim: '2026-12-05' }, HOJE), 'começa amanhã');
+  assert.strictEqual(situacaoNoTempo({ ini: '2026-12-08', fim: '2026-12-09' }, HOJE), 'começa em 5 dias');
+  assert.strictEqual(situacaoNoTempo({ ini: '2027-02-01', fim: '2027-02-02' }, HOJE), 'vai acontecer');
+  assert.strictEqual(situacaoNoTempo({ ini: '2026-10-01', fim: '2026-10-02' }, HOJE), 'já aconteceu');
+  assert.strictEqual(situacaoNoTempo({ ini: null, fim: null }, HOJE), null);
+});
+
+test('a capa segue a ordem de preferência', () => {
+  const indice = { familias: { 'caes-gatos': ['caes-gatos-1.webp', 'caes-gatos-2.webp'] } };
+  assert.strictEqual(escolherCapa(acao({ foto: 'real.jpg', fam: 'caes-gatos' }), indice).tipo, 'foto');
+  assert.strictEqual(escolherCapa(acao({ fam: 'caes-gatos' }), indice).tipo, 'imagem');
+  assert.strictEqual(escolherCapa(acao({ fam: 'turismo-patrimonio' }), indice).tipo, 'desenho');
+  assert.strictEqual(escolherCapa(acao({ fam: null }), null).tipo, 'desenho');
+});
+
+test('a mesma ação mostra sempre a mesma capa', () => {
+  const indice = { familias: { f: ['a.webp', 'b.webp', 'c.webp'] } };
+  const uma = acao({ sid: '5831', fam: 'f' });
+  const escolha = escolherCapa(uma, indice).arquivo;
+  for (let i = 0; i < 20; i++) assert.strictEqual(escolherCapa(uma, indice).arquivo, escolha);
+  assert.strictEqual(semente('5831'), semente('5831'));
+  assert.notStrictEqual(semente('5831'), semente('5832'));
+});
+
+test('nome de gente sai legível do caixa-alta do SIGAA', () => {
+  assert.strictEqual(nomeCurto('GILSON SERGIO BASTOS DE MATOS'), 'Gilson Matos');
+  assert.strictEqual(iniciais('GILSON SERGIO BASTOS DE MATOS'), 'GM');
+  assert.strictEqual(iniciais('Madonna'), 'MA');
+  assert.strictEqual(iniciais(''), '?');
+  assert.strictEqual(nomeCurto(null), '');
+});
+
+test('sem id do SIGAA não há link inventado', () => {
+  assert.strictEqual(linkDoSigaa(null), null);
+  assert.match(linkDoSigaa('5831'), /visualizacaoAcaoExtensao\/5831$/);
+});
+
+test('o filtro combina campus, tipo e busca', () => {
+  const lista = [
+    acao({ sid: 'A', tit: 'Manejo de solo', campus: 'Belém', tipo: 'CURSO' }),
+    acao({ sid: 'B', tit: 'Feira do livro', campus: 'Capanema', tipo: 'EVENTO' }),
+    acao({ sid: 'C', tit: 'Solos na prática', campus: 'Belém', tipo: 'EVENTO' }),
+  ];
+  assert.deepStrictEqual(filtrar(lista, { campus: 'Belém' }).map((a) => a.sid), ['A', 'C']);
+  assert.deepStrictEqual(filtrar(lista, { tipo: 'EVENTO' }).map((a) => a.sid), ['B', 'C']);
+  assert.deepStrictEqual(filtrar(lista, { busca: 'SOLO' }).map((a) => a.sid), ['A', 'C'], 'busca ignora maiúscula');
+  assert.deepStrictEqual(filtrar(lista, { campus: 'todos', tipo: 'todos', busca: '' }).length, 3);
+});

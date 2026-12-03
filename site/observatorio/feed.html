@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Explore a Extensão — Observatório da Extensão da UFRA</title>
+<meta name="description" content="A agenda da extensão da UFRA num feed vertical de celular: o que está com inscrição aberta, o que está em cartaz e o que acabou de acontecer." />
+<meta name="theme-color" content="#04342C" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* Esta página NÃO carrega escala-painel.js de propósito. Aquele sistema foi
+   feito para painel em tela grande, com zoom na raiz; aqui o alvo é o celular,
+   onde o card ocupa a tela inteira e o zoom atrapalharia o scroll-snap. */
+:root{
+  --fundo:#04342C; --fundo-2:#085041; --verde:#0F6E56;
+  --claro:#E1F5EE; --medio:#9FE1CB; --fraco:#5DCAA5;
+  --topo:env(safe-area-inset-top,0px); --base:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:#06211c;color:var(--claro);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow:hidden;
+}
+/* No computador a página não vira grade: fica uma coluna com proporção de
+   celular, centralizada, como um player de reels. */
+.telefone{
+  max-width:430px;margin:0 auto;height:100dvh;
+  display:flex;flex-direction:column;background:var(--fundo);
+  box-shadow:0 0 60px rgba(0,0,0,.5);
+}
+header{flex:0 0 auto;padding:calc(10px + var(--topo)) 15px 9px;background:var(--fundo);z-index:3}
+.marca{font-size:10px;letter-spacing:.09em;color:var(--fraco);text-transform:uppercase}
+.titulo-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 11px}
+.titulo-topo h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+#busca{
+  width:0;min-width:0;flex:1;background:var(--verde);border:0;border-radius:18px;
+  color:var(--claro);font:inherit;font-size:13px;padding:7px 12px;transition:width .2s;
+}
+#busca::placeholder{color:var(--fraco)}
+#busca:focus{outline:2px solid var(--medio)}
+.abas{display:flex;gap:5px;margin-bottom:9px}
+.aba{
+  background:none;border:0;color:var(--fraco);font:inherit;font-size:11px;
+  padding:5px 11px;border-radius:20px;cursor:pointer;white-space:nowrap;
+}
+.aba[aria-selected="true"]{background:var(--claro);color:var(--fundo);font-weight:600}
+.aba .n{opacity:.65;margin-left:4px}
+.filtros{display:flex;gap:7px}
+.filtros select{
+  flex:1;min-width:0;background:var(--verde);border:0;border-radius:var(--r,8px);
+  color:var(--claro);font:inherit;font-size:11px;padding:6px 8px;cursor:pointer;
+}
+#feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.card{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding-bottom:var(--base)}
+.capa{position:relative;flex:0 0 auto;height:32%;min-height:150px;overflow:hidden;background:var(--fundo-2)}
+.capa img{width:100%;height:100%;object-fit:cover;display:block}
+.capa svg{width:100%;height:100%;display:block}
+.selo{
+  position:absolute;right:7px;bottom:7px;background:rgba(4,52,44,.88);color:var(--medio);
+  font-size:9px;padding:3px 7px;border-radius:6px;letter-spacing:.02em;
+}
+.corpo{flex:1;display:flex;gap:10px;padding:11px 15px 0;min-height:0}
+.texto{flex:1;min-width:0;display:flex;flex-direction:column}
+.equipe{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.pilha{display:flex;flex:0 0 auto}
+.ava{
+  width:26px;height:26px;border-radius:50%;background:var(--fraco);color:var(--fundo);
+  font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--fundo);
+}
+.ava+.ava{margin-left:-8px;background:var(--medio)}
+.ava+.ava+.ava{background:var(--verde);color:var(--claro)}
+.quem{min-width:0}
+.quem b{display:block;font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quem span{font-size:10px;color:var(--fraco)}
+.estado{display:inline-block;font-size:10px;padding:3px 10px;border-radius:20px;background:var(--verde);color:var(--claro)}
+.estado.aberta{background:var(--medio);color:var(--fundo);font-weight:600}
+.estado.breve{background:#FAC775;color:#412402;font-weight:600}
+.estado.cartaz{background:var(--fraco);color:var(--fundo);font-weight:600}
+.carimbo{float:right;text-transform:none;letter-spacing:0;opacity:.8}
+.volta{color:var(--fraco);text-decoration:none}
+.volta:hover{color:var(--medio)}
+.classe{font-size:10px;letter-spacing:.06em;color:var(--fraco);margin:9px 0 3px;text-transform:uppercase}
+h2{font-size:17px;font-weight:600;line-height:1.22;letter-spacing:-.01em;
+   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.linhas{margin-top:9px;display:flex;flex-direction:column;gap:3px}
+.linha{font-size:11.5px;color:var(--medio);display:flex;gap:7px;align-items:flex-start}
+.linha i{flex:0 0 13px;opacity:.75;font-style:normal}
+.caixa{background:var(--verde);border-radius:9px;padding:8px 10px;margin-top:10px}
+.caixa p{font-size:10px;color:var(--medio)}
+.caixa b{font-size:14px;font-weight:600;display:block;margin-top:2px}
+.barra{height:5px;background:var(--fundo);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.barra div{height:100%;background:var(--medio)}
+.acao{margin-top:auto;padding:11px 0 9px}
+.botao{
+  display:block;width:100%;text-align:center;font-size:13.5px;font-weight:600;
+  padding:11px;border-radius:24px;background:var(--claro);color:var(--fundo);
+  text-decoration:none;border:0;cursor:pointer;font-family:inherit;
+}
+.botao.vazado{background:none;color:var(--claro);border:1px solid var(--fraco)}
+.lado{display:flex;flex-direction:column;gap:13px;align-items:center;padding-top:46px;flex:0 0 auto}
+.lado button{background:none;border:0;color:var(--medio);cursor:pointer;font:inherit;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;width:46px}
+.lado button[aria-pressed="true"]{color:#FAC775}
+.lado svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.lado span{font-size:8px}
+.dica{flex:0 0 auto;text-align:center;font-size:10px;color:var(--fraco);padding:0 0 11px}
+.vazio{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:11px;padding:30px;text-align:center}
+.vazio h2{font-size:17px;-webkit-line-clamp:none}
+.vazio p{font-size:12.5px;color:var(--medio);line-height:1.55;max-width:300px}
+.carregando{text-align:center;padding:26px;font-size:12px;color:var(--fraco)}
+@media (min-width:480px){ .telefone{height:min(100dvh,860px);margin-top:max(0px,calc((100dvh - 860px)/2));border-radius:20px;overflow:hidden} }
+@media (prefers-reduced-motion:no-preference){ #feed{scroll-behavior:smooth} }
+</style>
+</head>
+<body>
+
+<div class="telefone">
+  <header>
+    <p class="marca"><a class="volta" href="index.html">← Observatório</a><span id="carimbo" class="carimbo"></span></p>
+    <div class="titulo-topo">
+      <h1>Explore a extensão</h1>
+      <input id="busca" type="search" placeholder="Buscar pelo título" aria-label="Buscar pelo título" />
+    </div>
+    <div class="abas" role="tablist" aria-label="Onde a ação está no tempo">
+      <button class="aba" role="tab" data-aba="abertas" aria-selected="true">Inscrições abertas<span class="n"></span></button>
+      <button class="aba" role="tab" data-aba="cartaz" aria-selected="false">Em cartaz<span class="n"></span></button>
+      <button class="aba" role="tab" data-aba="passou" aria-selected="false">Já aconteceu<span class="n"></span></button>
+    </div>
+    <div class="filtros">
+      <select id="campus" aria-label="Campus"><option value="todos">Todos os campi</option></select>
+      <select id="tipo" aria-label="Tipo">
+        <option value="todos">Cursos e eventos</option>
+        <option value="CURSO">Só cursos</option>
+        <option value="EVENTO">Só eventos</option>
+      </select>
+    </div>
+  </header>
+
+  <main id="feed" tabindex="-1">
+    <p class="carregando">Carregando a agenda…</p>
+  </main>
+</div>
+
+<script src="feed.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var LOTE = 12;              // cards desenhados por vez
+  var SALVOS = 'feed-salvos'; // chave do localStorage
+
+  // O dia de referência vem do feed.json, que foi gerado no horário de BELÉM.
+  // O relógio do navegador é o de quem está lendo: para quem abrir a página de
+  // outro fuso, ele diria outro dia e as abas mudariam de conteúdo.
+  var HOJE = new Date().toISOString().slice(0, 10);
+
+  var estado = { acoes: [], indice: null, aba: 'abertas', lista: [], desenhados: 0 };
+  var feedEl = document.getElementById('feed');
+
+  // ---------- capa desenhada ----------
+  // Sem IA e sem arquivo: quatro faixas e dois círculos, com a paleta e as
+  // alturas tiradas do id da ação. A mesma ação desenha sempre igual.
+  var PALETAS = [
+    ['#633806', '#854F0B', '#BA7517', '#FAC775'],
+    ['#173404', '#3B6D11', '#639922', '#C0DD97'],
+    ['#04342C', '#0F6E56', '#1D9E75', '#9FE1CB'],
+    ['#042C53', '#185FA5', '#378ADD', '#B5D4F4'],
+    ['#4A1B0C', '#993C1D', '#D85A30', '#F5C4B3'],
+    ['#26215C', '#534AB7', '#7F77DD', '#CECBF6'],
+    ['#4B1528', '#993556', '#D4537E', '#F4C0D1']
+  ];
+
+  function desenharCapa(acao) {
+    var s = window.semente ? window.semente(acao.sid) : 0;
+    var p = PALETAS[s % PALETAS.length];
+    var a = 30 + (s % 23), b = 58 + ((s >> 3) % 19);
+    var cx = 18 + ((s >> 5) % 64), cy = 20 + ((s >> 7) % 40), r = 14 + ((s >> 9) % 16);
+    return '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Capa decorativa">'
+      + '<rect width="100" height="100" fill="' + p[3] + '"/>'
+      + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + p[2] + '"/>'
+      + '<path d="M0 ' + a + ' Q30 ' + (a - 9) + ' 55 ' + a + ' T100 ' + (a - 4) + ' V100 H0 Z" fill="' + p[2] + '"/>'
+      + '<path d="M0 ' + b + ' Q34 ' + (b - 7) + ' 62 ' + b + ' T100 ' + (b - 3) + ' V100 H0 Z" fill="' + p[1] + '"/>'
+      + '<path d="M0 ' + (b + 20) + ' Q40 ' + (b + 13) + ' 70 ' + (b + 21) + ' T100 ' + (b + 17) + ' V100 H0 Z" fill="' + p[0] + '"/>'
+      + '</svg>';
+  }
+
+  // ---------- desenho do card ----------
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function icone(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
+  var I_SALVAR = '<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>';
+  var I_COMPARTILHAR = '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/>';
+  var I_DETALHES = '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>';
+
+  function linha(ic, texto) {
+    return '<p class="linha"><i>' + ic + '</i><span>' + esc(texto) + '</span></p>';
+  }
+
+  // Equipe em palavras, sem nome de estudante: quem coordena aparece, o resto
+  // conta. É a mesma régua das outras páginas do Observatório.
+  // A frase fala da equipe INTEIRA (a coordenação inclusive), para não brigar
+  // com o "+N" dos avatares, que conta quem não coube na pilha.
+  function textoDaEquipe(eq) {
+    if (!eq || !eq.total) return '';
+    var frase = eq.total === 1 ? '1 pessoa na equipe' : eq.total + ' pessoas na equipe';
+    if (eq.dis) frase += ' · ' + eq.dis + (eq.dis > 1 ? ' estudantes' : ' estudante');
+    return frase;
+  }
+
+  function montarCard(a) {
+    var capa = escolherCapa(a, estado.indice);
+    var aberta = estado.aba === 'abertas';
+    var prazo = rotuloDePrazo(a.inscAte, HOJE);
+    var data = rotuloDeData(a.ini, a.fim);
+    var link = linkDoSigaa(a.sid);
+    var salvos = JSON.parse(localStorage.getItem(SALVOS) || '[]');
+    var salvo = salvos.indexOf(a.sid) >= 0;
+
+    var visual = capa.tipo === 'desenho'
+      ? desenharCapa(a)
+      : '<img loading="lazy" decoding="async" src="capas/' + esc(capa.arquivo) + '" alt="" />';
+
+    var selo = capa.selo ? '<span class="selo">' + esc(capa.selo) + (capa.tipo === 'imagem' ? ' · IA' : '') + '</span>' : '';
+
+    var noTempo = situacaoNoTempo(a, HOJE);
+    var estadoRotulo = aberta
+      ? (prazo && prazo.urgencia ? prazo.urgencia : 'Inscrições abertas')
+      : (noTempo || 'Sem data no SIGAA');
+    var estadoClasse = aberta
+      ? (prazo && prazo.urgencia ? 'breve' : 'aberta')
+      : (noTempo === 'acontecendo agora' ? 'cartaz' : '');
+
+    var local = [a.mun || a.campus, a.ch ? a.ch + ' h' : null].filter(Boolean).join(' · ');
+    var classe = [a.tipo, a.tipoEsp].filter(Boolean).join(' · ');
+
+    var linhas = '';
+    if (local) linhas += linha('◉', local);
+    if (data) linhas += linha('▣', data);
+    if (aberta && prazo) linhas += linha('◷', 'Inscrições até ' + prazo.data);
+
+    var caixa = '';
+    if (aberta && a.vagas && a.vagas.total) {
+      var restam = a.vagas.restantes == null ? null : a.vagas.restantes;
+      var pct = restam == null ? 0 : Math.round((a.vagas.total - restam) * 100 / a.vagas.total);
+      caixa = '<div class="caixa"><div class="barra"><div style="width:' + pct + '%"></div></div>'
+        + '<p>' + a.vagas.total + ' vagas oferecidas</p>'
+        + (restam == null ? '' : '<b>' + restam + ' ainda abertas</b>') + '</div>';
+    } else if (a.part) {
+      // Participação CONFERIDA: a ação já passou pela coleta detalhada.
+      caixa = '<div class="caixa"><p>Já conferido pela coleta do Observatório</p>'
+        + '<b>' + a.part + ' participações</b></div>';
+    } else if (a.pubEst) {
+      // Expectativa de quem cadastrou, e dito como tal — não é medição.
+      caixa = '<div class="caixa"><p>Público estimado no cadastro</p>'
+        + '<b>' + a.pubEst + ' pessoas</b></div>';
+    }
+
+    var botao = aberta
+      ? (link ? '<a class="botao" href="' + esc(link) + '" target="_blank" rel="noopener">Inscrever-se no SIGAA</a>'
+              : '<button class="botao" disabled>Sem link público</button>')
+      : (link ? '<a class="botao vazado" href="' + esc(link) + '" target="_blank" rel="noopener">Ver no SIGAA</a>'
+              : '<button class="botao vazado" disabled>Sem link público</button>');
+
+    var avat = a.avat && a.avat.length ? a.avat : (a.coord ? [iniciais(a.coord)] : []);
+    var fora = a.eq && a.eq.total ? a.eq.total - avat.length : 0;
+    var pilha = avat.map(function (i) { return '<span class="ava">' + esc(i) + '</span>'; }).join('')
+      + (fora > 0 ? '<span class="ava">+' + fora + '</span>' : '');
+    var nomes = a.coord
+      ? '<div class="pilha">' + pilha + '</div>'
+        + '<div class="quem"><b>' + esc(nomeCurto(a.coord)) + ' · Coordenação</b>'
+        + '<span>' + esc(textoDaEquipe(a.eq)) + '</span></div>'
+      : '';
+
+    return '<article class="card" data-sid="' + esc(a.sid) + '">'
+      + '<div class="capa">' + visual + selo + '</div>'
+      + '<div class="corpo"><div class="texto">'
+      + (nomes ? '<div class="equipe">' + nomes + '</div>' : '')
+      + '<div><span class="estado ' + estadoClasse + '">' + esc(estadoRotulo) + '</span></div>'
+      + '<p class="classe">' + esc(classe) + '</p>'
+      + '<h2>' + esc(a.tit) + '</h2>'
+      + '<div class="linhas">' + linhas + '</div>'
+      + caixa
+      + '<div class="acao">' + botao + '</div>'
+      + '</div><div class="lado">'
+      + '<button class="salvar" aria-pressed="' + salvo + '" aria-label="Salvar">' + icone(I_SALVAR) + '<span>Salvar</span></button>'
+      + '<button class="compartilhar" aria-label="Compartilhar">' + icone(I_COMPARTILHAR) + '<span>Compartilhar</span></button>'
+      + (link ? '<a class="lado-link" href="' + esc(link) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:46px">' + icone(I_DETALHES) + '<span style="font-size:8px">Detalhes</span></a>' : '')
+      + '</div></div>'
+      + '<p class="dica">Deslize para a próxima ↑</p>'
+      + '</article>';
+  }
+
+  // ---------- montagem ----------
+  function vazio(titulo, texto) {
+    return '<article class="card"><div class="vazio"><h2>' + esc(titulo) + '</h2><p>' + esc(texto) + '</p></div></article>';
+  }
+
+  var VAZIAS = {
+    abertas: ['Nenhuma inscrição aberta agora',
+      'O SIGAA não está com inscrição aberta para curso ou evento de extensão neste momento. A lista é relida todo dia às 8h da manhã.'],
+    cartaz: ['Nada em cartaz com esses filtros',
+      'Em cartaz é o que já começou e ainda não terminou, ou o que vai começar. Tente outro campus, outro tipo, ou limpe a busca.'],
+    passou: ['Nada por aqui com esses filtros',
+      'Esta aba guarda o que aconteceu neste ano. O acervo inteiro, de 2021 para cá, está nas outras páginas do Observatório.']
+  };
+
+  function desenharLote() {
+    if (estado.desenhados >= estado.lista.length) return;
+    var fim = Math.min(estado.desenhados + LOTE, estado.lista.length);
+    var html = '';
+    for (var i = estado.desenhados; i < fim; i++) html += montarCard(estado.lista[i]);
+    feedEl.insertAdjacentHTML('beforeend', html);
+    estado.desenhados = fim;
+  }
+
+  function redesenhar() {
+    var filtradas = filtrar(estado.acoes, {
+      campus: document.getElementById('campus').value,
+      tipo: document.getElementById('tipo').value,
+      busca: document.getElementById('busca').value
+    });
+    var abas = separarAbas(filtradas, HOJE);
+
+    document.querySelectorAll('.aba').forEach(function (b) {
+      b.querySelector('.n').textContent = abas[b.dataset.aba].length || '';
+      b.setAttribute('aria-selected', String(b.dataset.aba === estado.aba));
+    });
+
+    estado.lista = abas[estado.aba];
+    estado.desenhados = 0;
+    feedEl.innerHTML = '';
+
+    if (!estado.lista.length) {
+      var v = VAZIAS[estado.aba];
+      feedEl.innerHTML = vazio(v[0], v[1]);
+      return;
+    }
+    desenharLote();
+    feedEl.scrollTop = 0;
+  }
+
+  // ---------- eventos ----------
+  feedEl.addEventListener('scroll', function () {
+    if (feedEl.scrollTop + feedEl.clientHeight * 2.5 >= feedEl.scrollHeight) desenharLote();
+  }, { passive: true });
+
+  feedEl.addEventListener('click', function (ev) {
+    var card = ev.target.closest('.card');
+    if (!card) return;
+    var sid = card.dataset.sid;
+    var acao = estado.acoes.find(function (a) { return a.sid === sid; });
+
+    var bSalvar = ev.target.closest('.salvar');
+    if (bSalvar) {
+      var salvos = JSON.parse(localStorage.getItem(SALVOS) || '[]');
+      var i = salvos.indexOf(sid);
+      if (i >= 0) salvos.splice(i, 1); else salvos.push(sid);
+      localStorage.setItem(SALVOS, JSON.stringify(salvos));
+      bSalvar.setAttribute('aria-pressed', String(i < 0));
+      return;
+    }
+
+    if (ev.target.closest('.compartilhar') && acao) {
+      var url = linkDoSigaa(acao.sid) || location.href;
+      if (navigator.share) navigator.share({ title: acao.tit, url: url }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url);
+    }
+  });
+
+  document.querySelectorAll('.aba').forEach(function (b) {
+    b.addEventListener('click', function () { estado.aba = b.dataset.aba; redesenhar(); });
+  });
+  ['campus', 'tipo'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', redesenhar);
+  });
+  var espera;
+  document.getElementById('busca').addEventListener('input', function () {
+    clearTimeout(espera); espera = setTimeout(redesenhar, 220);
+  });
+
+  // Seta do teclado passa um card por vez, no computador.
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'SELECT') return;
+    if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+    ev.preventDefault();
+    feedEl.scrollBy({ top: (ev.key === 'ArrowDown' ? 1 : -1) * feedEl.clientHeight, behavior: 'smooth' });
+  });
+
+  // ---------- carga ----------
+  // O índice de capas pode não existir ainda (pasta vazia): sem ele o feed
+  // desenha todas as capas por código, que é o combinado.
+  Promise.all([
+    fetch('feed.json').then(function (r) { return r.json(); }),
+    fetch('capas/indice.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  ]).then(function (res) {
+    var dados = res[0];
+    estado.acoes = dados.acoes;
+    estado.indice = res[1];
+    if (dados.hoje) HOJE = dados.hoje;
+
+    var sel = document.getElementById('campus');
+    (dados.campi || []).forEach(function (c) {
+      var o = document.createElement('option');
+      o.value = c; o.textContent = c; sel.appendChild(o);
+    });
+
+    // Abre na aba que tiver o que mostrar: inscrição aberta é o que mais
+    // interessa, mas abrir numa aba vazia parece página quebrada.
+    var abas = separarAbas(estado.acoes, dados.hoje || HOJE);
+    estado.aba = abas.abertas.length ? 'abertas' : (abas.cartaz.length ? 'cartaz' : 'passou');
+
+    var carimbo = document.getElementById('carimbo');
+    if (carimbo && dados.vistoEm) {
+      carimbo.textContent = 'Agenda lida no SIGAA em ' + dados.vistoEm.slice(8, 10) + '/' + dados.vistoEm.slice(5, 7);
+    }
+
+    redesenhar();
+  }).catch(function (e) {
+    feedEl.innerHTML = vazio('Não consegui carregar', 'O arquivo feed.json não respondeu. Rode node scripts/gerar-feed.js e recarregue.');
+    console.error(e);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+# Explore a Extensão — feed vertical de cursos e eventos
+
+Especificação de desenho. Escrita em 03/12/2026; **revista no mesmo dia**, depois
+de construída, para registrar a mudança de rumo que vem explicada no §2.
+
+---
+
+## 1. O que é
+
+Uma página nova do Observatório, feita **para celular**, onde cursos e eventos da
+extensão da UFRA passam um por tela, de cima para baixo, como um feed de rede
+social.
+
+Ela existe porque o Observatório hoje responde bem à pergunta *"o que a extensão
+produziu?"* — em painéis, números e séries — e não responde nada à pergunta
+*"o que eu posso fazer semana que vem?"*. Quem faz a segunda pergunta é
+estudante e comunidade, não gestão, e essa pessoa está no celular.
+
+**Endereço:** `site/observatorio/feed.html`, no menu, numa seção própria chamada
+**Agenda** — porque não é uma página de medição como as outras.
+
+---
+
+## 2. A mudança de rumo: o feed é a AGENDA, não o acervo
+
+O primeiro desenho tinha três abas (*Abertas*, *Encerram em breve*, *Encerradas*)
+e a terceira era o acervo inteiro: 2.333 cursos e eventos de 2021 a 2026. Foi
+construído assim e **abandonado no mesmo dia**, por decisão de quem pediu:
+
+> *"não deve ser tudo isso de ações; o robô deve ir buscar e criar um novo banco
+> de dados das ações em execução, buscar todos os dias às 08h e atualizar o feed"*
+
+Está certo, e a razão é de conteúdo, não de técnica. Um feed de 2.333 ações
+encerradas é um arquivo morto com cara de rede social: a pessoa desliza quarenta
+cartões de coisas que acabaram em 2022 antes de achar uma em que possa entrar.
+Um feed é um **convite**, e convite é sobre agora.
+
+Então o feed passou a ter uma base de dados própria — a tabela `agenda_publica` —
+varrida todo dia às 8h da manhã, e três abas que falam de tempo, não de prazo:
+
+| Aba | O que mostra | Ordem | Botão |
+|---|---|---|---|
+| **Inscrições abertas** | O prazo de inscrição ainda não passou | Prazo que vence antes primeiro | Inscrever-se no SIGAA |
+| **Em cartaz** | Já começou e não terminou, ou vai começar | Quem começa antes primeiro | Ver no SIGAA |
+| **Já aconteceu** | Terminou — o que rolou neste ano | Mais recente primeiro | Ver no SIGAA |
+
+Ação **sem data de fim conhecida** cai em *Em cartaz*, nunca em *Já aconteceu*:
+o que não se sabe não vira passado por omissão.
+
+O acervo continua inteiro, intocado, nas outras nove páginas do Observatório. As
+duas coisas não competem: uma mede, a outra convida.
+
+---
+
+## 3. De onde vêm os dados
+
+### 3.1 O portal PÚBLICO do SIGAA
+
+É outro caminho, e muito mais leve, do que o resto da coleta deste projeto: **não
+há login, não há sessão, não há Playwright e não há disputa pela trava do
+SIGAA**. São páginas públicas que respondem a um `fetch` simples. Por isso esta
+coleta pode rodar todo dia sem atrapalhar os robôs pesados.
+
+Três telas:
+
+| Tela | O que dá |
+|---|---|
+| Lista de inscrições abertas | Quem está com inscrição aberta hoje, com prazo e vagas (total, aprovadas, pendentes, restantes) |
+| Consulta por tipo e ano | **Todas** as ações do ano, inclusive as que não têm inscrição — 108 cursos e 471 eventos em 2026 |
+| Detalhe da ação | Período, área, unidade, município, carga horária, público estimado, resumo, equipe inteira e as fotos reais |
+
+A consulta por tipo e ano é um formulário JSF: precisa devolver o cookie de
+sessão e o campo `ViewState` que a própria página serve. Nada de senha — só a
+cortesia de mandar de volta o que a página pediu.
+
+O detalhe tem link permanente:
+`https://sigaa.ufra.edu.br/sigaa/link/public/extensao/visualizacaoAcaoExtensao/<id>`
+
+### 3.2 A chave é o id interno do SIGAA
+
+O portal público **não mostra o código da ação** (`EV001-2026`). Mostra só o id
+interno — o mesmo `sigaa_id` que `bi_acoes` já guarda. É por ele que a agenda e
+o acervo se encontram: das 579 ações da primeira varredura, **419 já estavam no
+acervo**, e para essas o cartão mostra a participação CONFERIDA no lugar da
+expectativa de quem cadastrou.
+
+### 3.3 O que NÃO é lido
+
+O portal mostra **e-mail e telefone do responsável**. O leitor não os lê. O
+Observatório segue a régua que já vale nas outras páginas — nome só de quem
+exerce função pública, contato não entra — e o jeito mais seguro de não publicar
+um contato é não guardá-lo.
+
+As **fotos dos membros da equipe** (`/shared/verFoto`) também não são
+republicadas: os avatares do cartão são as iniciais do nome.
+
+---
+
+## 4. O card, campo por campo
+
+| No card | De onde vem | Observação |
+|---|---|---|
+| Capa | Oficina de imagens (§6) | Selo obrigatório quando for de IA |
+| Avatares da equipe | Equipe da ação | Iniciais em círculo: coordenação e quadro; o resto vira "+N" |
+| "Fulana · Coordenação" | Coordenação da lista, ou responsável | |
+| "4 pessoas na equipe · 2 estudantes" | Contagem da equipe | Estudante entra na conta, nunca pelo nome |
+| Selo de estado | Calculado da data | *encerra hoje* / *faltam 2 dias* / *acontecendo agora* / *começa em 3 dias* / *já aconteceu* |
+| "EVENTO · ENCONTRO" | Tipo + tipo do evento ou do curso | |
+| Título | Título | |
+| Local e carga horária | Município + carga horária | |
+| Data | Período de realização | Só o dia; o SIGAA não guarda a hora |
+| Prazo de inscrição | Data limite da lista pública | Só na aba *Inscrições abertas* |
+| Vagas | Total e restantes, com barra | Só na aba *Inscrições abertas* |
+| Participações | `dados.json`, quando a ação já passou pela coleta pesada | Dito como **conferido** |
+| Público estimado | Cadastro no SIGAA | Dito como **estimado no cadastro** — não é medição |
+| Botão | Link permanente do portal público | A inscrição em si exige login no SIGAA |
+| Salvar | `localStorage` do navegador | Não sai do aparelho |
+| Compartilhar | `navigator.share`, com o link permanente | |
+
+---
+
+## 5. O que o mockup pedia e não existe
+
+Três coisas do desenho original saíram, porque inventá-las seria mentir:
+
+1. **"Gratuito".** O SIGAA não tem campo de preço. Tem fonte de financiamento
+   ("ação auto-financiada"), que não quer dizer gratuito. **Trocado por vagas
+   restantes**, que é verdadeiro e mais útil para quem vai se inscrever.
+2. **A hora ("às 9h").** O período de realização só guarda o dia. A hora às vezes
+   aparece solta no texto da programação, sem padrão nenhum. **Fica de fora.**
+3. **"PRESENCIAL · ON-LINE".** O portal público não traz, e a agenda é lida do
+   portal. O campo `modalidade` existe em `bi_acoes`, mas só para ação já
+   coletada — mostrar numas e não noutras confunde mais do que informa. **Fica
+   de fora** até o portal dar isso para todas.
+
+---
+
+## 6. As imagens
+
+### 6.1 Ordem de preferência
+
+Para cada ação, a primeira que existir vence:
+
+1. **Foto real cadastrada no SIGAA** (a "lista de fotos" da ação). Existe mais do
+   que se imaginava: **167 das 579** ações da agenda têm foto de verdade.
+2. **Imagem gerada por IA**, para as ações que ainda vão acontecer.
+3. **Capa desenhada por código** — paleta e formas tiradas do id da ação, sempre
+   a mesma para a mesma ação. Não custa nada e nunca falta.
+
+### 6.2 Regras da geração
+
+- Só gera para ação que **ainda vai acontecer**. O que já passou não gera.
+- **Uma vez por ação, nunca repete.** Gerou, salvou o arquivo e marcou no banco.
+- A imagem **fica com a ação para sempre**: quando a ação sai de cartaz, ela leva
+  a imagem junto.
+- O pedido à IA é montado da **família do título** (as 112 famílias de
+  `src/historico/familias-capa.js`), não da área temática: "apicultura" e
+  "informática na terceira idade" caem as duas em "Tecnologia e Produção" e
+  renderiam a mesma imagem genérica.
+- O pedido **nunca pede rosto reconhecível nem logotipo**, e nunca cita nome de
+  pessoa. Cena de contexto, não retrato.
+- **Teto de gasto por execução**, em número de imagens, configurável por variável
+  de ambiente. Estourou o teto, para e avisa.
+- A chave da API fica **só no Railway**, como as variáveis do Gmail.
+
+Com o recorte da agenda a conta é de centavos por semana: no dia em que isto foi
+escrito havia **6 ações com inscrição aberta** e **33 em cartaz ou por vir**.
+
+### 6.3 Honestidade na tela
+
+Todo card com imagem de IA leva um selo gravado: **"imagem ilustrativa · IA"**.
+Sem isso o feed vira notícia falsa sem querer — o Observatório vale pelo que tem
+de fiel ao registro, e uma foto inventada ao lado de uma ação real destrói
+exatamente isso. Foto real do SIGAA não leva selo. Capa desenhada leva "capa
+desenhada".
+
+---
+
+## 7. Formato de celular
+
+- **Um card por tela**, altura cheia, com `scroll-snap` travando um de cada vez.
+- Deslizar com o dedo para cima e para baixo; seta do teclado no computador.
+- A página fica **fora do sistema de escala do Observatório**
+  (`escala-painel.js`), que foi feito para painel em tela grande.
+- No computador não vira grade: abre uma **coluna centralizada com proporção de
+  celular**, no máximo 430 px de largura, como player de reels.
+- Imagem carregada só quando chega perto (`loading="lazy"`), e os cards são
+  desenhados de doze em doze, senão o feed puxa megabytes à toa no 4G de quem
+  está no campus.
+
+---
+
+## 8. As peças de software
+
+| Peça | Arquivo | O que faz |
+|---|---|---|
+| Leitor do portal | `src/historico/agenda-publica.js` | Lê as três telas públicas. Funções puras + a ida à rede |
+| Robô da agenda | `scripts/coletar-agenda.js` | A varredura: lista, catálogo, fichas, gravação |
+| Despertador | `src/agenda/diaria.js` | 8h de Belém, todo dia, com recuperação de horário perdido |
+| Passada completa | `src/agenda/passada.js` | Varre + publica, e deixa rastro no livro de atividades |
+| Cálculo do feed | `site/observatorio/feed.js` | Funções puras: recebe ações, devolve as abas. Sem DOM |
+| Tela | `site/observatorio/feed.html` | Só desenha |
+| Gerador do dado | `scripts/gerar-feed.js` | Escreve `site/observatorio/feed.json` |
+| Famílias de capa | `src/historico/familias-capa.js` | 112 famílias lidas do título |
+| Índice de capas | `scripts/indexar-capas.js` | Varre a pasta de capas e escreve `capas/indice.json` |
+
+O molde é o que a casa já usa: cálculo puro num arquivo, testado em Node, e o
+HTML só desenhando.
+
+### 8.1 `feed.json`, arquivo próprio
+
+O feed **não** entra no `dados.json`. Aquele arquivo já tem 2,3 MB e é carregado
+pelas outras nove páginas.
+
+`feed.json` tem **307 KB** para as 579 ações da agenda. O resumo e o espaço de
+realização ficam de fora de propósito: o cartão de celular não tem linha para
+eles, e os 579 resumos sozinhos dobravam o arquivo (de 307 KB para 921 KB). Eles
+continuam na tabela, à espera de quem precise.
+
+O arquivo carrega também o **dia de referência** (`hoje`), calculado no horário
+de Belém. A página usa esse dia, e não o relógio de quem lê: para quem abrisse de
+outro fuso, as abas mudariam de conteúdo sozinhas.
+
+### 8.2 A tabela nova
+
+`agenda_publica` (`sql/migration-014-agenda-publica.sql`), aplicada em
+03/12/2026. Uma linha por ação, chaveada pelo `sigaa_id`, com o que o portal diz
+e três carimbos que contam a vida dela: `visto_em` (apareceu numa lista),
+`detalhe_em` (a ficha foi lida) e `saiu_do_ar_em` (o portal deixou de mostrar).
+
+É tabela **privada**, como `acao_pessoa`: guarda a equipe com nome, inclusive de
+estudantes. Do feed sai o nome de quem coordena e de quem é docente ou servidor;
+do resto, só contagem.
+
+Se esta tabela for apagada inteira, **nada do Observatório se perde**: ela se
+refaz na próxima passada.
+
+### 8.3 Quantas páginas por dia
+
+O robô não baixa 579 fichas todo dia. Ele relê a ficha de quem:
+
+- **nunca foi lido** — falta a ficha inteira;
+- **está com inscrição aberta** — todo dia, porque as vagas restantes mudam;
+- **está em cartaz e a ficha passou de uma semana**.
+
+Quem já terminou não é relido: o que aconteceu não muda mais. A primeira passada
+leu 574 fichas em cerca de nove minutos, a 0,4 s por página; as seguintes leem
+algumas dezenas.
+
+---
+
+## 9. Testes
+
+- `tests/feed.test.js` — a separação das três abas, a ordenação de cada uma, o
+  selo de tempo, a escolha de capa e os rótulos de data.
+- `tests/agenda-publica.test.js` — leitura das três telas a partir de HTML
+  gravado em `tests/amostras/`, sem rede. Inclui a prova de que **nenhum e-mail
+  e nenhum telefone atravessam o leitor**.
+- `tests/coletar-agenda.test.js` — de quem vale reler a ficha, que anos procurar,
+  e a regra de que **vazio nunca sobrescreve dado bom**.
+- `tests/agenda-diaria.test.js` — a hora de Belém, o horário perdido, e a passada
+  que explode sem derrubar o serviço.
+- Rodar **por arquivo**, nunca `node --test` com pasta.
+
+---
+
+## 10. Como roda, todo dia
+
+1. **8h da manhã de Belém.** O despertador dentro do próprio serviço do Railway
+   acorda. Se o serviço tiver subido depois das 8h e a agenda não tiver sido
+   varrida hoje, ele roda assim que sobe, em vez de esperar amanhã.
+2. **Varredura.** Lista de inscrições abertas → catálogo do ano → fichas de quem
+   precisa → grava.
+3. **Publicação.** A mesma publicação automática que já existe: roda os
+   geradores (o do feed entrou na fila deles), compara com o que está no
+   repositório e grava **um commit só com o que mudou**. Se nada mudou, não
+   publica nada.
+4. **Rastro.** Varredura e publicação ficam no livro de atividades da área
+   restrita, em nome do servidor.
+
+`AGENDA_DIARIA=0` desliga o despertador — serve para rodar o servidor na máquina
+de quem programa sem sair varrendo o SIGAA.
+
+---
+
+## 11. Riscos conhecidos
+
+- **O portal público pode mudar de forma.** É HTML do SIGAA, sem contrato. O robô
+  falha alto: se a varredura não devolver ação nenhuma, ele **não grava nada** e
+  levanta erro, em vez de esvaziar a tabela em silêncio. E só marca "saiu do ar"
+  quando a passada foi completa — sem `--limite` e sem erro no catálogo.
+- **Ação sem número definitivo** (código provisório `EVxxx-2026`) não identifica
+  nada. No feed isso não atrapalha: a identidade é o `sigaa_id`.
+- **Modelo de imagem.** Confirmar modelo e preço antes de escrever a oficina de
+  imagens, que ainda não existe.
+- **Foto real do SIGAA** existe em 167 das 579 ações da agenda — bem mais do que
+  se supunha. Vale avisar a PROEX: foto de verdade é melhor do que qualquer
+  imagem gerada, e quem cadastra a ação pode subir a dela.

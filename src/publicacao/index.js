@@ -37,7 +37,7 @@ const { spawn } = require('child_process');
 
 const PASTA = 'site/observatorio';
 const SAIDAS_FIXAS = ['dados.json', 'curricularizacao.json', 'envolvidos.json', 'coordenacao.json',
-  'perfil-equipes.json', 'pos-em-equipes.json'];
+  'perfil-equipes.json', 'pos-em-equipes.json', 'feed.json'];
 const ehSaida = (relativo) => SAIDAS_FIXAS.includes(relativo) || /^resumos\/\d{4}\.json$/.test(relativo);
 // Arquivos do site mantidos por gente, que a área restrita pode ler e gravar.
 const EDITAVEIS = ['institucional.json'];
@@ -49,6 +49,9 @@ const GERADORES = [
   { nome: 'dados do site', args: ['scripts/gerar-dados-observatorio.js'] },
   { nome: 'pessoas envolvidas', args: ['scripts/gerar-envolvidos.js'] },
   { nome: 'quem conduz', args: ['scripts/gerar-coordenacao.js'] },
+  // O feed lê a tabela da agenda, que o robô das 8h atualiza; entra aqui para
+  // que toda publicação leve junto a agenda do dia.
+  { nome: 'feed da agenda', args: ['scripts/gerar-feed.js'] },
 ];
 // No servidor não há planilha nem arquivo de perfil; forçar as tabelas deixa
 // isso explícito, e EXIGIR_RH faz o gerador parar em vez de publicar tudo
