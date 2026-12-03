@@ -1,7 +1,8 @@
 // Publicação do site pelo servidor.
 //
-// O site público é uma FOTO da base: arquivos .json em site/observatorio/, que
-// o GitHub Pages serve. Publicar é tirar a foto de novo e gravá-la no
+// O site público é uma FOTO da base: arquivos .json em site/observatorio/ — e,
+// desde o feed, os retratos de quem coordena, em retratos/ — que o GitHub Pages
+// serve. Publicar é tirar a foto de novo e gravá-la no
 // repositório. Até aqui só a máquina de quem opera fazia isso; este módulo faz
 // o mesmo no servidor de coleta, ao fim de cada coleta ou a pedido.
 //
@@ -38,7 +39,13 @@ const { spawn } = require('child_process');
 const PASTA = 'site/observatorio';
 const SAIDAS_FIXAS = ['dados.json', 'curricularizacao.json', 'envolvidos.json', 'coordenacao.json',
   'perfil-equipes.json', 'pos-em-equipes.json', 'feed.json'];
-const ehSaida = (relativo) => SAIDAS_FIXAS.includes(relativo) || /^resumos\/\d{4}\.json$/.test(relativo);
+// A única coisa publicada que não é .json: o retrato de quem coordena as ações
+// da agenda, copiado do portal público do SIGAA e encolhido
+// (scripts/baixar-retratos.js). O molde é fechado de propósito — pasta fixa,
+// nome só de algarismos, extensão .png — para que nenhum outro arquivo entre no
+// repositório, que é público, por descuido de um gerador.
+const EH_RETRATO = /^retratos\/\d+\.png$/;
+const ehSaida = (relativo) => SAIDAS_FIXAS.includes(relativo) || /^resumos\/\d{4}\.json$/.test(relativo) || EH_RETRATO.test(relativo);
 // Arquivos do site mantidos por gente, que a área restrita pode ler e gravar.
 const EDITAVEIS = ['institucional.json'];
 
@@ -50,7 +57,9 @@ const GERADORES = [
   { nome: 'pessoas envolvidas', args: ['scripts/gerar-envolvidos.js'] },
   { nome: 'quem conduz', args: ['scripts/gerar-coordenacao.js'] },
   // O feed lê a tabela da agenda, que o robô das 8h atualiza; entra aqui para
-  // que toda publicação leve junto a agenda do dia.
+  // que toda publicação leve junto a agenda do dia. Os retratos vêm ANTES
+  // porque o feed só aponta para o rosto que já estiver gravado no site.
+  { nome: 'retratos da coordenação', args: ['scripts/baixar-retratos.js'] },
   { nome: 'feed da agenda', args: ['scripts/gerar-feed.js'] },
 ];
 // No servidor não há planilha nem arquivo de perfil; forçar as tabelas deixa
@@ -162,9 +171,12 @@ function criarPublicador({
     if (arvore.truncated) throw new Error('a listagem do repositório veio cortada; não dá para publicar com segurança');
     const arquivos = new Map();   // caminho relativo a PASTA → sha
     for (const e of arvore.tree) {
-      if (e.type === 'blob' && e.path.startsWith(PASTA + '/') && e.path.endsWith('.json')) {
-        arquivos.set(e.path.slice(PASTA.length + 1), e.sha);
-      }
+      if (e.type !== 'blob' || !e.path.startsWith(PASTA + '/')) continue;
+      const relativo = e.path.slice(PASTA.length + 1);
+      // Os retratos entram aqui para que o servidor, que começa com o disco
+      // vazio a cada implantação, não vá buscar de novo no SIGAA o que já está
+      // publicado.
+      if (e.path.endsWith('.json') || EH_RETRATO.test(relativo)) arquivos.set(relativo, e.sha);
     }
     return { cabeca: ref.object.sha, arvore: commit.tree.sha, arquivos };
   }
@@ -189,9 +201,11 @@ function criarPublicador({
 
   function saidasLocais() {
     const lista = [...SAIDAS_FIXAS];
-    try {
-      for (const f of fs.readdirSync(caminhoLocal('resumos'))) if (ehSaida(`resumos/${f}`)) lista.push(`resumos/${f}`);
-    } catch (_) { /* pasta ainda não existe */ }
+    for (const pasta of ['resumos', 'retratos']) {
+      try {
+        for (const f of fs.readdirSync(caminhoLocal(pasta))) if (ehSaida(`${pasta}/${f}`)) lista.push(`${pasta}/${f}`);
+      } catch (_) { /* pasta ainda não existe */ }
+    }
     return lista;
   }
 

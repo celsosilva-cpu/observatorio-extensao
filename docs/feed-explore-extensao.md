@@ -92,8 +92,8 @@ exerce função pública, contato não entra — e o jeito mais seguro de não p
 um contato é não guardá-lo.
 
 As **fotos dos membros da equipe** (`/shared/verFoto`) o leitor guarda — só o
-endereço, na tabela privada — mas elas **não vão para o site**. No Observatório,
-rosto só aparece com a concordância da pessoa. Ver §6.4.
+endereço, na tabela privada. Do site sai só o rosto de **quem coordena**; o
+resto da equipe aparece em contagem, como sempre. Ver §6.4.
 
 ---
 
@@ -187,51 +187,61 @@ desenhada".
 
 ### 6.4 O rosto de quem coordena
 
-O círculo da esquerda, no pé do cartão, mostra o **rosto de quem coordena** —
-quando essa pessoa concordou em aparecer.
+O círculo da esquerda, no pé do cartão, mostra o **rosto de quem coordena**.
 
-**A regra da casa.** Nome de quem exerce função pública é informação pública, e
-o Observatório o publica. Rosto é outra coisa: entra **só com a concordância da
-pessoa**. A lista de quem concordou está em
-`site/observatorio/fotos-coordenacao.js`, começou em 07/11/2026 a pedido da
-PROEX, e é a mesma que as outras nove páginas usam. O feed passou a usá-la
-também: hoje são **15 pessoas**, que coordenam **71 das 579 ações** da agenda.
-Quem não está na lista fica com as iniciais, no mesmo círculo e do mesmo
-tamanho — a ausência de foto não vira destaque involuntario.
+**A régua.** Nome e rosto de quem exerce **função pública**; do resto da equipe,
+só contagem. Estudante bolsista e membro de equipe **não** têm rosto no site,
+ainda que o SIGAA sirva a foto deles do mesmo jeito. A PROEX autorizou o uso dos
+retratos de perfil do SIGAA em **03/12/2026**; antes disso, só apareciam as 15
+pessoas que haviam mandado foto (07/11/2026).
 
-#### O que o SIGAA oferece, e a decisão que falta
+**Duas fontes, nesta ordem:**
 
-O portal público do SIGAA serve a **foto de perfil de todo mundo** da equipe,
-sem senha, em `/shared/verFoto`. Dá para copiar as cerca de 250 pessoas que
-coordenam as ações da agenda, automaticamente, todo dia. **A máquina para isso
-está pronta e testada, e não roda sozinha**, porque a decisão não é técnica:
-estar numa página aberta do SIGAA não é a mesma coisa que concordar em ilustrar
-um feed. **Cabe à PROEX dizer se pode.**
+1. **`site/observatorio/fotos-coordenacao.js`** — as fotos escolhidas e
+   recortadas à mão que a PROEX mandou, e que as outras nove páginas usam. São
+   melhores que a do cadastro, então ganham sempre.
+2. **O retrato de perfil do SIGAA**, copiado pelo robô (campo `rosto` do
+   `feed.json`). Cobre quem não está na lista acima.
 
-O que já existe, se a resposta for sim:
+Quem não tem nenhuma das duas fica com as **iniciais**, no mesmo círculo e do
+mesmo tamanho — a ausência de foto não vira destaque involuntário.
 
-| Peça | O que faz |
-|---|---|
-| `src/agenda/retrato.js` | Diz de quem é o rosto: `COORDENADOR(A)` é a coordenação, `COORDENADOR(A) ADJUNTO(A)` **não** é — e em 225 das 579 ações há os dois |
-| `src/agenda/foto-png.js` | Encolhe o retrato sem biblioteca de imagem |
-| `scripts/baixar-retratos.js` | Copia do SIGAA o que falta, para `site/observatorio/retratos/` |
+#### Quem é "quem coordena"
 
-**Por que encolher.** O retrato que o SIGAA serve tem 500 x 625 e cerca de
-**700 KB** — para um círculo de 32 pixels. E o SIGAA não manda o navegador
-guardar nada em cache: cada cartão cobraria os 700 KB de novo do pacote de dados
-de quem está no celular. Copiado e encolhido, fica em 83 x 104, uns 20 KB. Todo
-retrato do SIGAA vem no mesmo formato — PNG de 8 bits, com transparência, sem
-entrelaçamento — e isso o zlib que já vem no Node resolve em 11 ms; nenhuma
-biblioteca nova entrou no projeto. Qualquer formato diferente é **recusado em
-voz alta**, e a pessoa fica nas iniciais.
+A ficha traz a função de cada pessoa, e a comparação é **exata**:
+`COORDENADOR(A)` é a coordenação, `COORDENADOR(A) ADJUNTO(A)` não é — e em 225
+das 579 ações há os dois. Com mais de uma pessoa na função exata, desempata
+quem for o(a) responsável declarado(a) no alto da página
+(`src/agenda/retrato.js`).
 
-Enquanto a decisão não vem, `scripts/baixar-retratos.js` só roda a mão, a pasta
-`retratos/` não existe no site, e a lista do que a publicação aceita gravar no
-repositório **continua só com arquivos `.json`**.
+#### Por que copiar, em vez de apontar para o SIGAA
 
-**Se a foto faltar**, o cartão fica nas iniciais em duas camadas: a página só
-escreve a imagem para quem está na lista, e as iniciais ficam **debaixo** dela —
-se o arquivo não carregar, a imagem é retirada e elas reaparecem.
+O retrato que o SIGAA serve tem 500 x 625 e cerca de **700 KB** — para um
+círculo de 32 pixels. E o SIGAA **não manda o navegador guardar nada em cache**:
+cada cartão cobraria os 700 KB de novo do pacote de dados de quem está no
+celular. Copiado e encolhido, fica em 83 x 104 e uns **20 KB**.
+
+**O encolhedor é escrito à mão** (`src/agenda/foto-png.js`), sem biblioteca de
+imagem. Todo retrato do SIGAA vem no mesmo formato — PNG de 8 bits, com
+transparência, sem entrelaçamento — e isso o zlib que já vem no Node resolve em
+11 ms; nenhuma dependência nova entrou no projeto por causa disto. Qualquer
+formato diferente é **recusado em voz alta** — inclusive uma página de erro
+disfarçada de imagem — e a pessoa fica nas iniciais.
+
+**Nome do arquivo:** o número que o SIGAA dá à foto (`retratos/559720.png`). É
+estável, então quem coordena dez ações é baixado uma vez só.
+
+**Na publicação**, `retratos/*.png` é a única coisa fora dos `.json` que pode ser
+gravada no repositório, e o molde é estreito de propósito: pasta fixa, nome só
+de algarismos, extensão `.png`.
+
+**Se a foto faltar**, o cartão cai nas iniciais em três camadas: o gerador só
+escreve `rosto` se o arquivo já estiver no site; as iniciais ficam **debaixo** da
+imagem; e, se mesmo assim ela não carregar, a página a retira e elas reaparecem.
+
+**O que ninguém apaga.** Quando uma ação sai da agenda, o retrato de quem a
+coordenou fica no site até alguém tirar à mão. `scripts/baixar-retratos.js` diz
+quantos estão nessa situação a cada passada.
 
 ---
 
@@ -262,10 +272,10 @@ se o arquivo não carregar, a imagem é retirada e elas reaparecem.
 | Gerador do dado | `scripts/gerar-feed.js` | Escreve `site/observatorio/feed.json` |
 | Famílias de capa | `src/historico/familias-capa.js` | 112 famílias lidas do título |
 | Índice de capas | `scripts/indexar-capas.js` | Varre a pasta de capas e escreve `capas/indice.json` |
-| Fotos consentidas | `site/observatorio/fotos-coordenacao.js` | Nome → arquivo, para quem concordou em aparecer |
-| Quem coordena | `src/agenda/retrato.js` | De quem seria o rosto — **§6.4, espera decisão** |
+| Fotos à mão | `site/observatorio/fotos-coordenacao.js` | Nome → arquivo, as fotos que a PROEX mandou |
+| Quem coordena | `src/agenda/retrato.js` | De quem é o rosto que vai ao ar |
 | Encolhedor de PNG | `src/agenda/foto-png.js` | Abre, encolhe e fecha o retrato, sem biblioteca de imagem |
-| Copiador de retratos | `scripts/baixar-retratos.js` | Copia do SIGAA — **só à mão, §6.4** |
+| Copiador de retratos | `scripts/baixar-retratos.js` | Copia do SIGAA o que falta em `retratos/` |
 
 O molde é o que a casa já usa: cálculo puro num arquivo, testado em Node, e o
 HTML só desenhando.
@@ -340,9 +350,10 @@ algumas dezenas.
 2. **Varredura.** Lista de inscrições abertas → catálogo do ano → fichas de quem
    precisa → grava.
 3. **Publicação.** A mesma publicação automática que já existe: roda os
-   geradores (o do feed entrou na fila deles), compara com o que está no
-   repositório e grava **um commit só com o que mudou**. Se nada mudou, não
-   publica nada.
+   geradores (o copiador de retratos e o do feed entraram na fila deles, nessa
+   ordem), compara com o que está no repositório e grava **um commit só com o
+   que mudou**. Se nada mudou, não publica nada. Quem coordena uma ação nova
+   ganha o retrato sozinho, na passada do dia seguinte.
 4. **Rastro.** Varredura e publicação ficam no livro de atividades da área
    restrita, em nome do servidor.
 

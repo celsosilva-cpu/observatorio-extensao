@@ -295,14 +295,16 @@ h2{font-size:17px;font-weight:600;line-height:1.22;letter-spacing:-.01em;
 
     var avat = a.avat && a.avat.length ? a.avat : (a.coord ? [iniciais(a.coord)] : []);
     var fora = a.eq && a.eq.total ? a.eq.total - avat.length : 0;
-    // O primeiro círculo é de quem coordena, e só ele pode ter rosto. A foto
-    // vem de fotos-coordenacao.js: estão lá as pessoas que CONCORDARAM em
-    // aparecer, a mesma lista que as outras nove páginas usam. O SIGAA serve a
-    // foto de perfil de todo mundo, mas rosto não vai ao ar sem concordância.
+    // O primeiro círculo é de quem coordena, e só ele pode ter rosto.
+    // Duas fontes, nesta ordem:
+    //   1. fotos-coordenacao.js — as fotos escolhidas e recortadas à mão, que a
+    //      PROEX mandou e as outras nove páginas usam. Ganham sempre.
+    //   2. o retrato de perfil do SIGAA, copiado e encolhido pelo robô
+    //      (campo `rosto`), autorizado pela PROEX em 03/12/2026.
     // A imagem não leva texto alternativo porque o nome vem escrito ao lado:
     // repetir faria o leitor de tela dizer a mesma pessoa duas vezes.
     var F = window.FotosCoordenacao;
-    var fotoCoord = F && a.coord ? F.fotoDeCoordenador(a.coord) : null;
+    var fotoCoord = (F && a.coord ? F.fotoDeCoordenador(a.coord) : null) || a.rosto || null;
     var pilha = avat.map(function (i, n) {
       var rosto = n === 0 && fotoCoord
         ? '<img src="' + esc(fotoCoord) + '" alt="" aria-hidden="true" loading="lazy" decoding="async" width="32" height="32">'

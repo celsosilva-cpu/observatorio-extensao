@@ -12,20 +12,15 @@
 // uma vez e encolhido para uns 20 KB (src/agenda/foto-png.js), e é essa cópia
 // pequena que o site serve.
 //
-// ESTE SCRIPT NÃO RODA SOZINHO, e o que ele grava NÃO É PUBLICADO.
-// No Observatório, rosto só vai ao ar com a CONCORDÂNCIA da pessoa — a lista de
-// quem concordou está em site/observatorio/fotos-coordenacao.js, e é dela que o
-// feed tira as fotos hoje. O SIGAA serve o retrato de perfil de todo mundo numa
-// página aberta, mas estar lá não é concordar em ilustrar um feed: quem decide
-// se esses retratos podem ser republicados é a PROEX.
+// QUEM ENTRA: só a COORDENAÇÃO — nunca estudante, nunca quem só integra a
+// equipe, embora o SIGAA sirva a foto deles do mesmo jeito
+// (src/agenda/retrato.js explica quem é quem). Rosto de quem exerce função
+// pública, autorizado pela PROEX em 03/12/2026; o resto da equipe aparece em
+// contagem, como sempre. As fotos escolhidas à mão
+// (site/observatorio/fotos-coordenacao.js) ganham desta aqui quando existem.
 //
-// Enquanto a decisão não vem, isto fica pronto e parado: não está na fila de
-// geradores da publicação, e a lista do que pode ser gravado no repositório
-// (src/publicacao/index.js) só aceita arquivos .json. Ver §6.4 de
-// docs/feed-explore-extensao.md.
-//
-// SE A RESPOSTA FOR SIM, só a coordenação entra — nunca estudante nem quem só
-// integra a equipe (src/agenda/retrato.js explica quem é quem).
+// Este script roda na fila de geradores da publicação, antes do feed: assim o
+// feed só aponta para rosto que já está gravado.
 //
 // O ARQUIVO é site/observatorio/retratos/<idFoto>.png. O nome é o número que o
 // SIGAA dá à foto, que é o mesmo em todas as ações daquela pessoa: quem

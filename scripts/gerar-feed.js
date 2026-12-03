@@ -24,10 +24,11 @@
 // PRIVACIDADE
 // A tabela da agenda guarda a equipe com nome, inclusive de estudantes. Daqui
 // sai o nome de quem coordena e de quem é docente ou servidor (função pública)
-// e, do resto, só contagem. RETRATO não sai daqui: o rosto de quem coordena a
-// página resolve sozinha, e só para as pessoas que concordaram em aparecer
-// (site/observatorio/fotos-coordenacao.js). Quem não está nessa lista fica com
-// as iniciais — inclusive quem tem foto de perfil no SIGAA.
+// e, do resto, só contagem. O RETRATO para no mesmo ponto: vai ao ar o rosto de
+// quem COORDENA, autorizado pela PROEX em 03/12/2026, e de mais ninguém —
+// estudante bolsista e membro de equipe ficam nas iniciais, ainda que o SIGAA
+// sirva a foto deles do mesmo jeito. Quem tem foto escolhida à mão em
+// fotos-coordenacao.js continua com ela; a página resolve essa preferência.
 
 require('dotenv').config();
 const fs = require('fs');
@@ -35,6 +36,7 @@ const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
 const { familiaDoTitulo } = require('../src/historico/familias-capa');
 const { campusDeUnidade } = require('../src/historico/campus');
+const { retratoDaAcao } = require('../src/agenda/retrato');
 const { hojeEmBelem } = require('./coletar-agenda');
 
 const RAIZ = path.join(__dirname, '..', 'site', 'observatorio');
@@ -114,6 +116,13 @@ async function gerar() {
   let semFamilia = 0;
   let comLinhaDeFoto = 0;
   let noAcervo = 0;
+  let comRetrato = 0;
+  let retratoNaoBaixado = 0;
+
+  // O retrato só entra no feed se a cópia pequena JÁ ESTIVER no site
+  // (scripts/baixar-retratos.js a põe lá, antes deste gerador). Assim a página
+  // nunca aponta para uma imagem que não existe: sem arquivo, ficam as iniciais.
+  const temNoSite = (arquivo) => !!arquivo && fs.existsSync(path.join(RAIZ, ...arquivo.split('/')));
 
   const acoes = agenda.map((a) => {
     const cod = codigoPorId.get(String(a.sigaa_id)) || null;
@@ -121,10 +130,14 @@ async function gerar() {
     const fam = familiaDoTitulo(a.titulo);
     const { eq, avat } = resumirEquipe(a.equipe, a.coordenacao || a.responsavel);
     const fotos = Array.isArray(a.fotos) ? a.fotos : [];
+    const retrato = retratoDaAcao({ equipe: a.equipe, responsavel: a.coordenacao || a.responsavel });
+    const rosto = retrato && temNoSite(retrato.arquivo) ? retrato.arquivo : null;
 
     if (!fam) semFamilia += 1;
     if (fotos.length) comLinhaDeFoto += 1;
     if (doAcervo) noAcervo += 1;
+    if (rosto) comRetrato += 1;
+    else if (retrato) retratoNaoBaixado += 1;
 
     return {
       sid: String(a.sigaa_id),
@@ -157,6 +170,8 @@ async function gerar() {
       // guardadas na tabela da agenda, para sabermos quem tentou cadastrar foto;
       // aqui vai null, senão 167 cartões mostrariam imagem quebrada.
       foto: null,
+      // O rosto de quem coordena, copiado do SIGAA e encolhido para o site.
+      rosto,
       eq,
       avat,
       // Só de quem já passou pela coleta pesada: participação CONFERIDA.
@@ -182,6 +197,7 @@ async function gerar() {
   console.log(`  com inscrição aberta hoje (${hoje}): ${acoes.filter((a) => a.inscAte && a.inscAte >= hoje).length}`);
   console.log(`  em cartaz ou por vir: ${acoes.filter((a) => !a.fim || a.fim >= hoje).length}`);
   console.log(`  com linha de foto no SIGAA (imagem não abre): ${comLinhaDeFoto}`);
+  console.log(`  com retrato de quem coordena: ${comRetrato}` + (retratoNaoBaixado ? `  (${retratoNaoBaixado} esperando scripts/baixar-retratos.js)` : ''));
   console.log(`  já conferidas pela coleta pesada: ${noAcervo}`);
   console.log(`  sem família de capa (usam capa desenhada): ${semFamilia}`);
   return feed;

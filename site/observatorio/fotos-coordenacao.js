@@ -15,9 +15,14 @@
 // e some uma linha ao mapa abaixo. Nada mais precisa mudar.
 //
 // Dado pessoal: isto publica o rosto de pessoas identificadas num site aberto.
-// O nome de quem coordena já era público no painel; a imagem é um passo a mais
-// e entra só com a concordância da pessoa. Incluídas em 07/11/2026 a pedido da
-// PROEX.
+// O nome de quem coordena já era público no painel; a imagem é um passo a mais.
+// Incluídas em 07/11/2026 a pedido da PROEX.
+//
+// 03/12/2026: a PROEX autorizou também o uso do RETRATO DE PERFIL DO SIGAA de
+// quem coordena, que o portal público serve sem senha. Quem não está no mapa
+// abaixo passou a aparecer por ali (scripts/baixar-retratos.js copia e encolhe;
+// o feed usa). Este mapa continua valendo e GANHA do retrato do SIGAA: são
+// fotos escolhidas e recortadas à mão, melhores do que a do cadastro.
 (function (raiz) {
   const FOTOS = {
     'GILSON SERGIO BASTOS DE MATOS': 'gilson-sergio-bastos-de-matos.webp',

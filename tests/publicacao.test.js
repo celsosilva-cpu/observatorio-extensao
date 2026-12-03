@@ -106,9 +106,11 @@ test('coleta nova: gera, grava UM commit só com o que mudou, e o site passa a t
     assert.deepEqual(t.repo.estado.commits[0].arquivos, [`${PASTA}/dados.json`]);
     assert.equal(t.repo.estado.commits[0].mensagem, 'mensagem de teste');
     assert.equal(JSON.parse(t.repo.conteudo(`${PASTA}/dados.json`)).acoes.length, 103);
-    // Os cinco geradores, na ordem, lendo das tabelas e exigindo o RH.
+    // Os geradores, na ordem, lendo das tabelas e exigindo o RH. Os retratos
+    // vêm antes do feed porque o feed só aponta para o que já está gravado.
     assert.deepEqual(t.rodadas.map((x) => x.args), ['scripts/nivel-perfil-discente.js --exportar',
-      'scripts/gerar-dados-observatorio.js', 'scripts/gerar-envolvidos.js', 'scripts/gerar-coordenacao.js', 'scripts/gerar-feed.js']);
+      'scripts/gerar-dados-observatorio.js', 'scripts/gerar-envolvidos.js', 'scripts/gerar-coordenacao.js',
+      'scripts/baixar-retratos.js', 'scripts/gerar-feed.js']);
     assert.deepEqual(t.rodadas[1].ambiente, { RH_FONTE: 'tabela', PERFIL_FONTE: 'tabela', OBSERVATORIO_EXIGIR_RH: '1', TZ: 'America/Belem' });
     assert.equal(t.publicador.situacao().ultima.publicado, true);
     // A situação mostra a impressão da chave — e nunca a chave.
@@ -209,7 +211,13 @@ test('só entra no commit o que está na lista de saídas, mesmo que um gerador 
     assert.equal(ehSaida('segredo.json'), false);
     assert.equal(ehSaida('../.env'), false);
     assert.equal(ehSaida('resumos/2025.json'), true);
-    assert.equal(ehSaida('retratos/559720.png'), false, 'o retrato copiado do SIGAA ainda não é publicável');
+    // Os retratos são a única coisa publicada que não é .json, e o molde é
+    // estreito: pasta fixa, nome só de algarismos, extensão .png.
+    assert.equal(ehSaida('retratos/559720.png'), true);
+    assert.equal(ehSaida('retratos/qualquer-coisa.png'), false);
+    assert.equal(ehSaida('retratos/559720.html'), false);
+    assert.equal(ehSaida('retratos/../.env'), false);
+    assert.equal(ehSaida('outra/559720.png'), false);
   } finally { t.limpar(); }
 });
 
