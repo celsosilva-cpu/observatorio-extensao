@@ -196,8 +196,10 @@ function limparTitulo(titulo) {
   t = t.replace(/^[IVXLC]{1,5}\s*[-–.:]?\s+/, '');                               // "II Curso...", nunca o "C" de "Capacitação"
   t = t.replace(/^\d+\s*[º°ª]?\s*[-–.:]?\s*/, '');                                 // "3º Encontro..."
   t = t.replace(/^(mini)?(curso|oficina|palestra|evento|semin[aá]rio|workshop|roda de conversa|capacita[cç][aã]o)\b\s*(de|da|do|sobre|em)?\s*[-–.:]?\s*/i, '');
-  t = t.replace(/\b(19|20)\d{2}\b/g, '');                                        // anos
-  t = t.replace(/\s+/g, ' ').replace(/[\s.–-]+$/, '').trim();
+  t = t.replace(/\b(19|20)\d{2}\s*[./-]\s*[12]\b/g, '');               // "2026.2": o semestre vai junto com o ano
+  t = t.replace(/\b(19|20)\d{2}\b/g, '');                                // anos soltos
+  t = t.replace(/\s*[.–-]\s*(?=[.–-]|$)/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.–-]+|[\s.–-]+$/g, '').trim();
+  t = t.replace(/^(de|da|do|dos|das)\s+/i, '');                                  // sobra de "Curso 2025/1 de Solos"
   if (t.length > 90) t = t.slice(0, 90).replace(/\s\S*$/, '') + '…';
   return t;
 }

@@ -65,6 +65,15 @@ test('o título vira dica de cena, sem o que não vira imagem', () => {
   assert.strictEqual(limparTitulo(null), '');
 });
 
+test('o ano leva junto o semestre, e não deixa ponto solto', () => {
+  // "2026.2" virava ".2": o ano saiu e o semestre ficou, feito gancho na parede.
+  const { limparTitulo } = require('../src/historico/prompt-capa');
+  assert.strictEqual(limparTitulo('Vivências em patologia clínica 2026.2'), 'Vivências em patologia clínica');
+  assert.strictEqual(limparTitulo('Curso 2025/1 de Solos'), 'Solos');
+  assert.strictEqual(limparTitulo('Oficina 2024 - Mel'), 'Mel');
+  assert.strictEqual(limparTitulo('Seminário 2026-1'), '');
+});
+
 test('título comprido é cortado em palavra inteira', () => {
   const { limparTitulo } = require('../src/historico/prompt-capa');
   const longo = 'Primeiras horas do paciente crítico: Reconhecimento, Estabilização, Monitoramento e Encaminhamento Hospitalar';
