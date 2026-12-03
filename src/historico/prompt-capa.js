@@ -13,10 +13,15 @@
 //   REGRAS  o que vale para toda capa: enquadramento, o que não pode entrar.
 //
 // O ENQUADRAMENTO NÃO É GOSTO, É NECESSIDADE
-// No cartão, o véu verde escuro cobre a metade de baixo e o texto senta em
-// cima dele. Então o assunto tem que viver na METADE DE CIMA, e o terço de
-// baixo precisa ser calmo — chão, sombra, água, céu. Capa bonita com o assunto
-// no meio vira capa com o assunto escondido atrás do título.
+// O cartão tem letra EM CIMA E EMBAIXO. No alto flutuam a busca e as abas
+// ("Inscrições abertas", "Em cartaz"), e de baixo sobe o véu verde com o nome
+// de quem coordena, o título, as datas e o botão. Sobra uma FAIXA NO MEIO ALTO,
+// mais ou menos entre 20% e 55% da altura: é ali que o assunto tem que estar
+// centrado.
+//
+// Dizer só "metade de cima" não bastava: as mãos da capa de solos saíram
+// coladas na borda de cima e ficaram atrás da barra de busca. O alto precisa
+// ser tão calmo quanto o pé.
 //
 // SEM ROSTO RECONHECÍVEL
 // Capa é imagem de ASSUNTO, não registro da ação. Rosto inventado por máquina
@@ -44,9 +49,11 @@ const ESTILOS = {
 };
 
 const REGRAS = [
-  'Composition is critical: the subject must sit in the UPPER HALF of the frame;',
-  'the bottom third must stay calm and uncluttered — ground, shadow, water, sky or a plain surface —',
-  'because dark text will be laid over it.',
+  'Composition is critical: the main subject must be CENTRED IN THE UPPER-MIDDLE BAND of the frame,',
+  'roughly between 20% and 55% of the height, with clear breathing room above it.',
+  'The top 15% and the bottom 40% must stay calm and uncluttered — sky, canopy, wall, ground,',
+  'shadow, water or a plain surface — because interface elements and text are laid over both.',
+  'Nothing important may touch the top or bottom edge.',
   'People are seen from behind, at a distance, or only their hands; no recognizable faces, no portraits.',
   'Absolutely no text, letters, numbers, signage, logos, watermarks or university branding.',
 ].join(' ');

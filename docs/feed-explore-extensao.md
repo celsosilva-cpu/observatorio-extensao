@@ -201,10 +201,15 @@ O título é limpo antes de virar dica: sai rótulo de modalidade ("MINICURSO:")
 número de edição ("II"), ano — nada disso vira imagem. O número romano só sai
 quando é número romano: o "C" de "Capacitação" já foi comido uma vez.
 
-**O enquadramento não é gosto, é necessidade.** No cartão o véu verde escuro
-cobre a metade de baixo e o texto senta em cima dele. O pedido exige o assunto
-na **metade de cima** e o terço de baixo calmo. Capa bonita com o assunto no
-meio vira capa com o assunto escondido atrás do título.
+**O enquadramento não é gosto, é necessidade.** O cartão tem letra **em cima e
+embaixo**: no alto flutuam a busca e as abas, e de baixo sobe o véu verde com o
+nome de quem coordena, o título, as datas e o botão. Sobra uma faixa no meio
+alto — mais ou menos entre **20% e 55% da altura** — e é ali que o pedido manda
+centrar o assunto, com os 15% de cima e os 40% de baixo calmos.
+
+Dizer só "metade de cima", como estava, não bastou: as mãos da primeira capa de
+solos saíram coladas na borda de cima e ficaram atrás da barra de busca. O alto
+precisa ser tão calmo quanto o pé.
 
 **Nunca rosto reconhecível, nunca logotipo, nunca texto na imagem.** As pessoas
 aparecem de costas, de longe ou só pelas mãos. Rosto inventado por máquina num

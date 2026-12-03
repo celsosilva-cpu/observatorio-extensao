@@ -18,7 +18,8 @@ test('o pedido junta estilo, cena e regras', () => {
   const p = promptDaCapa('solos-fertilidade', { estilo: 'foto' });
   assert.match(p, /documentary photograph/i, 'o estilo entra');
   assert.match(p, /soil/i, 'a cena entra');
-  assert.match(p, /UPPER HALF/, 'o enquadramento entra');
+  assert.match(p, /UPPER-MIDDLE BAND/, 'o enquadramento entra');
+  assert.match(p, /top 15% and the bottom 40%/, 'os dois lados reservados entram');
   assert.match(p, /no recognizable faces/i, 'a regra do rosto entra');
   assert.match(p, /no text, letters, numbers/i, 'a regra do texto entra');
 });

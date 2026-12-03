@@ -57,8 +57,9 @@ function escrever({ quantas = 20, estilo = 'foto' } = {}) {
   linhas.push('');
   linhas.push('Sem essa frase sai a capa genérica da família, que veste os cartões igual.');
   linhas.push('');
-  linhas.push('A imagem é vertical (retrato). O assunto tem que ficar na **metade de cima**:');
-  linhas.push('no cartão, a metade de baixo some atrás do véu verde e do título.');
+  linhas.push('A imagem é vertical (retrato) e o cartão tem letra **em cima e embaixo**:');
+  linhas.push('a busca e as abas no alto, o título e o botão no pé. O assunto tem que ficar');
+  linhas.push('**centrado na faixa do meio alto**, sem encostar em nenhuma das duas bordas.');
   linhas.push('');
   linhas.push('---');
   linhas.push('');
