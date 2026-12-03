@@ -190,8 +190,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .lado svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
 .lado span{font-size:8px}
-.lado button,.lado .lado-link{background:rgba(4,52,44,.58);border-radius:13px;padding:9px 0 7px;width:52px}
-.lado button:hover,.lado .lado-link:hover{background:rgba(4,52,44,.78)}
+.lado button{background:rgba(4,52,44,.58);border-radius:13px;padding:9px 0 7px;width:52px}
+.lado button:hover{background:rgba(4,52,44,.78)}
 .dica{text-align:center;font-size:10px;color:var(--fraco);padding:0}
 .vazio{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:11px;padding:30px;text-align:center}
@@ -210,7 +210,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   .conta{margin-top:8px}
   .acao{padding:6px 0 3px}
   .lado{gap:6px;padding-bottom:8px}
-  .lado button,.lado .lado-link{padding:6px 0 5px}
+  .lado button{padding:6px 0 5px}
   .lado svg{width:17px;height:17px}
   .quem b{font-size:13px}
   .ava.chefe{width:38px;height:38px;font-size:12px}
@@ -227,7 +227,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   .corpo{padding-bottom:var(--base)}
   .acao{padding:4px 0 2px}
   .lado{gap:4px;padding-bottom:5px}
-  .lado button,.lado .lado-link{padding:5px 0 4px;border-radius:11px}
+  .lado button{padding:5px 0 4px;border-radius:11px}
   .lado svg{width:16px;height:16px}
 }
 /* Piso: tela de bolso minúscula, o título fica numa linha só (o toque abre). */
@@ -236,6 +236,69 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   .equipe{margin-top:6px}
 }
 @media (min-width:480px){ .telefone{height:min(100dvh,860px);margin-top:max(0px,calc((100dvh - 860px)/2));border-radius:20px;overflow:hidden} }
+/* ---------- A FOLHA (09/12 → 03/12/2026) ----------
+   O cartão é um anúncio: diz o essencial e cabe numa tela. Quem quiser saber
+   MAIS não tinha para onde ir sem sair do feed — "Detalhes" jogava a pessoa no
+   SIGAA e ela perdia o lugar. A folha sobe por cima do cartão, mostra a ficha
+   e fecha deixando tudo onde estava. Serve para duas coisas: a ficha da AÇÃO e
+   a ficha de QUEM COORDENA. */
+.scrim{position:absolute;inset:0;z-index:8;background:rgba(2,20,16,.6);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .22s ease}
+.scrim.aberta{opacity:1;visibility:visible}
+.folha{
+  position:absolute;left:0;right:0;bottom:0;z-index:9;max-height:88%;
+  display:flex;flex-direction:column;background:var(--fundo);
+  border-radius:18px 18px 0 0;box-shadow:0 -22px 50px rgba(0,0,0,.55);
+  transform:translateY(102%);transition:transform .28s cubic-bezier(.4,0,.1,1);visibility:hidden;
+}
+.folha.aberta{transform:none;visibility:visible}
+.folha-topo{position:relative;display:flex;align-items:center;gap:10px;padding:14px 15px 9px;border-bottom:1px solid rgba(225,245,238,.14);flex:none}
+.puxador{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:2px;background:rgba(225,245,238,.28)}
+.folha-eyebrow{flex:1;min-width:0;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--medio);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folha-bt{width:30px;height:30px;flex:none;border-radius:9px;border:1px solid rgba(225,245,238,.25);background:none;color:var(--claro);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.folha-bt:hover{background:rgba(225,245,238,.1)}
+.folha-bt[hidden]{display:none}
+.folha-bt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.folha-corpo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 15px 22px;display:flex;flex-direction:column;gap:15px}
+.folha-corpo::-webkit-scrollbar{width:0}
+.f-tit{font-size:17px;font-weight:700;color:#fff;line-height:1.22;letter-spacing:-.01em}
+.f-cod{display:inline-block;margin-top:8px;font-size:11px;font-weight:600;color:var(--claro);background:var(--verde);border-radius:20px;padding:4px 10px;letter-spacing:.02em}
+.f-sec{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--fraco);padding-bottom:7px;border-bottom:1px solid rgba(225,245,238,.14);margin-bottom:9px}
+.f-nums{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.f-num{border:1px solid rgba(225,245,238,.16);border-radius:12px;padding:10px 12px;background:rgba(15,110,86,.22)}
+.f-num .lab{display:block;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--medio);line-height:1.3}
+.f-num .n{display:block;font-size:22px;font-weight:700;color:#fff;margin-top:5px;letter-spacing:-.02em}
+.f-num .n.mudo{font-size:12.5px;font-weight:500;color:var(--fraco);letter-spacing:0;line-height:1.3}
+.f-campo{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid rgba(225,245,238,.1);font-size:13px}
+.f-campo:last-child{border-bottom:none}
+.f-campo .k{color:var(--medio)}
+.f-campo .v{color:var(--claro);font-weight:600}
+.f-campo .v.mudo{color:var(--fraco);font-weight:400}
+.f-tags{display:flex;flex-wrap:wrap;gap:6px}
+.f-tags span{font-size:11px;color:var(--claro);background:var(--verde);border-radius:20px;padding:4px 10px}
+.f-resumo{font-size:13px;line-height:1.6;color:var(--claro);white-space:pre-line}
+.f-resumo.mudo{color:var(--fraco);font-style:italic}
+.f-sigaa{display:block;text-align:center;border:1px solid rgba(225,245,238,.3);border-radius:999px;padding:11px;color:var(--claro);text-decoration:none;font-size:13.5px;font-weight:600}
+.f-sigaa:hover{background:rgba(225,245,238,.1)}
+/* Cabeçalho da ficha de pessoa: o retrato aqui é grande porque a ficha é dela. */
+.f-pessoa{display:flex;align-items:center;gap:13px}
+.f-pessoa .cara{width:62px;height:62px;flex:none;border-radius:50%;overflow:hidden;background:var(--fraco);color:var(--fundo);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;border:2px solid var(--medio)}
+.f-pessoa .cara img{width:100%;height:100%;object-fit:cover;display:block}
+.f-pessoa .nm{font-size:17px;font-weight:700;color:#fff;line-height:1.2}
+.f-pessoa .vc{font-size:12px;color:var(--medio);margin-top:3px}
+.f-linha-acao{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(225,245,238,.1);padding:10px 0;color:inherit;font:inherit;cursor:pointer}
+.f-linha-acao:last-child{border-bottom:none}
+.f-linha-acao:hover{background:rgba(225,245,238,.05)}
+.f-linha-acao .ano{flex:0 0 34px;font-size:12px;font-weight:700;color:var(--medio);padding-top:1px}
+.f-linha-acao .tx{min-width:0;flex:1}
+.f-linha-acao .tx b{display:block;font-size:13px;font-weight:600;color:var(--claro);line-height:1.3;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.f-linha-acao .tx span{display:block;font-size:11px;color:var(--fraco);margin-top:2px}
+.f-nota{font-size:11.5px;line-height:1.5;color:var(--fraco)}
+/* O retrato e o nome de quem coordena viram área de toque no cartão. */
+.ava.chefe{cursor:pointer}
+.quem b{cursor:pointer}
+.quem .seta{font-weight:400;color:var(--medio);margin-left:3px}
+.quem b:focus-visible,.ava.chefe:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:no-preference){ #feed{scroll-behavior:smooth} }
 </style>
 </head>
@@ -274,6 +337,17 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   <main id="feed" tabindex="-1">
     <p class="carregando">Carregando a agenda…</p>
   </main>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <section class="folha" id="folha" role="dialog" aria-modal="true" aria-labelledby="folha-eyebrow" aria-hidden="true">
+    <div class="folha-topo">
+      <span class="puxador" aria-hidden="true"></span>
+      <button class="folha-bt" id="folha-voltar" type="button" aria-label="Voltar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <span class="folha-eyebrow" id="folha-eyebrow"></span>
+      <button class="folha-bt" id="folha-x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="folha-corpo" id="folha-corpo"></div>
+  </section>
 </div>
 
 <script src="fotos-coordenacao.js"></script>
@@ -432,7 +506,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       + (fora > 0 ? '<span class="ava">+' + fora + '</span>' : '');
     var nomes = a.coord
       ? '<div class="pilha">' + pilha + '</div>'
-        + '<div class="quem"><b>' + esc(nomeCurto(a.coord)) + ' · Coordenação</b></div>'
+        + '<div class="quem"><b role="button" tabindex="0" aria-label="Ver quem coordena: ' + esc(nomeCurto(a.coord)) + '">'
+        + esc(nomeCurto(a.coord)) + ' · Coordenação<span class="seta" aria-hidden="true">›</span></b></div>'
       : '';
 
     return '<article class="card ' + movimentoDaCapa(a) + '" data-sid="' + esc(a.sid) + '">'
@@ -449,7 +524,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       + '</div><div class="lado">'
       + '<button class="salvar" aria-pressed="' + salvo + '" aria-label="Salvar">' + icone(I_SALVAR) + '<span>Salvar</span></button>'
       + '<button class="compartilhar" aria-label="Compartilhar">' + icone(I_COMPARTILHAR) + '<span>Compartilhar</span></button>'
-      + (link ? '<a class="lado-link" href="' + esc(link) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:52px">' + icone(I_DETALHES) + '<span style="font-size:8px">Detalhes</span></a>' : '')
+      + '<button class="detalhes" aria-label="Detalhes da ação">' + icone(I_DETALHES) + '<span>Detalhes</span></button>'
       + '</div></div>'
       + '</article>';
   }
@@ -572,10 +647,10 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   // O título é área de toque: quem navega pelo teclado abre com Enter ou espaço.
   feedEl.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Enter' && ev.key !== ' ') return;
-    var tit = ev.target.closest && ev.target.closest('h2');
-    if (!tit) return;
+    var alvo = ev.target.closest && ev.target.closest('h2, .quem b, .ava.chefe');
+    if (!alvo) return;
     ev.preventDefault();
-    tit.click();
+    alvo.click();
   });
 
   feedEl.addEventListener('scroll', function () {
@@ -587,6 +662,15 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     if (!card) return;
     var sid = card.dataset.sid;
     var acao = estado.acoes.find(function (a) { return a.sid === sid; });
+
+    var quem = ev.target.closest('.ava.chefe, .quem b');
+    if (quem && acao) {
+      var fc = window.FotosCoordenacao;
+      abrirPessoa(acao.coord, (fc && acao.coord ? fc.fotoDeCoordenador(acao.coord) : null) || acao.rosto || null);
+      return;
+    }
+
+    if (ev.target.closest('.detalhes')) { if (acao) abrirAcao(acao); return; }
 
     var tit = ev.target.closest('h2');
     if (tit) {
@@ -618,6 +702,261 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   ['campus', 'tipo'].forEach(function (id) {
     document.getElementById(id).addEventListener('change', redesenhar);
   });
+
+// ---------- A FOLHA ----------
+  // A ficha mora em feed-detalhes.json, que só se baixa quando a primeira ficha
+  // abre: são 194 KB, e cobrá-los de quem só quer deslizar o feed seria errado.
+  // Os resumos vêm de resumos/<ano>.json, um arquivo por ano, pelo mesmo motivo.
+  var FICHA = { dados: null, resumos: {}, volta: null };
+  var folhaEl = document.getElementById('folha');
+  var folhaCorpo = document.getElementById('folha-corpo');
+  var folhaOlho = document.getElementById('folha-eyebrow');
+  var folhaVoltar = document.getElementById('folha-voltar');
+  var scrimEl = document.getElementById('scrim');
+  var devolverFoco = null;
+
+  var ODS_NOMES = ['Erradicação da Pobreza', 'Fome Zero e Agricultura Sustentável', 'Saúde e Bem-Estar',
+    'Educação de Qualidade', 'Igualdade de Gênero', 'Água Potável e Saneamento', 'Energia Limpa e Acessível',
+    'Trabalho Decente e Crescimento Econômico', 'Indústria, Inovação e Infraestrutura',
+    'Redução das Desigualdades', 'Cidades e Comunidades Sustentáveis', 'Consumo e Produção Responsáveis',
+    'Ação Contra a Mudança Global do Clima', 'Vida na Água', 'Vida Terrestre',
+    'Paz, Justiça e Instituições Eficazes', 'Parcerias e Meios de Implementação'];
+
+  function pedirFicha() {
+    if (!FICHA.dados) {
+      FICHA.dados = fetch('feed-detalhes.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    return FICHA.dados;
+  }
+
+  // Mesma normalização do gerador: a agenda escreve o nome em caixa alta e o
+  // acervo escreve capitalizado; sem isto, ninguém casa com ninguém.
+  function chaveDePessoa(nome) {
+    return String(nome || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toUpperCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function abrirFolha(eyebrow, html, temVolta) {
+    folhaOlho.textContent = eyebrow;
+    folhaCorpo.innerHTML = html;
+    folhaCorpo.scrollTop = 0;
+    folhaVoltar.hidden = !temVolta;
+    if (!folhaEl.classList.contains('aberta')) devolverFoco = document.activeElement;
+    scrimEl.hidden = false;
+    scrimEl.classList.add('aberta');
+    folhaEl.classList.add('aberta');
+    folhaEl.setAttribute('aria-hidden', 'false');
+    document.getElementById('folha-x').focus();
+  }
+
+  function fecharFolha() {
+    folhaEl.classList.remove('aberta');
+    folhaEl.setAttribute('aria-hidden', 'true');
+    scrimEl.classList.remove('aberta');
+    FICHA.volta = null;
+    setTimeout(function () { if (!folhaEl.classList.contains('aberta')) scrimEl.hidden = true; }, 260);
+    if (devolverFoco && devolverFoco.focus) devolverFoco.focus();
+    devolverFoco = null;
+  }
+
+  var campo = function (k, v, mudo) {
+    return '<div class="f-campo"><span class="k">' + esc(k) + '</span><span class="v' + (mudo ? ' mudo' : '') + '">' + esc(v) + '</span></div>';
+  };
+  var plural = function (n, um, muitos) { return n + ' ' + (n === 1 ? um : muitos); };
+  var MES_CURTO = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+  // ---------- ficha da AÇÃO ----------
+  // Junta o que o feed já sabe (a agenda do portal) com o que o acervo sabe
+  // (a coleta conferida). Sem o acervo, a ficha ainda existe — só mais curta.
+  function corpoDaAcao(a, det, codDado) {
+    var cod = (a && a.cod) || codDado || null;
+    var lugar = (a && a.mun) || (det && det.mu && det.mu.join(' · ')) || '';
+    var area = (a && a.area) || (det && det.ar) || '';
+    var ch = (a && a.ch) || (det && det.ch) || 0;
+    var ano = (a && a.ano) || (det && det.an) || null;
+    var periodo = det && det.me ? MES_CURTO[det.me - 1] + '/' + det.an
+      : (a ? rotuloDeData(a.ini, a.fim) : (ano || ''));
+    var equipe = a && a.eq && a.eq.total ? a.eq.total
+      : (det && det.eq ? det.eq.reduce(function (t, x) { return t + x; }, 0) : 0);
+    var h = '';
+
+    h += '<div><div class="f-tit">' + esc((a && a.tit) || (det && det.tt) || 'Sem título') + '</div>'
+      + (cod ? '<span class="f-cod">' + esc(cod) + '</span>' : '') + '</div>';
+
+    // Participações: medidas, não estimadas. Onde não houve lista, diz-se isso
+    // com todas as letras, em vez de mostrar um zero que pareceria resultado.
+    if (det && det.pt) {
+      h += '<div class="f-nums">'
+        + '<div class="f-num"><span class="lab">Participações registradas</span><span class="n">' + det.pt + '</span></div>'
+        + '<div class="f-num"><span class="lab">Dessas, de público externo</span><span class="n">' + (det.px || 0) + '</span></div>'
+        + '</div>';
+    } else if (a && a.pubEst) {
+      h += '<div class="f-nums">'
+        + '<div class="f-num"><span class="lab">Público estimado no cadastro</span><span class="n">' + a.pubEst + '</span></div>'
+        + '<div class="f-num"><span class="lab">Participações conferidas</span><span class="n mudo">sem lista de participantes</span></div>'
+        + '</div>';
+    }
+
+    h += '<div><div class="f-sec">A ação</div>'
+      + campo('Modalidade', [(a && a.tipo) || (det && det.ti) || '', (a && a.tipoEsp) || (det && det.te) || ''].filter(Boolean).join(' · ') || '—')
+      + campo('Campus', (a && a.campus) || (det && det.cp) || 'não declarado', !((a && a.campus) || (det && det.cp)))
+      + campo('Município', lugar || 'não declarado', !lugar)
+      + campo('Área temática', area || 'não declarada', !area)
+      + campo('Quando', periodo || '—')
+      + campo('Carga horária', ch ? ch + ' h' : 'não declarada', !ch)
+      + campo('Equipe', equipe ? plural(equipe, 'pessoa', 'pessoas') : 'nenhuma no cadastro', !equipe)
+      + (det && det.si ? campo('Situação', det.si) : '')
+      + '</div>';
+
+    if (det && det.pu && det.pu.length && FICHA.publicos) {
+      var nomes = det.pu.map(function (i) { return FICHA.publicos[i]; }).filter(Boolean);
+      if (nomes.length) {
+        h += '<div><div class="f-sec">Público-alvo declarado</div><div class="f-tags">'
+          + nomes.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div></div>';
+      }
+    }
+
+    if (det && det.od && det.od.length) {
+      h += '<div><div class="f-sec">ODS declarados</div><div class="f-tags">'
+        + det.od.map(function (i) { return '<span>' + i + ' · ' + esc(ODS_NOMES[i - 1] || '') + '</span>'; }).join('')
+        + '</div><p class="f-nota" style="margin-top:9px">No SIGAA o ODS é declaração de quem cadastra, sem ordem de importância.</p></div>';
+    }
+
+    h += '<div><div class="f-sec">Resumo no SIGAA</div><p class="f-resumo mudo" id="f-resumo">Carregando o resumo…</p></div>';
+
+    if (!det) {
+      h += '<p class="f-nota">Esta ação ainda não passou pela coleta detalhada do Observatório: o que está aqui é o que o portal público anuncia.</p>';
+    }
+
+    var link = a ? linkDoSigaa(a.sid) : null;
+    if (link) h += '<a class="f-sigaa" href="' + esc(link) + '" target="_blank" rel="noopener">Abrir no SIGAA ↗</a>';
+    return h;
+  }
+
+  // O resumo vem por ano, e pode chegar depois de a pessoa já ter trocado de
+  // ficha: por isso o parágrafo carrega o código e só aceita o texto que é dele.
+  function carregarResumo(cod, ano) {
+    var alvo = document.getElementById('f-resumo');
+    if (!alvo) return;
+    alvo.dataset.cod = cod || '';
+    if (!cod || !ano) { alvo.textContent = 'O SIGAA não traz resumo para esta ação.'; return; }
+    var escreve = function (txt, mudo) {
+      var el = document.getElementById('f-resumo');
+      if (!el || el.dataset.cod !== cod) return;
+      el.textContent = txt;
+      el.classList.toggle('mudo', !!mudo);
+    };
+    if (!FICHA.resumos[ano]) {
+      FICHA.resumos[ano] = fetch('resumos/' + ano + '.json')
+        .then(function (r) { if (!r.ok) throw new Error('sem arquivo'); return r.json(); });
+    }
+    FICHA.resumos[ano].then(function (tabela) {
+      var txt = tabela && tabela[cod];
+      if (txt) escreve(txt, false); else escreve('O SIGAA não traz resumo para esta ação.', true);
+    }).catch(function () {
+      delete FICHA.resumos[ano];
+      escreve('Não consegui carregar o resumo agora.', true);
+    });
+  }
+
+  function abrirAcao(a, cod, volta) {
+    pedirFicha().then(function (d) {
+      if (d && !FICHA.publicos) FICHA.publicos = d.publicos || [];
+      var c = cod || (a && a.cod) || null;
+      var det = d && c ? d.acoes[c] : null;
+      if (!a && !det) return;
+      FICHA.volta = volta || null;
+      abrirFolha('Detalhes da ação', corpoDaAcao(a, det, c), !!volta);
+      carregarResumo(c, (a && a.ano) || (det && det.an));
+    });
+  }
+
+  // ---------- ficha de QUEM COORDENA ----------
+  // Só existe para a coordenação. Membro de equipe e estudante aparecem no
+  // cartão em contagem, nunca em nome: é a mesma régua das outras páginas, e
+  // não muda por aqui ser um feed.
+  function corpoDaPessoa(nome, foto, pessoa, dados) {
+    var acoes = (pessoa.a || []).map(function (c) {
+      var f = dados.acoes[c];
+      return f ? { cod: c, tt: f.tt, an: f.an, ti: f.ti, te: f.te, cp: f.cp } : null;
+    }).filter(Boolean);
+
+    var anos = acoes.map(function (x) { return x.an; }).filter(Boolean).sort();
+    var periodo = anos.length ? (anos[0] === anos[anos.length - 1] ? String(anos[0]) : anos[0] + '–' + anos[anos.length - 1]) : '—';
+    var campi = [];
+    acoes.forEach(function (x) { if (x.cp && campi.indexOf(x.cp) < 0) campi.push(x.cp); });
+    var porTipo = {};
+    acoes.forEach(function (x) { porTipo[x.ti] = (porTipo[x.ti] || 0) + 1; });
+    var vinc = pessoa.v === 'D' ? 'Docente' : pessoa.v === 'T' ? 'Técnico-administrativo' : 'Coordenação';
+
+    var cara = foto
+      ? '<img src="' + esc(foto) + '" alt="" aria-hidden="true">'
+      : esc(iniciais(nome));
+
+    var h = '<div class="f-pessoa"><span class="cara">' + cara + '</span>'
+      + '<div><div class="nm">' + esc(pessoa.n || nome) + '</div><div class="vc">' + esc(vinc) + '</div></div></div>';
+
+    h += '<div class="f-nums">'
+      + '<div class="f-num"><span class="lab">Ações coordenadas</span><span class="n">' + acoes.length + '</span></div>'
+      + '<div class="f-num"><span class="lab">No período</span><span class="n">' + esc(periodo) + '</span></div>'
+      + '</div>';
+
+    h += '<div><div class="f-sec">Onde e de que tipo</div>'
+      + campo('Campus', campi.length ? campi.join(' · ') : 'não declarado', !campi.length)
+      + Object.keys(porTipo).sort().map(function (t) {
+          return campo(t.charAt(0) + t.slice(1).toLowerCase(), plural(porTipo[t], 'ação', 'ações'));
+        }).join('')
+      + '</div>';
+
+    h += '<div><div class="f-sec">O que já coordenou</div><div>'
+      + acoes.map(function (x) {
+          return '<button class="f-linha-acao" data-cod="' + esc(x.cod) + '">'
+            + '<span class="ano">' + (x.an || '') + '</span>'
+            + '<span class="tx"><b>' + esc(x.tt) + '</b>'
+            + '<span>' + esc([x.ti, x.te].filter(Boolean).join(' · ')) + '</span></span></button>';
+        }).join('')
+      + '</div></div>';
+
+    h += '<p class="f-nota">Coordenação registrada no SIGAA e já lida pela coleta do Observatório — '
+      + 'ações ainda não conferidas não entram nesta conta. O resto da equipe aparece em número, nunca em nome: '
+      + 'no site público, nome e rosto são de quem exerce função pública na ação.</p>';
+    return h;
+  }
+
+  function abrirPessoa(nome, foto) {
+    pedirFicha().then(function (d) {
+      if (!d) return;
+      if (!FICHA.publicos) FICHA.publicos = d.publicos || [];
+      var chave = chaveDePessoa(nome);
+      var pessoa = d.pessoas[chave];
+      if (!pessoa) {
+        abrirFolha('Quem coordena', '<div class="f-pessoa"><span class="cara">'
+          + (foto ? '<img src="' + esc(foto) + '" alt="" aria-hidden="true">' : esc(iniciais(nome)))
+          + '</span><div><div class="nm">' + esc(nomeCurto(nome)) + '</div><div class="vc">Coordenação</div></div></div>'
+          + '<p class="f-nota">Esta ação ainda não passou pela coleta detalhada, então o Observatório ainda não tem o histórico desta coordenação.</p>', false);
+        return;
+      }
+      var volta = function () { abrirPessoa(nome, foto); };
+      abrirFolha('Quem coordena', corpoDaPessoa(nome, foto, pessoa, d), false);
+      FICHA.pessoaAberta = volta;
+    });
+  }
+
+  document.getElementById('folha-x').addEventListener('click', fecharFolha);
+  scrimEl.addEventListener('click', fecharFolha);
+  folhaVoltar.addEventListener('click', function () {
+    if (FICHA.volta) FICHA.volta();
+  });
+  folhaCorpo.addEventListener('click', function (ev) {
+    var linha = ev.target.closest('.f-linha-acao');
+    if (!linha) return;
+    abrirAcao(null, linha.dataset.cod, FICHA.pessoaAberta);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && folhaEl.classList.contains('aberta')) { ev.stopPropagation(); fecharFolha(); }
+  }, true);
 
   // A gaveta dos filtros. Fechada, o topo tem uma fileira a menos.
   var btnFiltros = document.getElementById('btn-filtros');

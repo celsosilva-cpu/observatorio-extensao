@@ -107,10 +107,11 @@ test('coleta nova: gera, grava UM commit só com o que mudou, e o site passa a t
     assert.equal(t.repo.estado.commits[0].mensagem, 'mensagem de teste');
     assert.equal(JSON.parse(t.repo.conteudo(`${PASTA}/dados.json`)).acoes.length, 103);
     // Os geradores, na ordem, lendo das tabelas e exigindo o RH. Os retratos
-    // vêm antes do feed porque o feed só aponta para o que já está gravado.
+    // vêm antes do feed porque o feed só aponta para o que já está gravado, e a
+    // ficha do feed vem por último porque lê o dados.json recém-escrito.
     assert.deepEqual(t.rodadas.map((x) => x.args), ['scripts/nivel-perfil-discente.js --exportar',
       'scripts/gerar-dados-observatorio.js', 'scripts/gerar-envolvidos.js', 'scripts/gerar-coordenacao.js',
-      'scripts/baixar-retratos.js', 'scripts/gerar-feed.js']);
+      'scripts/baixar-retratos.js', 'scripts/gerar-feed.js', 'scripts/gerar-feed-detalhes.js']);
     assert.deepEqual(t.rodadas[1].ambiente, { RH_FONTE: 'tabela', PERFIL_FONTE: 'tabela', OBSERVATORIO_EXIGIR_RH: '1', TZ: 'America/Belem' });
     assert.equal(t.publicador.situacao().ultima.publicado, true);
     // A situação mostra a impressão da chave — e nunca a chave.

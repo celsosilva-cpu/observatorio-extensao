@@ -404,6 +404,48 @@ Quem já terminou não é relido: o que aconteceu não muda mais. A primeira pas
 leu 574 fichas em cerca de nove minutos, a 0,4 s por página; as seguintes leem
 algumas dezenas.
 
+### 8.4 A ficha que abre ao toque
+
+O cartão é um anúncio: diz o essencial e cabe numa tela. Quem quer saber mais
+abre a **folha**, um painel que sobe por cima do cartão e fecha deixando a
+pessoa onde estava. São duas fichas, no mesmo painel:
+
+**A ficha da AÇÃO**, no botão *Detalhes* — que antes jogava a pessoa no SIGAA e
+fazia perder o lugar. Traz modalidade, campus, município, área temática,
+quando, carga horária, equipe, situação, público-alvo declarado, ODS e o resumo
+que o SIGAA guarda. Onde houve lista de participantes, traz também as
+participações registradas e quantas foram de público externo — medição, não
+estimativa. Onde não houve, diz *sem lista de participantes* com todas as
+letras, em vez de mostrar um zero que pareceria resultado.
+
+**A ficha de QUEM COORDENA**, no retrato ou no nome. Traz a pessoa, o vínculo,
+quantas ações já coordenou, em que período, em que campus e de que tipo, mais a
+lista do que coordenou — e cada linha da lista abre a ficha daquela ação, com
+uma seta para voltar. Esta ficha existe **só para a coordenação**: membro de
+equipe e estudante continuam em contagem, nunca em nome, que é a régua do site
+inteiro (ver §6.5).
+
+De onde vem: **`site/observatorio/feed-detalhes.json`**, escrito por
+`scripts/gerar-feed-detalhes.js`. É uma cópia magra de `dados.json` — as 2.996
+ações do acervo e as 452 pessoas que as coordenam, só com os campos que a folha
+mostra e com as chaves curtas. Não há número novo nenhum aqui: tudo sai do
+acervo já conferido. O script não fala com o SIGAA nem com o banco, então pode
+rodar quantas vezes quiser.
+
+**Por que um arquivo separado, e não `dados.json`.** O acervo tem 2,3 MB. Baixar
+aquilo no telefone, no 4G, só para o caso de alguém tocar em *Detalhes*, seria
+cobrar o preço de todo mundo pelo uso de poucos. A ficha tem 194 KB pela rede e
+**só é baixada quando a primeira folha abre**; os resumos vêm depois, um arquivo
+por ano, pelo mesmo motivo.
+
+**O que a folha mostra quando o acervo ainda não sabe.** 419 das 579 ações da
+agenda já têm código e cruzam com o acervo; as outras 160 são cadastros novos
+que ainda não ganharam número. Para essas a folha ainda abre — com o que o
+portal público anuncia — e diz em uma linha que aquela ação ainda não passou
+pela coleta detalhada. O mesmo vale para a pessoa: 172 das 217 coordenações da
+agenda têm histórico no acervo; as demais veem o cartão de identificação e a
+explicação, não um painel vazio.
+
 ---
 
 ## 9. Testes

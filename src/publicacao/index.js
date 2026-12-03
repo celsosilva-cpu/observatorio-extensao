@@ -61,6 +61,9 @@ const GERADORES = [
   // porque o feed só aponta para o rosto que já estiver gravado no site.
   { nome: 'retratos da coordenação', args: ['scripts/baixar-retratos.js'] },
   { nome: 'feed da agenda', args: ['scripts/gerar-feed.js'] },
+  // A ficha que o feed abre ao toque. Lê dados.json, não o banco, e por isso
+  // vem depois dele — e depois do feed, para estarem sempre do mesmo dia.
+  { nome: 'ficha do feed', args: ['scripts/gerar-feed-detalhes.js'] },
 ];
 // No servidor não há planilha nem arquivo de perfil; forçar as tabelas deixa
 // isso explícito, e EXIGIR_RH faz o gerador parar em vez de publicar tudo
