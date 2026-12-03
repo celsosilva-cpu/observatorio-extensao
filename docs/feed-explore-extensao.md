@@ -67,7 +67,7 @@ Três telas:
 |---|---|
 | Lista de inscrições abertas | Quem está com inscrição aberta hoje, com prazo e vagas (total, aprovadas, pendentes, restantes) |
 | Consulta por tipo e ano | **Todas** as ações do ano, inclusive as que não têm inscrição — 108 cursos e 471 eventos em 2026 |
-| Detalhe da ação | Período, área, unidade, município, carga horária, público estimado, resumo, equipe inteira e as fotos reais |
+| Detalhe da ação | Período, área, unidade, município, carga horária, público estimado, resumo, equipe inteira e a lista de fotos (ver §6.1: as imagens não abrem) |
 
 A consulta por tipo e ano é um formulário JSF: precisa devolver o cookie de
 sessão e o campo `ViewState` que a própria página serve. Nada de senha — só a
@@ -100,7 +100,7 @@ republicadas: os avatares do cartão são as iniciais do nome.
 
 | No card | De onde vem | Observação |
 |---|---|---|
-| Capa | Oficina de imagens (§6) | Selo obrigatório quando for de IA |
+| Capa | Oficina de imagens (§6) | Hoje é sempre a desenhada por código; selo obrigatório quando for de IA |
 | Avatares da equipe | Equipe da ação | Iniciais em círculo: coordenação e quadro; o resto vira "+N" |
 | "Fulana · Coordenação" | Coordenação da lista, ou responsável | |
 | "4 pessoas na equipe · 2 estudantes" | Contagem da equipe | Estudante entra na conta, nunca pelo nome |
@@ -141,8 +141,14 @@ Três coisas do desenho original saíram, porque inventá-las seria mentir:
 
 Para cada ação, a primeira que existir vence:
 
-1. **Foto real cadastrada no SIGAA** (a "lista de fotos" da ação). Existe mais do
-   que se imaginava: **167 das 579** ações da agenda têm foto de verdade.
+1. **Foto real cadastrada no SIGAA** — *desligada, e não por escolha nossa.*
+   167 das 579 ações têm LINHA de foto na "Lista de Fotos". Mas a imagem **não
+   abre**: o próprio SIGAA a serve com `alt="[Foto não Encotrada!]"` e largura
+   zero, e o endereço `/sigaa/verArquivo` responde *"Sua sessão foi expirada"*
+   mesmo dentro da página pública (conferido no navegador em 03/12/2026, ação
+   5618). O gerador grava `foto: null`; se gravasse o endereço, 167 cartões
+   mostrariam imagem quebrada. A ordem de preferência fica escrita, pronta para
+   o dia em que a STIC consertar o servidor de arquivos.
 2. **Imagem gerada por IA**, para as ações que ainda vão acontecer.
 3. **Capa desenhada por código** — paleta e formas tiradas do id da ação, sempre
    a mesma para a mesma ação. Não custa nada e nunca falta.
@@ -164,7 +170,9 @@ Para cada ação, a primeira que existir vence:
 - A chave da API fica **só no Railway**, como as variáveis do Gmail.
 
 Com o recorte da agenda a conta é de centavos por semana: no dia em que isto foi
-escrito havia **6 ações com inscrição aberta** e **33 em cartaz ou por vir**.
+escrito havia **6 ações com inscrição aberta** e **33 em cartaz ou por vir**. E,
+com a foto real indisponível (§6.1), a oficina deixou de ser um luxo: sem ela,
+todo cartão é faixa colorida.
 
 ### 6.3 Honestidade na tela
 
@@ -293,6 +301,9 @@ de quem programa sem sair varrendo o SIGAA.
   nada. No feed isso não atrapalha: a identidade é o `sigaa_id`.
 - **Modelo de imagem.** Confirmar modelo e preço antes de escrever a oficina de
   imagens, que ainda não existe.
-- **Foto real do SIGAA** existe em 167 das 579 ações da agenda — bem mais do que
-  se supunha. Vale avisar a PROEX: foto de verdade é melhor do que qualquer
-  imagem gerada, e quem cadastra a ação pode subir a dela.
+- **O servidor de arquivos do SIGAA não entrega as fotos das ações.** 167 ações
+  da agenda têm linha de foto cadastrada e nenhuma imagem abre — nem na própria
+  página pública do SIGAA. Isso é assunto para a STIC: tem gente que subiu foto
+  da sua ação e o sistema perdeu. Enquanto não voltar, foto real está fora do
+  feed. **Vale a visita à STIC**, porque foto de verdade é melhor do que
+  qualquer imagem gerada.

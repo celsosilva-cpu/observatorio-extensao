@@ -110,7 +110,7 @@ async function gerar() {
   }
 
   let semFamilia = 0;
-  let comFoto = 0;
+  let comLinhaDeFoto = 0;
   let noAcervo = 0;
 
   const acoes = agenda.map((a) => {
@@ -121,7 +121,7 @@ async function gerar() {
     const fotos = Array.isArray(a.fotos) ? a.fotos : [];
 
     if (!fam) semFamilia += 1;
-    if (fotos.length) comFoto += 1;
+    if (fotos.length) comLinhaDeFoto += 1;
     if (doAcervo) noAcervo += 1;
 
     return {
@@ -147,7 +147,14 @@ async function gerar() {
       // o tamanho do arquivo que a página baixa (de 450 KB para 921 KB). Eles
       // continuam na tabela da agenda, à espera de quem precise.
       fam,
-      foto: fotos[0] || null,
+      // SEM foto do SIGAA, e não por escolha: a "Lista de Fotos" da ação tem
+      // linhas, mas as imagens NÃO ABREM para quem não está logado — e nem para
+      // quem está: o próprio SIGAA as serve com alt="[Foto não Encotrada!]" e
+      // largura zero, e o endereço /sigaa/verArquivo responde "sessão expirada"
+      // (conferido no navegador em 03/12/2026, ação 5618). As linhas ficam
+      // guardadas na tabela da agenda, para sabermos quem tentou cadastrar foto;
+      // aqui vai null, senão 167 cartões mostrariam imagem quebrada.
+      foto: null,
       eq,
       avat,
       // Só de quem já passou pela coleta pesada: participação CONFERIDA.
@@ -172,7 +179,7 @@ async function gerar() {
   console.log(`  na agenda do portal: ${todas.length} (fora: ${todas.length - agenda.length} sem ficha ou fora do ar)`);
   console.log(`  com inscrição aberta hoje (${hoje}): ${acoes.filter((a) => a.inscAte && a.inscAte >= hoje).length}`);
   console.log(`  em cartaz ou por vir: ${acoes.filter((a) => !a.fim || a.fim >= hoje).length}`);
-  console.log(`  com foto real da ação: ${comFoto}`);
+  console.log(`  com linha de foto no SIGAA (imagem não abre): ${comLinhaDeFoto}`);
   console.log(`  já conferidas pela coleta pesada: ${noAcervo}`);
   console.log(`  sem família de capa (usam capa desenhada): ${semFamilia}`);
   return feed;

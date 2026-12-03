@@ -61,6 +61,10 @@ create table if not exists public.agenda_publica (
   responsavel       text,
   resumo            text,
   equipe            jsonb       not null default '[]'::jsonb,
+  -- A "Lista de Fotos" da ação. Guardamos os endereços, mas eles NÃO ABREM:
+  -- o SIGAA responde "sessão expirada" mesmo dentro da própria página pública,
+  -- e o <img> da página dele mesmo vem com alt="[Foto não Encotrada!]".
+  -- Fica aqui como registro de quem cadastrou foto — serve para cobrar a STIC.
   fotos             jsonb       not null default '[]'::jsonb,
   -- `inscricoes` = apareceu na lista de inscrições abertas (tem prazo e vagas).
   -- `catalogo`   = apareceu só na consulta por tipo e ano.
