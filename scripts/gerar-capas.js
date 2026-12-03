@@ -1,31 +1,38 @@
 #!/usr/bin/env node
-// Gera as capas do feed, uma por família de assunto.
+// A oficina das capas: um banco de imagens que cresce até não precisar mais.
 //
-//     node scripts/gerar-capas.js --listar                 o que falta, sem gastar nada
-//     node scripts/gerar-capas.js --limite=4               gera só quatro, para olhar
-//     node scripts/gerar-capas.js --familias=caes-gatos    uma família escolhida
-//     node scripts/gerar-capas.js --estilo=ilustracao      o outro jeito
-//     node scripts/gerar-capas.js --quantas=2              duas variações por família
+//     node scripts/gerar-capas.js --listar          o que geraria, sem gastar nada
+//     node scripts/gerar-capas.js --limite=4        gera quatro e para
+//     node scripts/gerar-capas.js --teto=6          quantas imagens cada família guarda
+//     node scripts/gerar-capas.js --estilo=ilustracao
 //
-// O QUE É UMA CAPA
-// Imagem de ASSUNTO, não registro da ação: ilustra "solos", "literatura",
-// "cães e gatos". Por isso todo cartão que usa capa daqui leva o selo "imagem
-// ilustrativa". A receita — estilo, cena e regras — está em
-// src/historico/prompt-capa.js, versionada, para que as 112 pareçam uma
-// coleção e não 112 imagens avulsas.
+// COMO O BANCO CRESCE
+// Cada imagem é gerada a partir do TÍTULO de uma ação de verdade — "Capacitação
+// em Qualidade de Ovos" rende uma capa de ovos, não uma capa genérica de
+// administração. Mas ela é guardada dentro da FAMÍLIA daquele título, e dali em
+// diante serve qualquer ação da mesma família. Então:
 //
-// CUSTA DINHEIRO. Cada imagem é cobrada de quem for dono da chave. Por isso o
-// padrão é CONSERVADOR: pula família que já tem imagem, nunca refaz sem
-// --refazer, e --listar mostra a conta antes de qualquer gasto.
+//     ação nova chega → a família dela já tem imagem suficiente?
+//         não → gera uma a partir do título desta ação, e guarda na família
+//         sim → usa o que o banco já tem, e não gasta nada
 //
-// PRECISA de uma chave no ambiente:
-//     CAPAS_API_KEY    a chave (OpenAI, ou a do gateway que preferir)
-//     CAPAS_API_URL    endereço, se não for o da OpenAI
-//     CAPAS_MODELO     modelo, se não for o padrão
-// A chave NÃO entra no repositório nem no .env versionado.
+// O banco começa vazio e para de crescer sozinho. Com o teto em 4, o gasto
+// total é no máximo 4 x 112 famílias — e, na prática, bem menos, porque 19 das
+// 112 famílias não têm nenhuma ação na agenda.
 //
-// DEPOIS DE GERAR, rode `node scripts/indexar-capas.js`: é ele que escreve o
-// índice que a página lê.
+// A ORDEM DA FILA é a ordem de quem precisa: primeiro as ações com inscrição
+// aberta, depois as em cartaz, depois as que vão acontecer, e só então o que já
+// passou. Se o dinheiro acabar no meio, acabou no lugar certo.
+//
+// QUEM ESCOLHE qual das imagens da família cada cartão usa é a página, pelo
+// código da ação — sempre a mesma para a mesma ação, diferente entre ações.
+//
+// CUSTA DINHEIRO, e o padrão é conservador: --listar mostra a conta antes,
+// família cheia é pulada, título já usado nunca é refeito, e --limite prende a
+// execução. A chave vive em CAPAS_API_KEY, no ambiente, e não entra no
+// repositório.
+//
+// DEPOIS DE GERAR, rode `node scripts/indexar-capas.js`.
 
 require('dotenv').config();
 const fs = require('fs');
@@ -33,18 +40,25 @@ const path = require('path');
 const { FAMILIAS, rotuloDaFamilia } = require('../src/historico/familias-capa');
 const { promptDaCapa, estiloValido } = require('../src/historico/prompt-capa');
 
-const PASTA = path.join(__dirname, '..', 'site', 'observatorio', 'capas');
+const RAIZ = path.join(__dirname, '..', 'site', 'observatorio');
+const PASTA = path.join(RAIZ, 'capas');
+const FEED = path.join(RAIZ, 'feed.json');
+const BANCO = 'banco.json';                 // dentro da pasta de capas
 const URL_PADRAO = 'https://api.openai.com/v1/images/generations';
-const MODELO_PADRAO = 'gpt-image-1';
-const TAMANHO = '1024x1536';     // vertical, o formato do cartão
-const COMPRESSAO = 72;           // webp: peso de celular sem estragar a foto
+const MODELO_PADRAO = 'gpt-image-2';   // o que a conta da PROEX tem; troque por CAPAS_MODELO
+const TAMANHO = '1024x1536';                // vertical, o formato do cartão
+const COMPRESSAO = 72;
+const TETO_PADRAO = 4;                      // imagens guardadas por família
 const PAUSA_MS = 1500;
 const EXTENSOES = { webp: '.webp', png: '.png', jpeg: '.jpg' };
 
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+const SLUGS = new Set(FAMILIAS.map((f) => f[0]));
 
-// O que já existe na pasta, por família.
-function jaTem(pasta = PASTA) {
+// ── o que já existe ────────────────────────────────────────────────────────
+// A VERDADE são os arquivos na pasta. O banco.json é só a memória de onde cada
+// um veio; se ele se perder, as imagens continuam valendo.
+function lerPasta(pasta = PASTA) {
   const porFamilia = {};
   let arquivos = [];
   try { arquivos = fs.readdirSync(pasta); } catch (_) { /* pasta ainda não existe */ }
@@ -55,19 +69,53 @@ function jaTem(pasta = PASTA) {
   return porFamilia;
 }
 
-// O que falta: família por família, quais números ainda não existem.
-function oQueFalta({ quantas = 2, familias = null, pasta = PASTA } = {}) {
-  const tem = jaTem(pasta);
-  const alvo = familias && familias.length ? familias : FAMILIAS.map((f) => f[0]);
-  const faltam = [];
-  for (const slug of alvo) {
-    if (!FAMILIAS.some((f) => f[0] === slug)) throw new Error(`família desconhecida: ${slug}`);
-    const numeros = tem[slug] || [];
-    for (let n = 1; n <= quantas; n++) if (!numeros.includes(n)) faltam.push({ slug, n });
-  }
-  return faltam;
+function lerBanco(pasta = PASTA) {
+  try { return JSON.parse(fs.readFileSync(path.join(pasta, BANCO), 'utf8')); }
+  catch (_) { return { imagens: {} }; }
 }
 
+function gravarBanco(banco, pasta = PASTA) {
+  fs.writeFileSync(path.join(pasta, BANCO), JSON.stringify(banco, null, 1) + '\n');
+}
+
+// ── a fila ─────────────────────────────────────────────────────────────────
+// Quem precisa primeiro. Sem data não vira "passado" por omissão: fica junto do
+// que está em cartaz, como no feed.
+function urgencia(acao, hoje) {
+  if (acao.inscAte && hoje && acao.inscAte >= hoje) return 0;   // inscrição aberta
+  if (!acao.fim || !hoje || acao.fim >= hoje) return 1;         // em cartaz ou por vir
+  return 2;                                                      // já aconteceu
+}
+
+function montarFila({ acoes, hoje, pasta = PASTA, teto = TETO_PADRAO, familias = null }) {
+  const naPasta = lerPasta(pasta);
+  const banco = lerBanco(pasta);
+  const titulosUsados = new Set(Object.values(banco.imagens || {}).map((i) => i.titulo));
+  const quantas = {};
+  for (const slug of Object.keys(naPasta)) quantas[slug] = naPasta[slug].length;
+
+  const candidatas = (acoes || [])
+    .filter((a) => a.fam && SLUGS.has(a.fam))
+    .filter((a) => !familias || familias.includes(a.fam))
+    .filter((a) => !titulosUsados.has(a.tit))
+    .sort((a, b) => urgencia(a, hoje) - urgencia(b, hoje)
+      || String(b.ini || '').localeCompare(String(a.ini || '')));
+
+  const fila = [];
+  for (const a of candidatas) {
+    const tem = quantas[a.fam] || 0;
+    if (tem >= teto) continue;
+    const usados = new Set(naPasta[a.fam] || []);
+    for (const f of fila) if (f.fam === a.fam) usados.add(f.n);
+    let n = 1;
+    while (usados.has(n)) n++;
+    fila.push({ fam: a.fam, n, sid: a.sid, titulo: a.tit, urgencia: urgencia(a, hoje) });
+    quantas[a.fam] = tem + 1;
+  }
+  return fila;
+}
+
+// ── a ida ao serviço ───────────────────────────────────────────────────────
 async function pedirImagem({ prompt, chave, url, modelo, buscar }) {
   const resposta = await buscar(url, {
     method: 'POST',
@@ -84,8 +132,8 @@ async function pedirImagem({ prompt, chave, url, modelo, buscar }) {
     signal: AbortSignal.timeout(180000),
   });
   if (!resposta.ok) {
-    // A mensagem de erro do serviço pode repetir o pedido inteiro, mas nunca a
-    // chave: ela só vai no cabeçalho.
+    // A mensagem do serviço pode repetir o pedido inteiro, mas nunca a chave:
+    // ela só viaja no cabeçalho.
     const texto = (await resposta.text()).slice(0, 300);
     throw new Error(`o serviço respondeu ${resposta.status}: ${texto}`);
   }
@@ -96,34 +144,65 @@ async function pedirImagem({ prompt, chave, url, modelo, buscar }) {
   return { bytes: Buffer.from(primeira.b64_json, 'base64'), extensao: EXTENSOES[formato] || '.webp' };
 }
 
+function lerFeed(caminho = FEED) {
+  try {
+    const f = JSON.parse(fs.readFileSync(caminho, 'utf8'));
+    return { acoes: f.acoes || [], hoje: f.hoje || null };
+  } catch (_) {
+    throw new Error('não achei site/observatorio/feed.json; rode antes node scripts/gerar-feed.js');
+  }
+}
+
 async function gerar({
-  quantas = 2, familias = null, estilo = 'foto', limite = Infinity, listar = false, pasta = PASTA,
+  teto = TETO_PADRAO, familias = null, estilo = 'foto', limite = Infinity, listar = false,
+  pasta = PASTA, feed = null, agora = () => new Date(),
   chave = process.env.CAPAS_API_KEY, url = process.env.CAPAS_API_URL || URL_PADRAO,
   modelo = process.env.CAPAS_MODELO || MODELO_PADRAO, buscar = fetch, pausaMs = PAUSA_MS, log = console,
 } = {}) {
   if (!estiloValido(estilo)) throw new Error(`estilo desconhecido: ${estilo}`);
-  const faltam = oQueFalta({ quantas, familias, pasta });
-  const resumo = { familias: FAMILIAS.length, faltavam: faltam.length, geradas: 0, bytes: 0, erros: [] };
+  if (familias) for (const f of familias) if (!SLUGS.has(f)) throw new Error(`família desconhecida: ${f}`);
 
+  const { acoes, hoje } = feed || lerFeed();
+  const fila = montarFila({ acoes, hoje, pasta, teto, familias });
+  const naPasta = lerPasta(pasta);
+
+  const resumo = {
+    teto,
+    noBanco: Object.values(naPasta).reduce((s, v) => s + v.length, 0),
+    familiasCheias: Object.values(naPasta).filter((v) => v.length >= teto).length,
+    naFila: fila.length,
+    abertas: fila.filter((f) => f.urgencia === 0).length,
+    geradas: 0,
+    bytes: 0,
+    erros: [],
+  };
   if (listar) {
-    resumo.lista = faltam.map((f) => `${f.slug}-${f.n}`);
+    resumo.lista = fila.map((f) => `${f.fam}-${f.n}  ← ${f.titulo}`);
     return resumo;
   }
   if (!chave) throw new Error('falta CAPAS_API_KEY no ambiente (e ela não entra no repositório)');
 
   fs.mkdirSync(pasta, { recursive: true });
-  for (const { slug, n } of faltam.slice(0, limite)) {
+  const banco = lerBanco(pasta);
+  banco.imagens = banco.imagens || {};
+
+  for (const item of fila.slice(0, limite)) {
     try {
-      const { bytes, extensao } = await pedirImagem({ prompt: promptDaCapa(slug, { estilo }), chave, url, modelo, buscar });
-      fs.writeFileSync(path.join(pasta, `${slug}-${n}${extensao}`), bytes);
+      const prompt = promptDaCapa(item.fam, { estilo, titulo: item.titulo });
+      const { bytes, extensao } = await pedirImagem({ prompt, chave, url, modelo, buscar });
+      const arquivo = `${item.fam}-${item.n}${extensao}`;
+      fs.writeFileSync(path.join(pasta, arquivo), bytes);
+      // De onde veio cada imagem: serve para não refazer o mesmo título e para
+      // saber, daqui a um ano, por que a capa de "agroecologia" tem abelhas.
+      banco.imagens[arquivo] = { fam: item.fam, sid: item.sid, titulo: item.titulo, estilo, em: agora().toISOString().slice(0, 10) };
+      gravarBanco(banco, pasta);
       resumo.geradas++;
       resumo.bytes += bytes.length;
-      log.log(`  ${slug}-${n}${extensao}  ${(bytes.length / 1024).toFixed(0)} KB  — ${rotuloDaFamilia(slug)}`);
+      log.log(`  ${arquivo}  ${(bytes.length / 1024).toFixed(0)} KB  ← ${item.titulo}`);
     } catch (e) {
-      // Uma imagem que falha não derruba a fila: a família fica com a capa
-      // desenhada até alguém rodar de novo.
-      resumo.erros.push(`${slug}-${n}: ${e.message}`);
-      log.log(`  ${slug}-${n}: ${e.message}`);
+      // Uma imagem que falha não derruba a fila.
+      resumo.erros.push(`${item.fam}-${item.n}: ${e.message}`);
+      log.log(`  ${item.fam}-${item.n}: ${e.message}`);
     }
     await dormir(pausaMs);
   }
@@ -134,7 +213,7 @@ if (require.main === module) {
   const arg = (nome) => (process.argv.find((a) => a.startsWith(`--${nome}=`)) || '').split('=')[1];
   const familias = (arg('familias') || '').split(',').map((s) => s.trim()).filter(Boolean);
   const opcoes = {
-    quantas: Number(arg('quantas')) || 2,
+    teto: Number(arg('teto')) || TETO_PADRAO,
     familias: familias.length ? familias : null,
     estilo: arg('estilo') || 'foto',
     limite: Number(arg('limite')) || Infinity,
@@ -142,15 +221,19 @@ if (require.main === module) {
   };
 
   gerar(opcoes).then((r) => {
-    console.log(`capas: ${r.familias} famílias, faltam ${r.faltavam} imagem(ns) para ${opcoes.quantas} por família`);
+    console.log(`banco de capas: ${r.noBanco} imagem(ns), ${r.familiasCheias} de ${FAMILIAS.length} famílias já cheias (teto ${r.teto})`);
+    console.log(`  na fila: ${r.naFila}  (${r.abertas} de ações com inscrição aberta)`);
     if (r.lista) {
       console.log('  (só listando, nada foi gerado nem cobrado)');
-      for (const nome of r.lista.slice(0, 20)) console.log(`    ${nome}`);
-      if (r.lista.length > 20) console.log(`    ... e mais ${r.lista.length - 20}`);
+      for (const linha of r.lista.slice(0, 15)) console.log(`    ${linha}`);
+      if (r.lista.length > 15) console.log(`    ... e mais ${r.lista.length - 15}`);
       return;
     }
     console.log(`  geradas agora: ${r.geradas} (${(r.bytes / 1024 / 1024).toFixed(1)} MB)`);
-    if (r.erros.length) console.log(`  falharam: ${r.erros.length}`);
+    if (r.erros.length) {
+      console.log(`  falharam: ${r.erros.length}`);
+      for (const e of r.erros.slice(0, 5)) console.log(`    ${e}`);
+    }
     if (r.geradas) console.log('  agora rode: node scripts/indexar-capas.js');
   }).catch((e) => {
     console.error('falhou:', e.message);
@@ -158,4 +241,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { gerar, oQueFalta, jaTem, pedirImagem };
+module.exports = { gerar, montarFila, lerPasta, lerBanco, pedirImagem, urgencia, TETO_PADRAO };

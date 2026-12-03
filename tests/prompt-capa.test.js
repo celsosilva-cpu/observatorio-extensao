@@ -50,3 +50,35 @@ test('nenhuma cena pede rosto, nome ou marca', () => {
     assert.ok(cena.length > 20, `a cena de ${slug} está curta demais para virar imagem`);
   }
 });
+
+test('o título vira dica de cena, sem o que não vira imagem', () => {
+  const { limparTitulo } = require('../src/historico/prompt-capa');
+  assert.strictEqual(limparTitulo('II Curso de Capacitação em Qualidade de Ovos'), 'Capacitação em Qualidade de Ovos');
+  assert.strictEqual(limparTitulo('3º Encontro de Agroecologia'), 'Encontro de Agroecologia');
+  assert.strictEqual(limparTitulo('MINICURSO: Primeiras horas do paciente crítico'), 'Primeiras horas do paciente crítico');
+  assert.strictEqual(limparTitulo('Revisão para o ENADE 2026'), 'Revisão para o ENADE', 'ano não vira imagem');
+  // O número romano só sai quando é número romano: "C" é a primeira letra de
+  // muita palavra, e já comeu o "C" de "Capacitação" uma vez.
+  assert.strictEqual(limparTitulo('Capacitação em Boas Práticas'), 'Boas Práticas');
+  assert.strictEqual(limparTitulo('LIVE sobre saúde mental'), 'LIVE sobre saúde mental');
+  assert.strictEqual(limparTitulo('Desenvolvimento Rural'), 'Desenvolvimento Rural');
+  assert.strictEqual(limparTitulo(null), '');
+});
+
+test('título comprido é cortado em palavra inteira', () => {
+  const { limparTitulo } = require('../src/historico/prompt-capa');
+  const longo = 'Primeiras horas do paciente crítico: Reconhecimento, Estabilização, Monitoramento e Encaminhamento Hospitalar';
+  const limpo = limparTitulo(longo);
+  assert.ok(limpo.length <= 92, 'não passa de 90 letras mais as reticências');
+  assert.ok(limpo.endsWith('…'));
+  assert.ok(!/\s$/.test(limpo.slice(0, -1)), 'corta em palavra inteira, sem deixar espaço solto');
+});
+
+test('com título, o pedido ganha o assunto exato e proíbe escrevê-lo', () => {
+  const comTitulo = promptDaCapa('apicultura', { titulo: 'II Curso de Meliponicultura na Comunidade' });
+  const sem = promptDaCapa('apicultura');
+  assert.match(comTitulo, /beehive/i, 'a cena da família continua ancorando');
+  assert.match(comTitulo, /Curso de Meliponicultura na Comunidade|Meliponicultura na Comunidade/);
+  assert.match(comTitulo, /without ever writing it/i);
+  assert.ok(!sem.includes('evoke this specific activity'), 'sem título, capa genérica da família');
+});

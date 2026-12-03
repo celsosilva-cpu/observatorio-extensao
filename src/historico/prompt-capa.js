@@ -187,6 +187,21 @@ const CENAS = {
   'eventos-academicos': 'an auditorium before a conference, rows of seats and a lectern, banner without writing',
 };
 
+// O título do SIGAA vira dica de cena. Sai o que não é assunto — rótulo de
+// modalidade ("MINICURSO:"), número de edição ("II"), ano — porque nada disso
+// vira imagem, e sobra o que a ação é de fato. O que resta é cortado em 90
+// letras: pedido comprido confunde o gerador mais do que ajuda.
+function limparTitulo(titulo) {
+  let t = String(titulo ?? '').replace(/\s+/g, ' ').trim();
+  t = t.replace(/^[IVXLC]{1,5}\s*[-–.:]?\s+/, '');                               // "II Curso...", nunca o "C" de "Capacitação"
+  t = t.replace(/^\d+\s*[º°ª]?\s*[-–.:]?\s*/, '');                                 // "3º Encontro..."
+  t = t.replace(/^(mini)?(curso|oficina|palestra|evento|semin[aá]rio|workshop|roda de conversa|capacita[cç][aã]o)\b\s*(de|da|do|sobre|em)?\s*[-–.:]?\s*/i, '');
+  t = t.replace(/\b(19|20)\d{2}\b/g, '');                                        // anos
+  t = t.replace(/\s+/g, ' ').replace(/[\s.–-]+$/, '').trim();
+  if (t.length > 90) t = t.slice(0, 90).replace(/\s\S*$/, '') + '…';
+  return t;
+}
+
 const estiloValido = (estilo) => Object.prototype.hasOwnProperty.call(ESTILOS, estilo);
 
 // Famílias sem cena escrita: tem que ser sempre lista vazia.
@@ -198,11 +213,19 @@ const cenasOrfas = () => {
   return Object.keys(CENAS).filter((slug) => !vivas.has(slug));
 };
 
-function promptDaCapa(slug, { estilo = 'foto' } = {}) {
+// O pedido de uma capa. Sem título, sai a capa genérica da família; com título,
+// a cena da família continua ancorando o estilo e o título dá o assunto exato —
+// é assim que o banco de imagens cresce ganhando especificidade sem perder a
+// cara de coleção.
+function promptDaCapa(slug, { estilo = 'foto', titulo = null } = {}) {
   if (!estiloValido(estilo)) throw new Error(`estilo desconhecido: ${estilo} (vale ${Object.keys(ESTILOS).join(' ou ')})`);
   const cena = CENAS[slug];
   if (!cena) throw new Error(`família sem cena escrita: ${slug} (acrescente em prompt-capa.js)`);
-  return `${ESTILOS[estilo]} Subject: ${cena}. ${REGRAS}`;
+  const limpo = limparTitulo(titulo);
+  const dica = limpo
+    ? ` The scene should evoke this specific activity, without ever writing it: "${limpo}".`
+    : '';
+  return `${ESTILOS[estilo]} Subject: ${cena}.${dica} ${REGRAS}`;
 }
 
-module.exports = { promptDaCapa, CENAS, ESTILOS, REGRAS, familiasSemCena, cenasOrfas, estiloValido };
+module.exports = { promptDaCapa, limparTitulo, CENAS, ESTILOS, REGRAS, familiasSemCena, cenasOrfas, estiloValido };
