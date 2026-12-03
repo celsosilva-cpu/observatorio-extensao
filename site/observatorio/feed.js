@@ -156,6 +156,24 @@ function escolherCapa(acao, indice) {
   return { tipo: 'desenho', arquivo: null, selo: 'capa desenhada' };
 }
 
+// O MOVIMENTO DA CAPA. A capa é uma imagem parada, mas quando ela cresce bem
+// devagar o olho lê como vídeo — é o truque que a Apple usa no protetor de tela.
+// Sai de graça: nenhum byte a mais, e vale também para as capas desenhadas.
+//
+// Quatro movimentos, sorteados pelo código da ação: sempre o mesmo para a mesma
+// ação, diferente entre vizinhas. Sem isso, dez cartões seguidos crescendo do
+// mesmo jeito viram um tique nervoso em vez de vida.
+//
+// Os três primeiros crescem a partir de pontos diferentes do terço de cima — que
+// é onde o assunto mora — e o quarto recua. Quem crescesse a partir da borda de
+// baixo empurraria o assunto para fora da faixa visível.
+const MOVIMENTOS = ['mov-a', 'mov-b', 'mov-c', 'mov-d'];
+
+function movimentoDaCapa(acao) {
+  const chave = (acao && (acao.sid || acao.cod)) || '';
+  return MOVIMENTOS[semente(chave) % MOVIMENTOS.length];
+}
+
 // "Gilson Sergio Bastos de Matos" → "GM". Nome de uma palavra só → "GI".
 function iniciais(nome) {
   const partes = String(nome ?? '').trim().split(/\s+/).filter(Boolean);
@@ -196,7 +214,7 @@ function filtrar(acoes, { campus, tipo, busca } = {}) {
 if (typeof module !== 'undefined') {
   module.exports = {
     DIAS_BREVE, ABAS, abaDaAcao, separarAbas, rotuloDeData, rotuloDePrazo,
-    situacaoNoTempo, escolherCapa, iniciais, nomeCurto, linkDoSigaa, filtrar,
-    diasEntre, semente,
+    situacaoNoTempo, escolherCapa, movimentoDaCapa, MOVIMENTOS, iniciais,
+    nomeCurto, linkDoSigaa, filtrar, diasEntre, semente,
   };
 }

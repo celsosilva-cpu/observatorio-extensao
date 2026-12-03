@@ -146,7 +146,7 @@ function lerDetalhe(html) {
   // essa concordância está em site/observatorio/fotos-coordenacao.js. O
   // endereço fica aqui para o dia em que a PROEX decidir se os retratos de
   // perfil do SIGAA podem ser republicados (ver docs/feed-explore-extensao.md,
-  // §6.4). Contato — e-mail e telefone — continua sem ser lido, nem aqui nem
+  // §6.5). Contato — e-mail e telefone — continua sem ser lido, nem aqui nem
   // em lugar nenhum.
   // ATENÇÃO: cada membro é uma TABELA inteira, todas com o mesmo id="tbEquipe"
   // (id repetido é HTML inválido, mas é o que o SIGAA serve). Pegar só a

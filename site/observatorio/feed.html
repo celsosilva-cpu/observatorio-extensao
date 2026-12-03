@@ -71,6 +71,21 @@ header > *{pointer-events:auto}
 /* O véu: sem ele o texto branco some em cima de uma capa clara. Começa quase
    transparente no alto, para a imagem respirar, e fecha embaixo, onde lê-se. */
 .veu{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,52,44,.04) 0%,rgba(4,52,44,.10) 36%,rgba(4,52,44,.42) 50%,rgba(4,52,44,.86) 60%,rgba(4,52,44,.97) 72%,rgba(4,52,44,.99) 100%)}
+/* O MOVIMENTO DA CAPA. Imagem parada que cresce devagar: o olho lê como vídeo,
+   e não custa um byte a mais nem um arquivo novo. Só roda no cartão que está
+   na tela (classe .vendo), para não torrar bateria com 579 capas se mexendo.
+   A escala de descanso é 1.04: assim nunca aparece borda, e entrar na animação
+   não dá solavanco. */
+.capa img,.capa svg{transform:scale(1.04);transform-origin:50% 34%}
+@media (prefers-reduced-motion:no-preference){
+  .card.vendo .capa img,.card.vendo .capa svg{animation:capaCresce 16s ease-out forwards}
+  .mov-b .capa img,.mov-b .capa svg{transform-origin:34% 38%}
+  .mov-c .capa img,.mov-c .capa svg{transform-origin:66% 36%}
+  .mov-d .capa img,.mov-d .capa svg{transform-origin:50% 42%}
+  .card.vendo.mov-d .capa img,.card.vendo.mov-d .capa svg{animation-name:capaRecua}
+}
+@keyframes capaCresce{from{transform:scale(1.02)}to{transform:scale(1.15)}}
+@keyframes capaRecua{from{transform:scale(1.15)}to{transform:scale(1.02)}}
 .selo{
   position:absolute;right:9px;top:calc(150px + var(--topo));z-index:2;background:rgba(4,52,44,.72);color:var(--medio);
   font-size:9px;padding:3px 7px;border-radius:6px;letter-spacing:.02em;
@@ -318,7 +333,7 @@ h2{font-size:17px;font-weight:600;line-height:1.22;letter-spacing:-.01em;
         + '<span>' + esc(textoDaEquipe(a.eq)) + '</span></div>'
       : '';
 
-    return '<article class="card" data-sid="' + esc(a.sid) + '">'
+    return '<article class="card ' + movimentoDaCapa(a) + '" data-sid="' + esc(a.sid) + '">'
       + '<div class="capa">' + visual + '</div><div class="veu"></div>' + selo
       + '<div class="corpo"><div class="texto">'
       + (nomes ? '<div class="equipe">' + nomes + '</div>' : '')
@@ -351,6 +366,25 @@ h2{font-size:17px;font-weight:600;line-height:1.22;letter-spacing:-.01em;
       'Esta aba guarda o que aconteceu neste ano. O acervo inteiro, de 2021 para cá, está nas outras páginas do Observatório.']
   };
 
+  // O olho: diz quem está na tela, para só esse cartão mexer a capa. Navegador
+  // velho sem IntersectionObserver simplesmente não ganha movimento — o feed
+  // continua inteiro, só parado.
+  var olho = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      // Meio cartão à vista já conta: com scroll-snap, o que está em cima nunca
+      // divide a tela por muito tempo.
+      e.target.classList.toggle('vendo', e.isIntersecting && e.intersectionRatio >= 0.5);
+    });
+  }, { threshold: [0, 0.5, 1] }) : null;
+
+  function olharOsNovos() {
+    if (!olho) return;
+    feedEl.querySelectorAll('.card:not([data-olhado])').forEach(function (card) {
+      card.setAttribute('data-olhado', '1');
+      olho.observe(card);
+    });
+  }
+
   function desenharLote() {
     if (estado.desenhados >= estado.lista.length) return;
     var fim = Math.min(estado.desenhados + LOTE, estado.lista.length);
@@ -358,6 +392,7 @@ h2{font-size:17px;font-weight:600;line-height:1.22;letter-spacing:-.01em;
     for (var i = estado.desenhados; i < fim; i++) html += montarCard(estado.lista[i]);
     feedEl.insertAdjacentHTML('beforeend', html);
     estado.desenhados = fim;
+    olharOsNovos();
   }
 
   function redesenhar() {
@@ -375,6 +410,9 @@ h2{font-size:17px;font-weight:600;line-height:1.22;letter-spacing:-.01em;
 
     estado.lista = abas[estado.aba];
     estado.desenhados = 0;
+    // Os cartões antigos vão para o lixo: o olho solta todos antes, senão fica
+    // vigiando nó que não existe mais.
+    if (olho) olho.disconnect();
     feedEl.innerHTML = '';
 
     if (!estado.lista.length) {

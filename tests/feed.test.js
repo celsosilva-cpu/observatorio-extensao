@@ -4,7 +4,8 @@ const test = require('node:test');
 const assert = require('node:assert');
 const {
   ABAS, abaDaAcao, separarAbas, rotuloDeData, rotuloDePrazo, situacaoNoTempo,
-  escolherCapa, iniciais, nomeCurto, linkDoSigaa, filtrar, diasEntre, semente,
+  escolherCapa, movimentoDaCapa, MOVIMENTOS, iniciais, nomeCurto, linkDoSigaa,
+  filtrar, diasEntre, semente,
 } = require('../site/observatorio/feed');
 
 const HOJE = '2026-12-03';
@@ -114,4 +115,31 @@ test('o filtro combina campus, tipo e busca', () => {
   assert.deepStrictEqual(filtrar(lista, { tipo: 'EVENTO' }).map((a) => a.sid), ['B', 'C']);
   assert.deepStrictEqual(filtrar(lista, { busca: 'SOLO' }).map((a) => a.sid), ['A', 'C'], 'busca ignora maiúscula');
   assert.deepStrictEqual(filtrar(lista, { campus: 'todos', tipo: 'todos', busca: '' }).length, 3);
+});
+
+test('o movimento da capa é sempre o mesmo para a mesma ação', () => {
+  // Se mudasse a cada rolada, a capa daria um salto toda vez que o cartão
+  // voltasse à tela.
+  const uma = { sid: '5871' };
+  const escolha = movimentoDaCapa(uma);
+  for (let i = 0; i < 20; i++) assert.strictEqual(movimentoDaCapa(uma), escolha);
+  assert.ok(MOVIMENTOS.includes(escolha));
+});
+
+test('ações vizinhas não se mexem todas do mesmo jeito', () => {
+  // Dez cartões seguidos crescendo igual viram tique nervoso, não vida.
+  const vistos = new Set();
+  for (let i = 5800; i < 5840; i++) vistos.add(movimentoDaCapa({ sid: String(i) }));
+  assert.strictEqual(vistos.size, MOVIMENTOS.length, 'os quatro movimentos aparecem');
+});
+
+test('ação sem código ainda ganha um movimento válido', () => {
+  // Nunca pode devolver undefined: isso viraria class="card undefined" no HTML.
+  for (const vazia of [{}, { sid: null }, null, undefined]) {
+    assert.ok(MOVIMENTOS.includes(movimentoDaCapa(vazia)), 'movimento válido mesmo sem código');
+  }
+});
+
+test('o código serve de chave quando não há sid', () => {
+  assert.strictEqual(movimentoDaCapa({ cod: 'EV123-2026' }), movimentoDaCapa({ cod: 'EV123-2026' }));
 });

@@ -93,7 +93,7 @@ um contato é não guardá-lo.
 
 As **fotos dos membros da equipe** (`/shared/verFoto`) o leitor guarda — só o
 endereço, na tabela privada. Do site sai só o rosto de **quem coordena**; o
-resto da equipe aparece em contagem, como sempre. Ver §6.4.
+resto da equipe aparece em contagem, como sempre. Ver §6.5.
 
 ---
 
@@ -228,7 +228,36 @@ Modelo padrão `gpt-image-2`, webp vertical 1024 x 1536. A chave vive em
 `CAPAS_API_KEY`, no ambiente, e **não entra no repositório**. Isto roda à mão,
 não na publicação automática: gasto some sob supervisão.
 
-### 6.3 Honestidade na tela
+### 6.3 O movimento da capa
+
+A capa é uma imagem parada, mas **cresce devagar enquanto o cartão está na
+tela** — de 1,02 a 1,15 em 16 segundos. O olho lê isso como vídeo. É o truque
+do protetor de tela da Apple, e aqui ele resolve um problema de verdade.
+
+**Vídeo foi descartado por peso, não por gosto.** Uma capa tem 130 KB; um clipe
+de 6 a 8 segundos tem de 2 a 4 MB. Vinte e cinco cartões com vídeo levariam o
+feed de 3 MB para quase 100 MB, e quem abre isso é gente no celular, muitas
+vezes em rede de interior. (A API da OpenAI também não oferece vídeo para esta
+conta — nenhum modelo, nenhuma linha na tabela de preços.) O movimento custa
+**zero byte**, vale para as 579 capas e funciona também nas desenhadas.
+
+Três cuidados, todos por um motivo:
+
+- **Só o cartão visível se mexe.** Um `IntersectionObserver` põe a classe
+  `.vendo` em quem ocupa metade da tela ou mais. 579 capas crescendo ao mesmo
+  tempo torrariam bateria sem ninguém ver.
+- **Quatro movimentos, sorteados pelo código da ação** (`movimentoDaCapa`):
+  três crescem a partir de pontos diferentes do terço de cima, onde o assunto
+  mora, e o quarto recua. Sempre o mesmo para a mesma ação. Dez cartões
+  seguidos crescendo igual viram tique nervoso, não vida.
+- **Quem pediu menos animação não ganha nenhuma.** Tudo vive dentro de
+  `@media (prefers-reduced-motion: no-preference)`. Movimento na tela dá enjoo
+  em parte das pessoas, e o sistema delas já avisa isso.
+
+A escala de descanso é 1,04 e a animação começa em 1,02: a diferença é
+pequena demais para virar solavanco quando o cartão entra ou sai de cena.
+
+### 6.4 Honestidade na tela
 
 Todo card com imagem de IA leva um selo gravado: **"imagem ilustrativa · IA"**.
 Sem isso o feed vira notícia falsa sem querer — o Observatório vale pelo que tem
@@ -238,7 +267,7 @@ desenhada".
 
 ---
 
-### 6.4 O rosto de quem coordena
+### 6.5 O rosto de quem coordena
 
 O círculo da esquerda, no pé do cartão, mostra o **rosto de quem coordena**.
 
