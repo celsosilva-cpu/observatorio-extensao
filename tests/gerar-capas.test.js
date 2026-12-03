@@ -93,14 +93,17 @@ test('o limite prende o gasto, e a chave só viaja no cabeçalho', async () => {
   const { buscar, pedidos } = servicoFalso();
   const pasta = pastaDeTeste();
   const r = await gerar({
-    chave: 'chave-de-teste', buscar, pausaMs: 0, limite: 2, pasta, feed: FEED, ...semSaida,
+    // `modelo` vai explícito: sem isso o teste leria CAPAS_MODELO do .env de
+    // quem está rodando, e passaria ou falharia conforme a máquina.
+    chave: 'chave-de-teste', buscar, pausaMs: 0, limite: 2, pasta, feed: FEED,
+    modelo: 'gpt-image-2.6-sunburst', ...semSaida,
   });
   assert.strictEqual(pedidos.length, 2, 'parou no limite, mesmo com três na fila');
   assert.strictEqual(r.geradas, 2);
   assert.deepStrictEqual(fs.readdirSync(pasta).sort(), ['apicultura-1.webp', 'banco.json', 'caes-gatos-1.webp']);
   assert.match(pedidos[0].prompt, /Meliponicultura/, 'o pedido leva o título da ação');
   assert.match(pedidos[0].prompt, /beehive/i, 'e a cena da família, que ancora o estilo');
-  assert.strictEqual(pedidos[0].modelo, 'gpt-image-2');
+  assert.strictEqual(pedidos[0].modelo, 'gpt-image-2.6-sunburst');
   for (const p of pedidos) {
     assert.strictEqual(p.cabecalho.Authorization, 'Bearer chave-de-teste');
     assert.ok(!p.prompt.includes('chave-de-teste'), 'a chave não vai no texto do pedido');

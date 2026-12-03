@@ -1,0 +1,32 @@
+{
+ "imagens": {
+  "solos-fertilidade-1.webp": {
+   "fam": "solos-fertilidade",
+   "sid": "5831",
+   "titulo": "Dia Munidal do Solo",
+   "estilo": "foto",
+   "em": "2026-12-03"
+  },
+  "educacao-geral-1.webp": {
+   "fam": "educacao-geral",
+   "sid": "5871",
+   "titulo": "PROGRAMAÇÃO SEMANA DA CONSCIENCIA NEGRA TEMA: O ACESSO A EDUCAÇÃO SUPERIOR AS PESSOAS NEGRAS NO ESTADO DO PARÁ: avaliar para assegurar direitos.",
+   "estilo": "foto",
+   "em": "2026-12-03"
+  },
+  "cooperativismo-1.webp": {
+   "fam": "cooperativismo",
+   "sid": "5798",
+   "titulo": "Encontro de Economia Solidária e Desenvolvimento Local: Conexões Solidárias",
+   "estilo": "foto",
+   "em": "2026-12-03"
+  },
+  "agricultura-familiar-1.webp": {
+   "fam": "agricultura-familiar",
+   "sid": "5880",
+   "titulo": "1º SIMPOSIO DE PESQUISAS E EXPERIÊNCIAS DA AGRICULTURA FAMILIAR POVOS E COMUNIDADES TRADICIONAIS",
+   "estilo": "foto",
+   "em": "2026-12-03"
+  }
+ }
+}

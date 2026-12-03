@@ -1,6 +1,19 @@
 {
   "geradoEm": "2026-12-03",
-  "totalArquivos": 0,
-  "familias": {},
+  "totalArquivos": 4,
+  "familias": {
+    "agricultura-familiar": [
+      "agricultura-familiar-1.webp"
+    ],
+    "cooperativismo": [
+      "cooperativismo-1.webp"
+    ],
+    "educacao-geral": [
+      "educacao-geral-1.webp"
+    ],
+    "solos-fertilidade": [
+      "solos-fertilidade-1.webp"
+    ]
+  },
   "desconhecidos": []
 }
