@@ -1,4 +1,4 @@
-// Cálculo do feed "Explore a Extensão" (site/observatorio/feed.html).
+// Cálculo do feed "Feed da Extensão" (site/observatorio/feed.html).
 //
 // Funções PURAS: recebem ações no formato do feed.json e devolvem o que a tela
 // desenha. Não tocam no DOM — testáveis em Node (tests/feed.test.js).

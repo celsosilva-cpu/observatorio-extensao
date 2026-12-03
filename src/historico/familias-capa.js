@@ -1,5 +1,5 @@
 // A que assunto cada ação pertence, lido do TÍTULO — as 100 famílias de capa
-// do feed "Explore a Extensão" (site/observatorio/feed.html).
+// do feed "Feed da Extensão" (site/observatorio/feed.html).
 //
 // POR QUE PELO TÍTULO, E NÃO PELA ÁREA TEMÁTICA DO SIGAA
 // A área temática é grossa demais para ilustrar: "Tecnologia e Produção" cobre

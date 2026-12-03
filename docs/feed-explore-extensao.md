@@ -1,4 +1,4 @@
-# Explore a Extensão — feed vertical de cursos e eventos
+# Feed da Extensão — feed vertical de cursos e eventos
 
 Especificação de desenho. Escrita em 03/12/2026; **revista no mesmo dia**, depois
 de construída, para registrar a mudança de rumo que vem explicada no §2.
