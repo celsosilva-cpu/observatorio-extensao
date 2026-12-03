@@ -110,9 +110,9 @@ function rotuloDePrazo(inscAte, hoje) {
   const data = `${d} de ${MESES[m - 1]}`;
   const faltam = diasEntre(hoje, inscAte);
   if (faltam === null || faltam > DIAS_BREVE || faltam < 0) return { data, urgencia: null };
-  if (faltam === 0) return { data, urgencia: 'encerra hoje' };
-  if (faltam === 1) return { data, urgencia: 'encerra amanhã' };
-  return { data, urgencia: `faltam ${faltam} dias` };
+  if (faltam === 0) return { data, urgencia: 'Inscrições encerram hoje' };
+  if (faltam === 1) return { data, urgencia: 'Inscrições encerram amanhã' };
+  return { data, urgencia: `Inscrições encerram em ${faltam} dias` };
 }
 
 // Onde a ação está no tempo, para o selo do cartão em cartaz.

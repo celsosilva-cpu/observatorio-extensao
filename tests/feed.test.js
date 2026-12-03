@@ -58,9 +58,9 @@ test('rótulo de data cobre um dia, um mês e a virada de ano', () => {
 });
 
 test('o prazo avisa quando está em cima da hora', () => {
-  assert.strictEqual(rotuloDePrazo('2026-12-03', HOJE).urgencia, 'encerra hoje');
-  assert.strictEqual(rotuloDePrazo('2026-12-04', HOJE).urgencia, 'encerra amanhã');
-  assert.strictEqual(rotuloDePrazo('2026-12-06', HOJE).urgencia, 'faltam 3 dias');
+  assert.strictEqual(rotuloDePrazo('2026-12-03', HOJE).urgencia, 'Inscrições encerram hoje');
+  assert.strictEqual(rotuloDePrazo('2026-12-04', HOJE).urgencia, 'Inscrições encerram amanhã');
+  assert.strictEqual(rotuloDePrazo('2026-12-06', HOJE).urgencia, 'Inscrições encerram em 3 dias');
   assert.strictEqual(rotuloDePrazo('2026-12-30', HOJE).urgencia, null);
   assert.strictEqual(rotuloDePrazo('2026-12-30', HOJE).data, '30 de dezembro');
 });
