@@ -1,18 +1,79 @@
 {
   "geradoEm": "2026-12-03",
-  "totalArquivos": 4,
+  "totalArquivos": 29,
   "familias": {
     "agricultura-familiar": [
-      "agricultura-familiar-1.webp"
+      "agricultura-familiar-1.webp",
+      "agricultura-familiar-2.webp"
+    ],
+    "agricultura-precisao": [
+      "agricultura-precisao-1.webp",
+      "agricultura-precisao-2.webp"
+    ],
+    "agronegocio": [
+      "agronegocio-1.webp"
+    ],
+    "caes-gatos": [
+      "caes-gatos-1.webp"
+    ],
+    "clinica-veterinaria": [
+      "clinica-veterinaria-1.webp"
+    ],
+    "contabilidade-financas": [
+      "contabilidade-financas-1.webp"
     ],
     "cooperativismo": [
       "cooperativismo-1.webp"
     ],
+    "cultura-arte": [
+      "cultura-arte-1.webp"
+    ],
+    "educacao-ambiental": [
+      "educacao-ambiental-1.webp"
+    ],
     "educacao-geral": [
-      "educacao-geral-1.webp"
+      "educacao-geral-1.webp",
+      "educacao-geral-2.webp"
+    ],
+    "educacao-inclusiva": [
+      "educacao-inclusiva-1.webp"
+    ],
+    "engenharia-florestal": [
+      "engenharia-florestal-1.webp"
+    ],
+    "engenharia-geral": [
+      "engenharia-geral-1.webp"
+    ],
+    "eventos-academicos": [
+      "eventos-academicos-1.webp"
+    ],
+    "gastronomia": [
+      "gastronomia-1.webp"
+    ],
+    "genetica-biotecnologia": [
+      "genetica-biotecnologia-1.webp"
+    ],
+    "lattes-curriculo": [
+      "lattes-curriculo-1.webp"
+    ],
+    "literatura-sarau": [
+      "literatura-sarau-1.webp"
+    ],
+    "metodologia-cientifica": [
+      "metodologia-cientifica-1.webp",
+      "metodologia-cientifica-2.webp"
+    ],
+    "pragas-doencas-plantas": [
+      "pragas-doencas-plantas-1.webp",
+      "pragas-doencas-plantas-2.webp"
+    ],
+    "saude-geral": [
+      "saude-geral-1.webp"
     ],
     "solos-fertilidade": [
-      "solos-fertilidade-1.webp"
+      "solos-fertilidade-1.webp",
+      "solos-fertilidade-2.webp",
+      "solos-fertilidade-3.webp"
     ]
   },
   "desconhecidos": []
