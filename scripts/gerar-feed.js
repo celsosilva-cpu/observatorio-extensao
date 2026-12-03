@@ -24,8 +24,10 @@
 // PRIVACIDADE
 // A tabela da agenda guarda a equipe com nome, inclusive de estudantes. Daqui
 // sai o nome de quem coordena e de quem é docente ou servidor (função pública)
-// e, do resto, só contagem. Os avatares do cartão são iniciais — nunca a foto
-// de ninguém, embora o SIGAA a sirva.
+// e, do resto, só contagem. RETRATO não sai daqui: o rosto de quem coordena a
+// página resolve sozinha, e só para as pessoas que concordaram em aparecer
+// (site/observatorio/fotos-coordenacao.js). Quem não está nessa lista fica com
+// as iniciais — inclusive quem tem foto de perfil no SIGAA.
 
 require('dotenv').config();
 const fs = require('fs');

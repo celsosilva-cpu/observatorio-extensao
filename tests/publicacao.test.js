@@ -209,6 +209,7 @@ test('só entra no commit o que está na lista de saídas, mesmo que um gerador 
     assert.equal(ehSaida('segredo.json'), false);
     assert.equal(ehSaida('../.env'), false);
     assert.equal(ehSaida('resumos/2025.json'), true);
+    assert.equal(ehSaida('retratos/559720.png'), false, 'o retrato copiado do SIGAA ainda não é publicável');
   } finally { t.limpar(); }
 });
 

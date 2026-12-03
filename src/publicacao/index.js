@@ -10,7 +10,7 @@
 //                   estiverem diferentes aqui. O servidor não é reiniciado a
 //                   cada publicação (railway.json), então a cópia dele envelhece;
 //                   e alguns desses arquivos são ENTRADA dos geradores.
-//   2. GERAR        roda os mesmos quatro geradores que a máquina de quem opera
+//   2. GERAR        roda os mesmos geradores que a máquina de quem opera
 //                   roda, na mesma ordem, lendo o RH e o perfil dos estudantes
 //                   das tabelas privadas.
 //   3. CONFERIR     compara com o que está publicado. Se nada mudou além do

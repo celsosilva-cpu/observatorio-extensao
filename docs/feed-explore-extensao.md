@@ -91,8 +91,9 @@ Observatório segue a régua que já vale nas outras páginas — nome só de qu
 exerce função pública, contato não entra — e o jeito mais seguro de não publicar
 um contato é não guardá-lo.
 
-As **fotos dos membros da equipe** (`/shared/verFoto`) também não são
-republicadas: os avatares do cartão são as iniciais do nome.
+As **fotos dos membros da equipe** (`/shared/verFoto`) o leitor guarda — só o
+endereço, na tabela privada — mas elas **não vão para o site**. No Observatório,
+rosto só aparece com a concordância da pessoa. Ver §6.4.
 
 ---
 
@@ -184,6 +185,56 @@ desenhada".
 
 ---
 
+### 6.4 O rosto de quem coordena
+
+O círculo da esquerda, no pé do cartão, mostra o **rosto de quem coordena** —
+quando essa pessoa concordou em aparecer.
+
+**A regra da casa.** Nome de quem exerce função pública é informação pública, e
+o Observatório o publica. Rosto é outra coisa: entra **só com a concordância da
+pessoa**. A lista de quem concordou está em
+`site/observatorio/fotos-coordenacao.js`, começou em 07/11/2026 a pedido da
+PROEX, e é a mesma que as outras nove páginas usam. O feed passou a usá-la
+também: hoje são **15 pessoas**, que coordenam **71 das 579 ações** da agenda.
+Quem não está na lista fica com as iniciais, no mesmo círculo e do mesmo
+tamanho — a ausência de foto não vira destaque involuntario.
+
+#### O que o SIGAA oferece, e a decisão que falta
+
+O portal público do SIGAA serve a **foto de perfil de todo mundo** da equipe,
+sem senha, em `/shared/verFoto`. Dá para copiar as cerca de 250 pessoas que
+coordenam as ações da agenda, automaticamente, todo dia. **A máquina para isso
+está pronta e testada, e não roda sozinha**, porque a decisão não é técnica:
+estar numa página aberta do SIGAA não é a mesma coisa que concordar em ilustrar
+um feed. **Cabe à PROEX dizer se pode.**
+
+O que já existe, se a resposta for sim:
+
+| Peça | O que faz |
+|---|---|
+| `src/agenda/retrato.js` | Diz de quem é o rosto: `COORDENADOR(A)` é a coordenação, `COORDENADOR(A) ADJUNTO(A)` **não** é — e em 225 das 579 ações há os dois |
+| `src/agenda/foto-png.js` | Encolhe o retrato sem biblioteca de imagem |
+| `scripts/baixar-retratos.js` | Copia do SIGAA o que falta, para `site/observatorio/retratos/` |
+
+**Por que encolher.** O retrato que o SIGAA serve tem 500 x 625 e cerca de
+**700 KB** — para um círculo de 32 pixels. E o SIGAA não manda o navegador
+guardar nada em cache: cada cartão cobraria os 700 KB de novo do pacote de dados
+de quem está no celular. Copiado e encolhido, fica em 83 x 104, uns 20 KB. Todo
+retrato do SIGAA vem no mesmo formato — PNG de 8 bits, com transparência, sem
+entrelaçamento — e isso o zlib que já vem no Node resolve em 11 ms; nenhuma
+biblioteca nova entrou no projeto. Qualquer formato diferente é **recusado em
+voz alta**, e a pessoa fica nas iniciais.
+
+Enquanto a decisão não vem, `scripts/baixar-retratos.js` só roda a mão, a pasta
+`retratos/` não existe no site, e a lista do que a publicação aceita gravar no
+repositório **continua só com arquivos `.json`**.
+
+**Se a foto faltar**, o cartão fica nas iniciais em duas camadas: a página só
+escreve a imagem para quem está na lista, e as iniciais ficam **debaixo** dela —
+se o arquivo não carregar, a imagem é retirada e elas reaparecem.
+
+---
+
 ## 7. Formato de celular
 
 - **Um card por tela**, altura cheia, com `scroll-snap` travando um de cada vez.
@@ -211,6 +262,10 @@ desenhada".
 | Gerador do dado | `scripts/gerar-feed.js` | Escreve `site/observatorio/feed.json` |
 | Famílias de capa | `src/historico/familias-capa.js` | 112 famílias lidas do título |
 | Índice de capas | `scripts/indexar-capas.js` | Varre a pasta de capas e escreve `capas/indice.json` |
+| Fotos consentidas | `site/observatorio/fotos-coordenacao.js` | Nome → arquivo, para quem concordou em aparecer |
+| Quem coordena | `src/agenda/retrato.js` | De quem seria o rosto — **§6.4, espera decisão** |
+| Encolhedor de PNG | `src/agenda/foto-png.js` | Abre, encolhe e fecha o retrato, sem biblioteca de imagem |
+| Copiador de retratos | `scripts/baixar-retratos.js` | Copia do SIGAA — **só à mão, §6.4** |
 
 O molde é o que a casa já usa: cálculo puro num arquivo, testado em Node, e o
 HTML só desenhando.
@@ -268,6 +323,11 @@ algumas dezenas.
   e a regra de que **vazio nunca sobrescreve dado bom**.
 - `tests/agenda-diaria.test.js` — a hora de Belém, o horário perdido, e a passada
   que explode sem derrubar o serviço.
+- `tests/retrato.test.js` — que adjunto(a) **não** é a coordenação, e que o rosto
+  publicado nunca é o de quem está ao lado na lista.
+- `tests/foto-png.test.js` — os cinco filtros de linha do PNG, a média do
+  quadrado ao encolher, e a recusa em voz alta de formato que não seja o do
+  SIGAA.
 - Rodar **por arquivo**, nunca `node --test` com pasta.
 
 ---

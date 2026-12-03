@@ -38,6 +38,11 @@ test('o detalhe traz período, equipe inteira e as fotos reais', () => {
   assert.ok(d.equipe.every((p) => p.nome), 'ninguém entra sem nome');
   assert.ok(d.fotos.length >= 1, 'a ação da amostra tem foto cadastrada');
   assert.ok(d.fotos.every((u) => u.startsWith('https://sigaa.ufra.edu.br/sigaa/ver')));
+  // O endereço do retrato de cada pessoa vem junto; quem pode ser publicado é
+  // decisão do gerador (src/agenda/retrato.js), não da leitura.
+  const comRetrato = d.equipe.filter((p) => p.foto);
+  assert.ok(comRetrato.length >= 1, 'a amostra tem gente com retrato no SIGAA');
+  assert.ok(comRetrato.every((p) => /^https:\/\/sigaa\.ufra\.edu\.br\/shared\/verFoto\?idFoto=\d+&key=[0-9a-f]+$/.test(p.foto)));
 });
 
 test('o detalhe NÃO carrega contato de ninguém', () => {

@@ -140,11 +140,14 @@ function lerDetalhe(html) {
 
   // Equipe: a tabela <table id="tbEquipe">, uma pessoa por <tr>.
   //
-  // NÃO trazemos a foto de cada membro, embora o SIGAA a sirva em
-  // /shared/verFoto. Publicar retrato de servidor num feed aberto é um passo
-  // além da régua do Observatório, que já vale nas outras páginas: nome de quem
-  // exerce função pública, sim; retrato e contato, não. Os avatares do feed são
-  // as iniciais do nome.
+  // O ENDEREÇO do retrato de cada membro vem junto (/shared/verFoto), e fica
+  // guardado na tabela PRIVADA da agenda. Ele NÃO vai para o site: no
+  // Observatório, rosto só aparece com a concordância da pessoa, e quem tem
+  // essa concordância está em site/observatorio/fotos-coordenacao.js. O
+  // endereço fica aqui para o dia em que a PROEX decidir se os retratos de
+  // perfil do SIGAA podem ser republicados (ver docs/feed-explore-extensao.md,
+  // §6.4). Contato — e-mail e telefone — continua sem ser lido, nem aqui nem
+  // em lugar nenhum.
   // ATENÇÃO: cada membro é uma TABELA inteira, todas com o mesmo id="tbEquipe"
   // (id repetido é HTML inválido, mas é o que o SIGAA serve). Pegar só a
   // primeira devolvia 1 pessoa de 13.
@@ -153,12 +156,14 @@ function lerDetalhe(html) {
     const nomeM = /<span class="nome">([\s\S]*?)(?:<br|<\/span>)/i.exec(bloco);
     const catM = /Categoria:\s*([\s\S]*?)<br/i.exec(bloco);
     const funM = /Fun(?:&#231;|ç)(?:&#227;|ã)o\s*:\s*([\s\S]*?)(?:<br|<\/)/i.exec(bloco);
+    const fotoM = /<img[^>]+src="(\/shared\/verFoto[^"]*)"/i.exec(bloco);
     const nome = nomeM ? limpar(nomeM[1]) : null;
     if (nome) {
       equipe.push({
         nome,
         categoria: catM ? limpar(catM[1]) : null,
         funcao: funM ? limpar(funM[1]) : null,
+        foto: fotoM ? `https://sigaa.ufra.edu.br${decodificar(fotoM[1])}` : null,
       });
     }
   }
