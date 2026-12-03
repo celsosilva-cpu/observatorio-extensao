@@ -38,28 +38,57 @@ body{
 header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(10px + var(--topo)) 15px 16px;background:linear-gradient(180deg,rgba(4,52,44,.80) 0%,rgba(4,52,44,.62) 48%,rgba(4,52,44,.30) 80%,rgba(4,52,44,0) 100%);pointer-events:none}
 header > *{pointer-events:auto}
 .marca{font-size:10px;letter-spacing:.09em;color:var(--fraco);text-transform:uppercase;text-shadow:0 1px 5px rgba(4,33,28,.7)}
-.titulo-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 11px}
-.titulo-topo h1{font-size:19px;font-weight:600;letter-spacing:-.01em;text-shadow:0 1px 6px rgba(4,33,28,.65)}
+.titulo-topo{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:2px 0 11px}
+.titulo-topo h1{font-size:18px;font-weight:600;letter-spacing:-.01em;text-shadow:0 1px 6px rgba(4,33,28,.65)}
 #busca{
   width:0;min-width:0;flex:1;background:var(--verde);border:0;border-radius:18px;
   color:var(--claro);font:inherit;font-size:13px;padding:7px 12px;transition:width .2s;
 }
 #busca::placeholder{color:var(--fraco)}
 #busca:focus{outline:2px solid var(--medio)}
-.abas{display:flex;gap:5px;margin-bottom:9px}
+.abas{display:flex;gap:5px}
 .aba{
   background:rgba(4,52,44,.45);border:0;color:var(--claro);font:inherit;font-size:11px;
   padding:5px 11px;border-radius:20px;cursor:pointer;white-space:nowrap;
 }
 .aba[aria-selected="true"]{background:var(--claro);color:var(--fundo);font-weight:600}
 .aba .n{opacity:.65;margin-left:4px}
-.filtros{display:flex;gap:7px}
-/* Os filtros ganham fundo próprio porque flutuam sobre a imagem. */
+/* UM BOTÃO NO LUGAR DE DOIS MENUS. Campus e tipo ocupavam uma fileira inteira
+   do topo o tempo todo, e quase nunca se mexe neles. Viraram um botão: a capa
+   ganha essa fileira de volta e os filtros continuam a um toque de distância. */
+.btn-filtros{
+  display:inline-flex;align-items:center;gap:6px;flex:none;
+  background:rgba(4,52,44,.45);border:1px solid rgba(225,245,238,.45);
+  color:var(--claro);font:inherit;font-size:11.5px;
+  padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;
+}
+.btn-filtros svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.btn-filtros:hover{background:rgba(4,52,44,.7)}
+/* Aberto, ou com filtro ligado, o botão acende: senão o leitor não tem como
+   saber que está vendo só uma parte da agenda. */
+.btn-filtros[aria-expanded="true"],.btn-filtros.ativo{background:var(--claro);color:var(--fundo);border-color:var(--claro);font-weight:600}
+.btn-filtros .n:not(:empty){
+  background:var(--verde);color:var(--claro);border-radius:999px;
+  font-size:9.5px;min-width:15px;padding:1px 4px;text-align:center;
+}
+/* A gaveta: só aparece ao toque, e por isso pode ser larga e folgada. */
+.filtros{
+  display:flex;flex-direction:column;gap:9px;margin-top:9px;padding:11px;
+  background:rgba(4,52,44,.93);backdrop-filter:blur(4px);
+  border:1px solid rgba(225,245,238,.2);border-radius:13px;
+}
+.filtros[hidden]{display:none}
+.filtros label{display:block;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--fraco);margin-bottom:4px}
 .filtros select,#busca{background:rgba(15,110,86,.92);backdrop-filter:blur(3px)}
 .filtros select{
-  flex:1;min-width:0;background:var(--verde);border:0;border-radius:var(--r,8px);
-  color:var(--claro);font:inherit;font-size:11px;padding:6px 8px;cursor:pointer;
+  width:100%;background:var(--verde);border:0;border-radius:var(--r,8px);
+  color:var(--claro);font:inherit;font-size:12.5px;padding:8px;cursor:pointer;
 }
+.limpar{
+  background:none;border:0;color:var(--medio);font:inherit;font-size:11.5px;
+  text-decoration:underline;cursor:pointer;align-self:flex-start;padding:2px 0;
+}
+.limpar[hidden]{display:none}
 #feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
 #feed::-webkit-scrollbar{display:none}
 /* O cartão é UMA TELA. A capa ocupa o fundo inteiro e o texto vem por cima,
@@ -212,20 +241,28 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     <p class="marca"><a class="volta" href="index.html">← Observatório</a><span id="carimbo" class="carimbo"></span></p>
     <div class="titulo-topo">
       <h1>Feed da Extensão</h1>
-      <input id="busca" type="search" placeholder="Buscar pelo título" aria-label="Buscar pelo título" />
+      <input id="busca" type="search" placeholder="Buscar" aria-label="Buscar pelo título" />
+      <button id="btn-filtros" class="btn-filtros" type="button" aria-expanded="false" aria-controls="filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12M19 7h2M3 17h4M11 17h10"/><circle cx="17" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Filtros<span class="n"></span></button>
     </div>
     <div class="abas" role="tablist" aria-label="Onde a ação está no tempo">
       <button class="aba" role="tab" data-aba="abertas" aria-selected="true">Inscrições abertas<span class="n"></span></button>
       <button class="aba" role="tab" data-aba="cartaz" aria-selected="false">Em cartaz<span class="n"></span></button>
       <button class="aba" role="tab" data-aba="passou" aria-selected="false">Já aconteceu<span class="n"></span></button>
     </div>
-    <div class="filtros">
-      <select id="campus" aria-label="Campus"><option value="todos">Todos os campi</option></select>
-      <select id="tipo" aria-label="Tipo">
-        <option value="todos">Cursos e eventos</option>
-        <option value="CURSO">Só cursos</option>
-        <option value="EVENTO">Só eventos</option>
-      </select>
+    <div class="filtros" id="filtros" hidden>
+      <div>
+        <label for="campus">Campus</label>
+        <select id="campus"><option value="todos">Todos os campi</option></select>
+      </div>
+      <div>
+        <label for="tipo">O que mostrar</label>
+        <select id="tipo">
+          <option value="todos">Cursos e eventos</option>
+          <option value="CURSO">Só cursos</option>
+          <option value="EVENTO">Só eventos</option>
+        </select>
+      </div>
+      <button type="button" class="limpar" id="limpar-filtros" hidden>Limpar os filtros</button>
     </div>
   </header>
 
@@ -452,12 +489,28 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     olharOsNovos();
   }
 
+  // Com os menus escondidos, o botão é o único lugar onde dá para perceber que
+  // a agenda está peneirada. Por isso ele acende e diz quantos filtros estão
+  // ligados — sem isso o leitor acharia que a UFRA fez menos do que fez.
+  function marcarFiltros(f) {
+    var btn = document.getElementById('btn-filtros');
+    if (!btn) return 0;
+    var ligados = (f.campus !== 'todos' ? 1 : 0) + (f.tipo !== 'todos' ? 1 : 0);
+    btn.classList.toggle('ativo', ligados > 0);
+    btn.querySelector('.n').textContent = ligados || '';
+    var limpar = document.getElementById('limpar-filtros');
+    if (limpar) limpar.hidden = ligados === 0;
+    return ligados;
+  }
+
   function redesenhar() {
-    var filtradas = filtrar(estado.acoes, {
+    var escolha = {
       campus: document.getElementById('campus').value,
       tipo: document.getElementById('tipo').value,
       busca: document.getElementById('busca').value
-    });
+    };
+    marcarFiltros(escolha);
+    var filtradas = filtrar(estado.acoes, escolha);
     var abas = separarAbas(filtradas, HOJE);
 
     document.querySelectorAll('.aba').forEach(function (b) {
@@ -498,7 +551,10 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   var cabEl = document.querySelector('header');
   function medirCabecalho() {
     if (!cabEl) return;
-    var h = Math.round(cabEl.getBoundingClientRect().height);
+    // Mede até o fim das abas, NÃO o cabeçalho inteiro: a gaveta dos filtros
+    // é passageira e deve cobrir o cartão, não empurrar o texto dele.
+    var alvo = cabEl.querySelector('.abas') || cabEl;
+    var h = Math.round(alvo.getBoundingClientRect().bottom) + 10;
     document.documentElement.style.setProperty('--cab', h + 'px');
   }
   medirCabecalho();
@@ -553,6 +609,23 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   });
   ['campus', 'tipo'].forEach(function (id) {
     document.getElementById(id).addEventListener('change', redesenhar);
+  });
+
+  // A gaveta dos filtros. Fechada, o topo tem uma fileira a menos.
+  var btnFiltros = document.getElementById('btn-filtros');
+  var gaveta = document.getElementById('filtros');
+  function abrirGaveta(abrir) {
+    gaveta.hidden = !abrir;
+    btnFiltros.setAttribute('aria-expanded', String(abrir));
+  }
+  btnFiltros.addEventListener('click', function () { abrirGaveta(gaveta.hidden); });
+  document.getElementById('limpar-filtros').addEventListener('click', function () {
+    document.getElementById('campus').value = 'todos';
+    document.getElementById('tipo').value = 'todos';
+    redesenhar();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && !gaveta.hidden) abrirGaveta(false);
   });
   var espera;
   document.getElementById('busca').addEventListener('input', function () {
