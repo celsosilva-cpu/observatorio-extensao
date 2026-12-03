@@ -115,7 +115,6 @@ header > *{pointer-events:auto}
 .ava.rosto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .quem{min-width:0}
 .quem b{display:block;font-size:14px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.quem span{font-size:11.5px;color:var(--medio)}
 .estado{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:7px 14px;border-radius:999px;background:var(--verde);color:var(--claro);font-weight:600;margin-top:11px}
 .estado svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .estado.aberta{background:var(--medio);color:var(--fundo);font-weight:600}
@@ -302,17 +301,6 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     return '<p class="linha"><i>' + ic + '</i><span>' + esc(texto) + '</span></p>';
   }
 
-  // Equipe em palavras, sem nome de estudante: quem coordena aparece, o resto
-  // conta. É a mesma régua das outras páginas do Observatório.
-  // A frase fala da equipe INTEIRA (a coordenação inclusive), para não brigar
-  // com o "+N" dos avatares, que conta quem não coube na pilha.
-  function textoDaEquipe(eq) {
-    if (!eq || !eq.total) return '';
-    var frase = eq.total === 1 ? '1 pessoa na equipe' : eq.total + ' pessoas na equipe';
-    if (eq.dis) frase += ' · ' + eq.dis + (eq.dis > 1 ? ' estudantes' : ' estudante');
-    return frase;
-  }
-
   function montarCard(a) {
     var capa = escolherCapa(a, estado.indice);
     var aberta = estado.aba === 'abertas';
@@ -399,8 +387,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       + (fora > 0 ? '<span class="ava">+' + fora + '</span>' : '');
     var nomes = a.coord
       ? '<div class="pilha">' + pilha + '</div>'
-        + '<div class="quem"><b>' + esc(nomeCurto(a.coord)) + ' · Coordenação</b>'
-        + '<span>' + esc(textoDaEquipe(a.eq)) + '</span></div>'
+        + '<div class="quem"><b>' + esc(nomeCurto(a.coord)) + ' · Coordenação</b></div>'
       : '';
 
     return '<article class="card ' + movimentoDaCapa(a) + '" data-sid="' + esc(a.sid) + '">'
