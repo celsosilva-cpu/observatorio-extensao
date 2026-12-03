@@ -115,8 +115,15 @@ const log = (m) => console.log(`[correção] ${m}`);
   }
 
   // ── cópia de segurança antes de tocar em qualquer coisa ──────────────────
-  const anterior = {};
-  mudam.forEach((k) => { anterior[k] = cache[k]; });
+  // ACUMULA, não substitui. A correção roda mais de uma vez: a cada recontagem,
+  // a migração de chave expõe mais gente que estava sob o resumo antigo, e uma
+  // rodada nova alcança quem a anterior não alcançou. Substituir o arquivo
+  // deixaria `--desfazer` capaz de devolver só a última leva — foi o que
+  // aconteceu em 03/12/2026, quando a segunda rodada (19 pessoas) apagou a
+  // cópia da primeira (237).
+  let anterior = {};
+  try { anterior = JSON.parse(fs.readFileSync(BACKUP, 'utf8')).anterior || {}; } catch (e) { /* primeira rodada */ }
+  mudam.forEach((k) => { if (!anterior[k]) anterior[k] = cache[k]; });
   fs.writeFileSync(BACKUP, JSON.stringify({
     oQueE: 'Categoria anterior dos participantes reclassificados por corrigir-externos-pos.js. '
       + 'Para desfazer: node scripts/corrigir-externos-pos.js --desfazer --gravar. Fora do git.',
