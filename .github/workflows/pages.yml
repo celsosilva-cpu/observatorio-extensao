@@ -37,5 +37,12 @@ jobs:
         with:
           path: site/observatorio
 
+      # O passo de cima termina de gravar o pacote do site e o de baixo vai
+      # buscá-lo pelo nome. Quando os dois acontecem no mesmo segundo, o índice
+      # do GitHub às vezes ainda não mostra o pacote e a publicação falha com
+      # "Found 0 artifact(s)" — foi o que houve em 03/12/2026. Meio minuto de
+      # espera é mais barato que uma publicação perdida.
+      - run: sleep 30
+
       - id: deploy
         uses: actions/deploy-pages@v4
