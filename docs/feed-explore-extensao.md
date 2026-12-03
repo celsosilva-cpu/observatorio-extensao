@@ -154,26 +154,53 @@ Para cada ação, a primeira que existir vence:
 3. **Capa desenhada por código** — paleta e formas tiradas do id da ação, sempre
    a mesma para a mesma ação. Não custa nada e nunca falta.
 
-### 6.2 Regras da geração
+### 6.2 A oficina das capas
 
-- Só gera para ação que **ainda vai acontecer**. O que já passou não gera.
-- **Uma vez por ação, nunca repete.** Gerou, salvou o arquivo e marcou no banco.
-- A imagem **fica com a ação para sempre**: quando a ação sai de cartaz, ela leva
-  a imagem junto.
-- O pedido à IA é montado da **família do título** (as 112 famílias de
-  `src/historico/familias-capa.js`), não da área temática: "apicultura" e
-  "informática na terceira idade" caem as duas em "Tecnologia e Produção" e
-  renderiam a mesma imagem genérica.
-- O pedido **nunca pede rosto reconhecível nem logotipo**, e nunca cita nome de
-  pessoa. Cena de contexto, não retrato.
-- **Teto de gasto por execução**, em número de imagens, configurável por variável
-  de ambiente. Estourou o teto, para e avisa.
-- A chave da API fica **só no Railway**, como as variáveis do Gmail.
+**A capa é por ASSUNTO, não por ação.** Esta foi a virada: gerar uma imagem para
+cada ação seria 579 imagens e mais algumas por dia, para sempre. Gerar uma por
+**família de assunto** são **112 imagens, uma vez na vida** — e elas servem
+também o que já aconteceu, que é a maior parte do feed. Duas ou três variações
+por família evitam que rolar o feed mostre a mesma foto repetindo; qual variação
+cada ação usa sai do código dela, então é sempre a mesma para a mesma ação.
 
-Com o recorte da agenda a conta é de centavos por semana: no dia em que isto foi
-escrito havia **6 ações com inscrição aberta** e **33 em cartaz ou por vir**. E,
-com a foto real indisponível (§6.1), a oficina deixou de ser um luxo: sem ela,
-todo cartão é faixa colorida.
+**A família sai do TÍTULO**, nunca da área temática do SIGAA: "apicultura" e
+"informática na terceira idade" caem as duas em "Tecnologia e Produção" e
+renderiam a mesma imagem genérica (`src/historico/familias-capa.js`).
+
+**A receita mora no repositório** (`src/historico/prompt-capa.js`). O que faz as
+112 parecerem uma coleção, e não 112 imagens avulsas, é o texto do pedido —
+mesma luz, mesmo enquadramento, mesma paleta — então o pedido fica versionado.
+São três partes:
+
+| Parte | O que é | Muda por família? |
+|---|---|---|
+| Estilo | fotografia documental **ou** ilustração editorial | não |
+| Cena | o que aparece: "mãos segurando terra escura sobre um perfil de solo" | **sim** |
+| Regras | enquadramento e o que não pode entrar | não |
+
+**O enquadramento não é gosto, é necessidade.** No cartão, o véu verde escuro
+cobre a metade de baixo e o texto senta em cima dele. O pedido exige o assunto
+na **metade de cima** e o terço de baixo calmo — chão, sombra, água, céu. Capa
+bonita com o assunto no meio vira capa com o assunto escondido atrás do título.
+
+**Nunca rosto reconhecível, nunca logotipo, nunca texto na imagem.** As pessoas
+aparecem de costas, de longe ou só pelas mãos. Rosto inventado por máquina num
+site da universidade seria tomado por gente de verdade que esteve lá. Um teste
+varre as 112 cenas atrás de pedido de rosto, marca ou texto.
+
+**O gasto é conservador por construção:** `--listar` mostra a conta sem gastar
+nada, família que já tem imagem é pulada, e `--limite=N` prende a execução. A
+chave vive em `CAPAS_API_KEY`, no ambiente, e **não entra no repositório**.
+
+```
+node scripts/gerar-capas.js --listar              o que falta, de graça
+node scripts/gerar-capas.js --limite=4            quatro, para olhar
+node scripts/gerar-capas.js --estilo=ilustracao   o outro jeito
+node scripts/indexar-capas.js                     escreve o índice que a página lê
+```
+
+As imagens são pedidas em **webp vertical 1024 x 1536**, que é o formato do
+cartão, e ficam em `site/observatorio/capas/`.
 
 ### 6.3 Honestidade na tela
 
@@ -272,6 +299,8 @@ quantos estão nessa situação a cada passada.
 | Gerador do dado | `scripts/gerar-feed.js` | Escreve `site/observatorio/feed.json` |
 | Famílias de capa | `src/historico/familias-capa.js` | 112 famílias lidas do título |
 | Índice de capas | `scripts/indexar-capas.js` | Varre a pasta de capas e escreve `capas/indice.json` |
+| Receita das capas | `src/historico/prompt-capa.js` | O pedido de cada família: estilo, cena e regras |
+| Oficina das capas | `scripts/gerar-capas.js` | Pede as imagens que faltam e salva em `capas/` |
 | Fotos à mão | `site/observatorio/fotos-coordenacao.js` | Nome → arquivo, as fotos que a PROEX mandou |
 | Quem coordena | `src/agenda/retrato.js` | De quem é o rosto que vai ao ar |
 | Encolhedor de PNG | `src/agenda/foto-png.js` | Abre, encolhe e fecha o retrato, sem biblioteca de imagem |
@@ -338,6 +367,10 @@ algumas dezenas.
 - `tests/foto-png.test.js` — os cinco filtros de linha do PNG, a média do
   quadrado ao encolher, e a recusa em voz alta de formato que não seja o do
   SIGAA.
+- `tests/prompt-capa.test.js` — que **toda família tem cena escrita** (família
+  nova sem cena derruba o teste) e que nenhuma cena pede rosto, marca ou texto.
+- `tests/gerar-capas.test.js` — a oficina sem rede e sem gastar: o limite, a
+  chave que só viaja no cabeçalho, e a imagem que falha sem derrubar a fila.
 - Rodar **por arquivo**, nunca `node --test` com pasta.
 
 ---
