@@ -68,6 +68,11 @@ const FAMILIAS = [
   ['pimenta-especiarias',      'Pimenta e especiarias',         /pimenta|especiaria|acafrao|gengibre/],
   // " mudas " e " muda " com espaços: solto, " muda" casaria "MUDAnças climáticas".
   ['sementes-mudas',           'Sementes, mudas e viveiro',     /semente| mudas | muda |viveiro|propagac|germinac|enxert|açaizeiro|acaizeiro/],
+  // Saneamento vem ANTES de irrigação de propósito: "BACIAS DE
+  // EVAPOTRANSPIRAÇÃO ... TRATANDO O ESGOTO" casava com `evapotranspirac` e
+  // caía na lavoura, quando é tratamento de esgoto. Quem fala em esgoto,
+  // fossa ou efluente é saneamento, mesmo citando evapotranspiração.
+  ['saneamento',               'Saneamento e esgoto',           /saneament|esgoto|tratamento de agua|efluente|fossa/],
   ['irrigacao',                'Irrigação e água na lavoura',   /irriga|evapotranspirac|manejo de agua/],
   ['pragas-doencas-plantas',   'Pragas e doenças das plantas',  / praga|fitossanit|fitopatolog|defensivo|entomolog|nematoid|herbicid/],
   ['agricultura-precisao',     'Agricultura de precisão e drones', /precisao|drone|agricultura digital|vant |piloto remoto/],
@@ -82,14 +87,17 @@ const FAMILIAS = [
   ['silvicultura',             'Silvicultura e reflorestamento',/silvicult|reflorest|plantio florestal|eucalipto|paric/],
   ['sistemas-agroflorestais',  'Sistemas agroflorestais',       /agroflorest| saf |consorcio florestal/],
   ['restauracao-ecologica',    'Restauração ecológica',         /restaurac|recuperacao de area|area degradada|revegetac/],
-  ['dendrologia-arvores',      'Árvores e arborização',         /dendrolog|arboriz| arvore|identificacao botanica|paisagis/],
+  // " arvore" pega "árvore filogenética", que é genética e não dendrologia, e
+  // "identificacao botanica" pegava a oficina de diafanização de folhas, que é
+  // anatomia vegetal. Os dois casos saem daqui pelas exceções à frente — é por
+  // isso que `filogenet` e `diafaniza` aparecem nas famílias de baixo.
+  ['dendrologia-arvores',      'Árvores e arborização',         /dendrolog|arboriz|arborea| arvore(?! filogenet)|paisagis/],
   ['incendios-florestais',     'Incêndios e queimadas',         /incendio|queimada| fogo |brigada/],
   ['engenharia-florestal',     'Engenharia florestal',          /florest/],
 
   // ---------- Meio ambiente ----------
   ['educacao-ambiental',       'Educação ambiental',            /educacao ambiental|conscientizacao ambiental|sensibilizacao ambiental/],
   ['recursos-hidricos',        'Águas e bacias',                / agua| aguas|hidric|bacia| rio |igarape|nascente|limnolog/],
-  ['saneamento',               'Saneamento e esgoto',           /saneament|esgoto|tratamento de agua|efluente|fossa/],
   ['residuos-reciclagem',      'Resíduos e reciclagem',         /residuo|reciclag| lixo |compostag|coleta seletiva|logistica reversa/],
   ['mudancas-climaticas',      'Clima e carbono',               /climat| clima |carbono|cop30| cop 30|aquecimento|descarboniz|credito de carbono/],
   ['licenciamento-ambiental',  'Licenciamento e impacto',       /licenciament|impacto ambiental| eia | rima |regularizacao ambiental|car /],
@@ -106,9 +114,9 @@ const FAMILIAS = [
 
   // ---------- Ciências biológicas ----------
   ['zoologia-fauna',           'Zoologia e fauna',              /zoolog| fauna|mastofauna|avifauna|herpetolog|ictiolog/],
-  ['botanica-flora',           'Botânica e flora',              /botanic| flora|herbario|vegetal|taxonom|fitossociolog/],
+  ['botanica-flora',           'Botânica e flora',              /botanic| flora|herbario|vegetal|taxonom|fitossociolog|diafaniza|nervura|identificacao botanica/],
   ['microbiologia',            'Microbiologia',                 /microbiolog|bacteri| fungo|micolog|levedur/],
-  ['genetica-biotecnologia',   'Genética e biotecnologia',      /genetic|biotecnolog| dna |melhorament|biologia molecular/],
+  ['genetica-biotecnologia',   'Genética e biotecnologia',      /genetic|biotecnolog| dna |melhorament|biologia molecular|filogenet|sequencias 16s/],
   ['parasitologia',            'Parasitologia',                 /parasitolog|parasita|verminose|helmint/],
   ['biologia-geral',           'Ciências biológicas',           /biolog|biologo|ciencias biologicas|bioetica/],
 

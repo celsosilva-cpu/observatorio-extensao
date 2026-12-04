@@ -97,6 +97,14 @@ header > *{pointer-events:auto}
 .capa{position:absolute;inset:0;z-index:0;background:var(--fundo-2)}
 .capa img{width:100%;height:100%;object-fit:cover;display:block}
 .capa svg{width:100%;height:100%;display:block}
+/* EM MIÚDOS: a tradução da palavra técnica do título. Vem logo abaixo do h2,
+   menor e em verde claro, para ler como legenda e não competir com o título. */
+.miudos{margin-top:7px;font-size:12.5px;line-height:1.45;color:var(--medio);
+  text-shadow:0 1px 6px rgba(4,33,28,.6);max-width:30em;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.miudos b{color:var(--claro);font-weight:600}
+.card.aberto .miudos{-webkit-line-clamp:none;overflow:visible}
+
 /* O véu: sem ele o texto branco some em cima de uma capa clara. Começa quase
    transparente no alto, para a imagem respirar, e fecha embaixo, onde lê-se. */
 .veu{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,52,44,.04) 0%,rgba(4,52,44,.10) 36%,rgba(4,52,44,.42) 50%,rgba(4,52,44,.86) 60%,rgba(4,52,44,.97) 72%,rgba(4,52,44,.99) 100%)}
@@ -377,6 +385,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 </div>
 
 <script src="fotos-coordenacao.js"></script>
+<script src="glossario.js"></script>
 <script src="feed.js"></script>
 <script>
 (function () {
@@ -441,6 +450,16 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 
   function linha(ic, texto) {
     return '<p class="linha"><i>' + ic + '</i><span>' + esc(texto) + '</span></p>';
+  }
+
+  // A LINHA "EM MIÚDOS". O título fica exatamente como o SIGAA gravou — é o
+  // nome oficial da ação. Quando ele traz uma palavra que só quem é da área
+  // entende, entra embaixo uma linha curta dizendo o que ela significa
+  // (site/observatorio/glossario.js). Quase nenhum cartão tem: é exceção.
+  function miudos(titulo) {
+    var v = window.emMiudos ? window.emMiudos(titulo) : null;
+    if (!v) return '';
+    return '<p class="miudos"><b>' + esc(v.termo) + '</b> ' + esc(v.texto) + '</p>';
   }
 
   // A aba vem de fora porque a fila é contínua: numa mesma rolagem convivem
@@ -546,6 +565,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       + '<div class="corpo"><div class="texto">'
       + '<p class="classe">' + esc(classe) + '</p>'
       + '<h2 role="button" tabindex="0" aria-expanded="false">' + esc(a.tit) + '</h2>'
+      + miudos(a.tit)
       + '<div><span class="estado ' + estadoClasse + '">' + icEstado + esc(estadoRotulo) + '</span></div>'
       + '<div class="linhas">' + linhas + '</div>'
       + (nomes ? '<div class="equipe">' + nomes + '</div>' : '')

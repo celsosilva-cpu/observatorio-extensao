@@ -1,6 +1,6 @@
 {
   "geradoEm": "2026-12-04",
-  "totalArquivos": 29,
+  "totalArquivos": 31,
   "familias": {
     "agricultura-familiar": [
       "agricultura-familiar-1.webp",
@@ -12,6 +12,9 @@
     ],
     "agronegocio": [
       "agronegocio-1.webp"
+    ],
+    "botanica-flora": [
+      "botanica-flora-1.webp"
     ],
     "caes-gatos": [
       "caes-gatos-1.webp"
@@ -66,6 +69,9 @@
     "pragas-doencas-plantas": [
       "pragas-doencas-plantas-1.webp",
       "pragas-doencas-plantas-2.webp"
+    ],
+    "saneamento": [
+      "saneamento-1.webp"
     ],
     "saude-geral": [
       "saude-geral-1.webp"
