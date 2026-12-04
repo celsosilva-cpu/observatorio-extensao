@@ -407,7 +407,19 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   // outro fuso, ele diria outro dia e as abas mudariam de conteúdo.
   var HOJE = new Date().toISOString().slice(0, 10);
 
-  var estado = { acoes: [], indice: null, aba: 'abertas', vendo: 'abertas', lista: [], desenhados: 0 };
+  var estado = { acoes: [], indice: null, aba: 'abertas', vendo: 'abertas', lista: [], desenhados: 0, alvo: null };
+
+  // COMPARTILHAR MANDA PARA O CARTÃO, não para o SIGAA. Quem abre
+  // feed.html?acao=5618 começa o deslize naquele cartão e segue dali para a
+  // frente. O endereço é lido uma vez só: depois de mostrado, o alvo é
+  // esquecido, senão um filtro novo jogaria a pessoa de volta para ele.
+  function alvoDoEndereco() {
+    try { return new URLSearchParams(location.search).get('acao') || null; } catch (e) { return null; }
+  }
+  function enderecoDoCartao(sid) {
+    return location.origin + location.pathname + '?acao=' + encodeURIComponent(sid);
+  }
+  estado.alvo = alvoDoEndereco();
   var feedEl = document.getElementById('feed');
 
   // ---------- capa desenhada ----------
@@ -728,6 +740,16 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     });
 
     estado.lista = montarFila(abas, estado.aba);
+    if (estado.alvo) {
+      var ondeEsta = -1;
+      for (var q = 0; q < estado.lista.length; q++) {
+        if (estado.lista[q].acao && estado.lista[q].acao.sid === estado.alvo) { ondeEsta = q; break; }
+      }
+      // Cartão que os filtros esconderam, ou que saiu do ar, simplesmente não
+      // é encontrado: o feed abre normal, em vez de abrir vazio.
+      if (ondeEsta > 0) estado.lista = estado.lista.slice(ondeEsta);
+      estado.alvo = null;
+    }
     estado.vendo = estado.aba;
     estado.desenhados = 0;
     // Os cartões antigos vão para o lixo: o olho solta todos antes, senão fica
@@ -816,8 +838,11 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     }
 
     if (ev.target.closest('.compartilhar') && acao) {
-      var url = linkDoSigaa(acao.sid) || location.href;
-      if (navigator.share) navigator.share({ title: acao.tit, url: url }).catch(function () {});
+      // O que se compartilha é O CARTÃO, não a ficha do SIGAA: quem recebe o
+      // link cai no feed, nesta ação, e pode continuar deslizando. O caminho
+      // para o SIGAA continua no botão "Ver no SIGAA", dentro do cartão.
+      var url = enderecoDoCartao(acao.sid);
+      if (navigator.share) navigator.share({ title: acao.tit, text: acao.tit, url: url }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(url);
     }
   });
@@ -1230,6 +1255,16 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     // interessa, mas abrir numa aba vazia parece página quebrada.
     var abas = separarAbas(estado.acoes, dados.hoje || HOJE);
     estado.aba = abas.abertas.length ? 'abertas' : (abas.cartaz.length ? 'cartaz' : 'passou');
+
+    // Link compartilhado: abre na aba onde aquela ação está, senão o cartão
+    // pedido não entra na fila e o feed abre em outro lugar sem explicação.
+    if (estado.alvo) {
+      ['abertas', 'cartaz', 'passou'].forEach(function (nome) {
+        for (var q = 0; q < abas[nome].length; q++) {
+          if (abas[nome][q].sid === estado.alvo) { estado.aba = nome; return; }
+        }
+      });
+    }
 
     var carimbo = document.getElementById('carimbo');
     if (carimbo && dados.vistoEm) {

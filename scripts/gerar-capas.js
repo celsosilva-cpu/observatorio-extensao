@@ -104,14 +104,29 @@ function montarFila({
 }) {
   const naPasta = lerPasta(pasta);
   const banco = lerBanco(pasta);
-  const titulosUsados = new Set(Object.values(banco.imagens || {}).map((i) => i.titulo));
+  // TÍTULO JÁ USADO É POR GAVETA, não pelo banco inteiro (04/12/2026).
+  // A trava existe para não pagar duas vezes a MESMA imagem. Mas a capa de
+  // assunto e a capa de formato nascidas do mesmo título são imagens
+  // diferentes — uma é um laboratório, a outra é um estande na praça. A trava
+  // global custava caro: cinco famílias de feira ficaram sem capa própria
+  // (engenharia, solos, agronegócio, pragas, genética) só porque o título já
+  // tinha virado capa de assunto, e aí a feira de álgebra linear caía no
+  // sorteio e vinha com um vidro de serpente.
+  // Dentro de UMA rodada, porém, um título rende uma imagem só: se a mesma
+  // ação pode abrir as duas gavetas, ela abre a de formato (que vem primeiro)
+  // e a gaveta do assunto fica para a ação seguinte — assim o banco ganha
+  // variedade em vez de duas imagens do mesmo título.
+  const entradas = Object.values(banco.imagens || {});
+  const usadosNoFormato = new Set(entradas.filter((i) => i.fo).map((i) => i.titulo));
+  const usadosNaFamilia = new Set(entradas.filter((i) => !i.fo).map((i) => i.titulo));
+  const nestaRodada = new Set();
   const quantas = {};
   for (const slug of Object.keys(naPasta)) quantas[slug] = naPasta[slug].length;
 
   const porUrgencia = (a, b) => urgencia(a, hoje) - urgencia(b, hoje)
     || String(b.ini || '').localeCompare(String(a.ini || ''));
 
-  const livres = (acoes || []).filter((a) => !titulosUsados.has(a.tit)).sort(porUrgencia);
+  const livres = (acoes || []).slice().sort(porUrgencia);
 
   const fila = [];
   // O próximo número livre de uma gaveta, contando o que já está na pasta e o
@@ -129,7 +144,8 @@ function montarFila({
       sid: acao.sid, titulo: acao.tit, urgencia: urgencia(acao, hoje),
     });
     quantas[gaveta] = (quantas[gaveta] || 0) + 1;
-    titulosUsados.add(acao.tit);
+    (formato ? usadosNoFormato : usadosNaFamilia).add(acao.tit);
+    nestaRodada.add(acao.tit);
   };
 
   // 1) as capas de formato, primeiro: é o que falta mais.
@@ -141,7 +157,7 @@ function montarFila({
       for (const a of livres) {
         if ((quantas[slug] || 0) >= tetoFormato) break;
         if ((a.fo || formatoDaAcao(a)) !== slug) continue;
-        if (titulosUsados.has(a.tit)) continue;
+        if (usadosNoFormato.has(a.tit) || nestaRodada.has(a.tit)) continue;
         if (a.fam && assuntosUsados.has(a.fam)) continue;
         assuntosUsados.add(a.fam);
         pede(slug, { fam: a.fam || null, formato: slug, acao: a });
@@ -153,7 +169,7 @@ function montarFila({
   for (const a of livres) {
     if (!a.fam || !SLUGS.has(a.fam)) continue;
     if (familias && !familias.includes(a.fam)) continue;
-    if (titulosUsados.has(a.tit)) continue;
+    if (usadosNaFamilia.has(a.tit) || nestaRodada.has(a.tit)) continue;
     if ((quantas[a.fam] || 0) >= teto) continue;
     pede(a.fam, { fam: a.fam, acao: a });
   }
@@ -235,7 +251,11 @@ async function gerar({
 
   for (const item of fila.slice(0, limite)) {
     try {
-      const prompt = promptDaCapa(item.fam, { estilo, titulo: item.titulo, formato: item.formato });
+      // A variação é o NÚMERO DO ARQUIVO: feira-1 e feira-2 saem com pessoas
+      // diferentes explicando, e refazer a feira-3 devolve a mesma pessoa.
+      const prompt = promptDaCapa(item.fam, {
+        estilo, titulo: item.titulo, formato: item.formato, variacao: item.n,
+      });
       const { bytes, extensao } = await pedirImagem({ prompt, chave, url, modelo, buscar });
       const arquivo = `${item.gaveta}-${item.n}${extensao}`;
       fs.writeFileSync(path.join(pasta, arquivo), bytes);

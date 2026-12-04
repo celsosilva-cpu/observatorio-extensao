@@ -116,7 +116,28 @@ resto da equipe aparece em contagem, como sempre. Ver §6.5.
 | Público estimado | Cadastro no SIGAA | Dito como **estimado no cadastro** — não é medição |
 | Botão | Link permanente do portal público | A inscrição em si exige login no SIGAA |
 | Salvar | `localStorage` do navegador | Não sai do aparelho |
-| Compartilhar | `navigator.share`, com o link permanente | |
+| Compartilhar | `navigator.share`, com o endereço **deste cartão** no feed | Ver abaixo |
+
+**Compartilhar manda o cartão, não o SIGAA** (04/12/2026). Até esta data o
+botão mandava o link permanente do portal público — quem recebia caía numa
+ficha do SIGAA, fora do feed, e o trabalho do cartão se perdia no caminho.
+Agora o endereço é `feed.html?acao=<id>`: quem abre começa o deslize **naquele
+cartão**, na aba em que ele está, e segue dali para a frente. O caminho para o
+SIGAA continua onde sempre esteve, no botão *Ver no SIGAA* dentro do cartão.
+
+Três detalhes de implementação, cada um por um motivo:
+
+- A fila já sabia começar no meio (§ do deslize contínuo), então o link não
+  precisa de rolagem nem de busca: `montarFila()` monta tudo e a lista é
+  **cortada** no cartão pedido. Rolar até ele não funcionaria — o feed desenha
+  os cartões por lote, e o pedido pode estar no lote que ainda não existe.
+- O parâmetro é lido **uma vez só**. Sem isso, qualquer mexida no filtro
+  jogaria a pessoa de volta ao cartão compartilhado.
+- Ação que saiu do ar, ou que os filtros escondem, simplesmente não é
+  encontrada: o feed abre normal em vez de abrir vazio.
+
+Sem `navigator.share` (computador, em geral), o mesmo endereço vai para a área
+de transferência.
 
 ---
 
@@ -290,9 +311,24 @@ Dizer só "metade de cima", como estava, não bastou: as mãos da primeira capa 
 solos saíram coladas na borda de cima e ficaram atrás da barra de busca. O alto
 precisa ser tão calmo quanto o pé.
 
-**Nunca rosto reconhecível, nunca logotipo, nunca texto na imagem.** As pessoas
-aparecem de costas, de longe ou só pelas mãos. Rosto inventado por máquina num
-site da universidade seria tomado por gente de verdade que esteve lá.
+**O rosto pode aparecer (04/12/2026).** Até esta data a receita proibia rosto
+reconhecível: as pessoas apareciam de costas, de longe ou só pelas mãos. A trava
+caiu por pedido do Celso — *"essas imagens são geradas por IA e eu pago, então
+pode aparecer; quero imagens melhores"* — e o motivo técnico é o mesmo: numa
+feira, uma roda de gente **de costas** não é uma feira, é um aglomerado. O que a
+cena precisa mostrar é alguém **explicando** e alguém **ouvindo**, e isso passa
+pelo rosto.
+
+Quem garante a honestidade agora é o **selo**: todo cartão com capa de banco traz
+*"imagem ilustrativa · IA"* escrito em cima dela. A imagem não se faz passar por
+registro da ação. As pessoas desenhadas são inventadas, não retrato de ninguém:
+o pedido diz isso com todas as letras, ninguém posa nem olha para a câmera, e
+nenhuma figura aparece sozinha e centrada ocupando o quadro — o que sairia dali
+seria um retrato, e retrato só de quem coordena (§6.5).
+
+**Texto, logotipo e marca continuam proibidos**, e não por honestidade: por
+qualidade. Letra gerada por máquina sai torta e inventada, e um brasão falso da
+UFRA numa faixa de estande é pior que faixa nenhuma.
 
 **O lugar precisou ser dito duas vezes (04/12/2026).** A receita original dizia
 só "a Amazônia paraense, lugares simples e honestos", e o gerador entendeu
@@ -412,13 +448,89 @@ até onde as pessoas estão. Por isso a cena de feira ganhou um **quarto lugar**
 pavilhão de mercado numa cidade do Pará, chão de pedra ou de terra varrida,
 casas baixas na borda, e a luz solta de propósito — dia claro sob as árvores
 **ou** fim de tarde com luzinha acesa, que é o que dá variedade entre as capas
-da mesma gaveta. A cena também encheu: de "poucos visitantes circulando ao
-longe" passou a "um bolo de gente debruçado na mesa, todos de costas".
+da mesma gaveta.
+
+**E numa feira sempre tem alguém expondo e alguém perguntando** (corrigido no
+mesmo dia, 04/12/2026). A segunda leva já estava na praça, mas continuava sem o
+principal: mesa posta, ninguém explicando nada. O Celso mandou uma terceira foto
+— dia claro, um estudante de camiseta do grupo mostrando um pote com amostra,
+uma menina debruçada na mesa olhando de perto, visitantes perguntando — e disse
+a regra em uma linha: *"essas imagens de feiras devem ser assim: sempre um aluno
+expondo e pessoas olhando e perguntando"*.
+
+A cena passou a dizer exatamente isso: **o estudante no meio do quadro, com a
+coisa na mão, falando**; em volta, de lado e de costas, a criança debruçada, a
+senhora que pergunta, os colegas de camiseta esperando a vez. É o que distingue
+uma feira de uma banca de mesa posta. Na mesma hora caiu a trava do rosto
+(§6.2), que era justamente o que impedia essa cena de existir: gente de costas
+não pergunta.
+
+A oficina ganhou a mesma correção, por coerência: antes era um semicírculo de
+pessoas trabalhando; agora **uma delas se inclina para mostrar às outras como
+se faz**, e as outras olham as mãos dela.
+
+**E o título tem que combinar com o que está na mesa** (04/12/2026, quarta
+correção do mesmo dia). O Celso mandou o cartão da *"2ª Feira Científica de
+Álgebra Linear e o Mundo da Tecnologia"* ilustrado com um vidro de serpente:
+*"além da feira, veja que o título precisa ter a ver com o que está sendo
+apresentado — tecnologia, floresta etc"*.
+
+A causa é de contagem, não de receita. A gaveta de formato **casa assunto com
+assunto** quando pode (`indice.assuntoDaCapa`), mas com **sete** feiras no banco
+e **44 famílias** entre as 114 ações de feira, quase toda ação caía no sorteio.
+Álgebra Linear é `engenharia-geral`, e não havia nenhuma feira de engenharia.
+
+Mas a contagem era só metade. A outra metade estava **dentro da cena**: ela
+listava o que havia na mesa — *"petri dishes, jars, seedlings, trays of
+produce"* — e essa lista vencia o título, que entrava em voz baixa
+(*"the scene should evoke…"*). Mesmo a feira gerada a partir do título da
+álgebra linear saiu com folha em vidro de laboratório. Agora a cena **não diz
+o que está na mesa**: diz que o que está na mesa e na mão vem inteiramente do
+assunto daquela feira, dá exemplos de tradução (computação → placa, protótipo,
+notebook; madeira → tábua e amostra serrada; alimento → bandeja de comida) e
+recusa o vidro de laboratório quando o assunto não pede. E a dica do título,
+**só nas capas de formato**, passou a entrar em voz alta: *"THE SUBJECT OF THIS
+FAIR IS: …"*. Na capa de assunto ela continua em voz baixa — ali a cena já é
+do assunto certo, e o título só tempera.
+
+A correção da contagem foi **encher a gaveta por assunto**: 24 feiras, uma por família, a
+começar pelas que têm mais ações — que cobrem **85 das 105** feiras com família
+(81%). Cada uma nasce do título daquela família que melhor se deixa fotografar
+num estande: maquetes para instalações rurais, protótipos para o ExpoFluxo,
+peças de barro para a Feira Criativa Mulheres de Barro, tábuas para madeira. O
+que sobra — 16 famílias com uma ação cada — continua no sorteio, e aí o
+estande genérico serve.
+
+**E o personagem muda a cada capa** (mesmo dia, mesmo pedido: *"varie um pouco
+o personagem"*). As sete primeiras feiras com rosto saíram com a **mesma**
+estudante de cabelo cacheado e camiseta verde, mudando só a luz e o que estava
+na mesa — numa fila de cartões, isso denuncia a máquina. A cena ganhou a marca
+`{QUEM}`, e `prompt-capa.js` passou a ter um **elenco** de doze pessoas por
+formato: homem e mulher, de vinte e de quarenta, toda cor do Pará, camiseta de
+cor variada. Quem entra é escolhido pelo **número do arquivo** — `feira-3` pega
+sempre a terceira pessoa —, então é rodízio e não sorteio: refazer uma capa
+devolve a mesma pessoa, e sete capas seguidas nunca repetem rosto.
 
 **Variedade.** Cada imagem da gaveta nasce de uma ação de **assunto diferente** —
 seis feiras geradas a partir de seis títulos de agronomia sairiam seis vezes a
-mesma feira. O teto é separado do das famílias (`--teto-formato`, hoje 6), e
-quem escolhe qual das imagens cada cartão usa continua sendo o código da ação.
+mesma feira. O teto é separado do das famílias (`--teto-formato`, padrão 6; a
+gaveta está com **sete de cada**), e quem escolhe qual das imagens cada cartão
+usa continua sendo o código da ação.
+
+**Refazer uma gaveta** exige dois gestos, e não um: apagar os arquivos **e** as
+linhas deles em `capas/banco.json`. O gerador nunca repete um título que o banco
+já registrou — proteção contra gastar duas vezes a mesma imagem —, e por isso um
+`rm` solitário não faz nada: a fila volta vazia.
+
+**E essa trava é por gaveta, não pelo banco inteiro** (corrigido em 04/12/2026).
+Era global, e cobrou caro: cinco famílias de feira — engenharia, solos,
+agronegócio, pragas e genética — ficaram sem capa própria só porque o título
+já tinha virado capa de *assunto*. Era justamente o caso da feira de álgebra
+linear. Mas a capa de assunto e a de formato nascidas do mesmo título são
+imagens **diferentes**: uma é um laboratório, a outra é um estande na praça.
+Agora cada gaveta tem a sua trava — e, dentro de **uma mesma rodada**, um
+título continua rendendo uma imagem só: quem pode abrir as duas gavetas abre a
+de formato, que vem primeiro, e o assunto fica com a ação seguinte.
 
 #### Como rodar
 
@@ -712,7 +824,9 @@ no repositório.
   quadrado ao encolher, e a recusa em voz alta de formato que não seja o do
   SIGAA.
 - `tests/prompt-capa.test.js` — que **toda família tem cena escrita** (família
-  nova sem cena derruba o teste) e que nenhuma cena pede rosto, marca ou texto.
+  nova sem cena derruba o teste), que nenhuma cena pede marca, letra ou nome, e
+  que as regras continuam dizendo que as pessoas são inventadas e que ninguém
+  posa para a câmera.
 - `tests/gerar-capas.test.js` — a oficina sem rede e sem gastar: a ordem da fila
   (aberta, em cartaz, passada), o teto por família, o título que nunca é
   refeito, a chave que só viaja no cabeçalho e a imagem que falha sem derrubar

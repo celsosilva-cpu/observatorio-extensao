@@ -25,11 +25,25 @@
 // coladas na borda de cima e ficaram atrás da barra de busca. O alto precisa
 // ser tão calmo quanto o pé.
 //
-// SEM ROSTO RECONHECÍVEL
-// Capa é imagem de ASSUNTO, não registro da ação. Rosto inventado por máquina
-// num site da universidade seria tomado por gente de verdade que esteve lá.
-// Por isso as pessoas aparecem de costas, de longe ou só pelas mãos — e todo
-// cartão que usa capa daqui leva o selo "imagem ilustrativa".
+// ROSTO PODE (04/12/2026). Até esta data a receita proibia rosto reconhecível:
+// as pessoas apareciam de costas, de longe ou só pelas mãos. A razão era que um
+// rosto inventado por máquina, num site da universidade, seria tomado por gente
+// de verdade que esteve na ação.
+//
+// O Celso tirou a trava, e com razão de dono: *"essas imagens são geradas por
+// IA e eu pago, então pode aparecer; quero imagens melhores"*. O que segura a
+// honestidade continua de pé e é o que sempre segurou de fato — o selo
+// "imagem ilustrativa · IA" no canto de todo cartão que usa capa daqui.
+//
+// O que a trava custava dava para medir: uma feira sem rosto vira barraca
+// vazia, e o Celso mandou a foto do que é uma feira de verdade — a estudante
+// mostrando o vidro de amostra, a menina debruçada olhando, a senhora
+// perguntando. Isso não existe de costas.
+//
+// O que CONTINUA proibido, e por outro motivo: texto, número, placa, logotipo
+// e marca da UFRA. Não é privacidade, é qualidade — gerador de imagem escreve
+// errado, e marca falsa da universidade é pior que marca nenhuma. E ninguém
+// posando para foto de grupo, olhando para a câmera: isto é reportagem.
 //
 // EM INGLÊS porque é a língua em que os geradores de imagem erram menos. O
 // rótulo em português de cada família continua em familias-capa.js.
@@ -187,26 +201,80 @@ const LUGAR_PRACA = [
   'NOT a university campus: no white arcaded institutional building, no grand façade, no wide mown lawn.',
 ].join(' ');
 
+// QUEM EXPLICA MUDA DE CAPA PARA CAPA (04/12/2026).
+//
+// A primeira leva com rosto saiu boa e repetida: as sete feiras tinham a MESMA
+// estudante — cabelo cacheado, camiseta verde do grupo — mudando só a luz e o
+// que estava na mesa. O Celso pediu para variar o personagem, e com razão:
+// numa fila de cartões, o mesmo rosto sete vezes denuncia a máquina.
+//
+// A cena agora traz a marca {QUEM}, e o elenco entra pelo NÚMERO DA IMAGEM
+// (feira-1 pega o primeiro, feira-2 o segundo, e assim por diante). É um
+// rodízio, não um sorteio: refazer a mesma capa devolve a mesma pessoa, e
+// nenhuma gaveta sai com duas iguais seguidas.
+//
+// A UFRA de verdade é assim: homem e mulher, jovem e nem tanto, toda cor do
+// Pará. Ninguém aqui é retrato de alguém — são pessoas inventadas.
+const ELENCO_FEIRA = [
+  'a young woman student with dark curly hair, in a plain dark green team t-shirt',
+  'a young man student with short hair and glasses, in a plain dark green team t-shirt',
+  'a Black woman student in her twenties, hair tied back, in a plain white team t-shirt',
+  'a young man student with straight black hair and brown skin, in a plain light blue team t-shirt',
+  'a woman student in her thirties, long hair, in a plain terracotta team t-shirt, sleeves rolled up',
+  'a tall thin young man student in a plain dark green team t-shirt and a cap turned backwards',
+  'two students side by side, a young woman and a young man in plain dark green team t-shirts, one holding the object up and the other adding something',
+  'a woman student with very short hair and round glasses, in a plain cream team t-shirt',
+  'a young man student with a thin beard, in a plain dark green team t-shirt, a folded notebook under one arm',
+  'a woman student with braided hair, in a plain mustard team t-shirt',
+  'a young man student, stocky, in a plain dark green team t-shirt, with a pencil behind one ear',
+  'an older student, a woman in her forties going back to university, in a plain dark green team t-shirt',
+];
+
+const ELENCO_OFICINA = [
+  'a woman teacher in her fifties',
+  'a young man student with short curly hair',
+  'a woman student in her twenties with braided hair',
+  'an older man, a laboratory technician in a work coat',
+  'a woman from the community with a printed headwrap',
+  'a man teacher with a grey beard and glasses',
+  'a young woman extension worker in a plain field shirt',
+  'a man student with a thin beard and a cap',
+  'a woman researcher in her thirties, hair tied back',
+  'an older woman, a master craftworker with worn hands',
+  'a young man technician with brown skin and a lanyard with no writing on it',
+  'a woman teacher with very short grey hair',
+];
+
 const CENAS_FORMATO = {
   feira: {
     lugar: LUGAR_PRACA,
+    elenco: ELENCO_FEIRA,
     cena: [
-      'ONE extension fair stand with people crowding around it: a long table under a simple canopy or awning,',
-      'covered with a cloth and loaded with things brought to be looked at — potted seedlings, trays of',
-      'produce, jars, specimens, models and leaflets; plain boards and banners with NOTHING written on them.',
-      'A close knot of visitors — neighbours, families, children — presses in at the table, leaning over to',
-      'see, and two or three young people in plain dark green team t-shirts show them what is there.',
-      'Everyone is seen FROM BEHIND or over the shoulder; the table and what is on it fill the middle of the',
-      'frame, and the crowd frames it',
+      '{QUEM}, EXPLAINING something at an extension fair stand, and people listening and asking.',
+      'This person stands behind a long cloth-covered table under a simple canopy, holding up one of the',
+      'things on display and talking about it, mid-sentence, hands in the air. Around the table a handful',
+      'of visitors watch: a child leaning right over the table to see, an older woman asking a question,',
+      'a couple of other students in plain team t-shirts waiting their turn.',
+      'WHAT IS ON THAT TABLE, AND IN THOSE HANDS, COMES ENTIRELY FROM THE SUBJECT OF THIS PARTICULAR FAIR,',
+      'named below, and from nothing else: a fair about machines or computing carries circuit boards,',
+      'a laptop, printed parts and models; one about timber carries boards and cut samples; one about food',
+      'carries trays of food; one about books carries books. Do NOT fall back on laboratory glassware,',
+      'specimen jars, petri dishes or seedling trays unless the subject itself asks for them.',
+      'Behind the table, a plain cloth banner and display boards with NOTHING written on them.',
+      'The person explaining and what is in those hands are the middle of the frame, and the visitors —',
+      'seen from the side and from behind — close around them',
     ].join(' '),
   },
   oficina: {
     lugar: LUGAR_INTERIOR,
+    elenco: ELENCO_OFICINA,
     cena: [
-      'a hands-on workshop under way: four or five people standing and leaning in around one long work table,',
-      'materials, tools, trays and sheets of paper spread out across it, several pairs of hands busy at the',
-      'same time in the middle of the frame; everyone is seen from behind or over the shoulder, and the table,',
-      'not the people, is what the picture is about',
+      'a hands-on workshop under way: five or six people around one long work table, with the materials and',
+      'tools OF THIS PARTICULAR WORKSHOP, named below, spread across it — and nothing generic in their place.',
+      'One of them — {QUEM}, the one running the workshop — leans in',
+      'to show the others how something is done, pointing at the work with both hands and talking; the rest',
+      'watch those hands, and one of them is already trying it. Several pairs of hands busy at the same time.',
+      'The work on the table is the middle of the frame and the people close around it',
     ].join(' '),
   },
 };
@@ -221,7 +289,7 @@ const ESTILOS = {
     'Vertical flat editorial illustration, 2:3 aspect ratio, simple geometric shapes, soft paper grain,',
     'no outlines, no photorealism.',
     'Strictly limited palette: deep forest green, cream, warm sand, one terracotta accent.',
-    'Figures are stylised silhouettes with no facial features.',
+    'Figures are stylised and simply drawn, with faces sketched in a few strokes.',
   ].join(' '),
 };
 
@@ -238,10 +306,11 @@ const REGRAS = [
   'The top 15% and the bottom 40% must stay calm and uncluttered — sky, canopy, wall, ground,',
   'shadow or a plain surface — because interface elements and text are laid over both.',
   'Nothing important may touch the top or bottom edge.',
-  'People are seen from behind, at a distance, or only their hands; no recognizable faces, no portraits.',
-  'NOBODY FACES THE CAMERA and nobody is close enough for a face to be read: no head-on figure in the',
-  'foreground, no person filling the frame, not even out of focus. A single seated person at a desk,',
-  'photographed from the front, is exactly what this forbids.',
+  'People are shown as they are, faces included: students explaining, visitors looking and asking,',
+  'children leaning in. Faces are lively, ordinary and unposed — the mixed faces of northern Brazil,',
+  'of every age and colour. These are invented people, not portraits of anyone real.',
+  'Nobody poses or looks at the camera, and nobody stands alone and centred filling the frame:',
+  'this is reportage, caught mid-gesture, not a group photo and not a portrait.',
   'Absolutely no text, letters, numbers, signage, logos, watermarks or university branding.',
   'This is a public university at work: everything shown is solidly built, well kept and properly equipped.',
   'No stilt houses, no wooden plank shacks, no thatched roofs, no earth-floor huts, no improvised',
@@ -425,24 +494,53 @@ const cenasOrfas = () => {
 // Com `formato` ("feira" ou "oficina"), quem manda é a cena do formato: aí a
 // família pode até vir nula, porque o que a imagem mostra é a ação acontecendo.
 // Nunca tem água: nem feira nem oficina são assunto de rio.
-function promptDaCapa(slug, { estilo = 'foto', titulo = null, formato = null } = {}) {
+// Quem aparece nesta imagem da gaveta. Rodízio pelo número do arquivo, não
+// sorteio: feira-3 devolve sempre a mesma pessoa, e a gaveta não repete rosto
+// enquanto houver elenco.
+function elencoDoFormato(formato, variacao) {
+  const lista = (CENAS_FORMATO[formato] || {}).elenco;
+  if (!lista || !lista.length) return null;
+  const n = Number.isFinite(variacao) ? Math.abs(Math.trunc(variacao)) : 0;
+  return lista[n % lista.length];
+}
+
+function promptDaCapa(slug, {
+  estilo = 'foto', titulo = null, formato = null, variacao = 0,
+} = {}) {
   if (!estiloValido(estilo)) throw new Error(`estilo desconhecido: ${estilo} (vale ${Object.keys(ESTILOS).join(' ou ')})`);
   if (formato && !CENAS_FORMATO[formato]) {
     throw new Error(`formato sem cena escrita: ${formato} (vale ${Object.keys(CENAS_FORMATO).join(' ou ')})`);
   }
-  const cena = formato ? CENAS_FORMATO[formato].cena : CENAS[slug];
+  let cena = formato ? CENAS_FORMATO[formato].cena : CENAS[slug];
   if (!cena) throw new Error(`família sem cena escrita: ${slug} (acrescente em prompt-capa.js)`);
+  // A marca {QUEM} vira a pessoa da vez. Cena de formato sem elenco escrito
+  // perderia a marca no meio do pedido, então isto é um erro e não um remendo.
+  if (cena.includes('{QUEM}')) {
+    const quem = elencoDoFormato(formato, variacao);
+    if (!quem) throw new Error(`formato ${formato} usa {QUEM} e não tem elenco escrito`);
+    cena = cena.split('{QUEM}').join(quem);
+  }
   const lugar = formato ? CENAS_FORMATO[formato].lugar : lugarDaCena(slug);
+  // A DICA DO TÍTULO PESA MAIS NA CAPA DE FORMATO. Na capa de assunto ela só
+  // tempera uma cena que já é do assunto certo. Na de formato ela é a ÚNICA
+  // coisa que diz do que a feira trata — e a primeira versão, escrita em voz
+  // baixa ("should evoke"), perdia para a lista de objetos que a cena trazia:
+  // a feira de álgebra linear saiu com folha em vidro de laboratório.
   const limpo = limparTitulo(titulo);
-  const dica = limpo
-    ? ` The scene should evoke this specific activity, without ever writing it: "${limpo}".`
-    : '';
+  let dica = '';
+  if (limpo && formato) {
+    dica = ` THE SUBJECT OF THIS ${formato === 'feira' ? 'FAIR' : 'WORKSHOP'} IS: "${limpo}".`
+      + ' Everything on the table, in the hands and on the boards must belong to that subject and be'
+      + ' recognisable as it. Never write the words themselves.';
+  } else if (limpo) {
+    dica = ` The scene should evoke this specific activity, without ever writing it: "${limpo}".`;
+  }
   const agua = !formato && CENAS_COM_AGUA.has(slug) ? '' : ` ${SEM_AGUA}`;
   return `${ESTILOS[estilo]} ${lugar} Subject: ${cena}.${dica} ${REGRAS}${agua}`;
 }
 
 module.exports = {
-  promptDaCapa, limparTitulo, CENAS, CENAS_FORMATO, ESTILOS, REGRAS, SEM_AGUA,
+  promptDaCapa, limparTitulo, elencoDoFormato, CENAS, CENAS_FORMATO, ESTILOS, REGRAS, SEM_AGUA,
   LUGAR_INTERIOR, LUGAR_EXTERIOR, LUGAR_RURAL, LUGAR_PRACA, CENAS_INTERNAS, CENAS_RURAIS, CENAS_COM_AGUA, lugarDaCena,
   familiasSemCena, cenasOrfas, estiloValido,
 };

@@ -1,6 +1,6 @@
 {
   "geradoEm": "2026-12-04",
-  "totalArquivos": 45,
+  "totalArquivos": 64,
   "familias": {
     "agricultura-familiar": [
       "agricultura-familiar-1.webp",
@@ -85,12 +85,29 @@
   "formatos": {
     "feira": [
       "feira-1.webp",
+      "feira-10.webp",
+      "feira-11.webp",
+      "feira-12.webp",
+      "feira-13.webp",
+      "feira-14.webp",
+      "feira-15.webp",
+      "feira-16.webp",
+      "feira-17.webp",
+      "feira-18.webp",
+      "feira-19.webp",
       "feira-2.webp",
+      "feira-20.webp",
+      "feira-21.webp",
+      "feira-22.webp",
+      "feira-23.webp",
+      "feira-24.webp",
       "feira-3.webp",
       "feira-4.webp",
       "feira-5.webp",
       "feira-6.webp",
-      "feira-7.webp"
+      "feira-7.webp",
+      "feira-8.webp",
+      "feira-9.webp"
     ],
     "oficina": [
       "oficina-1.webp",
@@ -99,23 +116,44 @@
       "oficina-4.webp",
       "oficina-5.webp",
       "oficina-6.webp",
-      "oficina-7.webp"
+      "oficina-7.webp",
+      "oficina-8.webp",
+      "oficina-9.webp"
     ]
   },
   "assuntoDaCapa": {
     "oficina-1.webp": "clinica-veterinaria",
     "oficina-2.webp": "solos-fertilidade",
-    "oficina-4.webp": "agroecologia",
-    "oficina-5.webp": "geoprocessamento",
+    "oficina-4.webp": "geoprocessamento",
+    "oficina-5.webp": "agroecologia",
     "oficina-6.webp": "botanica-flora",
     "oficina-7.webp": "metodologia-cientifica",
-    "feira-1.webp": "animais-silvestres",
-    "feira-2.webp": "fruticultura",
-    "feira-3.webp": "literatura-sarau",
-    "feira-4.webp": "educacao-basica",
-    "feira-5.webp": "zootecnia-geral",
-    "feira-6.webp": "lattes-curriculo",
-    "feira-7.webp": "manejo-florestal"
+    "oficina-8.webp": "esporte-jogos",
+    "oficina-9.webp": "educacao-geral",
+    "feira-1.webp": "pragas-doencas-plantas",
+    "feira-2.webp": "engenharia-geral",
+    "feira-3.webp": "genetica-biotecnologia",
+    "feira-4.webp": "meio-ambiente-geral",
+    "feira-5.webp": "animais-silvestres",
+    "feira-6.webp": "engenharia-florestal",
+    "feira-7.webp": "educacao-basica",
+    "feira-8.webp": "literatura-sarau",
+    "feira-9.webp": "botanica-flora",
+    "feira-10.webp": "turismo-patrimonio",
+    "feira-11.webp": "solos-fertilidade",
+    "feira-12.webp": "clinica-veterinaria",
+    "feira-13.webp": "tecnologia-alimentos",
+    "feira-14.webp": "nutricao-animal",
+    "feira-15.webp": "agronegocio",
+    "feira-16.webp": "eventos-academicos",
+    "feira-17.webp": "madeira-tecnologia",
+    "feira-18.webp": "administracao-organizacoes",
+    "feira-19.webp": "zootecnia-geral",
+    "feira-20.webp": "microbiologia",
+    "feira-21.webp": "lattes-curriculo",
+    "feira-22.webp": "biologia-geral",
+    "feira-23.webp": "educacao-ambiental",
+    "feira-24.webp": "genero-raca"
   },
   "campi": {
     "belem": [

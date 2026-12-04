@@ -23,7 +23,7 @@ test('o pedido junta estilo, cena e regras', () => {
   assert.match(p, /soil/i, 'a cena entra');
   assert.match(p, /UPPER-MIDDLE BAND/, 'o enquadramento entra');
   assert.match(p, /top 15% and the bottom 40%/, 'os dois lados reservados entram');
-  assert.match(p, /no recognizable faces/i, 'a regra do rosto entra');
+  assert.match(p, /invented people, not portraits of anyone real/i, 'a regra do rosto entra');
   assert.match(p, /no text, letters, numbers/i, 'a regra do texto entra');
 });
 
@@ -32,7 +32,7 @@ test('os dois estilos mudam a imagem, não o assunto nem as regras', () => {
   const ilustra = promptDaCapa('caes-gatos', { estilo: 'ilustracao' });
   assert.notStrictEqual(foto, ilustra);
   assert.match(ilustra, /flat editorial illustration/i);
-  assert.match(ilustra, /no facial features/i, 'figura estilizada não ganha rosto');
+  assert.match(ilustra, /faces sketched in a few strokes/i, 'figura estilizada também tem rosto');
   for (const p of [foto, ilustra]) assert.match(p, /veterinary|dog|cat/i, 'a cena é a mesma');
 });
 
@@ -47,12 +47,20 @@ test('família que não existe não gera pedido genérico', () => {
   assert.throws(() => promptDaCapa('familia-que-nao-existe'), /sem cena escrita/);
 });
 
-test('nenhuma cena pede rosto, nome ou marca', () => {
-  const proibido = /\b(face|portrait|logo|brand|UFRA|text)\b/i;
+test('nenhuma cena pede nome, marca ou letra', () => {
+  // Rosto PODE desde 04/12/2026: o Celso tirou a trava, e quem segura a
+  // honestidade é o selo "imagem ilustrativa · IA" no canto do cartão. Marca e
+  // texto continuam proibidos, e por outro motivo — gerador de imagem escreve
+  // errado, e marca falsa da UFRA é pior que marca nenhuma.
+  const proibido = /\b(logo|brand|UFRA|text|signage|watermark)\b/i;
   for (const [slug, cena] of Object.entries(CENAS)) {
     assert.ok(!proibido.test(cena), `a cena de ${slug} pede algo que a capa não pode ter: ${cena}`);
     assert.ok(cena.length > 20, `a cena de ${slug} está curta demais para virar imagem`);
   }
+  const regras = promptDaCapa('apicultura');
+  assert.match(regras, /faces included/i, 'rosto pode');
+  assert.match(regras, /no text, letters, numbers, signage, logos/i, 'marca e letra não');
+  assert.match(regras, /Nobody poses or looks at the camera/i, 'mas ninguém posa para a foto');
 });
 
 test('o título vira dica de cena, sem o que não vira imagem', () => {
@@ -147,12 +155,44 @@ test('nenhuma cena pede casa de tábua, palha ou chão de terra', () => {
   }
 });
 
+test('o personagem muda de capa para capa, em rodízio', () => {
+  // 04/12/2026: as sete primeiras feiras com rosto saíram com a MESMA
+  // estudante. O Celso pediu para variar o personagem.
+  const quem = (formato, variacao) => promptDaCapa('pragas-doencas-plantas', { formato, variacao })
+    .split('Subject: ')[1].split(/,? EXPLAINING| — the one running/)[0];
+
+  for (const formato of ['feira', 'oficina']) {
+    const elenco = CENAS_FORMATO[formato].elenco;
+    assert.ok(elenco && elenco.length >= 8, `${formato} precisa de elenco com gente de sobra`);
+    assert.strictEqual(new Set(elenco).size, elenco.length, `${formato}: elenco sem repetido`);
+    assert.ok(CENAS_FORMATO[formato].cena.includes('{QUEM}'), `${formato}: a cena precisa da marca {QUEM}`);
+
+    // Capas seguidas trazem gente diferente...
+    const seguidos = [1, 2, 3, 4, 5, 6, 7].map((n) => quem(formato, n));
+    assert.strictEqual(new Set(seguidos).size, seguidos.length, `${formato}: sete capas, sete pessoas`);
+    // ...e a marca não sobra no pedido.
+    assert.ok(!promptDaCapa('x', { formato, variacao: 3 }).includes('{QUEM}'));
+  }
+
+  // É rodízio, não sorteio: a mesma capa devolve a mesma pessoa.
+  assert.strictEqual(quem('feira', 3), quem('feira', 3));
+  assert.strictEqual(quem('feira', 1), quem('feira', 1 + CENAS_FORMATO.feira.elenco.length));
+  // Sem número, a primeira pessoa do elenco.
+  assert.strictEqual(quem('feira', 0), CENAS_FORMATO.feira.elenco[0]);
+});
+
 test('nas feiras e oficinas, quem dá a cena é o formato', () => {
   // 04/12/2026: quatro cartões de feira e oficina com o assunto certo e a
   // imagem errada — mesa de estudo vazia, currículo na mesa, sala de quadro
   // vazio, lupa sobre uma folha. Nenhuma parecia o que a ação era.
   const feira = promptDaCapa('pragas-doencas-plantas', { formato: 'feira' });
   assert.match(feira, /extension fair/i, 'a cena é a feira');
+  // A foto que o Celso mandou: a estudante mostrando o vidro de amostra, a
+  // menina debruçada olhando, a senhora perguntando. Feira sem isso é barraca
+  // vazia — e foi o que saiu enquanto rosto era proibido.
+  assert.match(feira, /EXPLAINING something at an extension fair stand/, 'tem quem expõe');
+  assert.match(feira, /student/i, 'e quem expõe é estudante');
+  assert.match(feira, /listening and asking/, 'e tem quem olha e pergunta');
   assert.ok(!/magnifying glass/i.test(feira), 'e não a cena da família');
   assert.match(feira, /OUT IN THE TOWN/, 'feira é na praça, na escola, no ginásio — não no campus');
   assert.match(feira, /NOT a university campus/);
@@ -182,12 +222,46 @@ test('formato inventado para em vez de gerar cena vazia', () => {
   assert.throws(() => promptDaCapa(null), /família sem cena escrita/);
 });
 
-test('a cena de cada formato cabe no cartão e não pede rosto', () => {
-  const proibido = /\b(face|portrait|logo|brand|UFRA)\b/i;
+test('a cena de cada formato cabe no cartão e não pede marca', () => {
+  const proibido = /\b(logo|brand|UFRA|watermark)\b/i;
   for (const [slug, { cena, lugar }] of Object.entries(CENAS_FORMATO)) {
     assert.ok(!proibido.test(cena), `a cena de ${slug} pede algo que a capa não pode ter`);
     assert.ok(cena.length > 80, `a cena de ${slug} está curta demais para virar imagem`);
     assert.ok(!/\.$/.test(cena), `a cena de ${slug} termina em ponto e sai com ponto dobrado no pedido`);
     assert.ok(lugar, `${slug} sem lugar: a cena ficaria no vácuo`);
   }
+});
+
+test('na capa de formato, a mesa vem do título e não de uma lista fixa', () => {
+  // 04/12/2026: a "2ª Feira Científica de Álgebra Linear e o Mundo da
+  // Tecnologia" saiu com uma folha dentro de um vidro de laboratório. A culpa
+  // não era do classificador: a própria cena da feira LISTAVA os objetos da
+  // mesa (placas de Petri, mudas, bandejas de produto), e a lista vencia o
+  // título, que entrava em voz baixa ("should evoke").
+  const tit = '2ª Feira Científica de Álgebra Linear e o Mundo da Tecnologia';
+  const feira = promptDaCapa('engenharia-geral', { formato: 'feira', titulo: tit });
+
+  assert.match(feira, /THE SUBJECT OF THIS FAIR IS/, 'o assunto entra em voz alta');
+  assert.match(feira, /Álgebra Linear e o Mundo da Tecnologia/);
+  assert.match(feira, /COMES ENTIRELY FROM THE SUBJECT/, 'a mesa é do assunto');
+  assert.match(feira, /Do NOT fall back on laboratory glassware/, 'e o vidro de laboratório é recusado');
+
+  // A cena não pode voltar a listar o que a mesa carrega.
+  // (Petri e muda ainda aparecem na cena, mas do lado de dentro do "não use".)
+  const cena = CENAS_FORMATO.feira.cena;
+  assert.ok(!/The table carries the rest of what was brought/.test(cena),
+    'a cena da feira voltou a listar o que a mesa carrega');
+  assert.ok(!/things on display — a jar with a specimen/.test(cena),
+    'e voltou a dizer o que está na mão');
+  assert.match(CENAS_FORMATO.oficina.cena, /OF THIS PARTICULAR WORKSHOP/, 'a oficina também');
+
+  // Na capa de ASSUNTO a dica continua em voz baixa: ali a cena já é do
+  // assunto certo, e o título só tempera.
+  const assunto = promptDaCapa('apicultura', { titulo: tit });
+  assert.match(assunto, /should evoke this specific activity/);
+  assert.ok(!/THE SUBJECT OF THIS/.test(assunto));
+
+  // Sem título, nenhuma das duas frases sobra solta no pedido.
+  const semTitulo = promptDaCapa('engenharia-geral', { formato: 'feira' });
+  assert.ok(!/THE SUBJECT OF THIS FAIR IS/.test(semTitulo));
 });

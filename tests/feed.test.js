@@ -272,3 +272,24 @@ test('ação sem código ainda ganha um movimento válido', () => {
 test('o código serve de chave quando não há sid', () => {
   assert.strictEqual(movimentoDaCapa({ cod: 'EV123-2026' }), movimentoDaCapa({ cod: 'EV123-2026' }));
 });
+
+test('compartilhar manda o CARTÃO, e não a ficha do SIGAA', () => {
+  // 04/12/2026: o botão Compartilhar mandava o link do SIGAA. O Celso pediu
+  // que mandasse o cartão que está na tela — quem recebe cai no feed, nessa
+  // ação, e segue deslizando. A página do feed não tem teste de unidade (o
+  // código vive dentro do HTML), então o que se confere aqui é a ligação.
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'site', 'observatorio', 'feed.html'), 'utf8');
+
+  const bloco = html.split(".closest('.compartilhar')")[1];
+  assert.ok(bloco, 'o botão Compartilhar sumiu do feed.html');
+  const handler = bloco.slice(0, 700);
+  assert.match(handler, /enderecoDoCartao\(acao\.sid\)/, 'compartilha o endereço do cartão');
+  assert.ok(!/linkDoSigaa/.test(handler), 'e não o link do SIGAA');
+
+  // O endereço precisa ser abrível: a página lê ?acao= e começa a fila ali.
+  assert.match(html, /enderecoDoCartao\(sid\)[\s\S]{0,200}\?acao='/, 'o endereço leva ?acao=');
+  assert.match(html, /URLSearchParams\(location\.search\)\.get\('acao'\)/, 'e a página lê esse parâmetro');
+  assert.match(html, /estado\.lista\.slice\(ondeEsta\)/, 'e a fila começa no cartão pedido');
+});

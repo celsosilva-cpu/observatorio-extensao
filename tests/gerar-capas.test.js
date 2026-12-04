@@ -189,3 +189,30 @@ test('família inventada não gera pedido', async () => {
     /família desconhecida/,
   );
 });
+
+test('título já usado trava a gaveta dele, não as duas', () => {
+  // 04/12/2026: cinco famílias de feira ficaram sem capa própria — entre elas
+  // engenharia, e por isso a "Feira Científica de Álgebra Linear" caiu no
+  // sorteio e veio com um vidro de serpente. A causa era a trava: o título já
+  // tinha virado capa de ASSUNTO, e a trava valia para o banco inteiro.
+  // Capa de assunto e capa de formato são imagens diferentes — laboratório
+  // contra estande na praça —, então cada gaveta tem a sua trava.
+  const pasta = pastaDeTeste();
+  fs.writeFileSync(path.join(pasta, 'banco.json'), JSON.stringify({
+    imagens: { 'apicultura-1.webp': { fam: 'apicultura', fo: null, titulo: 'Oficina de Meliponicultura' } },
+  }));
+
+  const fila = montarFila({ acoes: FEED.acoes, hoje: HOJE, pasta, teto: 4 });
+  const oficina = fila.find((f) => f.gaveta === 'oficina');
+  assert.ok(oficina, 'o título já usado no assunto ainda pode virar capa de formato');
+  assert.strictEqual(oficina.titulo, 'Oficina de Meliponicultura');
+  // E não volta a virar capa de assunto.
+  assert.ok(!fila.some((f) => f.gaveta === 'apicultura' && f.titulo === 'Oficina de Meliponicultura'));
+
+  // Na mesma rodada, porém, um título rende UMA imagem só: quem abre as duas
+  // gavetas abre a de formato, e o assunto fica com a ação seguinte.
+  const limpa = montarFila({ acoes: FEED.acoes, hoje: HOJE, pasta: pastaDeTeste(), teto: 4 });
+  const doTitulo = limpa.filter((f) => f.titulo === 'Oficina de Meliponicultura');
+  assert.strictEqual(doTitulo.length, 1, 'uma rodada não paga duas vezes o mesmo título');
+  assert.strictEqual(doTitulo[0].gaveta, 'oficina');
+});
