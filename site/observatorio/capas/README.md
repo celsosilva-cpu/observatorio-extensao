@@ -17,6 +17,12 @@ menos peso. Pode salvar em JPEG ou PNG e converter depois.
 
 ## A pasta `campus/`: foto de verdade, não ilustração
 
+> **Guardada, não usada (04/12/2026).** A chave `USAR_FOTO_DE_CAMPUS`, em
+> `site/observatorio/feed.js`, está em `false`: nenhum cartão usa estas fotos
+> hoje. Elas ficam aqui, inteiras, até o Celso olhar o uso delas com calma.
+> Religar é trocar uma palavra. O resto desta seção descreve como funciona
+> quando estiver ligada.
+
 `capas/campus/` guarda outra coisa: a **foto real de cada campus da UFRA**, com
 o nome `<campus>-<numero>.webp` — `belem-1.webp`, `tome-acu-1.webp`. Ela não
 ilustra o assunto da ação; mostra o lugar. O feed usa essas fotos nas ações

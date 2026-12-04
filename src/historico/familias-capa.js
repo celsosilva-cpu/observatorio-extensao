@@ -74,7 +74,7 @@ const FAMILIAS = [
   // fossa ou efluente é saneamento, mesmo citando evapotranspiração.
   ['saneamento',               'Saneamento e esgoto',           /saneament|esgoto|tratamento de agua|efluente|fossa/],
   ['irrigacao',                'Irrigação e água na lavoura',   /irriga|evapotranspirac|manejo de agua/],
-  ['pragas-doencas-plantas',   'Pragas e doenças das plantas',  / praga|fitossanit|fitopatolog|defensivo|entomolog|nematoid|herbicid/],
+  ['pragas-doencas-plantas',   'Pragas e doenças das plantas',  / praga|fitossanit|fitopatolog|defensivo|entomolog|nematoid|herbicid|doenca[s]? (de|da|das) plant/],
   ['agricultura-precisao',     'Agricultura de precisão e drones', /precisao|drone|agricultura digital|vant |piloto remoto/],
   ['agronegocio',              'Agronegócio e cadeias produtivas', /agronegocio| agro |cadeia produtiva|commodit|agropec/],
   ['credito-rural',            'Crédito rural e financiamento', /credito rural|pronaf|financiamento agricola|seguro rural/],

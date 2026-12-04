@@ -150,6 +150,14 @@ function semente(texto) {
 // mesmo dia — "essas fotos institucionais têm que ser exceção, não regra, só em
 // caso de algo muito institucional" — e a regra encolheu para o que está
 // abaixo. Se voltar a crescer, lembre do workshop de proteômica.
+// A CHAVE ESTÁ DESLIGADA (04/12/2026). As fotos dos campi continuam guardadas
+// em capas/campus/ e toda a regra abaixo continua de pé e testada, mas nenhum
+// cartão usa foto de campus hoje: o Celso pediu para guardar e olhar com calma
+// noutro momento — "vamos guardar ela nas pastas e deixar para outro momento
+// que eu analise melhor". Para religar, basta trocar false por true aqui; nada
+// mais precisa mudar.
+const USAR_FOTO_DE_CAMPUS = false;
+
 const FAMILIAS_INSTITUCIONAIS = [
   'vida-universitaria',
   'vestibular-enem',
@@ -187,6 +195,7 @@ function slugDoCampus(nome) {
 // Qual capa usar. Ordem de preferência (docs/feed-explore-extensao.md §6.1):
 //   1. foto real da ação, cadastrada no SIGAA
 //   2. foto do campus, quando a ação é institucional e a foto existe
+//      (DESLIGADO hoje: veja USAR_FOTO_DE_CAMPUS logo acima)
 //   3. imagem da família do título
 //   4. capa desenhada por código
 //
@@ -198,7 +207,7 @@ function escolherCapa(acao, indice) {
 
   const familia = acao && acao.fam;
 
-  if (ehInstitucional(acao)) {
+  if (USAR_FOTO_DE_CAMPUS && ehInstitucional(acao)) {
     const slug = slugDoCampus(acao.campus);
     const fotos = slug && indice && indice.campi && indice.campi[slug];
     if (fotos && fotos.length) {
@@ -279,7 +288,7 @@ if (typeof module !== 'undefined') {
   module.exports = {
     DIAS_BREVE, ABAS, abaDaAcao, separarAbas, rotuloDeData, rotuloDePrazo,
     situacaoNoTempo, escolherCapa, slugDoCampus, ehInstitucional,
-    FAMILIAS_INSTITUCIONAIS, TITULOS_INSTITUCIONAIS,
+    FAMILIAS_INSTITUCIONAIS, TITULOS_INSTITUCIONAIS, USAR_FOTO_DE_CAMPUS,
     movimentoDaCapa, MOVIMENTOS, iniciais,
     nomeCurto, linkDoSigaa, filtrar, diasEntre, semente,
   };

@@ -34,49 +34,124 @@
 
 const { FAMILIAS } = require('./familias-capa');
 
-// O LUGAR É A UNIVERSIDADE, e isso precisou ser dito.
-// A receita antiga dizia só "a Amazônia paraense, lugares simples e honestos",
-// e o gerador entendeu aldeia: escola de tábua no meio do mato, casa de palha,
-// beira de rio. Saía uma universidade ribeirinha, que a UFRA não é. O lugar
-// agora é nomeado — o campus de 1958 (arcada branca, esquadria verde, telha de
-// barro, gramado, o lago na frente), os laboratórios e a fazenda experimental.
+// O LUGAR É A UNIVERSIDADE, e isso precisou ser dito DUAS VEZES.
+//
+// A receita original dizia só "a Amazônia paraense, lugares simples e
+// honestos", e o gerador entendeu aldeia: escola de tábua, casa de palha,
+// beira de rio. Nomeamos então o campus de 1958 — arcada branca, esquadria
+// verde, telha de barro, gramado, o lago na frente.
+//
+// NÃO BASTOU. Em 04/12/2026 o Celso olhou as 31 capas prontas e disse que
+// ainda estavam "com coisas ribeirinhas", e estava certo: metade delas tinha
+// um rio ao fundo. A pipeta da capa de biologia molecular — que o pedido
+// mandava ser um LABORATÓRIO — saiu numa mesa à beira d'água. O caderno da
+// metodologia científica, idem. O motivo é que o pedido descrevia o lugar como
+// paisagem para TODAS as cenas, inclusive as de dentro de prédio, e citava "o
+// lago" logo no começo: o gerador ouvia "Amazônia + lago" e punha água em tudo.
+//
+// Duas correções:
+//   1. O lago saiu do texto do lugar. Ele existe no campus, mas é ímã de rio.
+//   2. Cena de dentro de prédio recebe outro lugar — paredes, teto, piso —, e
+//      não a descrição do campus visto de fora.
 // A Amazônia continua inteira: muda de endereço, não de bioma.
-const LUGAR = [
-  'Place: a federal agricultural university in Belém, in the Brazilian Amazon (state of Pará) —',
-  'its campus, its laboratories and its experimental farm.',
+const LUGAR_EXTERIOR = [
+  'Place: the grounds of a federal agricultural university in Belém, in the Brazilian Amazon (state of Pará) —',
+  'its campus and its experimental farm.',
   'The campus: long two-storey 1950s institutional buildings in white plaster with round-arched arcades,',
-  'tall windows with green timber frames and red clay tile roofs; mown lawns, a still lake,',
+  'tall windows with green timber frames and red clay tile roofs; mown lawns,',
   'very tall mango trees and palms; humid tropical light.',
   'Everything well kept, well equipped and professional — the working face of a public university.',
 ].join(' ');
 
+const LUGAR_INTERIOR = [
+  'Place: INDOORS, inside a building of a federal agricultural university in Belém, in the Brazilian Amazon —',
+  'a laboratory, clinic, classroom, workshop, kitchen or office.',
+  'Painted masonry walls, a visible ceiling, tiled or poured floors, proper furniture, modern working equipment;',
+  'daylight through tall windows with green timber frames.',
+  'The frame stays inside the room: no landscape, no horizon, no open country —',
+  'and if a window shows anything, it shows only lawn and trees.',
+].join(' ');
+
+// AS CENAS QUE ACONTECEM DENTRO DE PRÉDIO. Sem esta lista o gerador leva o
+// microscópio para o quintal. Quem acrescentar cena de laboratório, sala,
+// cozinha, clínica ou escritório tem que escrever o slug aqui — há teste
+// conferindo que todo slug daqui existe mesmo em CENAS.
+const CENAS_INTERNAS = new Set([
+  // pecuária e animais
+  'suinocultura', 'caes-gatos', 'reproducao-animal', 'clinica-veterinaria', 'farmacologia-animal',
+  // agricultura
+  'credito-rural',
+  // floresta
+  'madeira-tecnologia',
+  // ambiente
+  'residuos-reciclagem',
+  // águas e vida
+  'organismos-aquaticos', 'botanica-flora', 'microbiologia', 'genetica-biotecnologia',
+  'parasitologia', 'biologia-geral',
+  // saúde
+  'saude-mental', 'saude-da-mulher', 'saude-do-homem', 'primeiros-socorros', 'doencas-infecciosas',
+  'nutricao-humana', 'enfermagem', 'odontologia', 'farmacia-humana', 'saude-geral',
+  // alimentos
+  'tecnologia-alimentos', 'panificacao', 'boas-praticas-alimentos', 'seguranca-alimentar', 'gastronomia',
+  // educação
+  'educacao-inclusiva', 'formacao-docente', 'alfabetizacao', 'literatura-sarau', 'vestibular-enem',
+  'ensino-superior', 'educacao-basica', 'educacao-geral',
+  // pesquisa e técnica
+  'metodologia-cientifica', 'lattes-curriculo', 'idiomas', 'oratoria-comunicacao', 'informatica-basica',
+  'programacao', 'geoprocessamento', 'sensoriamento-remoto', 'estatistica-dados',
+  'inteligencia-artificial', 'design-midias', 'engenharia-geral',
+  // gestão e sociedade
+  'empreendedorismo', 'contabilidade-financas', 'cooperativismo', 'gestao-publica',
+  'administracao-organizacoes', 'direitos-humanos', 'genero-raca', 'povos-tradicionais',
+  'cultura-arte', 'eventos-academicos',
+]);
+
+// AS ÚNICAS CENAS EM QUE PODE HAVER RIO, LAGO OU BARCO: aquelas em que a água
+// é o assunto. Em todas as outras a água está proibida, inclusive ao fundo —
+// é esta proibição que tira o ar de beira de rio das capas de laboratório, de
+// sala de aula e de escritório.
+const CENAS_COM_AGUA = new Set([
+  'bubalinocultura', 'recursos-hidricos', 'poluicao', 'meio-ambiente-geral',
+  'pesca-artesanal', 'aquicultura', 'organismos-aquaticos', 'turismo-patrimonio',
+]);
+
+// O estilo não carrega mais o lugar: o lugar entra depois, e depende da cena.
 const ESTILOS = {
   foto: [
     'Vertical documentary photograph, 2:3 aspect ratio, 35mm reportage style, natural available light,',
     'unsaturated true-to-life colours, shallow depth of field.',
-    LUGAR,
   ].join(' '),
   ilustracao: [
     'Vertical flat editorial illustration, 2:3 aspect ratio, simple geometric shapes, soft paper grain,',
     'no outlines, no photorealism.',
     'Strictly limited palette: deep forest green, cream, warm sand, one terracotta accent.',
-    LUGAR,
     'Figures are stylised silhouettes with no facial features.',
   ].join(' '),
 };
+
+// Onde a cena se passa. Dentro de prédio, o lugar é a sala; fora, o campus.
+const lugarDaCena = (slug) => (CENAS_INTERNAS.has(slug) ? LUGAR_INTERIOR : LUGAR_EXTERIOR);
 
 const REGRAS = [
   'Composition is critical: the main subject must be CENTRED IN THE UPPER-MIDDLE BAND of the frame,',
   'roughly between 20% and 55% of the height, with clear breathing room above it.',
   'The top 15% and the bottom 40% must stay calm and uncluttered — sky, canopy, wall, ground,',
-  'shadow, water or a plain surface — because interface elements and text are laid over both.',
+  'shadow or a plain surface — because interface elements and text are laid over both.',
   'Nothing important may touch the top or bottom edge.',
   'People are seen from behind, at a distance, or only their hands; no recognizable faces, no portraits.',
+  'NOBODY FACES THE CAMERA and nobody is close enough for a face to be read: no head-on figure in the',
+  'foreground, no person filling the frame, not even out of focus. A single seated person at a desk,',
+  'photographed from the front, is exactly what this forbids.',
   'Absolutely no text, letters, numbers, signage, logos, watermarks or university branding.',
-  'This is a university, not a village: no stilt houses, no wooden shacks, no thatched roofs,',
-  'no canoes or river boats, no earth-floor huts, no improvised furniture, no imagery of poverty —',
-  'unless the subject itself is river fishing or a visit to a family farm, and even then the work',
-  'shown is skilled and dignified.',
+  'This is a public university at work: everything shown is solidly built, well kept and properly equipped.',
+  'No stilt houses, no wooden plank shacks, no thatched roofs, no earth-floor huts, no improvised',
+  'furniture, no plastic monobloc chairs, no imagery of poverty or precariousness.',
+].join(' ');
+
+// A frase que faltava. Vale para toda cena cujo assunto não é a água.
+const SEM_AGUA = [
+  'There is NO water in this picture: no river, no lake, no stream, no pond, no riverbank, no waterfront,',
+  'no boats and no canoes — not in the subject, not in the background, not through a window.',
 ].join(' ');
 
 // A cena de cada família. Uma linha por família, na ordem de familias-capa.js.
@@ -102,14 +177,14 @@ const CENAS = {
 
   // ---------- Agricultura ----------
   'solos-fertilidade': 'hands holding dark crumbly soil over an open soil profile pit, measuring tape along the layers',
-  'agricultura-familiar': 'a small family plot with mixed crops, a simple wooden house and a wheelbarrow',
+  'agricultura-familiar': 'a small family plot of mixed vegetables and fruit trees in neat beds, a wheelbarrow and hand tools, a tidy brick farmhouse with a tiled roof in the distance',
   agroecologia: 'a diverse polyculture bed with companion plants, compost heap, no machinery',
   'olericultura-horta': 'neat raised vegetable beds with lettuce and herbs under shade cloth',
   fruticultura: 'ripening tropical fruit on the branch — orange, guava, cupuaçu — in a tidy orchard',
   'acai-cacau': 'açaí palms and cacao pods, a woven basket of purple açaí berries',
   'graos-cereais': 'rows of maize and soy at knee height, grain in cupped hands',
   'palmaceas-dende': 'oil palm plantation in orderly rows, fresh fruit bunch on the ground',
-  mandioca: 'cassava roots freshly pulled, a flour house with a wide toasting pan',
+  mandioca: 'freshly pulled cassava roots on a work table beside a wide toasting pan in a tidy flour house',
   'pimenta-especiarias': 'black pepper vines on posts and drying spices on a cloth',
   'sementes-mudas': 'seedling trays in a shaded nursery, small plants in black bags',
   irrigacao: 'drip irrigation lines glistening in a crop row, a water valve',
@@ -177,16 +252,16 @@ const CENAS = {
   // ---------- Educação ----------
   'educacao-inclusiva': 'a university classroom with a ramp, braille material and hands signing, warm light',
   'formacao-docente': 'teachers in a university workshop room around a table of lesson materials, seen from behind',
-  'educacao-do-campo': 'a small rural school building with a dirt yard and green surroundings',
+  'educacao-do-campo': 'a modest rural school in painted masonry with a flagpole, a swept yard and bicycles parked outside, green fields beyond',
   alfabetizacao: 'an exercise book with large handwriting, a pencil and a child-sized chair',
-  'literatura-sarau': 'a circle of chairs for a poetry reading under a university arcade, open books and a microphone, warm evening light',
+  'literatura-sarau': 'a circle of wooden chairs for a poetry reading in a university hall, open books and a microphone on a stand, warm evening light',
   'vestibular-enem': 'a study desk with answer sheet, pencil and a stack of revision books',
   'ensino-superior': 'a university lecture hall seen from the back, empty tiered seats, daylight through tall green-framed windows',
   'educacao-basica': 'a primary school classroom with coloured chairs and children seen from behind',
   'educacao-geral': 'an open notebook and chalk on a desk in a bright university classroom, whitewashed wall and a green-framed window onto the lawn',
 
   // ---------- Pesquisa e técnica ----------
-  'metodologia-cientifica': 'a desk in a university study room with a research notebook, printed articles and a pen, focused work',
+  'metodologia-cientifica': 'an open research notebook, printed articles and a pen on a desk in a quiet university study room, nobody in the frame',
   'lattes-curriculo': 'a tidy desk with a printed curriculum vitae, laptop and coffee cup',
   idiomas: 'language study materials — dictionaries, flashcards and headphones — on a desk',
   'oratoria-comunicacao': 'a microphone on a stand facing an empty university auditorium, stage light',
@@ -207,9 +282,9 @@ const CENAS = {
   'administracao-organizacoes': 'a planning board with sticky notes and a meeting table, seen from the side',
   'direitos-humanos': 'open hands raised together in a community hall, banner cloth without writing',
   'genero-raca': 'a diverse group of people seen from behind in a community gathering, colourful cloth',
-  'povos-tradicionais': 'traditional Amazonian basketry and woven fibre crafts on an earthen floor',
+  'povos-tradicionais': 'traditional Amazonian basketry and woven fibre crafts laid out on a table at a university exhibition',
   'turismo-patrimonio': 'a historic tiled façade in a riverside town, boats on the water beyond',
-  'cultura-arte': 'drums, strings and painted wooden craft of Amazonian culture on a stage edge',
+  'cultura-arte': 'drums, strings and painted Amazonian craft on the edge of a lit stage inside a university hall',
   'esporte-jogos': 'an outdoor community sports court at golden hour, ball on the ground',
   'vida-universitaria': 'a campus walkway under very tall mango trees, the white arcaded façade of the main building beyond, students seen from a distance',
   'eventos-academicos': 'a university auditorium before a conference, rows of seats and a lectern, plain banner cloth without writing',
@@ -255,7 +330,12 @@ function promptDaCapa(slug, { estilo = 'foto', titulo = null } = {}) {
   const dica = limpo
     ? ` The scene should evoke this specific activity, without ever writing it: "${limpo}".`
     : '';
-  return `${ESTILOS[estilo]} Subject: ${cena}.${dica} ${REGRAS}`;
+  const agua = CENAS_COM_AGUA.has(slug) ? '' : ` ${SEM_AGUA}`;
+  return `${ESTILOS[estilo]} ${lugarDaCena(slug)} Subject: ${cena}.${dica} ${REGRAS}${agua}`;
 }
 
-module.exports = { promptDaCapa, limparTitulo, CENAS, ESTILOS, REGRAS, familiasSemCena, cenasOrfas, estiloValido };
+module.exports = {
+  promptDaCapa, limparTitulo, CENAS, ESTILOS, REGRAS, SEM_AGUA,
+  LUGAR_INTERIOR, LUGAR_EXTERIOR, CENAS_INTERNAS, CENAS_COM_AGUA, lugarDaCena,
+  familiasSemCena, cenasOrfas, estiloValido,
+};

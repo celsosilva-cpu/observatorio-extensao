@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const {
   ABAS, abaDaAcao, separarAbas, rotuloDeData, rotuloDePrazo, situacaoNoTempo,
-  escolherCapa, slugDoCampus, ehInstitucional, FAMILIAS_INSTITUCIONAIS,
+  escolherCapa, slugDoCampus, ehInstitucional, FAMILIAS_INSTITUCIONAIS, USAR_FOTO_DE_CAMPUS,
   movimentoDaCapa, MOVIMENTOS, iniciais, nomeCurto, linkDoSigaa,
   filtrar, diasEntre, semente,
 } = require('../site/observatorio/feed');
@@ -104,27 +104,29 @@ test('institucional é exceção: só o que fala da própria universidade', () =
   assert.ok(!ehInstitucional(null));
 });
 
-test('ação institucional mostra a foto do campus dela, não um desenho de IA', () => {
+test('com a chave desligada, nenhum cartão usa foto de campus', () => {
+  // A chave USAR_FOTO_DE_CAMPUS está em false desde 04/12/2026: as fotos dos
+  // campi ficam guardadas, e o cartão cai para a imagem da família. Este teste
+  // vale dos dois lados — se alguém religar a chave, ele cobra o outro
+  // comportamento em vez de quebrar.
   const indice = {
     familias: { 'vida-universitaria': ['vida-universitaria-1.webp'] },
     campi: { capanema: ['capanema-1.webp'], belem: ['belem-1.webp'] },
   };
-
-  // Institucional e com foto do campus: a foto ganha da imagem da família.
   const capa = escolherCapa(acao({ fam: 'vida-universitaria', campus: 'Capanema' }), indice);
-  assert.strictEqual(capa.tipo, 'campus');
-  assert.strictEqual(capa.arquivo, 'campus/capanema-1.webp');
-  assert.strictEqual(capa.selo, 'Campus Capanema');
 
-  // Institucional num campus SEM foto: cai para a imagem da família.
-  assert.strictEqual(
-    escolherCapa(acao({ fam: 'vida-universitaria', campus: 'Capitão Poço' }), indice).tipo,
-    'imagem',
-  );
+  if (USAR_FOTO_DE_CAMPUS) {
+    assert.strictEqual(capa.tipo, 'campus');
+    assert.strictEqual(capa.arquivo, 'campus/capanema-1.webp');
+    assert.strictEqual(capa.selo, 'Campus Capanema');
+  } else {
+    assert.strictEqual(capa.tipo, 'imagem');
+    assert.strictEqual(capa.selo, 'imagem ilustrativa · IA');
+  }
 
-  // Não institucional: a foto do campus não entra, mesmo existindo.
+  // Institucional num campus sem imagem nenhuma: sobra a capa desenhada.
   assert.strictEqual(
-    escolherCapa(acao({ fam: 'caes-gatos', campus: 'Belém' }), indice).tipo,
+    escolherCapa(acao({ fam: 'turismo-patrimonio', campus: 'Capitão Poço' }), indice).tipo,
     'desenho',
   );
 
@@ -144,9 +146,10 @@ test('o selo diz IA só quando a imagem é de IA', () => {
     campi: { belem: ['belem-1.webp'] },
   };
   assert.strictEqual(escolherCapa(acao({ fam: 'caes-gatos' }), indice).selo, 'imagem ilustrativa · IA');
+  // Com a chave desligada não existe mais selo de campus em cartão nenhum.
   assert.strictEqual(
     escolherCapa(acao({ fam: 'vida-universitaria', campus: 'Belém' }), indice).selo,
-    'Campus Belém',
+    USAR_FOTO_DE_CAMPUS ? 'Campus Belém' : 'capa desenhada',
   );
   assert.strictEqual(escolherCapa(acao({ foto: 'real.jpg' }), indice).selo, null);
 });

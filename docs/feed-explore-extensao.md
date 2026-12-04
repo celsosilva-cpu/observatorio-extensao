@@ -150,8 +150,17 @@ Para cada ação, a primeira que existir vence:
    5618). O gerador grava `foto: null`; se gravasse o endereço, 167 cartões
    mostrariam imagem quebrada. A ordem de preferência fica escrita, pronta para
    o dia em que a STIC consertar o servidor de arquivos.
-2. **Foto do campus da ação** — e isto é **exceção, não regra** (04/12/2026).
-   Entra só quando a ação fala da PRÓPRIA universidade: aniversário de campus,
+2. **Foto do campus da ação** — *guardada, não usada* (04/12/2026, fim do dia).
+   A chave `USAR_FOTO_DE_CAMPUS` em `site/observatorio/feed.js` está em `false`:
+   nenhum cartão usa foto de campus hoje. As cinco fotos continuam em
+   `capas/campus/`, a regra abaixo continua escrita e testada, e religar é
+   trocar uma palavra. O pedido do Celso foi guardar e olhar com calma noutro
+   momento: *"não gostei ainda do uso dessas fotos institucionais; vamos
+   guardar ela nas pastas e deixar para outro momento que eu analise melhor"*.
+   Enquanto a chave estiver desligada, essas 6 ações caem no item 3.
+
+   **A regra, para quando voltar.** Entra só quando a ação fala da PRÓPRIA
+   universidade: aniversário de campus,
    semana do calouro, dia do calouro, colação de grau, bodas de formatura. Aí o
    retrato certo não é um desenho de máquina sobre o tema — é a foto do lugar,
    e nós a temos. As fotos vivem em `capas/campus/<campus>-<n>` e o selo do
@@ -278,6 +287,33 @@ precisa ser tão calmo quanto o pé.
 **Nunca rosto reconhecível, nunca logotipo, nunca texto na imagem.** As pessoas
 aparecem de costas, de longe ou só pelas mãos. Rosto inventado por máquina num
 site da universidade seria tomado por gente de verdade que esteve lá.
+
+**O lugar precisou ser dito duas vezes (04/12/2026).** A receita original dizia
+só "a Amazônia paraense, lugares simples e honestos", e o gerador entendeu
+*aldeia*: escola de tábua, casa de palha, beira de rio. Nomeamos então o campus
+— arcada branca, esquadria verde, telha de barro, gramado, o lago na frente.
+**Não bastou.** Com 31 capas prontas, o Celso olhou e disse que ainda estavam
+*"com coisas ribeirinhas"*, e estava certo: a pipeta da capa de biologia
+molecular, que o pedido mandava ser um LABORATÓRIO, saiu numa mesa à beira
+d'água; o caderno da metodologia científica, idem; a agricultura familiar virou
+um barraco de tábua.
+
+Duas causas, duas correções:
+
+| O que estava errado | O que passou a valer |
+|---|---|
+| O pedido descrevia o campus **visto de fora** para todas as cenas, laboratório incluído | Cena de dentro de prédio recebe outro lugar: paredes, teto, piso, janela de esquadria verde, e a frase *"a imagem fica dentro da sala"*. Quais são elas está em `CENAS_INTERNAS` — 59 das 112 |
+| O texto do lugar citava "o lago" logo no começo | O lago saiu. Ele existe no campus, mas é ímã de rio |
+| A proibição de construção precária tinha uma válvula de escape ("a não ser que o assunto seja…") | A válvula fechou, e entrou uma frase direta: **não há água nesta imagem** — nem rio, nem lago, nem barco, nem ao fundo, nem pela janela. Só escapam as 8 famílias em que a água É o assunto (`CENAS_COM_AGUA`): pesca, aquicultura, recursos hídricos, búfalo… |
+
+Três cenas também pediam o que não deviam e foram reescritas: a agricultura
+familiar pedia *"uma casa simples de madeira"*, os povos tradicionais pediam
+*"chão de terra batida"* e a escola do campo pedia *"terreiro de terra"*. Há
+teste varrendo todas as cenas atrás dessas palavras.
+
+Das 31 capas, **19 foram refeitas** com a receita nova; as 12 que já se
+passavam ao ar livre por bom motivo — silo, drone sobre a lavoura, perfil de
+solo, trilha na mata — ficaram como estavam.
 
 #### Como rodar
 

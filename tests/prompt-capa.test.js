@@ -2,7 +2,9 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { promptDaCapa, CENAS, familiasSemCena, cenasOrfas } = require('../src/historico/prompt-capa');
+const {
+  promptDaCapa, CENAS, CENAS_INTERNAS, CENAS_COM_AGUA, familiasSemCena, cenasOrfas,
+} = require('../src/historico/prompt-capa');
 const { FAMILIAS } = require('../src/historico/familias-capa');
 
 test('toda família tem cena escrita, e nenhuma cena sobrou de família extinta', () => {
@@ -91,4 +93,46 @@ test('com título, o pedido ganha o assunto exato e proíbe escrevê-lo', () => 
   assert.match(comTitulo, /Curso de Meliponicultura na Comunidade|Meliponicultura na Comunidade/);
   assert.match(comTitulo, /without ever writing it/i);
   assert.ok(!sem.includes('evoke this specific activity'), 'sem título, capa genérica da família');
+});
+
+test('cena de dentro de prédio não ganha descrição de paisagem', () => {
+  // 04/12/2026: a capa de biologia molecular saía com um rio ao fundo porque o
+  // pedido descrevia o campus visto de fora para TODAS as cenas, laboratório
+  // incluído. Agora o lugar depende da cena.
+  const dentro = promptDaCapa('genetica-biotecnologia');
+  assert.match(dentro, /INDOORS/);
+  assert.match(dentro, /no landscape, no horizon/);
+  assert.ok(!/mown lawns, very tall mango trees/.test(dentro), 'cena interna não leva o campus visto de fora');
+
+  const fora = promptDaCapa('vida-universitaria');
+  assert.match(fora, /round-arched arcades/);
+  assert.ok(!/INDOORS/.test(fora));
+});
+
+test('só tem água na capa quando a água é o assunto', () => {
+  for (const slug of Object.keys(CENAS)) {
+    const pedido = promptDaCapa(slug);
+    if (CENAS_COM_AGUA.has(slug)) {
+      assert.ok(!/There is NO water/.test(pedido), `${slug} tem a água como assunto e não pode ser proibida`);
+    } else {
+      assert.match(pedido, /There is NO water in this picture/, `${slug} precisa da proibição da água`);
+    }
+  }
+  // O lago do campus saiu do texto do lugar: é ímã de rio.
+  assert.ok(!/still lake/.test(promptDaCapa('vida-universitaria')));
+});
+
+test('as duas listas de cena falam de famílias que existem', () => {
+  for (const slug of [...CENAS_INTERNAS, ...CENAS_COM_AGUA]) {
+    assert.ok(CENAS[slug], `${slug} está numa lista de cena, mas não tem cena escrita`);
+  }
+});
+
+test('nenhuma cena pede casa de tábua, palha ou chão de terra', () => {
+  // O que o Celso chamou de "coisas ribeirinhas": a cena da agricultura
+  // familiar pedia "a simple wooden house" e o gerador entregou um barraco.
+  const ribeirinho = /(wooden house|shack|hut|thatch|stilt|earthen floor|dirt yard)/i;
+  for (const [slug, cena] of Object.entries(CENAS)) {
+    assert.ok(!ribeirinho.test(cena), `a cena de ${slug} pede construção precária: ${cena}`);
+  }
 });
