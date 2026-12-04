@@ -139,25 +139,49 @@ function semente(texto) {
   return n;
 }
 
-// AS FAMÍLIAS INSTITUCIONAIS. Nestas, o assunto da ação É a universidade:
-// aniversário de campus, semana do calouro, encontro acadêmico, preparação para
-// o ENADE. O retrato certo aí não é um desenho de IA sobre o tema — é a foto do
-// campus onde a coisa acontece. Em 04/12/2026 o Celso pediu isso com todas as
-// letras: "tem imagem que tem que ser dividida por campus" e "isso precisa ser
-// coerente". A lista é curta de propósito; crescer é só acrescentar um slug.
+// A FOTO DO CAMPUS É EXCEÇÃO, NÃO REGRA. Ela entra só quando a ação fala da
+// PRÓPRIA universidade: aniversário de campus, semana do calouro, colação de
+// grau, aula inaugural. Nesses casos o retrato certo não é um desenho de IA
+// sobre o tema — é a foto do lugar, e nós a temos.
+//
+// Na primeira versão (04/12/2026) a lista incluía 'eventos-academicos' e
+// 'ensino-superior', e isso pegava 47 ações: um workshop de proteômica ganhava
+// a foto do Prédio Central só por ser "evento acadêmico". O Celso cortou no
+// mesmo dia — "essas fotos institucionais têm que ser exceção, não regra, só em
+// caso de algo muito institucional" — e a regra encolheu para o que está
+// abaixo. Se voltar a crescer, lembre do workshop de proteômica.
 const FAMILIAS_INSTITUCIONAIS = [
   'vida-universitaria',
-  'eventos-academicos',
-  'ensino-superior',
   'vestibular-enem',
 ];
+
+// A família vem do título e às vezes erra o alvo: "Semana de Boas Vindas aos
+// Calouros de Enfermagem" cai em 'enfermagem', mas é tão institucional quanto
+// um aniversário de campus. Estas expressões no título resgatam esses casos.
+// "Aula inaugural" ficou de FORA de propósito: no SIGAA ela quase sempre abre
+// um curso qualquer ("Aula inaugural do curso de Educação Bilíngue de Surdos"),
+// e aí a foto do campus não tem nada a ver com o assunto.
+const TITULOS_INSTITUCIONAIS = [
+  'calouro', 'boas vindas', 'boas-vindas', 'colacao de grau',
+  'aniversario da ufra', 'aniversario do campus', 'aniversario de campus',
+];
+
+// Sem acento e em minúsculas, para casar com título gravado de qualquer jeito.
+function semAcento(texto) {
+  return String(texto ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
+function ehInstitucional(acao) {
+  if (!acao) return false;
+  if (acao.fam && FAMILIAS_INSTITUCIONAIS.indexOf(acao.fam) >= 0) return true;
+  const t = semAcento(acao.tit);
+  return TITULOS_INSTITUCIONAIS.some((m) => t.includes(m));
+}
 
 // "Capitão Poço" → "capitao-poco". O feed.json grava o campus com acento e
 // espaço; o arquivo da foto não pode ter nenhum dos dois.
 function slugDoCampus(nome) {
-  return String(nome ?? '')
-    .normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return semAcento(nome).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
 // Qual capa usar. Ordem de preferência (docs/feed-explore-extensao.md §6.1):
@@ -174,7 +198,7 @@ function escolherCapa(acao, indice) {
 
   const familia = acao && acao.fam;
 
-  if (familia && FAMILIAS_INSTITUCIONAIS.indexOf(familia) >= 0) {
+  if (ehInstitucional(acao)) {
     const slug = slugDoCampus(acao.campus);
     const fotos = slug && indice && indice.campi && indice.campi[slug];
     if (fotos && fotos.length) {
@@ -254,7 +278,8 @@ function filtrar(acoes, { campus, tipo, busca } = {}) {
 if (typeof module !== 'undefined') {
   module.exports = {
     DIAS_BREVE, ABAS, abaDaAcao, separarAbas, rotuloDeData, rotuloDePrazo,
-    situacaoNoTempo, escolherCapa, slugDoCampus, FAMILIAS_INSTITUCIONAIS,
+    situacaoNoTempo, escolherCapa, slugDoCampus, ehInstitucional,
+    FAMILIAS_INSTITUCIONAIS, TITULOS_INSTITUCIONAIS,
     movimentoDaCapa, MOVIMENTOS, iniciais,
     nomeCurto, linkDoSigaa, filtrar, diasEntre, semente,
   };

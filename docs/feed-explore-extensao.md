@@ -150,17 +150,27 @@ Para cada ação, a primeira que existir vence:
    5618). O gerador grava `foto: null`; se gravasse o endereço, 167 cartões
    mostrariam imagem quebrada. A ordem de preferência fica escrita, pronta para
    o dia em que a STIC consertar o servidor de arquivos.
-2. **Foto do campus da ação**, quando a ação é institucional (04/12/2026). Em
-   `vida-universitaria`, `eventos-academicos`, `ensino-superior` e
-   `vestibular-enem` o assunto da ação É a universidade: aniversário de campus,
-   semana do calouro, encontro acadêmico, preparação para o ENADE. Aí o retrato
-   certo não é um desenho de máquina sobre o tema — é a foto do lugar onde a
-   coisa acontece, e nós a temos. As fotos vivem em `capas/campus/<campus>-<n>`
-   e o selo do canto diz "Campus Capanema", não "imagem ilustrativa · IA".
-   **42 das 47** ações institucionais da primeira leva recebem foto assim.
-   A lista de famílias institucionais está em `site/observatorio/feed.js`
-   (`FAMILIAS_INSTITUCIONAIS`) e é curta de propósito: crescer é acrescentar um
-   slug. Campus sem foto cai no item seguinte, sem quebrar nada.
+2. **Foto do campus da ação** — e isto é **exceção, não regra** (04/12/2026).
+   Entra só quando a ação fala da PRÓPRIA universidade: aniversário de campus,
+   semana do calouro, dia do calouro, colação de grau, bodas de formatura. Aí o
+   retrato certo não é um desenho de máquina sobre o tema — é a foto do lugar,
+   e nós a temos. As fotos vivem em `capas/campus/<campus>-<n>` e o selo do
+   canto diz "Campus Capanema", não "imagem ilustrativa · IA".
+   São **6 ações** das 579, todas com foto.
+
+   A regra nasceu larga e foi cortada no mesmo dia. A primeira versão incluía
+   as famílias `eventos-academicos` e `ensino-superior` e pegava 47 ações — um
+   workshop de proteômica ganhava a foto do Prédio Central só por ser "evento
+   acadêmico". O Celso cortou: *"essas fotos institucionais têm que ser exceção,
+   não regra, só em caso de algo muito institucional"*. Quem for alargar de novo
+   que se lembre do workshop de proteômica.
+
+   Quem decide é `ehInstitucional()` em `site/observatorio/feed.js`, por dois
+   caminhos: a família do título (`FAMILIAS_INSTITUCIONAIS`) e, porque a família
+   às vezes erra o alvo — "Semana de Boas Vindas aos Calouros de Enfermagem" cai
+   em `enfermagem` —, uma lista curta de expressões no próprio título
+   (`TITULOS_INSTITUCIONAIS`). Campus sem foto cai no item seguinte, sem
+   quebrar nada.
 3. **Imagem gerada por IA**, para as ações que ainda vão acontecer.
 4. **Capa desenhada por código** — paleta e formas tiradas do id da ação, sempre
    a mesma para a mesma ação. Não custa nada e nunca falta.

@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const {
   ABAS, abaDaAcao, separarAbas, rotuloDeData, rotuloDePrazo, situacaoNoTempo,
-  escolherCapa, slugDoCampus, FAMILIAS_INSTITUCIONAIS,
+  escolherCapa, slugDoCampus, ehInstitucional, FAMILIAS_INSTITUCIONAIS,
   movimentoDaCapa, MOVIMENTOS, iniciais, nomeCurto, linkDoSigaa,
   filtrar, diasEntre, semente,
 } = require('../site/observatorio/feed');
@@ -91,21 +91,34 @@ test('o nome do campus vira nome de arquivo sem acento nem espaço', () => {
   assert.strictEqual(slugDoCampus(null), '');
 });
 
+test('institucional é exceção: só o que fala da própria universidade', () => {
+  assert.ok(ehInstitucional({ fam: 'vida-universitaria', tit: 'XIV Aniversário da UFRA' }));
+  // A família errou o alvo, mas o título salva: isto é semana de calouro.
+  assert.ok(ehInstitucional({ fam: 'enfermagem', tit: 'SEMANA DE BOAS VINDAS AOS CALOUROS DE ENFERMAGEM' }));
+
+  // O que o Celso cortou em 04/12/2026: evento acadêmico NÃO é institucional.
+  assert.ok(!ehInstitucional({ fam: 'eventos-academicos', tit: 'Workshop em Preparação de Amostras para Análises Proteômicas' }));
+  assert.ok(!ehInstitucional({ fam: 'ensino-superior', tit: 'Revisão Preparatória para o ENADE 2026' }));
+  // Aula inaugural de um curso qualquer também não.
+  assert.ok(!ehInstitucional({ fam: 'educacao-inclusiva', tit: 'Aula inaugural do Curso de Educação Bilíngue de Surdos' }));
+  assert.ok(!ehInstitucional(null));
+});
+
 test('ação institucional mostra a foto do campus dela, não um desenho de IA', () => {
   const indice = {
-    familias: { 'eventos-academicos': ['eventos-academicos-1.webp'] },
+    familias: { 'vida-universitaria': ['vida-universitaria-1.webp'] },
     campi: { capanema: ['capanema-1.webp'], belem: ['belem-1.webp'] },
   };
 
   // Institucional e com foto do campus: a foto ganha da imagem da família.
-  const capa = escolherCapa(acao({ fam: 'eventos-academicos', campus: 'Capanema' }), indice);
+  const capa = escolherCapa(acao({ fam: 'vida-universitaria', campus: 'Capanema' }), indice);
   assert.strictEqual(capa.tipo, 'campus');
   assert.strictEqual(capa.arquivo, 'campus/capanema-1.webp');
   assert.strictEqual(capa.selo, 'Campus Capanema');
 
   // Institucional num campus SEM foto: cai para a imagem da família.
   assert.strictEqual(
-    escolherCapa(acao({ fam: 'eventos-academicos', campus: 'Capitão Poço' }), indice).tipo,
+    escolherCapa(acao({ fam: 'vida-universitaria', campus: 'Capitão Poço' }), indice).tipo,
     'imagem',
   );
 
@@ -117,12 +130,12 @@ test('ação institucional mostra a foto do campus dela, não um desenho de IA',
 
   // Foto real da própria ação continua ganhando de tudo.
   assert.strictEqual(
-    escolherCapa(acao({ foto: 'real.jpg', fam: 'eventos-academicos', campus: 'Belém' }), indice).tipo,
+    escolherCapa(acao({ foto: 'real.jpg', fam: 'vida-universitaria', campus: 'Belém' }), indice).tipo,
     'foto',
   );
 
   // A lista institucional não pode ficar vazia por um descuido de edição.
-  assert.ok(FAMILIAS_INSTITUCIONAIS.length >= 3);
+  assert.ok(FAMILIAS_INSTITUCIONAIS.length >= 1);
 });
 
 test('o selo diz IA só quando a imagem é de IA', () => {
