@@ -68,3 +68,54 @@ test('a peneira fina fica por último', () => {
   assert.strictEqual(slugs[slugs.length - 1], 'eventos-academicos');
   assert.strictEqual(slugs[slugs.length - 2], 'vida-universitaria');
 });
+
+test('o nome do grupo não decide o assunto: GERFAM não é agricultura familiar', () => {
+  // 04/12/2026: um sítio ilustrava uma palestra sobre escolha de periódicos.
+  // A sigla do grupo estava na regra — e o GERFAM, olhando os títulos dele na
+  // base, nem é de agricultura familiar: é de ruminantes.
+  assert.strictEqual(
+    familiaDoTitulo('IX CICLO DE PALESTRAS DO GERFAM: MÉTRICAS DE QUALIDADE E ESTRATÉGIAS DE ESCOLHA DE PERIÓDICOS PARA PUBLICAÇÃO DO ARTIGO CIENTÍFICO'),
+    'metodologia-cientifica',
+  );
+  // E o que é agricultura familiar de verdade continua onde estava.
+  assert.strictEqual(familiaDoTitulo('III Simpósio de Agricultura Familiar'), 'agricultura-familiar');
+  assert.strictEqual(
+    familiaDoTitulo('Oficina para mulheres agricultoras familiares do território'),
+    'agricultura-familiar',
+  );
+});
+
+test('pedaço de palavra não pode pegar a palavra errada', () => {
+  // "eLEITORAl" caía em literatura, como "artesanal" já caíra em arte.
+  assert.strictEqual(
+    familiaDoTitulo('Aspectos Introdutórios da Contabilidade Eleitoral: do Registro de Candidatura à Prestação de Contas'),
+    'contabilidade-financas',
+  );
+  // "leitura de mercado" também não é leitura de livro.
+  assert.strictEqual(
+    familiaDoTitulo('Informação Contábil em Perspectiva: confiabilidade informacional e leitura de mercado'),
+    'contabilidade-financas',
+  );
+  // Mas leitura de livro continua sendo.
+  assert.strictEqual(
+    familiaDoTitulo('Encontro Mensal LiterUFRA: discussão da leitura da obra O Bem Amado'),
+    'literatura-sarau',
+  );
+});
+
+test('três buracos de vocabulário que o feed mostrou', () => {
+  // "apícolas" não é "apicultura" — e virava evento acadêmico genérico.
+  assert.strictEqual(familiaDoTitulo('IV Exposição de produtos apícolas'), 'apicultura');
+  // "Tecnológica de Alimentos" não é "tecnologia de alimentos".
+  assert.strictEqual(
+    familiaDoTitulo('Da Matéria-Prima ao Produto: Exposição Tecnológica de Alimentos'),
+    'tecnologia-alimentos',
+  );
+  // Educação financeira é sobre dinheiro, e a capa tem de mostrar dinheiro.
+  assert.strictEqual(
+    familiaDoTitulo('Educação Financeira e Investimentos: introdução às modalidades de aplicação'),
+    'contabilidade-financas',
+  );
+  // Educação segue sendo educação.
+  assert.strictEqual(familiaDoTitulo('DIÁLOGOS COM A EDUCAÇÃO BÁSICA: gestão e avaliação'), 'educacao-basica');
+});

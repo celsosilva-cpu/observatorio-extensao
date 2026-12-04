@@ -326,6 +326,24 @@ Das 31 capas, **19 foram refeitas** com a receita nova; as 12 que já se
 passavam ao ar livre por bom motivo — silo, drone sobre a lavoura, perfil de
 solo, trilha na mata — ficaram como estavam.
 
+**O nome do grupo não é o assunto (04/12/2026).** Um sítio ilustrava a
+palestra *"IX Ciclo de Palestras do GERFAM: métricas de qualidade e estratégias
+de escolha de periódicos"*: a sigla **GERFAM** estava escrita na regra da
+agricultura familiar. Pior — olhando os títulos do grupo na base (2021-2023:
+silagem, gado de leite, ruminantes, genômica, boi gordo), o GERFAM nem é de
+agricultura familiar. Sigla de grupo diz **quem organiza**, não sobre o que é:
+saiu da regra.
+
+Na mesma passada, oito outras ações trocaram de família, e o padrão se repete
+duas vezes: **pedaço de palavra pegando a palavra errada** (como "artesanal" já
+caíra em arte). "e-LEITORA-l" levava uma palestra de contabilidade eleitoral
+para a literatura, e "leitura **de mercado**" levava outra. As demais eram
+buracos de vocabulário: "produtos **apícolas**" não casava com `apicult`,
+"Exposição **Tecnológica** de Alimentos" não casava com "tecnologia de
+alimentos", "**educação financeira**" ia para ensino em vez de finanças, e
+"**educação básica**" não casava com a família da escola. Cada um desses virou
+teste em `tests/familias-capa.test.js`.
+
 #### Como rodar
 
 ```

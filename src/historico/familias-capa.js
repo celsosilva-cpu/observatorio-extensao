@@ -21,6 +21,17 @@
 // "Produção de Sabão Artesanal" caiu em Cultura e Arte por causa de
 // "artesanal".
 //
+// O NOME DO GRUPO NÃO É O ASSUNTO. Em 04/12/2026 o Celso viu um sítio ilustrando
+// "IX CICLO DE PALESTRAS DO GERFAM: MÉTRICAS DE QUALIDADE E ESTRATÉGIAS DE
+// ESCOLHA DE PERIÓDICOS": a sigla GERFAM estava na regra da agricultura
+// familiar. Pior: o GERFAM nem é de agricultura familiar — olhando os títulos
+// dele na base (2021-2023) são silagem, gado de leite, ruminantes, genômica e
+// boi gordo. Sigla de grupo diz QUEM organiza, não SOBRE O QUE É; esta saiu.
+//
+// PEDAÇO DE PALAVRA PEGA PALAVRA ERRADA, de novo. "eLEITORAl" caía em
+// literatura por causa de "leitora", como "artesanal" já caíra em arte. E
+// "leitura DE MERCADO", numa palestra de contabilidade, também. As duas saíram.
+//
 // QUANDO NENHUMA CASA
 // `familiaDoTitulo` devolve null. Quem chama cai para a área temática do
 // SIGAA, e, se nem isso houver, para a capa desenhada por código.
@@ -43,7 +54,7 @@ const FAMILIAS = [
   ['caprinos-ovinos',          'Caprinos e ovinos',             /caprin|ovino|ovinocultura|cabra | ovelh/],
   ['suinocultura',             'Suinocultura',                  /suin|suinocultura| porco/],
   ['avicultura',               'Avicultura',                    /avicult| aves |frango|galinha|postura|codorn/],
-  ['apicultura',               'Apicultura e meliponicultura',  /apicult|melipon|abelha| mel |colmeia/],
+  ['apicultura',               'Apicultura e meliponicultura',  /apicult|apicol|melipon|abelha| mel |colmeia/],
   ['caes-gatos',               'Cães e gatos',                  / caes | cao | gato|canino|felino| pets | pet |prevpet|castrac/],
   ['animais-silvestres',       'Animais silvestres',            /silvestre|quelonio|primata|peconhent|serpente|jacare/],
   ['reproducao-animal',        'Reprodução animal',             /reproduc|inseminac|procriar|embria|semen |genetica animal/],
@@ -57,7 +68,7 @@ const FAMILIAS = [
 
   // ---------- Agricultura ----------
   ['solos-fertilidade',        'Solos e fertilidade',           / solo| solos|fertilidade|adubac|calagem|nutricao de plantas|fertilizante/],
-  ['agricultura-familiar',     'Agricultura familiar',          /agricultura familiar|agricultor familiar|gerfam|familiares/],
+  ['agricultura-familiar',     'Agricultura familiar',          /agricultura familiar|agricultor familiar|familiares/],
   ['agroecologia',             'Agroecologia',                  /agroecolog|organic|permacultur|agricultura sustentav/],
   ['olericultura-horta',       'Hortas e olericultura',         / horta|olericult|hortalic|hidropon/],
   ['fruticultura',             'Fruticultura',                  /fruticult| fruta|frutifer|citros|banana|abacaxi|maracuj/],
@@ -136,7 +147,7 @@ const FAMILIAS = [
   // ---------- Alimentos ----------
   // " conserva " com espaços: solto casaria "CONSERVAção do solo".
   // " massa " idem: solto casaria "bioMASSA".
-  ['tecnologia-alimentos',     'Tecnologia de alimentos',       /tecnologia de aliment|processamento de aliment| conserva | conservas |polpa|desidrat/],
+  ['tecnologia-alimentos',     'Tecnologia de alimentos',       /tecnolog[a-z]* de aliment|processamento de aliment| conserva | conservas |polpa|desidrat/],
   ['panificacao',              'Panificação e confeitaria',     /panific| pao |confeitaria| bolo | massa | massas /],
   ['boas-praticas-alimentos',  'Boas práticas e higiene',       /boas praticas|manipulacao de aliment|higiene|rotulagem/],
   ['seguranca-alimentar',      'Segurança alimentar',           /seguranca alimentar| fome |soberania alimentar|horta comunitaria/],
@@ -149,11 +160,11 @@ const FAMILIAS = [
   ['formacao-docente',         'Formação docente',              /docente|professor|pedagog|formacao continuada|pratica de ensino/],
   ['educacao-do-campo',        'Educação do campo',             /educacao do campo|escola do campo|educacao rural/],
   ['alfabetizacao',            'Alfabetização e letramento',    /alfabetiz|letrament/],
-  ['literatura-sarau',         'Literatura, leitura e sarau',   /literufra|literat| lira | leitura|leitora| livro | obra |poesi|sarau|cordel|escritor|biblio|contacao|literari/],
+  ['literatura-sarau',         'Literatura, leitura e sarau',   /literufra|literat| lira | leitura(?! de mercado)| livro | obra |poesi|sarau|cordel|escritor|biblio|contacao|literari/],
   ['vestibular-enem',          'Vestibular e ENEM',             /vestibul| enem |pre vestibular|cursinho/],
   ['ensino-superior',          'Ensino superior e currículo',   /graduacao| enade |curriculo do curso|licenciatur|ensino superior|pos graduac/],
-  ['educacao-basica',          'Escola e educação básica',      / escola|ensino fundamental|ensino medio| aluno|colegio|infantil|juventude|estudante/],
-  ['educacao-geral',           'Educação e ensino',             /educac| ensino |aprendiz|didatic/],
+  ['educacao-basica',          'Escola e educação básica',      / escola|educacao basica|ensino fundamental|ensino medio| aluno|colegio|infantil|juventude|estudante/],
+  ['educacao-geral',           'Educação e ensino',             /educac(?!ao financeira)| ensino |aprendiz|didatic/],
 
   // ---------- Método e carreira ----------
   ['metodologia-cientifica',   'Metodologia científica',        /metodolog| abnt |normalizac|artigo cientific|monografi| tcc |resumo|plagio|redacao cientific|referencia/],
