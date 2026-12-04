@@ -3604,6 +3604,9 @@
 
   // ---- a OUTRA porta: a pós que PARTICIPA ----
   // Os cartões abaixo não falam da equipe. Falam de quem estava na lista de
+  // participantes marcado como "Externo" ATÉ a correção de 03/12/2026 — depois
+  // dela essas pessoas contam como discentes, e a taxa de externos de cada ano
+  // caiu. O número aqui é o tamanho do que estava errado, não um erro em pé.
   // participantes marcado como "Externo" e, conferido um a um no módulo Stricto
   // do SIGAA, é aluno da pós da UFRA. Vêm de pos-na-extensao.json, que só tem
   // contagem — nenhum nome, nenhum CPF.
@@ -3653,7 +3656,7 @@
         + 'quem <b>organiza</b>, dentro da equipe que executa a ação, e quem <b>participa</b>, na lista de quem recebeu certificado.',
       unidade: 'pessoas distintas — nunca participações',
       formula: 'Duas contagens separadas, que <b>não se somam</b>. Na equipe: cada nome da equipe procurado nos dois módulos do SIGAA, '
-        + 'contado uma vez por modalidade e por ano. Participando: cada participante marcado "Externo" procurado no módulo Stricto, '
+        + 'contado uma vez por modalidade e por ano. Participando: cada participante que ESTAVA marcado "Externo" procurado no módulo Stricto, '
         + 'contado uma vez no conjunto.',
       fonte: 'SIGAA · perfil de cada estudante da equipe (módulos Graduação e Stricto Sensu)'
         + '<br>SIGAA · listas de certificação, conferidas por CPF no módulo Stricto',
@@ -3667,6 +3670,7 @@
             + fmt(pess.posGraduacao || 0) + ' da pós. A pós <b>não entra</b> nos indicadores de estudantes de graduação, '
             + 'cujo denominador é a população de graduação — somá-la seria dividir uma coisa pela outra.</p>' : '')
         + (daPos ? '<p><b>Base da porta de quem participa:</b> ' + fmt(daPos) + ' pessoas. '
+            + '<b>Já corrigido:</b> em 03/12/2026 essas pessoas deixaram de ser contadas como comunidade externa, e a taxa de externos de cada ano caiu junto (2025 foi de 20,4% para 18,7%). O classificador passou a consultar os dois módulos do SIGAA, então isto não volta a acontecer — o que se lê aqui é o tamanho do que estava errado, não um erro em pé. '
             + 'O programa é agrupado pela <b>sigla</b>, nunca pelo nome: o SIGAA escreve o mesmo programa de jeitos diferentes conforme o nível '
             + '(o PPGSPAA é "da Amazônia" no doutorado e "na Amazônia" no mestrado), e agrupar pelo nome partiria um programa em dois. '
             + (semPrograma ? fmt(semPrograma) + ' pessoas ficaram fora da lista de programas porque a ficha veio sem o curso. ' : '')
