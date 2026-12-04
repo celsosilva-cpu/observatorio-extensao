@@ -5,6 +5,8 @@
 //     node scripts/gerar-capas.js --limite=4        gera quatro e para
 //     node scripts/gerar-capas.js --teto=6          quantas imagens cada família guarda
 //     node scripts/gerar-capas.js --estilo=ilustracao
+//     node scripts/gerar-capas.js --teto-formato=6   capas de feira e de oficina
+//     node scripts/gerar-capas.js --sem-formatos     só as capas de assunto
 //
 // COMO O BANCO CRESCE
 // Cada imagem é gerada a partir do TÍTULO de uma ação de verdade — "Capacitação
@@ -24,6 +26,13 @@
 // aberta, depois as em cartaz, depois as que vão acontecer, e só então o que já
 // passou. Se o dinheiro acabar no meio, acabou no lugar certo.
 //
+// AS CAPAS DE FORMATO, uma segunda gaveta (04/12/2026). Feira e oficina têm
+// cena própria: numa feira, o que a imagem precisa mostrar é a feira — barraca,
+// mesa, cartaz, gente andando —, e não o assunto dos estandes. Essas imagens
+// são guardadas pelo FORMATO, não pela família, e vêm primeiro na fila: são 160
+// ações esperando, contra uma gaveta de família que atende 2 ou 3. Para dar
+// variedade, cada uma é gerada a partir de uma ação de ASSUNTO diferente.
+//
 // QUEM ESCOLHE qual das imagens da família cada cartão usa é a página, pelo
 // código da ação — sempre a mesma para a mesma ação, diferente entre ações.
 //
@@ -38,6 +47,7 @@ require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
 const { FAMILIAS, rotuloDaFamilia } = require('../src/historico/familias-capa');
+const { SLUGS_FORMATO, formatoDaAcao } = require('../src/historico/formato-acao');
 const { promptDaCapa, estiloValido } = require('../src/historico/prompt-capa');
 
 const RAIZ = path.join(__dirname, '..', 'site', 'observatorio');
@@ -49,6 +59,7 @@ const MODELO_PADRAO = 'gpt-image-2.6-sunburst';   // o mais novo que a conta ace
 const TAMANHO = '1024x1536';                // vertical, o formato do cartão
 const COMPRESSAO = 72;
 const TETO_PADRAO = 4;                      // imagens guardadas por família
+const TETO_FORMATO = 6;                     // imagens guardadas por formato (feira, oficina)
 const PAUSA_MS = 1500;
 const EXTENSOES = { webp: '.webp', png: '.png', jpeg: '.jpg' };
 
@@ -87,30 +98,64 @@ function urgencia(acao, hoje) {
   return 2;                                                      // já aconteceu
 }
 
-function montarFila({ acoes, hoje, pasta = PASTA, teto = TETO_PADRAO, familias = null }) {
+function montarFila({
+  acoes, hoje, pasta = PASTA, teto = TETO_PADRAO, familias = null,
+  tetoFormato = TETO_FORMATO, formatos = true,
+}) {
   const naPasta = lerPasta(pasta);
   const banco = lerBanco(pasta);
   const titulosUsados = new Set(Object.values(banco.imagens || {}).map((i) => i.titulo));
   const quantas = {};
   for (const slug of Object.keys(naPasta)) quantas[slug] = naPasta[slug].length;
 
-  const candidatas = (acoes || [])
-    .filter((a) => a.fam && SLUGS.has(a.fam))
-    .filter((a) => !familias || familias.includes(a.fam))
-    .filter((a) => !titulosUsados.has(a.tit))
-    .sort((a, b) => urgencia(a, hoje) - urgencia(b, hoje)
-      || String(b.ini || '').localeCompare(String(a.ini || '')));
+  const porUrgencia = (a, b) => urgencia(a, hoje) - urgencia(b, hoje)
+    || String(b.ini || '').localeCompare(String(a.ini || ''));
+
+  const livres = (acoes || []).filter((a) => !titulosUsados.has(a.tit)).sort(porUrgencia);
 
   const fila = [];
-  for (const a of candidatas) {
-    const tem = quantas[a.fam] || 0;
-    if (tem >= teto) continue;
-    const usados = new Set(naPasta[a.fam] || []);
-    for (const f of fila) if (f.fam === a.fam) usados.add(f.n);
+  // O próximo número livre de uma gaveta, contando o que já está na pasta e o
+  // que esta mesma fila vai gravar.
+  const proximoNumero = (gaveta) => {
+    const usados = new Set(naPasta[gaveta] || []);
+    for (const f of fila) if (f.gaveta === gaveta) usados.add(f.n);
     let n = 1;
     while (usados.has(n)) n++;
-    fila.push({ fam: a.fam, n, sid: a.sid, titulo: a.tit, urgencia: urgencia(a, hoje) });
-    quantas[a.fam] = tem + 1;
+    return n;
+  };
+  const pede = (gaveta, { fam = null, formato = null, acao }) => {
+    fila.push({
+      gaveta, fam, formato, n: proximoNumero(gaveta),
+      sid: acao.sid, titulo: acao.tit, urgencia: urgencia(acao, hoje),
+    });
+    quantas[gaveta] = (quantas[gaveta] || 0) + 1;
+    titulosUsados.add(acao.tit);
+  };
+
+  // 1) as capas de formato, primeiro: é o que falta mais.
+  if (formatos) {
+    for (const slug of SLUGS_FORMATO) {
+      // Uma por assunto: seis feiras geradas a partir de seis títulos de
+      // agronomia sairiam seis vezes a mesma feira.
+      const assuntosUsados = new Set();
+      for (const a of livres) {
+        if ((quantas[slug] || 0) >= tetoFormato) break;
+        if ((a.fo || formatoDaAcao(a)) !== slug) continue;
+        if (titulosUsados.has(a.tit)) continue;
+        if (a.fam && assuntosUsados.has(a.fam)) continue;
+        assuntosUsados.add(a.fam);
+        pede(slug, { fam: a.fam || null, formato: slug, acao: a });
+      }
+    }
+  }
+
+  // 2) as capas de assunto, como sempre: uma gaveta por família.
+  for (const a of livres) {
+    if (!a.fam || !SLUGS.has(a.fam)) continue;
+    if (familias && !familias.includes(a.fam)) continue;
+    if (titulosUsados.has(a.tit)) continue;
+    if ((quantas[a.fam] || 0) >= teto) continue;
+    pede(a.fam, { fam: a.fam, acao: a });
   }
   return fila;
 }
@@ -154,7 +199,8 @@ function lerFeed(caminho = FEED) {
 }
 
 async function gerar({
-  teto = TETO_PADRAO, familias = null, estilo = 'foto', limite = Infinity, listar = false,
+  teto = TETO_PADRAO, tetoFormato = TETO_FORMATO, formatos = true,
+  familias = null, estilo = 'foto', limite = Infinity, listar = false,
   pasta = PASTA, feed = null, agora = () => new Date(),
   chave = process.env.CAPAS_API_KEY, url = process.env.CAPAS_API_URL || URL_PADRAO,
   modelo = process.env.CAPAS_MODELO || MODELO_PADRAO, buscar = fetch, pausaMs = PAUSA_MS, log = console,
@@ -163,11 +209,12 @@ async function gerar({
   if (familias) for (const f of familias) if (!SLUGS.has(f)) throw new Error(`família desconhecida: ${f}`);
 
   const { acoes, hoje } = feed || lerFeed();
-  const fila = montarFila({ acoes, hoje, pasta, teto, familias });
+  const fila = montarFila({ acoes, hoje, pasta, teto, familias, tetoFormato, formatos });
   const naPasta = lerPasta(pasta);
 
   const resumo = {
     teto,
+    tetoFormato,
     noBanco: Object.values(naPasta).reduce((s, v) => s + v.length, 0),
     familiasCheias: Object.values(naPasta).filter((v) => v.length >= teto).length,
     naFila: fila.length,
@@ -177,7 +224,7 @@ async function gerar({
     erros: [],
   };
   if (listar) {
-    resumo.lista = fila.map((f) => `${f.fam}-${f.n}  ← ${f.titulo}`);
+    resumo.lista = fila.map((f) => `${f.gaveta}-${f.n}  ← ${f.titulo}`);
     return resumo;
   }
   if (!chave) throw new Error('falta CAPAS_API_KEY no ambiente (e ela não entra no repositório)');
@@ -188,21 +235,26 @@ async function gerar({
 
   for (const item of fila.slice(0, limite)) {
     try {
-      const prompt = promptDaCapa(item.fam, { estilo, titulo: item.titulo });
+      const prompt = promptDaCapa(item.fam, { estilo, titulo: item.titulo, formato: item.formato });
       const { bytes, extensao } = await pedirImagem({ prompt, chave, url, modelo, buscar });
-      const arquivo = `${item.fam}-${item.n}${extensao}`;
+      const arquivo = `${item.gaveta}-${item.n}${extensao}`;
       fs.writeFileSync(path.join(pasta, arquivo), bytes);
       // De onde veio cada imagem: serve para não refazer o mesmo título e para
       // saber, daqui a um ano, por que a capa de "agroecologia" tem abelhas.
-      banco.imagens[arquivo] = { fam: item.fam, sid: item.sid, titulo: item.titulo, estilo, em: agora().toISOString().slice(0, 10) };
+      // Nas capas de formato o assunto fica anotado do mesmo jeito, ainda que
+      // não tenha entrado no pedido: é o registro de qual ação pagou a imagem.
+      banco.imagens[arquivo] = {
+        fam: item.fam, fo: item.formato || null, sid: item.sid,
+        titulo: item.titulo, estilo, em: agora().toISOString().slice(0, 10),
+      };
       gravarBanco(banco, pasta);
       resumo.geradas++;
       resumo.bytes += bytes.length;
       log.log(`  ${arquivo}  ${(bytes.length / 1024).toFixed(0)} KB  ← ${item.titulo}`);
     } catch (e) {
       // Uma imagem que falha não derruba a fila.
-      resumo.erros.push(`${item.fam}-${item.n}: ${e.message}`);
-      log.log(`  ${item.fam}-${item.n}: ${e.message}`);
+      resumo.erros.push(`${item.gaveta}-${item.n}: ${e.message}`);
+      log.log(`  ${item.gaveta}-${item.n}: ${e.message}`);
     }
     await dormir(pausaMs);
   }
@@ -217,6 +269,8 @@ if (require.main === module) {
     familias: familias.length ? familias : null,
     estilo: arg('estilo') || 'foto',
     limite: Number(arg('limite')) || Infinity,
+    tetoFormato: Number(arg('teto-formato')) || TETO_FORMATO,
+    formatos: !process.argv.includes('--sem-formatos'),
     listar: process.argv.includes('--listar'),
   };
 
@@ -241,4 +295,6 @@ if (require.main === module) {
   });
 }
 
-module.exports = { gerar, montarFila, lerPasta, lerBanco, pedirImagem, urgencia, TETO_PADRAO };
+module.exports = {
+  gerar, montarFila, lerPasta, lerBanco, pedirImagem, urgencia, TETO_PADRAO, TETO_FORMATO,
+};

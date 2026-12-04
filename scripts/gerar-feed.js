@@ -19,6 +19,8 @@
 //   dados.json     → os números CONFERIDOS de quem já passou pela coleta
 //                    pesada: participações de verdade, não estimativa.
 //   familias-capa  → a família do título, que escolhe a capa.
+//   formato-acao   → se a ação é feira ou oficina; nessas, a capa sai do
+//                    formato e não do assunto.
 //   campus.js      → de que campus é a ação, pela unidade proponente.
 //
 // PRIVACIDADE
@@ -35,6 +37,7 @@ const fs = require('fs');
 const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
 const { familiaDoTitulo } = require('../src/historico/familias-capa');
+const { formatoDaAcao } = require('../src/historico/formato-acao');
 const { campusDeUnidade } = require('../src/historico/campus');
 const { retratoDaAcao } = require('../src/agenda/retrato');
 const { hojeEmBelem } = require('./coletar-agenda');
@@ -162,6 +165,12 @@ async function gerar() {
       // o tamanho do arquivo que a página baixa (de 450 KB para 921 KB). Eles
       // continuam na tabela da agenda, à espera de quem precise.
       fam,
+      // O FORMATO, quando a ação é feira ou oficina (null nas outras). A
+      // família diz de que a ação TRATA; o formato diz o que ela É, e nessas
+      // duas é o formato que escolhe a capa. A conta é feita aqui, no gerador,
+      // e não na página, para a regra morar num lugar só (src/historico/
+      // formato-acao.js) — como já acontece com a família.
+      fo: formatoDaAcao({ tit: a.titulo, tipoEsp: a.tipo_especifico }),
       // SEM foto do SIGAA, e não por escolha: a "Lista de Fotos" da ação tem
       // linhas, mas as imagens NÃO ABREM para quem não está logado — e nem para
       // quem está: o próprio SIGAA as serve com alt="[Foto não Encotrada!]" e

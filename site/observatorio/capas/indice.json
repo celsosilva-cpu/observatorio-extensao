@@ -1,6 +1,6 @@
 {
   "geradoEm": "2026-12-04",
-  "totalArquivos": 31,
+  "totalArquivos": 45,
   "familias": {
     "agricultura-familiar": [
       "agricultura-familiar-1.webp",
@@ -81,6 +81,41 @@
       "solos-fertilidade-2.webp",
       "solos-fertilidade-3.webp"
     ]
+  },
+  "formatos": {
+    "feira": [
+      "feira-1.webp",
+      "feira-2.webp",
+      "feira-3.webp",
+      "feira-4.webp",
+      "feira-5.webp",
+      "feira-6.webp",
+      "feira-7.webp"
+    ],
+    "oficina": [
+      "oficina-1.webp",
+      "oficina-2.webp",
+      "oficina-3.webp",
+      "oficina-4.webp",
+      "oficina-5.webp",
+      "oficina-6.webp",
+      "oficina-7.webp"
+    ]
+  },
+  "assuntoDaCapa": {
+    "feira-1.webp": "fruticultura",
+    "feira-2.webp": "zootecnia-geral",
+    "feira-3.webp": "eventos-academicos",
+    "feira-4.webp": "manejo-florestal",
+    "oficina-1.webp": "clinica-veterinaria",
+    "oficina-2.webp": "solos-fertilidade",
+    "oficina-4.webp": "agroecologia",
+    "feira-5.webp": "literatura-sarau",
+    "oficina-5.webp": "geoprocessamento",
+    "oficina-6.webp": "botanica-flora",
+    "feira-6.webp": "educacao-basica",
+    "feira-7.webp": "lattes-curriculo",
+    "oficina-7.webp": "metodologia-cientifica"
   },
   "campi": {
     "belem": [

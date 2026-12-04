@@ -220,6 +220,26 @@ function escolherCapa(acao, indice) {
     }
   }
 
+  // O FORMATO VEM ANTES DO ASSUNTO. Numa feira, o que a imagem tem que mostrar
+  // é a feira: barraca, mesa, cartaz, gente andando. O assunto da feira de
+  // ciências é entomologia, mas a lupa sobre a folha — capa de entomologia,
+  // perfeita no lugar dela — não diz a ninguém que ali tem uma feira.
+  // Mesma coisa com oficina: mão na massa em volta da mesa ganha da mesa vazia.
+  // Vale só para feira e oficina; nas outras 419 ações o assunto continua
+  // mandando (ver src/historico/formato-acao.js).
+  const porFormato = acao && acao.fo && indice && indice.formatos && indice.formatos[acao.fo];
+  if (porFormato && porFormato.length) {
+    // Entre as capas do formato, a que nasceu do MESMO assunto vem primeiro:
+    // a oficina de tinta do solo ilustrando uma oficina de solos é melhor do
+    // que a mesma imagem caindo numa oficina de currículo Lattes. Quando
+    // nenhuma casa — o caso mais comum —, o código da ação sorteia entre todas.
+    const deAssunto = indice.assuntoDaCapa || {};
+    const iguais = familia ? porFormato.filter(function (a) { return deAssunto[a] === familia; }) : [];
+    const lista = iguais.length ? iguais : porFormato;
+    const arquivo = lista[semente(acao.sid || acao.cod) % lista.length];
+    return { tipo: 'imagem', arquivo, selo: 'imagem ilustrativa · IA' };
+  }
+
   const lista = familia && indice && indice.familias && indice.familias[familia];
   if (lista && lista.length) {
     const arquivo = lista[semente(acao.sid || acao.cod) % lista.length];

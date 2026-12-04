@@ -10,6 +10,8 @@
 //   ESTILO  o jeito da imagem (fotografia documental ou ilustração), igual para
 //           todas as famílias.
 //   CENA    o que aparece — a única parte que muda de família para família.
+//           Nas feiras e oficinas, quem dá a cena é o FORMATO da ação, e não a
+//           família: ver CENAS_FORMATO mais abaixo.
 //   REGRAS  o que vale para toda capa: enquadramento, o que não pode entrar.
 //
 // O ENQUADRAMENTO NÃO É GOSTO, É NECESSIDADE
@@ -137,6 +139,50 @@ const CENAS_COM_AGUA = new Set([
   'bubalinocultura', 'recursos-hidricos', 'poluicao', 'meio-ambiente-geral',
   'pesca-artesanal', 'aquicultura', 'organismos-aquaticos', 'turismo-patrimonio',
 ]);
+
+// A CENA DO FORMATO: quando o que importa é O QUE A AÇÃO É, e não só de que
+// assunto ela trata (04/12/2026).
+//
+// O Celso mostrou quatro cartões em sequência — duas oficinas e duas feiras —
+// em que o assunto estava certo e a imagem, errada: mesa de estudo vazia,
+// currículo em cima da mesa, sala de aula de quadro vazio, lupa sobre uma
+// folha. Nenhuma parecia feira nem oficina. Ele já tinha mandado as fotos do
+// Instagram da UFRA mostrando o que é uma: barraca branca, mesa comprida,
+// cartaz, muda em vaso, gente andando entre os estandes.
+//
+// Então, para as ações que formato-acao.js reconhece como feira ou oficina, a
+// cena da família sai de cena e entra a cena do formato. A família CONTINUA
+// servindo para outras coisas (fica anotada no banco.json, e é ela que escolhe
+// a capa de toda ação sem formato), mas não entra no pedido.
+//
+// POR QUE NÃO JUNTAR OS DOIS. A tentação era pedir "uma feira em que os
+// estandes mostram <a cena da família>". Mas as cenas da família são cenas
+// inteiras, não objetos: "vacas leiteiras numa sala de ordenha com baldes de
+// aço" não cabe em cima de uma mesa de feira — daria vaca no estande. O que dá
+// especificidade a uma capa de formato é o TÍTULO da ação, que já entra no
+// pedido logo depois ("Feira de Ciência e Extensão - Entomologia" rende
+// estandes com insetos). Assunto, aqui, é dica; a ação é o assunto.
+const CENAS_FORMATO = {
+  feira: {
+    lugar: LUGAR_EXTERIOR,
+    cena: [
+      'an extension fair at the university: a row of white canopy stands with long tables under them,',
+      'covered in cloth and loaded with things brought to be shown — potted seedlings, trays of produce,',
+      'specimens, models and leaflets; plain display boards and banners with NOTHING written on them;',
+      'a few visitors and students moving between the stands, every one of them seen from behind',
+      'or far away',
+    ].join(' '),
+  },
+  oficina: {
+    lugar: LUGAR_INTERIOR,
+    cena: [
+      'a hands-on workshop under way: four or five people standing and leaning in around one long work table,',
+      'materials, tools, trays and sheets of paper spread out across it, several pairs of hands busy at the',
+      'same time in the middle of the frame; everyone is seen from behind or over the shoulder, and the table,',
+      'not the people, is what the picture is about',
+    ].join(' '),
+  },
+};
 
 // O estilo não carrega mais o lugar: o lugar entra depois, e depende da cena.
 const ESTILOS = {
@@ -349,20 +395,27 @@ const cenasOrfas = () => {
 // a cena da família continua ancorando o estilo e o título dá o assunto exato —
 // é assim que o banco de imagens cresce ganhando especificidade sem perder a
 // cara de coleção.
-function promptDaCapa(slug, { estilo = 'foto', titulo = null } = {}) {
+// Com `formato` ("feira" ou "oficina"), quem manda é a cena do formato: aí a
+// família pode até vir nula, porque o que a imagem mostra é a ação acontecendo.
+// Nunca tem água: nem feira nem oficina são assunto de rio.
+function promptDaCapa(slug, { estilo = 'foto', titulo = null, formato = null } = {}) {
   if (!estiloValido(estilo)) throw new Error(`estilo desconhecido: ${estilo} (vale ${Object.keys(ESTILOS).join(' ou ')})`);
-  const cena = CENAS[slug];
+  if (formato && !CENAS_FORMATO[formato]) {
+    throw new Error(`formato sem cena escrita: ${formato} (vale ${Object.keys(CENAS_FORMATO).join(' ou ')})`);
+  }
+  const cena = formato ? CENAS_FORMATO[formato].cena : CENAS[slug];
   if (!cena) throw new Error(`família sem cena escrita: ${slug} (acrescente em prompt-capa.js)`);
+  const lugar = formato ? CENAS_FORMATO[formato].lugar : lugarDaCena(slug);
   const limpo = limparTitulo(titulo);
   const dica = limpo
     ? ` The scene should evoke this specific activity, without ever writing it: "${limpo}".`
     : '';
-  const agua = CENAS_COM_AGUA.has(slug) ? '' : ` ${SEM_AGUA}`;
-  return `${ESTILOS[estilo]} ${lugarDaCena(slug)} Subject: ${cena}.${dica} ${REGRAS}${agua}`;
+  const agua = !formato && CENAS_COM_AGUA.has(slug) ? '' : ` ${SEM_AGUA}`;
+  return `${ESTILOS[estilo]} ${lugar} Subject: ${cena}.${dica} ${REGRAS}${agua}`;
 }
 
 module.exports = {
-  promptDaCapa, limparTitulo, CENAS, ESTILOS, REGRAS, SEM_AGUA,
+  promptDaCapa, limparTitulo, CENAS, CENAS_FORMATO, ESTILOS, REGRAS, SEM_AGUA,
   LUGAR_INTERIOR, LUGAR_EXTERIOR, LUGAR_RURAL, CENAS_INTERNAS, CENAS_RURAIS, CENAS_COM_AGUA, lugarDaCena,
   familiasSemCena, cenasOrfas, estiloValido,
 };

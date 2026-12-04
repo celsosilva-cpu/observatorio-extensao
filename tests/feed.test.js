@@ -84,6 +84,64 @@ test('a capa segue a ordem de preferência', () => {
   assert.strictEqual(escolherCapa(acao({ fam: null }), null).tipo, 'desenho');
 });
 
+test('numa feira, a capa é a feira — o formato passa na frente do assunto', () => {
+  // 04/12/2026. "FEIRA DE CIÊNCIA E EXTENSÃO - Entomologia" mostrava uma lupa
+  // sobre uma folha: capa de entomologia, perfeita no lugar dela, mas que não
+  // diz a ninguém que ali tem uma feira. O formato da ação vem na frente.
+  const indice = {
+    familias: { 'pragas-doencas-plantas': ['pragas-doencas-plantas-1.webp'] },
+    formatos: { feira: ['feira-1.webp', 'feira-2.webp'], oficina: ['oficina-1.webp'] },
+  };
+  const feira = escolherCapa(acao({ fam: 'pragas-doencas-plantas', fo: 'feira' }), indice);
+  assert.strictEqual(feira.tipo, 'imagem');
+  assert.match(feira.arquivo, /^feira-/);
+  assert.strictEqual(feira.selo, 'imagem ilustrativa · IA');
+
+  // Sem formato, o assunto continua mandando: são 419 ações das 579.
+  assert.strictEqual(
+    escolherCapa(acao({ fam: 'pragas-doencas-plantas', fo: null }), indice).arquivo,
+    'pragas-doencas-plantas-1.webp',
+  );
+
+  // Feira sem assunto reconhecível — nove delas — deixava de ter capa; agora
+  // tem, porque a gaveta do formato não depende da família.
+  assert.match(escolherCapa(acao({ fam: null, fo: 'feira' }), indice).arquivo, /^feira-/);
+
+  // Gaveta de formato vazia cai no assunto, e não no vazio.
+  const semGaveta = { familias: indice.familias, formatos: {} };
+  assert.strictEqual(
+    escolherCapa(acao({ fam: 'pragas-doencas-plantas', fo: 'feira' }), semGaveta).arquivo,
+    'pragas-doencas-plantas-1.webp',
+  );
+  assert.strictEqual(escolherCapa(acao({ fam: null, fo: 'oficina' }), semGaveta).tipo, 'desenho');
+
+  // E a foto de verdade, quando houver, ganha de todas.
+  assert.strictEqual(escolherCapa(acao({ foto: 'real.jpg', fo: 'feira' }), indice).tipo, 'foto');
+});
+
+test('dentro da gaveta do formato, assunto casa com assunto', () => {
+  // Seis oficinas para 46 ações: quando uma delas nasceu do mesmo assunto, é
+  // ela que vai. A oficina de tinta do solo ilustrando uma oficina de solos é
+  // melhor do que a mesma imagem caindo numa oficina de currículo Lattes.
+  const indice = {
+    familias: {},
+    formatos: { oficina: ['oficina-1.webp', 'oficina-2.webp', 'oficina-3.webp'] },
+    assuntoDaCapa: { 'oficina-1.webp': 'clinica-veterinaria', 'oficina-2.webp': 'solos-fertilidade' },
+  };
+  assert.strictEqual(
+    escolherCapa(acao({ fam: 'solos-fertilidade', fo: 'oficina' }), indice).arquivo,
+    'oficina-2.webp',
+  );
+  // Assunto sem capa própria sorteia entre todas, como antes.
+  const outra = escolherCapa(acao({ fam: 'idiomas', fo: 'oficina' }), indice).arquivo;
+  assert.ok(indice.formatos.oficina.includes(outra));
+  // E sem o mapa (banco.json perdido) nada quebra: volta a sortear.
+  const semMapa = { familias: {}, formatos: indice.formatos };
+  assert.ok(indice.formatos.oficina.includes(
+    escolherCapa(acao({ fam: 'solos-fertilidade', fo: 'oficina' }), semMapa).arquivo,
+  ));
+});
+
 test('o nome do campus vira nome de arquivo sem acento nem espaço', () => {
   assert.strictEqual(slugDoCampus('Capitão Poço'), 'capitao-poco');
   assert.strictEqual(slugDoCampus('Tomé-Açu'), 'tome-acu');

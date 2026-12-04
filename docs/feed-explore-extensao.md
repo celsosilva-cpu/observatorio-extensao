@@ -157,7 +157,7 @@ Para cada ação, a primeira que existir vence:
    trocar uma palavra. O pedido do Celso foi guardar e olhar com calma noutro
    momento: *"não gostei ainda do uso dessas fotos institucionais; vamos
    guardar ela nas pastas e deixar para outro momento que eu analise melhor"*.
-   Enquanto a chave estiver desligada, essas 6 ações caem no item 3.
+   Enquanto a chave estiver desligada, essas 6 ações caem nos itens seguintes.
 
    **A regra, para quando voltar.** Entra só quando a ação fala da PRÓPRIA
    universidade: aniversário de campus,
@@ -180,8 +180,14 @@ Para cada ação, a primeira que existir vence:
    em `enfermagem` —, uma lista curta de expressões no próprio título
    (`TITULOS_INSTITUCIONAIS`). Campus sem foto cai no item seguinte, sem
    quebrar nada.
-3. **Imagem gerada por IA**, para as ações que ainda vão acontecer.
-4. **Capa desenhada por código** — paleta e formas tiradas do id da ação, sempre
+3. **Imagem de IA do FORMATO** — quando a ação é **feira** ou **oficina**
+   (04/12/2026). Numa feira, o que a imagem precisa mostrar é a feira: barraca
+   branca, mesa comprida, cartaz, muda em vaso, gente andando entre os
+   estandes. São **160 das 579 ações** (114 feiras, mostras e exposições; 46
+   oficinas), e elas passam na frente da capa de assunto. O porquê está em
+   6.2-b.
+4. **Imagem de IA do ASSUNTO**, pela família do título — as outras 419.
+5. **Capa desenhada por código** — paleta e formas tiradas do id da ação, sempre
    a mesma para a mesma ação. Não custa nada e nunca falta.
 
 **De onde vieram as fotos de campus.** Das publicações da própria UFRA no
@@ -344,13 +350,66 @@ alimentos", "**educação financeira**" ia para ensino em vez de finanças, e
 "**educação básica**" não casava com a família da escola. Cada um desses virou
 teste em `tests/familias-capa.test.js`.
 
+### 6.2-b A segunda gaveta: feira e oficina têm capa própria
+
+**04/12/2026.** O Celso mandou quatro cartões em sequência:
+
+| cartão | cadastro | o que a capa mostrava |
+|---|---|---|
+| Oficina de Redação Científica | CURSO · MINICURSO | uma mesa de estudo vazia |
+| V Feira Vocacional de Capanema | EVENTO · FEIRA | um currículo em cima da mesa |
+| Oficina de Coleta de Dados (RREO/SIOPE) | EVENTO · OFICINA | sala de aula de quadro vazio |
+| Feira de Ciência e Extensão — Entomologia | EVENTO · FEIRA | uma lupa sobre uma folha |
+
+**O assunto estava certo nas quatro.** O que faltava era a ação acontecendo:
+*"esses outros casos são de feiras e oficinas; eu mandei alguns exemplos sobre
+isso que estava no Instagram da UFRA"*. E as fotos da UFRA mostram o que é uma:
+barraca branca, mesa comprida, cartaz, muda em vaso, gente andando entre os
+estandes.
+
+Então a capa passou a ter **duas perguntas, e não uma**:
+
+```
+DE QUE TRATA → a família do título      (src/historico/familias-capa.js)
+O QUE É      → o formato da ação        (src/historico/formato-acao.js)
+```
+
+Feira e oficina ganham **gaveta própria** no banco de imagens — `feira-1.webp`,
+`oficina-3.webp` —, e o cartão procura nela **antes** da gaveta do assunto. São
+**160 ações das 579**, contra uma gaveta de família que atende duas ou três: por
+isso a gaveta de formato também **fura a fila** do gerador.
+
+**O título é que manda, não o campo do SIGAA.** "Oficina de Redação Científica"
+está cadastrada como MINICURSO e todo mundo a chama de oficina. Lemos primeiro o
+título e só depois o tipo específico.
+
+**O que NÃO entrou, de propósito:** minicurso, capacitação, palestra, encontro,
+seminário e dia de campo continuam ilustrados pelo assunto — ali a cena do
+assunto é tão boa quanto uma plateia genérica. E **"workshop" também ficou de
+fora**: na universidade brasileira a palavra virou sinônimo de encontro com
+palestras, e dos cinco títulos com ela no feed só um é mão na massa.
+
+**Por que o assunto não entra junto na imagem.** A tentação era pedir "uma feira
+cujos estandes mostram *a cena da família*". Mas as cenas de família são cenas
+inteiras, não objetos: "vacas leiteiras numa sala de ordenha com baldes de aço"
+não cabe em cima de uma mesa de feira — daria vaca no estande. Quem dá
+especificidade à capa de formato é o **título** da ação, que continua entrando
+no pedido: é ele que põe insetos na bancada e fruta na mesa.
+
+**Variedade.** Cada imagem da gaveta nasce de uma ação de **assunto diferente** —
+seis feiras geradas a partir de seis títulos de agronomia sairiam seis vezes a
+mesma feira. O teto é separado do das famílias (`--teto-formato`, hoje 6), e
+quem escolhe qual das imagens cada cartão usa continua sendo o código da ação.
+
 #### Como rodar
 
 ```
-node scripts/gerar-capas.js --listar       o que geraria, de graça
-node scripts/gerar-capas.js --limite=4     gera quatro e para
-node scripts/gerar-capas.js --teto=6       quantas imagens cada família guarda
-node scripts/indexar-capas.js              escreve o índice que a página lê
+node scripts/gerar-capas.js --listar          o que geraria, de graça
+node scripts/gerar-capas.js --limite=4        gera quatro e para
+node scripts/gerar-capas.js --teto=6          quantas imagens cada família guarda
+node scripts/gerar-capas.js --teto-formato=6  quantas por formato (feira, oficina)
+node scripts/gerar-capas.js --sem-formatos    só as capas de assunto
+node scripts/indexar-capas.js                 escreve o índice que a página lê
 ```
 
 Modelo padrão `gpt-image-2`, webp vertical 1024 x 1536. A chave vive em

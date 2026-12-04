@@ -3,7 +3,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const {
-  promptDaCapa, CENAS, CENAS_INTERNAS, CENAS_RURAIS, CENAS_COM_AGUA, familiasSemCena, cenasOrfas,
+  promptDaCapa, CENAS, CENAS_FORMATO, CENAS_INTERNAS, CENAS_RURAIS, CENAS_COM_AGUA,
+  familiasSemCena, cenasOrfas,
 } = require('../src/historico/prompt-capa');
 const { FAMILIAS } = require('../src/historico/familias-capa');
 
@@ -143,5 +144,48 @@ test('nenhuma cena pede casa de tábua, palha ou chão de terra', () => {
   const ribeirinho = /(wooden house|shack|hut|thatch|stilt|earthen floor|dirt yard)/i;
   for (const [slug, cena] of Object.entries(CENAS)) {
     assert.ok(!ribeirinho.test(cena), `a cena de ${slug} pede construção precária: ${cena}`);
+  }
+});
+
+test('nas feiras e oficinas, quem dá a cena é o formato', () => {
+  // 04/12/2026: quatro cartões de feira e oficina com o assunto certo e a
+  // imagem errada — mesa de estudo vazia, currículo na mesa, sala de quadro
+  // vazio, lupa sobre uma folha. Nenhuma parecia o que a ação era.
+  const feira = promptDaCapa('pragas-doencas-plantas', { formato: 'feira' });
+  assert.match(feira, /extension fair/i, 'a cena é a feira');
+  assert.ok(!/magnifying glass/i.test(feira), 'e não a cena da família');
+  assert.match(feira, /round-arched arcades/, 'feira é no campus, ao ar livre');
+
+  const oficina = promptDaCapa('metodologia-cientifica', { formato: 'oficina' });
+  assert.match(oficina, /hands-on workshop/i);
+  assert.match(oficina, /INDOORS/, 'oficina é dentro de prédio');
+  assert.ok(!/research notebook/i.test(oficina), 'a cena do assunto fica de fora');
+
+  // O título continua dando a especificidade: é ele que faz a feira de
+  // entomologia ter insetos no estande.
+  const comTitulo = promptDaCapa(null, { formato: 'feira', titulo: 'FEIRA DE CIÊNCIA E EXTENSÃO - Entomologia' });
+  assert.match(comTitulo, /Entomologia/);
+  assert.match(comTitulo, /extension fair/i, 'capa de formato não precisa de família');
+});
+
+test('capa de formato nunca tem água, mesmo em família de rio', () => {
+  // A proibição da água segue o FORMATO, não o assunto: uma feira de pesca
+  // acontece no campus, com peixe na mesa e sem rio ao fundo.
+  assert.match(promptDaCapa('pesca-artesanal', { formato: 'feira' }), /There is NO water/);
+  assert.ok(!/There is NO water/.test(promptDaCapa('pesca-artesanal')), 'na capa de assunto a água é o assunto');
+});
+
+test('formato inventado para em vez de gerar cena vazia', () => {
+  assert.throws(() => promptDaCapa('apicultura', { formato: 'palestra' }), /formato sem cena escrita/);
+  assert.throws(() => promptDaCapa(null), /família sem cena escrita/);
+});
+
+test('a cena de cada formato cabe no cartão e não pede rosto', () => {
+  const proibido = /\b(face|portrait|logo|brand|UFRA)\b/i;
+  for (const [slug, { cena, lugar }] of Object.entries(CENAS_FORMATO)) {
+    assert.ok(!proibido.test(cena), `a cena de ${slug} pede algo que a capa não pode ter`);
+    assert.ok(cena.length > 80, `a cena de ${slug} está curta demais para virar imagem`);
+    assert.ok(!/\.$/.test(cena), `a cena de ${slug} termina em ponto e sai com ponto dobrado no pedido`);
+    assert.ok(lugar, `${slug} sem lugar: a cena ficaria no vácuo`);
   }
 });

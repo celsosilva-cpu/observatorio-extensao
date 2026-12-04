@@ -15,13 +15,23 @@ como "nome não reconhecido", para ninguém perder imagem por erro de digitaçã
 Aceita `.webp`, `.jpg`, `.jpeg` e `.png`. WebP é o melhor: mesma qualidade,
 menos peso. Pode salvar em JPEG ou PNG e converter depois.
 
-## A pasta `campus/`: foto de verdade, não ilustração
+## As capas de FORMATO: `feira-1.webp`, `oficina-2.webp`
 
-> **Guardada, não usada (04/12/2026).** A chave `USAR_FOTO_DE_CAMPUS`, em
-> `site/observatorio/feed.js`, está em `false`: nenhum cartão usa estas fotos
-> hoje. Elas ficam aqui, inteiras, até o Celso olhar o uso delas com calma.
-> Religar é trocar uma palavra. O resto desta seção descreve como funciona
-> quando estiver ligada.
+Além das 112 famílias de assunto, há uma segunda gaveta com dois nomes só:
+`feira` e `oficina` (a lista vive em `src/historico/formato-acao.js`). Essas
+imagens não ilustram **de que** a ação trata, e sim **o que ela é** — barraca,
+mesa comprida, cartaz e gente andando, no caso da feira; mão na massa em volta
+de uma mesa, no caso da oficina.
+
+O cartão procura nesta gaveta **antes** da gaveta do assunto: numa feira de
+entomologia, a lupa sobre a folha estava certa como capa de entomologia e
+errada como capa de feira. São 160 das 579 ações da agenda (feira, mostra e
+exposição de um lado; oficina do outro).
+
+Valem as mesmas regras de nome e tamanho: `feira-3.webp`, vertical 1024 × 1536.
+O indexador as separa das famílias sozinho, em `indice.json`.
+
+## A pasta `campus/`: foto de verdade, não ilustração
 
 `capas/campus/` guarda outra coisa: a **foto real de cada campus da UFRA**, com
 o nome `<campus>-<numero>.webp` — `belem-1.webp`, `tome-acu-1.webp`. Ela não
@@ -42,7 +52,8 @@ de uns 800 px de largura a foto fica visivelmente mole no celular.
 ## Quantas gerar por família
 
 **Duas ou três.** Com uma só, rolar o feed mostra a mesma foto repetindo dentro
-do mesmo assunto. A escolha de qual variação usar sai do código da ação, então é
+do mesmo assunto. Nas gavetas de formato o número é maior — **seis** —, porque
+cada uma atende dezenas de ações. A escolha de qual variação usar sai do código da ação, então é
 sempre a mesma para a mesma ação — varia entre ações, não a cada visita.
 
 ## Por onde começar
