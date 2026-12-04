@@ -111,7 +111,7 @@ test('coleta nova: gera, grava UM commit só com o que mudou, e o site passa a t
     // ficha do feed vem por último porque lê o dados.json recém-escrito.
     assert.deepEqual(t.rodadas.map((x) => x.args), ['scripts/nivel-perfil-discente.js --exportar',
       'scripts/gerar-dados-observatorio.js', 'scripts/gerar-envolvidos.js', 'scripts/gerar-coordenacao.js',
-      'scripts/baixar-retratos.js', 'scripts/gerar-feed.js', 'scripts/gerar-feed-detalhes.js']);
+      'scripts/baixar-retratos.js', 'scripts/gerar-feed.js', 'scripts/gerar-feed-detalhes.js', 'scripts/gerar-feed-equipes.js']);
     assert.deepEqual(t.rodadas[1].ambiente, { RH_FONTE: 'tabela', PERFIL_FONTE: 'tabela', OBSERVATORIO_EXIGIR_RH: '1', TZ: 'America/Belem' });
     assert.equal(t.publicador.situacao().ultima.publicado, true);
     // A situação mostra a impressão da chave — e nunca a chave.

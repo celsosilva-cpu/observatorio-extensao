@@ -126,7 +126,7 @@ header > *{pointer-events:auto}
 .texto{flex:0 1 auto;min-width:0;min-height:0;overflow-y:auto;scrollbar-width:none}
 .texto::-webkit-scrollbar{display:none}
 .equipe{display:flex;align-items:center;gap:11px;margin:14px 0 0}
-.pilha{display:flex;flex:0 0 auto;align-items:center}
+.pilha{display:flex;flex:0 0 auto;align-items:center;cursor:pointer}
 .ava{
   width:30px;height:30px;border-radius:50%;background:var(--fraco);color:var(--fundo);
   font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;
@@ -305,6 +305,21 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .f-linha-acao .tx span{display:block;font-size:11px;color:var(--fraco);margin-top:2px}
 .f-nota{font-size:11.5px;line-height:1.5;color:var(--fraco)}
+/* A EQUIPE. Uma linha por pessoa, com o retrato quando ele já está no site e
+   as iniciais quando não está. Agrupada por categoria, porque "quem é docente
+   e quem é estudante" é a primeira pergunta de quem abre. */
+.f-grupo{font-size:11px;color:var(--medio);margin:0 0 7px;font-weight:600}
+.f-gente{display:flex;flex-direction:column}
+.f-gente + .f-grupo{margin-top:15px}
+.f-linha-gente{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(225,245,238,.1)}
+.f-linha-gente:last-child{border-bottom:none}
+.f-linha-gente .cara{width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;background:var(--verde);
+  color:var(--claro);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;
+  border:1px solid var(--medio)}
+.f-linha-gente .cara img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.f-linha-gente .tx{min-width:0;flex:1}
+.f-linha-gente .tx b{display:block;font-size:13px;font-weight:600;color:var(--claro);line-height:1.3}
+.f-linha-gente .tx span{display:block;font-size:11px;color:var(--fraco);margin-top:1px}
 /* O retrato e o nome de quem coordena viram área de toque no cartão. */
 .ava.chefe{cursor:pointer}
 .quem b{cursor:pointer}
@@ -518,7 +533,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     }).join('')
       + (fora > 0 ? '<span class="ava">+' + fora + '</span>' : '');
     var nomes = a.coord
-      ? '<div class="pilha">' + pilha + '</div>'
+      ? '<div class="pilha" role="button" tabindex="0" aria-label="Ver quem está na equipe">' + pilha + '</div>'
         + '<div class="quem"><b role="button" tabindex="0" aria-label="Ver quem coordena: ' + esc(nomeCurto(a.coord)) + '">'
         + esc(nomeCurto(a.coord)) + ' · Coordenação<span class="seta" aria-hidden="true">›</span></b></div>'
       : '';
@@ -722,7 +737,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   // O título é área de toque: quem navega pelo teclado abre com Enter ou espaço.
   feedEl.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Enter' && ev.key !== ' ') return;
-    var alvo = ev.target.closest && ev.target.closest('h2, .quem b, .ava.chefe');
+    var alvo = ev.target.closest && ev.target.closest('h2, .quem b, .ava.chefe, .pilha');
     if (!alvo) return;
     ev.preventDefault();
     alvo.click();
@@ -737,6 +752,11 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     if (!card) return;
     var sid = card.dataset.sid;
     var acao = estado.acoes.find(function (a) { return a.sid === sid; });
+
+    // O maço de círculos abre a equipe; só o primeiro círculo, o de quem
+    // coordena, continua abrindo a ficha da pessoa.
+    var maco = ev.target.closest('.pilha');
+    if (maco && !ev.target.closest('.ava.chefe')) { abrirEquipe(card.dataset.sid, acao); return; }
 
     var quem = ev.target.closest('.ava.chefe, .quem b');
     if (quem && acao) {
@@ -782,7 +802,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   // A ficha mora em feed-detalhes.json, que só se baixa quando a primeira ficha
   // abre: são 194 KB, e cobrá-los de quem só quer deslizar o feed seria errado.
   // Os resumos vêm de resumos/<ano>.json, um arquivo por ano, pelo mesmo motivo.
-  var FICHA = { dados: null, resumos: {}, volta: null };
+  var FICHA = { dados: null, equipes: null, resumos: {}, volta: null };
   var folhaEl = document.getElementById('folha');
   var folhaCorpo = document.getElementById('folha-corpo');
   var folhaOlho = document.getElementById('folha-eyebrow');
@@ -796,6 +816,67 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     'Redução das Desigualdades', 'Cidades e Comunidades Sustentáveis', 'Consumo e Produção Responsáveis',
     'Ação Contra a Mudança Global do Clima', 'Vida na Água', 'Vida Terrestre',
     'Paz, Justiça e Instituições Eficazes', 'Parcerias e Meios de Implementação'];
+
+  // A equipe mora em feed-equipes.json pelo mesmo motivo da ficha: são 10 mil
+  // pessoas, e quem só desliza o feed não tem que pagar por elas.
+  function pedirEquipes() {
+    if (!FICHA.equipes) {
+      FICHA.equipes = fetch('feed-equipes.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    return FICHA.equipes;
+  }
+
+  var CAT_NOMES = ['Docentes', 'Estudantes', 'Técnicos e servidores', 'Participação externa'];
+
+  function corpoDaEquipe(gente, dic, a) {
+    var por = [[], [], [], []];
+    gente.forEach(function (g) { por[g[1]].push(g); });
+
+    var h = '<div class="f-pessoa"><div class="cara">' + esc(String(gente.length))
+      + '</div><div><div class="nm">Quem faz esta ação</div>'
+      + '<div class="vc">' + gente.length + (gente.length === 1 ? ' pessoa na equipe' : ' pessoas na equipe') + '</div>'
+      + '</div></div>';
+
+    if (a && a.tit) {
+      h += '<div><div class="f-sec">A ação</div><p class="f-resumo">' + esc(a.tit) + '</p></div>';
+    }
+
+    h += '<div>';
+    por.forEach(function (lista, i) {
+      if (!lista.length) return;
+      h += '<p class="f-grupo">' + esc(CAT_NOMES[i]) + ' · ' + lista.length + '</p><div class="f-gente">';
+      lista.forEach(function (g) {
+        var nome = nomeCurto(g[0]) || g[0];
+        var func = g[2] >= 0 ? (dic[g[2]] || '') : '';
+        var cara = g[3]
+          ? '<img src="retratos/' + esc(g[3]) + '.png" alt="" aria-hidden="true" loading="lazy" decoding="async">'
+          : esc(iniciais(g[0]) || '·');
+        h += '<div class="f-linha-gente"><span class="cara">' + cara + '</span>'
+          + '<span class="tx"><b>' + esc(nome) + '</b>'
+          + (func ? '<span>' + esc(func.charAt(0) + func.slice(1).toLowerCase()) + '</span>' : '')
+          + '</span></div>';
+      });
+      h += '</div>';
+    });
+    h += '</div>';
+
+    h += '<p class="f-nota">Lista como o SIGAA a registra na tela de membros da ação. '
+      + 'O rosto só aparece onde o retrato do SIGAA já foi copiado para cá; nos demais ficam as iniciais.</p>';
+    return h;
+  }
+
+  function abrirEquipe(sid, a) {
+    pedirEquipes().then(function (d) {
+      var gente = d && d.acoes ? d.acoes[String(sid)] : null;
+      if (!gente || !gente.length) {
+        abrirFolha('Quem faz', '<p class="f-nota">O SIGAA não registrou a equipe desta ação.</p>', false);
+        return;
+      }
+      abrirFolha('Quem faz', corpoDaEquipe(gente, (d && d.funcoes) || [], a), false);
+    });
+  }
 
   function pedirFicha() {
     if (!FICHA.dados) {

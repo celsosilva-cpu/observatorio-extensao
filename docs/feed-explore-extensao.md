@@ -446,6 +446,35 @@ pela coleta detalhada. O mesmo vale para a pessoa: 172 das 217 coordenações da
 agenda têm histórico no acervo; as demais veem o cartão de identificação e a
 explicação, não um painel vazio.
 
+### 8.5 A equipe, ao toque no maço de círculos
+
+Os círculos ao pé do cartão eram só enfeite: diziam quantos, não quem. Agora
+abrem a **lista nominal da equipe** daquela ação — nome, categoria e função,
+agrupados em docentes, estudantes, técnicos e participação externa. O primeiro
+círculo, o de quem coordena, continua abrindo a ficha da pessoa (§8.4).
+
+**O que mudou na régua.** Até 03/12/2026 o feed mostrava a equipe só em
+contagem, e as iniciais apenas de quem exerce função pública; a lista nominal
+vivia atrás do login da área restrita. Em **04/12/2026** o Celso informou que a
+PROEX autoriza mostrar as pessoas da equipe, e a lista passou a sair com nome
+no site aberto. Se a autorização mudar, a volta é simples: tirar
+`gerar-feed-equipes.js` da fila de publicação e apagar
+`site/observatorio/feed-equipes.json` — sem o arquivo, o cartão volta sozinho a
+mostrar só a contagem.
+
+**De onde vem:** `scripts/gerar-feed-equipes.js` lê `agenda_publica.equipe`, a
+mesma tabela que alimenta o feed, onde o robô já guarda a lista que o SIGAA
+mostra na tela de membros. São **10.403 pessoas nas 579 ações** (1.509
+docentes, 7.914 estudantes, 294 técnicos, 686 externos), 427 KB, e o arquivo
+**só é baixado quando a primeira lista abre**.
+
+**O rosto.** A tabela guarda também o endereço do retrato de cada pessoa no
+SIGAA — 5.904 das 10.403 linhas têm um, 2.621 retratos distintos. Mas o site só
+mostra o rosto que **já foi copiado para cá**, e hoje `baixar-retratos.js`
+copia apenas os de quem coordena: 972 das linhas saem com foto, o resto com as
+iniciais. Copiar os 2.621 é uma rodada do robô à parte e cerca de 8 MB a mais
+no repositório.
+
 ---
 
 ## 9. Testes
