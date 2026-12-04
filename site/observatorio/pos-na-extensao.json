@@ -2,12 +2,12 @@
   "oQueE": "Participantes marcados \"Externo\" nas listas do SIGAA que são, na verdade, alunos da pós-graduação da UFRA. Contagem de PESSOAS distintas, de todos os anos juntos: a varredura não guarda o ano de cada lista. Nenhum nome, nenhum CPF — só números.",
   "fonte": "data-privado/externos-na-pos.json (fora do git), produzido por scripts/varrer-externos-pos.js",
   "comoRefazer": "node scripts/varrer-externos-pos.js && node scripts/exportar-pos-na-extensao.js",
-  "gerado": "2026-12-02",
+  "gerado": "2026-12-04",
   "cobertura": {
     "listasConferidas": 1572,
-    "listasNoEscopo": 1572,
+    "listasNoEscopo": 1757,
     "falhas": 16,
-    "completa": true,
+    "completa": false,
     "escopo": "todas as listas de participantes",
     "passadaEmCurso": null
   },
