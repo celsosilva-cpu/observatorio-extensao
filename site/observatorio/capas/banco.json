@@ -217,38 +217,6 @@
    "estilo": "foto",
    "em": "2026-12-04"
   },
-  "feira-1.webp": {
-   "fam": "fruticultura",
-   "fo": "feira",
-   "sid": "5826",
-   "titulo": "I EXPOFRUTA TOMÉ-AÇU : Saberes, sabores, ciência e inovação na produção de frutas na Amazônia",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-2.webp": {
-   "fam": "zootecnia-geral",
-   "fo": "feira",
-   "sid": "5316",
-   "titulo": "I FEIRA AGROPECUÁRIA DE AGRONOMIA",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-3.webp": {
-   "fam": "eventos-academicos",
-   "fo": "feira",
-   "sid": "5525",
-   "titulo": "Campo em Miniatura: Conheça as Instalações Rurais - Exposição de Maquetes e Projetos para o Campo",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-4.webp": {
-   "fam": "manejo-florestal",
-   "fo": "feira",
-   "sid": "4980",
-   "titulo": "II Feira de Produtos Florestais Não Madeireiros - PFNM",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
   "oficina-1.webp": {
    "fam": "clinica-veterinaria",
    "fo": "oficina",
@@ -281,14 +249,6 @@
    "estilo": "foto",
    "em": "2026-12-04"
   },
-  "feira-5.webp": {
-   "fam": "literatura-sarau",
-   "fo": "feira",
-   "sid": "5751",
-   "titulo": "VI SEMANA DO LIVRO E DA BIBLIOTECA",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
   "oficina-5.webp": {
    "fam": "geoprocessamento",
    "fo": "oficina",
@@ -305,7 +265,39 @@
    "estilo": "foto",
    "em": "2026-12-04"
   },
-  "feira-6.webp": {
+  "oficina-7.webp": {
+   "fam": "metodologia-cientifica",
+   "fo": "oficina",
+   "sid": "5223",
+   "titulo": "III Oficina de TCC - Módulo Resumo",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-1.webp": {
+   "fam": "animais-silvestres",
+   "fo": "feira",
+   "sid": "5873",
+   "titulo": "O MUSEU VAI À PRAÇA- Abordagem inclusiva em educação com Serpentes e Lagartos",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-2.webp": {
+   "fam": "fruticultura",
+   "fo": "feira",
+   "sid": "5826",
+   "titulo": "I EXPOFRUTA TOMÉ-AÇU : Saberes, sabores, ciência e inovação na produção de frutas na Amazônia",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-3.webp": {
+   "fam": "literatura-sarau",
+   "fo": "feira",
+   "sid": "5751",
+   "titulo": "VI SEMANA DO LIVRO E DA BIBLIOTECA",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-4.webp": {
    "fam": "educacao-basica",
    "fo": "feira",
    "sid": "5582",
@@ -313,7 +305,15 @@
    "estilo": "foto",
    "em": "2026-12-04"
   },
-  "feira-7.webp": {
+  "feira-5.webp": {
+   "fam": "zootecnia-geral",
+   "fo": "feira",
+   "sid": "5316",
+   "titulo": "I FEIRA AGROPECUÁRIA DE AGRONOMIA",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-6.webp": {
    "fam": "lattes-curriculo",
    "fo": "feira",
    "sid": "4616",
@@ -321,11 +321,11 @@
    "estilo": "foto",
    "em": "2026-12-04"
   },
-  "oficina-7.webp": {
-   "fam": "metodologia-cientifica",
-   "fo": "oficina",
-   "sid": "5223",
-   "titulo": "III Oficina de TCC - Módulo Resumo",
+  "feira-7.webp": {
+   "fam": "manejo-florestal",
+   "fo": "feira",
+   "sid": "4980",
+   "titulo": "II Feira de Produtos Florestais Não Madeireiros - PFNM",
    "estilo": "foto",
    "em": "2026-12-04"
   }

@@ -162,15 +162,42 @@ const CENAS_COM_AGUA = new Set([
 // especificidade a uma capa de formato é o TÍTULO da ação, que já entra no
 // pedido logo depois ("Feira de Ciência e Extensão - Entomologia" rende
 // estandes com insetos). Assunto, aqui, é dica; a ação é o assunto.
+// O QUARTO LUGAR: A PRAÇA (04/12/2026, no fim do dia).
+//
+// A primeira leva de capas de feira saiu toda igual: barraca branca no gramado
+// com o Prédio Central ao fundo, meio-dia, quase ninguém. O Celso mandou então
+// duas fotos de feira de verdade da UFRA — e são outra coisa: PRAÇA À NOITE,
+// luzinha no varal, mesa comprida com bicho taxidermizado e folheto, criança
+// debruçada olhando, gente se amontoando, camiseta verde do grupo de estudos.
+// *"Aqui pode retirar esse padrão UFRA com o prédio central e etc."*
+//
+// E ele está certo pelo que os títulos dizem: a feira da extensão quase nunca
+// acontece no campus. "O museu vai à praça", "GEAS vai à escola", "Fitopatologia
+// na Praça", "Feira de Profissões do Colégio Santa Rosa", "UFRA na Feira de
+// Ciências" — o endereço é a praça, a escola, o ginásio da cidade.
+//
+// A luz fica solta de propósito (fim de tarde com lâmpada acesa OU dia claro
+// sob as árvores): é o que dá variedade entre as capas da mesma gaveta.
+const LUGAR_PRACA = [
+  'Place: OUT IN THE TOWN, where university extension fairs really happen — a public square, a church-side',
+  'plaza, a school yard or a covered market pavilion in a town of Pará, in the Brazilian Amazon.',
+  'Paved ground or swept earth, low trees and shrubs, simple railings, ordinary low houses and shopfronts',
+  'at the edge of the frame; either plain daylight under the trees or early evening with strings of small',
+  'warm lights overhead and lamplight on the tables.',
+  'NOT a university campus: no white arcaded institutional building, no grand façade, no wide mown lawn.',
+].join(' ');
+
 const CENAS_FORMATO = {
   feira: {
-    lugar: LUGAR_EXTERIOR,
+    lugar: LUGAR_PRACA,
     cena: [
-      'an extension fair at the university: a row of white canopy stands with long tables under them,',
-      'covered in cloth and loaded with things brought to be shown — potted seedlings, trays of produce,',
-      'specimens, models and leaflets; plain display boards and banners with NOTHING written on them;',
-      'a few visitors and students moving between the stands, every one of them seen from behind',
-      'or far away',
+      'ONE extension fair stand with people crowding around it: a long table under a simple canopy or awning,',
+      'covered with a cloth and loaded with things brought to be looked at — potted seedlings, trays of',
+      'produce, jars, specimens, models and leaflets; plain boards and banners with NOTHING written on them.',
+      'A close knot of visitors — neighbours, families, children — presses in at the table, leaning over to',
+      'see, and two or three young people in plain dark green team t-shirts show them what is there.',
+      'Everyone is seen FROM BEHIND or over the shoulder; the table and what is on it fill the middle of the',
+      'frame, and the crowd frames it',
     ].join(' '),
   },
   oficina: {
@@ -416,6 +443,6 @@ function promptDaCapa(slug, { estilo = 'foto', titulo = null, formato = null } =
 
 module.exports = {
   promptDaCapa, limparTitulo, CENAS, CENAS_FORMATO, ESTILOS, REGRAS, SEM_AGUA,
-  LUGAR_INTERIOR, LUGAR_EXTERIOR, LUGAR_RURAL, CENAS_INTERNAS, CENAS_RURAIS, CENAS_COM_AGUA, lugarDaCena,
+  LUGAR_INTERIOR, LUGAR_EXTERIOR, LUGAR_RURAL, LUGAR_PRACA, CENAS_INTERNAS, CENAS_RURAIS, CENAS_COM_AGUA, lugarDaCena,
   familiasSemCena, cenasOrfas, estiloValido,
 };

@@ -396,6 +396,25 @@ não cabe em cima de uma mesa de feira — daria vaca no estande. Quem dá
 especificidade à capa de formato é o **título** da ação, que continua entrando
 no pedido: é ele que põe insetos na bancada e fruta na mesa.
 
+**A feira NÃO é no campus** (corrigido no mesmo dia). A primeira leva saiu toda
+igual: barraca branca no gramado com o Prédio Central ao fundo, meio-dia, quase
+ninguém. O Celso mandou então duas fotos de feira de verdade da UFRA, e são
+outra coisa: **praça à noite, luzinha no varal, mesa comprida com bicho
+taxidermizado e folheto, criança debruçada olhando, gente se amontoando,
+camiseta do grupo de estudos** — *"aqui pode retirar esse padrão UFRA com o
+prédio central e etc"*.
+
+Os próprios títulos já diziam isso: "O museu vai à praça", "GEAS vai à escola",
+"Fitopatologia na Praça", "Feira de Profissões do Colégio Santa Rosa", "UFRA na
+Feira de Ciências". A feira da extensão quase nunca acontece no campus — ela vai
+até onde as pessoas estão. Por isso a cena de feira ganhou um **quarto lugar**
+(`LUGAR_PRACA`, ao lado de campus, interior e sítio): praça, pátio de escola ou
+pavilhão de mercado numa cidade do Pará, chão de pedra ou de terra varrida,
+casas baixas na borda, e a luz solta de propósito — dia claro sob as árvores
+**ou** fim de tarde com luzinha acesa, que é o que dá variedade entre as capas
+da mesma gaveta. A cena também encheu: de "poucos visitantes circulando ao
+longe" passou a "um bolo de gente debruçado na mesa, todos de costas".
+
 **Variedade.** Cada imagem da gaveta nasce de uma ação de **assunto diferente** —
 seis feiras geradas a partir de seis títulos de agronomia sairiam seis vezes a
 mesma feira. O teto é separado do das famílias (`--teto-formato`, hoje 6), e

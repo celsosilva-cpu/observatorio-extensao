@@ -103,19 +103,19 @@
     ]
   },
   "assuntoDaCapa": {
-    "feira-1.webp": "fruticultura",
-    "feira-2.webp": "zootecnia-geral",
-    "feira-3.webp": "eventos-academicos",
-    "feira-4.webp": "manejo-florestal",
     "oficina-1.webp": "clinica-veterinaria",
     "oficina-2.webp": "solos-fertilidade",
     "oficina-4.webp": "agroecologia",
-    "feira-5.webp": "literatura-sarau",
     "oficina-5.webp": "geoprocessamento",
     "oficina-6.webp": "botanica-flora",
-    "feira-6.webp": "educacao-basica",
-    "feira-7.webp": "lattes-curriculo",
-    "oficina-7.webp": "metodologia-cientifica"
+    "oficina-7.webp": "metodologia-cientifica",
+    "feira-1.webp": "animais-silvestres",
+    "feira-2.webp": "fruticultura",
+    "feira-3.webp": "literatura-sarau",
+    "feira-4.webp": "educacao-basica",
+    "feira-5.webp": "zootecnia-geral",
+    "feira-6.webp": "lattes-curriculo",
+    "feira-7.webp": "manejo-florestal"
   },
   "campi": {
     "belem": [

@@ -154,7 +154,9 @@ test('nas feiras e oficinas, quem dá a cena é o formato', () => {
   const feira = promptDaCapa('pragas-doencas-plantas', { formato: 'feira' });
   assert.match(feira, /extension fair/i, 'a cena é a feira');
   assert.ok(!/magnifying glass/i.test(feira), 'e não a cena da família');
-  assert.match(feira, /round-arched arcades/, 'feira é no campus, ao ar livre');
+  assert.match(feira, /OUT IN THE TOWN/, 'feira é na praça, na escola, no ginásio — não no campus');
+  assert.match(feira, /NOT a university campus/);
+  assert.ok(!/its campus and its experimental farm/.test(feira), 'o padrão do Prédio Central saiu das feiras');
 
   const oficina = promptDaCapa('metodologia-cientifica', { formato: 'oficina' });
   assert.match(oficina, /hands-on workshop/i);
