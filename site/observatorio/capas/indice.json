@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-03",
+  "geradoEm": "2026-12-04",
   "totalArquivos": 29,
   "familias": {
     "agricultura-familiar": [
@@ -74,6 +74,23 @@
       "solos-fertilidade-1.webp",
       "solos-fertilidade-2.webp",
       "solos-fertilidade-3.webp"
+    ]
+  },
+  "campi": {
+    "belem": [
+      "belem-1.webp"
+    ],
+    "capanema": [
+      "capanema-1.webp"
+    ],
+    "paragominas": [
+      "paragominas-1.webp"
+    ],
+    "parauapebas": [
+      "parauapebas-1.webp"
+    ],
+    "tome-acu": [
+      "tome-acu-1.webp"
     ]
   },
   "desconhecidos": []

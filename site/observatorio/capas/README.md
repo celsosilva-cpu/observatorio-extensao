@@ -15,6 +15,24 @@ como "nome não reconhecido", para ninguém perder imagem por erro de digitaçã
 Aceita `.webp`, `.jpg`, `.jpeg` e `.png`. WebP é o melhor: mesma qualidade,
 menos peso. Pode salvar em JPEG ou PNG e converter depois.
 
+## A pasta `campus/`: foto de verdade, não ilustração
+
+`capas/campus/` guarda outra coisa: a **foto real de cada campus da UFRA**, com
+o nome `<campus>-<numero>.webp` — `belem-1.webp`, `tome-acu-1.webp`. Ela não
+ilustra o assunto da ação; mostra o lugar. O feed usa essas fotos nas ações
+**institucionais** (aniversário de campus, semana do calouro, encontro
+acadêmico, ENADE), onde o retrato certo é o da própria universidade. O selo do
+cartão então diz "Campus Capanema" em vez de "imagem ilustrativa · IA".
+
+Os seis nomes aceitos são `belem`, `capanema`, `capitao-poco`, `paragominas`,
+`parauapebas` e `tome-acu`. Campus sem foto não quebra nada: a ação cai para a
+imagem da família ou para a capa desenhada.
+
+O formato é o mesmo 1024 × 1536, mas o desenho é diferente: a foto entra como
+uma **faixa atravessada** sobre o verde `#04342C`, porque foto de prédio é
+deitada e o cartão é em pé. Quanto maior o arquivo de origem, melhor — abaixo
+de uns 800 px de largura a foto fica visivelmente mole no celular.
+
 ## Quantas gerar por família
 
 **Duas ou três.** Com uma só, rolar o feed mostra a mesma foto repetindo dentro

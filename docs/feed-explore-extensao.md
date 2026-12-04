@@ -150,9 +150,30 @@ Para cada ação, a primeira que existir vence:
    5618). O gerador grava `foto: null`; se gravasse o endereço, 167 cartões
    mostrariam imagem quebrada. A ordem de preferência fica escrita, pronta para
    o dia em que a STIC consertar o servidor de arquivos.
-2. **Imagem gerada por IA**, para as ações que ainda vão acontecer.
-3. **Capa desenhada por código** — paleta e formas tiradas do id da ação, sempre
+2. **Foto do campus da ação**, quando a ação é institucional (04/12/2026). Em
+   `vida-universitaria`, `eventos-academicos`, `ensino-superior` e
+   `vestibular-enem` o assunto da ação É a universidade: aniversário de campus,
+   semana do calouro, encontro acadêmico, preparação para o ENADE. Aí o retrato
+   certo não é um desenho de máquina sobre o tema — é a foto do lugar onde a
+   coisa acontece, e nós a temos. As fotos vivem em `capas/campus/<campus>-<n>`
+   e o selo do canto diz "Campus Capanema", não "imagem ilustrativa · IA".
+   **42 das 47** ações institucionais da primeira leva recebem foto assim.
+   A lista de famílias institucionais está em `site/observatorio/feed.js`
+   (`FAMILIAS_INSTITUCIONAIS`) e é curta de propósito: crescer é acrescentar um
+   slug. Campus sem foto cai no item seguinte, sem quebrar nada.
+3. **Imagem gerada por IA**, para as ações que ainda vão acontecer.
+4. **Capa desenhada por código** — paleta e formas tiradas do id da ação, sempre
    a mesma para a mesma ação. Não custa nada e nunca falta.
+
+**De onde vieram as fotos de campus.** Das publicações da própria UFRA no
+Instagram, recortadas da arte e apoiadas no verde do site como uma faixa
+atravessada — foto de prédio é deitada e o cartão é em pé; esticar para
+preencher tudo faz o prédio sumir. A origem cobra seu preço na nitidez: Belém
+(1.170 px) e Paragominas (1.146 px) estão bons, Capanema (875 px) passa,
+**Parauapebas (360 px) e Tomé-Açu (473 px) estão no limite** e merecem o
+arquivo original da ASCOM. **Capitão Poço ainda não tem foto**: a arte que
+existe tem a palavra "Dia do Estudante" escrita por cima do céu, e o único
+pedaço limpo é pequeno demais.
 
 ### 6.2 A oficina das capas: um banco que cresce até parar
 

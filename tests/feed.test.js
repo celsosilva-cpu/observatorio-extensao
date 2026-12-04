@@ -4,7 +4,8 @@ const test = require('node:test');
 const assert = require('node:assert');
 const {
   ABAS, abaDaAcao, separarAbas, rotuloDeData, rotuloDePrazo, situacaoNoTempo,
-  escolherCapa, movimentoDaCapa, MOVIMENTOS, iniciais, nomeCurto, linkDoSigaa,
+  escolherCapa, slugDoCampus, FAMILIAS_INSTITUCIONAIS,
+  movimentoDaCapa, MOVIMENTOS, iniciais, nomeCurto, linkDoSigaa,
   filtrar, diasEntre, semente,
 } = require('../site/observatorio/feed');
 
@@ -81,6 +82,60 @@ test('a capa segue a ordem de preferência', () => {
   assert.strictEqual(escolherCapa(acao({ fam: 'caes-gatos' }), indice).tipo, 'imagem');
   assert.strictEqual(escolherCapa(acao({ fam: 'turismo-patrimonio' }), indice).tipo, 'desenho');
   assert.strictEqual(escolherCapa(acao({ fam: null }), null).tipo, 'desenho');
+});
+
+test('o nome do campus vira nome de arquivo sem acento nem espaço', () => {
+  assert.strictEqual(slugDoCampus('Capitão Poço'), 'capitao-poco');
+  assert.strictEqual(slugDoCampus('Tomé-Açu'), 'tome-acu');
+  assert.strictEqual(slugDoCampus('Belém'), 'belem');
+  assert.strictEqual(slugDoCampus(null), '');
+});
+
+test('ação institucional mostra a foto do campus dela, não um desenho de IA', () => {
+  const indice = {
+    familias: { 'eventos-academicos': ['eventos-academicos-1.webp'] },
+    campi: { capanema: ['capanema-1.webp'], belem: ['belem-1.webp'] },
+  };
+
+  // Institucional e com foto do campus: a foto ganha da imagem da família.
+  const capa = escolherCapa(acao({ fam: 'eventos-academicos', campus: 'Capanema' }), indice);
+  assert.strictEqual(capa.tipo, 'campus');
+  assert.strictEqual(capa.arquivo, 'campus/capanema-1.webp');
+  assert.strictEqual(capa.selo, 'Campus Capanema');
+
+  // Institucional num campus SEM foto: cai para a imagem da família.
+  assert.strictEqual(
+    escolherCapa(acao({ fam: 'eventos-academicos', campus: 'Capitão Poço' }), indice).tipo,
+    'imagem',
+  );
+
+  // Não institucional: a foto do campus não entra, mesmo existindo.
+  assert.strictEqual(
+    escolherCapa(acao({ fam: 'caes-gatos', campus: 'Belém' }), indice).tipo,
+    'desenho',
+  );
+
+  // Foto real da própria ação continua ganhando de tudo.
+  assert.strictEqual(
+    escolherCapa(acao({ foto: 'real.jpg', fam: 'eventos-academicos', campus: 'Belém' }), indice).tipo,
+    'foto',
+  );
+
+  // A lista institucional não pode ficar vazia por um descuido de edição.
+  assert.ok(FAMILIAS_INSTITUCIONAIS.length >= 3);
+});
+
+test('o selo diz IA só quando a imagem é de IA', () => {
+  const indice = {
+    familias: { 'caes-gatos': ['caes-gatos-1.webp'] },
+    campi: { belem: ['belem-1.webp'] },
+  };
+  assert.strictEqual(escolherCapa(acao({ fam: 'caes-gatos' }), indice).selo, 'imagem ilustrativa · IA');
+  assert.strictEqual(
+    escolherCapa(acao({ fam: 'vida-universitaria', campus: 'Belém' }), indice).selo,
+    'Campus Belém',
+  );
+  assert.strictEqual(escolherCapa(acao({ foto: 'real.jpg' }), indice).selo, null);
 });
 
 test('a mesma ação mostra sempre a mesma capa', () => {

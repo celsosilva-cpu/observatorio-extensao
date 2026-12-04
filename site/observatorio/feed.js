@@ -139,18 +139,58 @@ function semente(texto) {
   return n;
 }
 
+// AS FAMÍLIAS INSTITUCIONAIS. Nestas, o assunto da ação É a universidade:
+// aniversário de campus, semana do calouro, encontro acadêmico, preparação para
+// o ENADE. O retrato certo aí não é um desenho de IA sobre o tema — é a foto do
+// campus onde a coisa acontece. Em 04/12/2026 o Celso pediu isso com todas as
+// letras: "tem imagem que tem que ser dividida por campus" e "isso precisa ser
+// coerente". A lista é curta de propósito; crescer é só acrescentar um slug.
+const FAMILIAS_INSTITUCIONAIS = [
+  'vida-universitaria',
+  'eventos-academicos',
+  'ensino-superior',
+  'vestibular-enem',
+];
+
+// "Capitão Poço" → "capitao-poco". O feed.json grava o campus com acento e
+// espaço; o arquivo da foto não pode ter nenhum dos dois.
+function slugDoCampus(nome) {
+  return String(nome ?? '')
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 // Qual capa usar. Ordem de preferência (docs/feed-explore-extensao.md §6.1):
 //   1. foto real da ação, cadastrada no SIGAA
-//   2. imagem da família do título
-//   3. capa desenhada por código
+//   2. foto do campus, quando a ação é institucional e a foto existe
+//   3. imagem da família do título
+//   4. capa desenhada por código
+//
+// Por que a foto do campus vem ANTES da imagem da família: numa ação
+// institucional a imagem de IA desenharia uma universidade genérica, e nós
+// temos a nossa. Foto real ganha de desenho sempre que as duas servem.
 function escolherCapa(acao, indice) {
   if (acao && acao.foto) return { tipo: 'foto', arquivo: acao.foto, selo: null };
 
   const familia = acao && acao.fam;
+
+  if (familia && FAMILIAS_INSTITUCIONAIS.indexOf(familia) >= 0) {
+    const slug = slugDoCampus(acao.campus);
+    const fotos = slug && indice && indice.campi && indice.campi[slug];
+    if (fotos && fotos.length) {
+      const arquivo = fotos[semente(acao.sid || acao.cod) % fotos.length];
+      return {
+        tipo: 'campus',
+        arquivo: 'campus/' + arquivo,
+        selo: 'Campus ' + acao.campus,
+      };
+    }
+  }
+
   const lista = familia && indice && indice.familias && indice.familias[familia];
   if (lista && lista.length) {
     const arquivo = lista[semente(acao.sid || acao.cod) % lista.length];
-    return { tipo: 'imagem', arquivo, selo: 'imagem ilustrativa' };
+    return { tipo: 'imagem', arquivo, selo: 'imagem ilustrativa · IA' };
   }
 
   return { tipo: 'desenho', arquivo: null, selo: 'capa desenhada' };
@@ -214,7 +254,8 @@ function filtrar(acoes, { campus, tipo, busca } = {}) {
 if (typeof module !== 'undefined') {
   module.exports = {
     DIAS_BREVE, ABAS, abaDaAcao, separarAbas, rotuloDeData, rotuloDePrazo,
-    situacaoNoTempo, escolherCapa, movimentoDaCapa, MOVIMENTOS, iniciais,
+    situacaoNoTempo, escolherCapa, slugDoCampus, FAMILIAS_INSTITUCIONAIS,
+    movimentoDaCapa, MOVIMENTOS, iniciais,
     nomeCurto, linkDoSigaa, filtrar, diasEntre, semente,
   };
 }
