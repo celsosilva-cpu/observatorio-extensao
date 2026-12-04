@@ -547,6 +547,61 @@ Modelo padrão `gpt-image-2`, webp vertical 1024 x 1536. A chave vive em
 `CAPAS_API_KEY`, no ambiente, e **não entra no repositório**. Isto roda à mão,
 não na publicação automática: gasto some sob supervisão.
 
+### 6.2-c Duas regras novas: a realidade e o uniforme (04/12/2026)
+
+**A capa não pode mostrar coisa que não acontece.** O Celso abriu o cartão do
+Dia Mundial do Solo e viu a pessoa com um punhado de terra solta na mão aberta:
+"isso não existe, não pode gerar imagem fora da realidade". Tem razão, e o
+estrago é maior do que parece — uma imagem assim desmente tudo o que o cartão
+diz ao lado dela. A receita passou a exigir que cada coisa apareça **no
+recipiente em que ela é mesmo guardada**: pote, bandeja, saco de amostra, placa
+de Petri, vaso, prancha, caixa de monólito. E, com todas as letras: *ninguém
+segura terra solta, pó solto, grão solto ou líquido na mão aberta*, nada flutua
+e nada é segurado de um jeito que não sobreviveria ao segundo seguinte.
+
+**Aluno da UFRA aparece de verde.** A segunda regra é de identidade: quando a
+cena tem equipe, a camiseta é o verde da UFRA, o mesmo verde em todo mundo. Os
+doze personagens do elenco de feira foram reescritos para isso. No elenco de
+oficina **só os alunos** vestem o verde — professor, técnico de laboratório,
+mestre de ofício e gente da comunidade não são a equipe, e vesti-los de uniforme
+seria outra mentira pequena.
+
+**A folha é a única marca permitida, e não pode ter letra.** A camiseta leva
+*uma folhinha simples no peito*, do tamanho de uma palma, sem letra, sem
+palavra, sem sigla e sem nada escrito em volta. Fora essa folha continua
+proibido qualquer texto, placa, logomarca ou marca d'água em qualquer canto da
+imagem. O motivo é o de sempre: gerador de imagem escreve errado, e **marca
+falsa da UFRA é pior que marca nenhuma**. A marca de verdade entra onde dá para
+garantir que é a de verdade — no cartão e na imagem de prévia (§6.6), que são
+HTML nosso, não desenho de máquina.
+
+### 6.2-d O classificador foi alargado, e ganhou mineração
+
+No mesmo dia, 30 ações que apareciam com capa desenhada passaram a ter assunto,
+e 3 trocaram para um assunto melhor — entre elas a "II Trilhas Amazônicas", que
+foi o cartão sem imagem do print. Foram palavras que faltavam no classificador
+(`src/historico/familias-capa.js`): *nematologia*, *Língua Brasileira de
+Sinais*, *fécula*, *Earth Engine*, *suficiência*, *trilha*, *InterUFRA*,
+*mexilhão*, *neoplasia*, *data science*, *orquídea*, *formiga*, *admissibilidade*,
+*EBSCO*, *banco de trocas*, *Redeteca*, *Macunaíma*, *formação profissional*,
+*sistemas produtivos*, entre outras. Nasceu também a família **mineração**
+(`mineracao`), que o Carajás pedia havia tempo.
+
+Duas cautelas que valem para a próxima vez:
+
+- **Compare as 579 classificações antes e depois.** Foi assim que apareceu que
+  `agronom` era ganancioso demais: ele levava "Semana do Calouro de Agronomia"
+  e "Bodas de Prata de Formatura em Agronomia" para *agricultura geral*. Virou
+  `agronomo`, e aí só mudou o que devia mudar.
+- **Família nova sem capa é cartão que PERDE a foto.** A `mineracao` tirou uma
+  ação de `eventos-academicos`, que tinha capa, e a jogou numa gaveta vazia.
+  Gerar a capa da família nova faz parte do mesmo serviço, não é passo para
+  depois.
+
+Sobraram 11 ações sem assunto, e nenhuma delas é descuido: são sigla de grupo
+(NEPOPUNI, GESAM, LAPECafé, ExpoISPA) ou título que não diz do que trata
+("Ação única integrada").
+
 ### 6.3 O movimento da capa
 
 A capa é uma imagem parada, mas **cresce devagar enquanto o cartão está na
@@ -646,6 +701,61 @@ quantos estão nessa situação a cada passada.
 
 ---
 
+### 6.6 A prévia do compartilhamento (04/12/2026)
+
+O botão **Compartilhar** manda o cartão, não a ficha do SIGAA — isso já estava
+resolvido. Mas, colado no WhatsApp, o link chegava **sem foto e sem o nome da
+ação**: só uma caixinha cinza com o endereço do site. O Celso mandou o print:
+"aqui eu queria que aparecesse a imagem na pré-visualização de compartilhamento".
+
+**Por que não aparecia.** Quem monta aquela caixinha não é o WhatsApp do celular
+de quem recebe: é um robô do WhatsApp que vai no endereço e lê o ARQUIVO. E
+`feed.html?acao=5845` é sempre o MESMO arquivo — o que muda é o pedaço depois
+do "?", e esse pedaço só o navegador da pessoa enxerga, quando já é tarde. O
+robô leu feed.html, achou o título do site inteiro e foi embora. Não é defeito
+do nosso código: é o limite de um site sem servidor, como o GitHub Pages.
+
+**A saída: um arquivo por ação.** `scripts/gerar-paginas-acao.js` escreve, para
+cada uma das ações do feed, uma página mínima em `site/observatorio/a/<sid>.html`
+com quatro coisas no cabeçalho — título da ação, uma linha de resumo (modalidade,
+data, município, carga horária, prazo de inscrição), o endereço da imagem e o
+endereço canônico. É isso que o robô lê. Gente nenhuma fica ali: a primeira
+linha do corpo troca a página pelo cartão no feed, e quem estiver sem JavaScript
+vê um link clicável em vez de uma tela morta. Robô não executa o desvio, então
+ele fica com o cabeçalho, que é o que ele queria.
+
+Dentro do feed **nada muda**: quem chega por `feed.html?acao=5845` continua
+caindo no cartão certo. O que mudou foi o endereço que SAI pelo botão
+Compartilhar, que agora é `a/5845.html`.
+
+**A imagem da prévia é outro arquivo.** A capa não serve como está: ela é um
+retrato em pé de 1024×1536 em `.webp`, e a prévia pede imagem deitada em
+`.jpg`, que é o que todo aplicativo de mensagem sabe abrir. Então cada capa
+ganha uma versão deitada de 800×420 em `site/observatorio/share/`, recortada na
+faixa entre 20% e 55% da altura — que é exatamente onde a receita das capas
+manda o assunto ficar —, com a **marca da PROEX** no pé e, quando a capa é de
+IA, o mesmo selo "imagem ilustrativa · IA" que aparece no cartão. O selo
+acompanha a imagem para fora de casa: quem recebe no WhatsApp precisa saber
+disso tanto quanto quem abre o feed.
+
+É **uma imagem por CAPA, não por ação**: as 579 ações dividem 130 capas, então
+são 130 arquivos, cerca de 6,8 MB ao todo. Ação cujo cartão usa capa desenhada
+recebe um fundo verde liso, sem selo — dizer "imagem ilustrativa · IA" num fundo
+liso seria chamar de foto falsa uma coisa que nem foto é.
+
+A montagem da imagem é feita pelo Chromium (Playwright), fotografando um molde
+HTML — o mesmo caminho que o resto do projeto já usa para virar imagem, e sem
+depender de mais uma biblioteca só para recortar um retângulo. O molde é gravado
+DENTRO da pasta do site e aberto como arquivo: montá-lo pela memória deixava o
+navegador sem endereço de origem, e ele recusava abrir as capas — saíam 129
+retângulos verdes iguais, todos com 7 KB.
+
+**Quando rodar:** depois de `indexar-capas.js` e antes de publicar. O script
+apaga sozinho a página de ação que saiu do feed e a imagem que nenhuma ação usa
+mais, para não ficar link no ar apontando para cartão que não existe.
+
+---
+
 ## 7. Formato de celular
 
 - **Um card por tela**, altura cheia, com `scroll-snap` travando um de cada vez.
@@ -675,6 +785,7 @@ quantos estão nessa situação a cada passada.
 | Índice de capas | `scripts/indexar-capas.js` | Varre a pasta de capas e escreve `capas/indice.json` |
 | Receita das capas | `src/historico/prompt-capa.js` | O pedido: estilo, cena da família, dica do título e regras |
 | Oficina das capas | `scripts/gerar-capas.js` | A fila por urgência, o teto por família e o banco |
+| Páginas de ação | `scripts/gerar-paginas-acao.js` | Uma página e uma imagem deitada por ação, para a prévia do WhatsApp (§6.6) |
 | Fotos à mão | `site/observatorio/fotos-coordenacao.js` | Nome → arquivo, as fotos que a PROEX mandou |
 | Quem coordena | `src/agenda/retrato.js` | De quem é o rosto que vai ao ar |
 | Encolhedor de PNG | `src/agenda/foto-png.js` | Abre, encolhe e fecha o retrato, sem biblioteca de imagem |

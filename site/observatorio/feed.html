@@ -416,8 +416,17 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   function alvoDoEndereco() {
     try { return new URLSearchParams(location.search).get('acao') || null; } catch (e) { return null; }
   }
+  // O QUE SE MANDA PARA FORA é a/5845.html, não feed.html?acao=5845, e o
+  // motivo é a prévia do WhatsApp (04/12/2026). O robô que monta aquela
+  // caixinha com foto e título lê o ARQUIVO, e para ele feed.html é sempre o
+  // mesmo arquivo: o pedaço depois do "?" só o navegador enxerga. Então cada
+  // ação tem a sua própria página mínima, escrita por scripts/gerar-paginas-acao.js,
+  // que carrega o título e a imagem daquela ação no cabeçalho e manda a pessoa
+  // na hora para o cartão aqui no feed. Dentro do feed nada muda: quem chega
+  // por feed.html?acao=5845 continua caindo no cartão certo.
   function enderecoDoCartao(sid) {
-    return location.origin + location.pathname + '?acao=' + encodeURIComponent(sid);
+    var pasta = location.pathname.replace(/[^\/]*$/, '');
+    return location.origin + pasta + 'a/' + encodeURIComponent(sid) + '.html';
   }
   estado.alvo = alvoDoEndereco();
   var feedEl = document.getElementById('feed');

@@ -265,3 +265,38 @@ test('na capa de formato, a mesa vem do título e não de uma lista fixa', () =>
   const semTitulo = promptDaCapa('engenharia-geral', { formato: 'feira' });
   assert.ok(!/THE SUBJECT OF THIS FAIR IS/.test(semTitulo));
 });
+
+test('a cena tem de ser coisa que acontece de verdade', () => {
+  // 04/12/2026: o Celso viu uma capa com a pessoa segurando um punhado de terra
+  // solta na mão aberta. "Isso não existe, não pode gerar imagem fora da
+  // realidade." A regra manda tudo aparecer no recipiente em que a coisa é
+  // mesmo guardada.
+  const regras = promptDaCapa('solos-fertilidade');
+  assert.match(regras, /really happens, handled the way it is really handled/i);
+  assert.match(regras, /NOBODY holds loose soil, loose powder, loose grain/i);
+  assert.match(regras, /No invented apparatus, no impossible object/i);
+});
+
+test('a equipe veste o verde da UFRA, e a folha é a única marca permitida', () => {
+  // Pedido do Celso em 04/12/2026: aluno da UFRA aparece de camiseta verde com
+  // a folha. A folha é a ÚNICA marca do quadro — e ela não pode vir com letra
+  // nenhuma do lado, senão vira marca falsa da UFRA, que é pior que marca
+  // nenhuma.
+  const regras = promptDaCapa('apicultura');
+  assert.match(regras, /Team shirts are UFRA green/i);
+  assert.match(regras, /small simple leaf emblem on the chest/i);
+  assert.match(regras, /NO letters, NO words/i);
+  assert.match(regras, /no text, letters, numbers, signage, logos/i, 'fora a folha, nada escrito');
+
+  // Quem é ALUNO da UFRA chega de verde — não adianta a regra mandar o verde se
+  // o personagem vem descrito de camisa creme. Professor, técnico e gente da
+  // comunidade NÃO vestem a camiseta da equipe: eles não são a equipe.
+  for (const formato of ['feira', 'oficina']) {
+    for (const pessoa of CENAS_FORMATO[formato].elenco) {
+      if (!/student/i.test(pessoa)) continue;
+      assert.match(pessoa, /green team t-shirt/i, `${formato}: "${pessoa}" não está de verde`);
+    }
+  }
+  const alunosFeira = CENAS_FORMATO.feira.elenco.filter((q) => /student/i.test(q));
+  assert.strictEqual(alunosFeira.length, CENAS_FORMATO.feira.elenco.length, 'na feira quem expõe é aluno');
+});

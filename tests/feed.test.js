@@ -288,8 +288,15 @@ test('compartilhar manda o CARTÃO, e não a ficha do SIGAA', () => {
   assert.match(handler, /enderecoDoCartao\(acao\.sid\)/, 'compartilha o endereço do cartão');
   assert.ok(!/linkDoSigaa/.test(handler), 'e não o link do SIGAA');
 
-  // O endereço precisa ser abrível: a página lê ?acao= e começa a fila ali.
-  assert.match(html, /enderecoDoCartao\(sid\)[\s\S]{0,200}\?acao='/, 'o endereço leva ?acao=');
+  // O endereço que SAI daqui é a página própria da ação (a/5845.html), e não
+  // feed.html?acao=5845: só assim o WhatsApp mostra foto e título na prévia,
+  // porque o robô dele lê o arquivo e o pedaço depois do "?" não chega lá.
+  const builder = html.split('function enderecoDoCartao(sid)')[1].slice(0, 300);
+  assert.match(builder, /'a\/' \+ encodeURIComponent\(sid\) \+ '\.html'/, 'manda a página da ação');
+  assert.ok(!/\?acao='/.test(builder), 'e não mais o endereço com ?acao=');
+
+  // Mas a porta de entrada por ?acao= continua de pé: é por ela que a página
+  // da ação devolve a pessoa ao cartão certo.
   assert.match(html, /URLSearchParams\(location\.search\)\.get\('acao'\)/, 'e a página lê esse parâmetro');
   assert.match(html, /estado\.lista\.slice\(ondeEsta\)/, 'e a fila começa no cartão pedido');
 });

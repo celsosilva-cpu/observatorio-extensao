@@ -1,6 +1,6 @@
 {
   "geradoEm": "2026-12-04",
-  "totalArquivos": 133,
+  "totalArquivos": 134,
   "familias": {
     "acai-cacau": [
       "acai-cacau-1.webp"
@@ -188,6 +188,9 @@
     ],
     "microbiologia": [
       "microbiologia-1.webp"
+    ],
+    "mineracao": [
+      "mineracao-1.webp"
     ],
     "mudancas-climaticas": [
       "mudancas-climaticas-1.webp"
