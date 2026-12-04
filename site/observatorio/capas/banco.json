@@ -119,13 +119,6 @@
    "estilo": "foto",
    "em": "2026-12-04"
   },
-  "lattes-curriculo-1.webp": {
-   "fam": "lattes-curriculo",
-   "sid": "5758",
-   "titulo": "V Feira Vocacional da UFRA Campus Capanema",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
   "engenharia-geral-1.webp": {
    "fam": "engenharia-geral",
    "sid": "5783",
@@ -214,6 +207,13 @@
    "fam": "metodologia-cientifica",
    "sid": "5827",
    "titulo": "Elaboração de resumos científicos: as redes e nós da pesquisa científica na Amazônia Paraense.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "lattes-curriculo-1.webp": {
+   "fam": "lattes-curriculo",
+   "sid": "5758",
+   "titulo": "V Feira Vocacional da UFRA Campus Capanema",
    "estilo": "foto",
    "em": "2026-12-04"
   }

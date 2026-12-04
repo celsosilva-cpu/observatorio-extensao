@@ -262,7 +262,7 @@ const CENAS = {
 
   // ---------- Pesquisa e técnica ----------
   'metodologia-cientifica': 'an open research notebook, printed articles and a pen on a desk in a quiet university study room, nobody in the frame',
-  'lattes-curriculo': 'a tidy desk with a printed curriculum vitae, laptop and coffee cup',
+  'lattes-curriculo': 'a printed curriculum vitae, a laptop and a pen seen close up on a desk from slightly above, the papers high in the frame',
   idiomas: 'language study materials — dictionaries, flashcards and headphones — on a desk',
   'oratoria-comunicacao': 'a microphone on a stand facing an empty university auditorium, stage light',
   'informatica-basica': 'a university computer lab with rows of monitors, daylight through tall windows',
