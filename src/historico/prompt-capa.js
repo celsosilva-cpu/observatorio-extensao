@@ -327,7 +327,12 @@ const SEM_AGUA = [
 // Quem acrescentar família lá tem que acrescentar cena aqui — há teste para isso.
 const CENAS = {
   // ---------- Pecuária e animais ----------
-  'bovinocultura-leite': 'dairy cows in a milking parlour, steel buckets, early morning mist over green pasture',
+  // "milking parlour" foi recusado pelo filtro da OpenAI (falso positivo:
+  // safety_violations=[sexual], 04/12/2026). A cena passou a olhar para o
+  // LEITE em vez do animal sendo ordenhado — e ficou melhor: latão e tanque
+  // dizem "gado de leite" mais depressa que vaca no pasto, que serviria
+  // igualmente para corte.
+  'bovinocultura-leite': 'steel milk churns and a stainless cooling tank in a clean dairy shed, black and white cows waiting in the green pasture just outside, early morning mist',
   'bovinocultura-corte': 'beef cattle grazing on open tropical pasture, wooden corral fence, wide sky',
   bubalinocultura: 'water buffalo standing in a shallow flooded field at golden hour, Marajó island landscape',
   equinocultura: 'horses in a sandy paddock beside a wooden stable, warm afternoon light',

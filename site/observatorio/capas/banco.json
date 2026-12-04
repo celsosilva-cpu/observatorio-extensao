@@ -480,6 +480,558 @@
    "titulo": "BANCO BITOCA na Feira Criativa Mulheres de Barro - Parauapebas, PA",
    "estilo": "foto",
    "em": "2026-12-04"
+  },
+  "tecnologia-alimentos-1.webp": {
+   "fam": "tecnologia-alimentos",
+   "fo": null,
+   "sid": "5812",
+   "titulo": "I Mostra científica de Artigos de Metodologia Científica do Curso de Ciências e Tecnologia de Alimentos",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "zoologia-fauna-1.webp": {
+   "fam": "zoologia-fauna",
+   "fo": null,
+   "sid": "5879",
+   "titulo": "NECONDAM vai á praça: Conscientização e Educação sobre a fauna e flora Amazônica.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "povos-tradicionais-1.webp": {
+   "fam": "povos-tradicionais",
+   "fo": null,
+   "sid": "5857",
+   "titulo": "Natal dos Ribeirinhos 2026",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "animais-silvestres-1.webp": {
+   "fam": "animais-silvestres",
+   "fo": null,
+   "sid": "5873",
+   "titulo": "O MUSEU VAI À PRAÇA- Abordagem inclusiva em educação com Serpentes e Lagartos",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "meio-ambiente-geral-1.webp": {
+   "fam": "meio-ambiente-geral",
+   "fo": null,
+   "sid": "5859",
+   "titulo": "5 Mostra de Ecologia",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "administracao-organizacoes-1.webp": {
+   "fam": "administracao-organizacoes",
+   "fo": null,
+   "sid": "5862",
+   "titulo": "II Curso de Capacitação em Qualidade de Ovos",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "educacao-basica-1.webp": {
+   "fam": "educacao-basica",
+   "fo": null,
+   "sid": "5823",
+   "titulo": "PARFOR VAI ÀS ESCOLAS",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "saude-unica-1.webp": {
+   "fam": "saude-unica",
+   "fo": null,
+   "sid": "5850",
+   "titulo": "Abordagem em Saúde Única no Controle do Carrapato-Estrela (Amblyomma) e a Interface com Doenças Emergentes",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "fruticultura-1.webp": {
+   "fam": "fruticultura",
+   "fo": null,
+   "sid": "5826",
+   "titulo": "I EXPOFRUTA TOMÉ-AÇU : Saberes, sabores, ciência e inovação na produção de frutas na Amazônia",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "ensino-superior-1.webp": {
+   "fam": "ensino-superior",
+   "fo": null,
+   "sid": "5834",
+   "titulo": "Revisão Preparatória para o ENADE 2026",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "conservacao-biodiversidade-1.webp": {
+   "fam": "conservacao-biodiversidade",
+   "fo": null,
+   "sid": "5756",
+   "titulo": "Plantas espontâneas como indicadores ecológicos da conservação em agroecossistemas",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "sementes-mudas-1.webp": {
+   "fam": "sementes-mudas",
+   "fo": null,
+   "sid": "5808",
+   "titulo": "Mutirão de produção de mudas para sistemas agroflorestais em projetos de assentamento da reforma agrária no nordeste paraense",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "dendrologia-arvores-1.webp": {
+   "fam": "dendrologia-arvores",
+   "fo": null,
+   "sid": "5665",
+   "titulo": "Curso de Identificação de Espécies Arbóreas",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "nutricao-animal-1.webp": {
+   "fam": "nutricao-animal",
+   "fo": null,
+   "sid": "5833",
+   "titulo": "Zootecnia em Foco - A nova geração do pasto: conhecendo o potencial das novas opções forrageiras tropicais",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "zootecnia-geral-1.webp": {
+   "fam": "zootecnia-geral",
+   "fo": null,
+   "sid": "5680",
+   "titulo": "I curso de treinamento em métodos de diagnóstico e controle da brucelose e tuberculose animal em Macapá-AP",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "genero-raca-1.webp": {
+   "fam": "genero-raca",
+   "fo": null,
+   "sid": "5819",
+   "titulo": "Modtra de Filme no Circuito Ecofalante: Novembro Negro 2026",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "sistemas-agroflorestais-1.webp": {
+   "fam": "sistemas-agroflorestais",
+   "fo": null,
+   "sid": "5830",
+   "titulo": "Projeto SAF. Um pomar diático para o municipio de Sapucaia/PA",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "aquicultura-1.webp": {
+   "fam": "aquicultura",
+   "fo": null,
+   "sid": "5807",
+   "titulo": "Palestra: Produção de alimento vivo para aquicultura, artêmias e dáfnias",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "agroecologia-1.webp": {
+   "fam": "agroecologia",
+   "fo": null,
+   "sid": "5781",
+   "titulo": "21° CAFÉ COM AGROECOLOGIA- NEA ITINERANTE: Práticas de bioinsumos de base agroecológicas",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "gestao-publica-1.webp": {
+   "fam": "gestao-publica",
+   "fo": null,
+   "sid": "5717",
+   "titulo": "Encontro sobre o Plano Municipal de Redução de Riscos de Ananindeua",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "estatistica-dados-1.webp": {
+   "fam": "estatistica-dados",
+   "fo": null,
+   "sid": "5702",
+   "titulo": "Semeando Dados: Medindo o crescimento das plantas na prática",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "mudancas-climaticas-1.webp": {
+   "fam": "mudancas-climaticas",
+   "fo": null,
+   "sid": "5594",
+   "titulo": "II Semana de Bioeconomia: Emergência Climática, Segurança e Soberania Alimentar na Amazônia Brasileira",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "saude-da-mulher-1.webp": {
+   "fam": "saude-da-mulher",
+   "fo": null,
+   "sid": "5692",
+   "titulo": "Outubro Rosa: um olhar de cuidado para si.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "sensoriamento-remoto-1.webp": {
+   "fam": "sensoriamento-remoto",
+   "fo": null,
+   "sid": "5735",
+   "titulo": "MINICURSO: Primeiras horas do paciente crítico: Reconhecimento, Estabilização e Monitoramento.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "energia-renovavel-1.webp": {
+   "fam": "energia-renovavel",
+   "fo": null,
+   "sid": "5750",
+   "titulo": "DIA DE CAMPO I EM AMBIENTE URBANO E RURAL EM MARAPANIM E CURUÇÁ: Vivências em Área de Atuação da Engenharia Ambiental e de Energias Renováveis do Polo Marapanim do Programa Forma Pará 2026.2",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "oratoria-comunicacao-1.webp": {
+   "fam": "oratoria-comunicacao",
+   "fo": null,
+   "sid": "5731",
+   "titulo": "PRIMEIROS PASSOS NA PESQUISA E ESCRITA ACADÊMICA",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "turismo-patrimonio-1.webp": {
+   "fam": "turismo-patrimonio",
+   "fo": null,
+   "sid": "5740",
+   "titulo": "O museu vai à praça: Rumo à terra - Anfíbios",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "vida-universitaria-1.webp": {
+   "fam": "vida-universitaria",
+   "fo": null,
+   "sid": "5714",
+   "titulo": "XIV Aniversário da UFRA do Campus Capanema",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "geoprocessamento-1.webp": {
+   "fam": "geoprocessamento",
+   "fo": null,
+   "sid": "5805",
+   "titulo": "Introdução à Cartografia Digital e à Produção de Mapas Temáticos",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "madeira-tecnologia-1.webp": {
+   "fam": "madeira-tecnologia",
+   "fo": null,
+   "sid": "5715",
+   "titulo": "Organização e Estruturação de Serrarias",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "sanidade-animal-1.webp": {
+   "fam": "sanidade-animal",
+   "fo": null,
+   "sid": "5754",
+   "titulo": "Adoção Responsável e Saúde Única: Conscientização sobre o Bem-Estar Animal e a Prevenção de Zoonoses",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "saude-mental-1.webp": {
+   "fam": "saude-mental",
+   "fo": null,
+   "sid": "5675",
+   "titulo": "Cinema Setembro Amarelo: \"Virou um panda vermelho? e agora? Vamos conversar sobre controle emocional?\"",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "organismos-aquaticos-1.webp": {
+   "fam": "organismos-aquaticos",
+   "fo": null,
+   "sid": "5670",
+   "titulo": "O museu vai à praça: Os primeiros vertebrados: Os Peixes",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "esporte-jogos-1.webp": {
+   "fam": "esporte-jogos",
+   "fo": null,
+   "sid": "5667",
+   "titulo": "Torneio Esportivo Super Copa das Atléticas 2026",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "biologia-geral-1.webp": {
+   "fam": "biologia-geral",
+   "fo": null,
+   "sid": "5652",
+   "titulo": "I Semana do Biólogo",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "primeiros-socorros-1.webp": {
+   "fam": "primeiros-socorros",
+   "fo": null,
+   "sid": "5606",
+   "titulo": "Capacitação em Primeiros Socorros",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "enfermagem-1.webp": {
+   "fam": "enfermagem",
+   "fo": null,
+   "sid": "5604",
+   "titulo": "SEMANA DE BOAS VINDAS AOS CALOUROS DE ENFERMAGEM 2026.2: Cuidar da Amazônia, Transformar Vidas: A Enfermagem pela Ciência, Justiça e Saúde.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "manejo-florestal-1.webp": {
+   "fam": "manejo-florestal",
+   "fo": null,
+   "sid": "5543",
+   "titulo": "FLORESTA EM PÉ: Manejo Florestal, Geotecnologias e Gestão Territorial Aplicados à Regularização Fundiária na Amazônia",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "agricultura-geral-1.webp": {
+   "fam": "agricultura-geral",
+   "fo": null,
+   "sid": "5603",
+   "titulo": "Projeto Cafe Ancestral na Amazonia - Ação 1 Colheita e Pós Colheita",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "programacao-1.webp": {
+   "fam": "programacao",
+   "fo": null,
+   "sid": "5575",
+   "titulo": "Formação de Desenvolvedor de Software - MySQL, Scrum e UML",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "empreendedorismo-1.webp": {
+   "fam": "empreendedorismo",
+   "fo": null,
+   "sid": "5566",
+   "titulo": "Auto Gestão e Organização do Tempo Aplicado ao Empreendedorismo",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "bioeconomia-1.webp": {
+   "fam": "bioeconomia",
+   "fo": null,
+   "sid": "5571",
+   "titulo": "UFRA nas comunidades: uma ação de promoção a saúde e bioeconomia local.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "formacao-docente-1.webp": {
+   "fam": "formacao-docente",
+   "fo": null,
+   "sid": "5242",
+   "titulo": "III SEMINÁRIO INTEGRADO DE ESTÁGIO - PRÁTICA DOCENTE INICIAL",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "extensao-rural-1.webp": {
+   "fam": "extensao-rural",
+   "fo": null,
+   "sid": "5546",
+   "titulo": "I Mostra de Metodologia de ATER",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "bovinocultura-corte-1.webp": {
+   "fam": "bovinocultura-corte",
+   "fo": null,
+   "sid": "5509",
+   "titulo": "V CAPACITAÇÃO PRÁTICA INTENSIVA EM BOVINOCULTURA DE CORTE",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "direitos-humanos-1.webp": {
+   "fam": "direitos-humanos",
+   "fo": null,
+   "sid": "5532",
+   "titulo": "JUV 2026  Jogos Universitários de Verão da UFRA  Campus Tomé-Açu: Esporte, Integração e Cidadania",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "mandioca-1.webp": {
+   "fam": "mandioca",
+   "fo": null,
+   "sid": "5618",
+   "titulo": "CULTIVO E MANEJO DA MANDIOCA",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "credito-rural-1.webp": {
+   "fam": "credito-rural",
+   "fo": null,
+   "sid": "5528",
+   "titulo": "Perspectivas, Limites e Potencialidades do Crédito Rural no Estado do Pará",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "doencas-infecciosas-1.webp": {
+   "fam": "doencas-infecciosas",
+   "fo": null,
+   "sid": "5320",
+   "titulo": "XXVII CURSO DO PLANO NACIONAL DE CONTROLE E ERRADICAÇÃO DA BRUCELOSE E TUBERCULOSE EM BELEM-PA",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "recursos-hidricos-1.webp": {
+   "fam": "recursos-hidricos",
+   "fo": null,
+   "sid": "5502",
+   "titulo": "Sentinelas das aguas: parasitos de peixes como bioindicadores de Saude Unica na Amazonia",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "palmaceas-dende-1.webp": {
+   "fam": "palmaceas-dende",
+   "fo": null,
+   "sid": "5476",
+   "titulo": "IV WORKSHOP AMAZONTECH: COCO",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "residuos-reciclagem-1.webp": {
+   "fam": "residuos-reciclagem",
+   "fo": null,
+   "sid": "5493",
+   "titulo": "Produção de Sabão Artesanal Utilizando Óleo Residual: Uma Opção de Reaproveitamento de Resíduos.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "equinocultura-1.webp": {
+   "fam": "equinocultura",
+   "fo": null,
+   "sid": "5436",
+   "titulo": "Ciclo de Seminários Interface Vet: Odontologia Equina (Aspectos Clínicos e Importância para a Saúde Animal)",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "acai-cacau-1.webp": {
+   "fam": "acai-cacau",
+   "fo": null,
+   "sid": "5395",
+   "titulo": "CACAU  Cultivando Aprendizagem, Ciência, Agrofloresta e Uso Sustentável da Terra na Amazônia",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "microbiologia-1.webp": {
+   "fam": "microbiologia",
+   "fo": null,
+   "sid": "5393",
+   "titulo": "I Curso de Capacitação em Microbiologia",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "suinocultura-1.webp": {
+   "fam": "suinocultura",
+   "fo": null,
+   "sid": "5301",
+   "titulo": "Pássaros Juninos e Cultura Popular Amazônica: apresentação do grupo Suindara e diálogos sobre teatro popular, cultura e educação",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "informatica-basica-1.webp": {
+   "fam": "informatica-basica",
+   "fo": null,
+   "sid": "5225",
+   "titulo": "Minicurso de informática básica para agentes locais de formação do Pro-SEMEIA",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "farmacologia-animal-1.webp": {
+   "fam": "farmacologia-animal",
+   "fo": null,
+   "sid": "5341",
+   "titulo": "Prescrição de Controlados Sem Erros: Novas Regras Para Prescrição de Medicamentos Controlados.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "olericultura-horta-1.webp": {
+   "fam": "olericultura-horta",
+   "fo": null,
+   "sid": "5216",
+   "titulo": "V Curso sobre elaboração de pôsteres científicos: utilizando ferramentas educativas em prol a sustentabilidade- Projeto ICOOPEB ( Olericultura na Amazônia) (Plantas medicinais e seu uso na Amazônia)",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "licenciamento-ambiental-1.webp": {
+   "fam": "licenciamento-ambiental",
+   "fo": null,
+   "sid": "5249",
+   "titulo": "Júri Simulado Universitário: A Nova Lei do Licenciamento Ambiental e suas implicações para Responsabilidade Socioambiental.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "graos-cereais-1.webp": {
+   "fam": "graos-cereais",
+   "fo": null,
+   "sid": "5209",
+   "titulo": "Treinamento Técnico em Colheita Mecanizada de Grãos  Grupo de Estudos em Mecanização Agrícola (GEMAP)",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "apicultura-1.webp": {
+   "fam": "apicultura",
+   "fo": null,
+   "sid": "5468",
+   "titulo": "I Workshop de Apicultura  UFRA Campus Paragominas - Apicultura regional: flora amazônica, produção de mel e desafios locais",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "inteligencia-artificial-1.webp": {
+   "fam": "inteligencia-artificial",
+   "fo": null,
+   "sid": "5187",
+   "titulo": "Inteligência Artificial no Ciclo da Pesquisa: do planejamento ao insight",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "pesca-artesanal-1.webp": {
+   "fam": "pesca-artesanal",
+   "fo": null,
+   "sid": "5094",
+   "titulo": "I FEIRA DE PESCADO COMUNITÁRIA 2026",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "restauracao-ecologica-1.webp": {
+   "fam": "restauracao-ecologica",
+   "fo": null,
+   "sid": "5102",
+   "titulo": "DO ARCO DO DESMATAMENTO AO ARCO DA RESTAURAÇÃO: ABORDAGENS SOCIAMBIENTAIS PARA A RESTAURAÇÃO INCLUSIVA, ÊNFASE AO PAPEL DA AGRONOMIA EM PROJETOS DE BASE SUSTENTÁVEL",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "poluicao-1.webp": {
+   "fam": "poluicao",
+   "fo": null,
+   "sid": "5099",
+   "titulo": "Palestra: Uso Correto de Agrotóxicos, cuidados no manuseio e legislação.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "reproducao-animal-1.webp": {
+   "fam": "reproducao-animal",
+   "fo": null,
+   "sid": "4968",
+   "titulo": "VII JORNADA TÉCNICA DA PROCRIAR JR",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "idiomas-1.webp": {
+   "fam": "idiomas",
+   "fo": null,
+   "sid": "4846",
+   "titulo": "Oficina sobre Redação Técnico-Científica",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "bovinocultura-leite-1.webp": {
+   "fam": "bovinocultura-leite",
+   "fo": null,
+   "sid": "5752",
+   "titulo": "Do Leite à Carne: Desafios, Tecnologias e Perspectivas da Indústria de Produtos de Origem Animal.",
+   "estilo": "foto",
+   "em": "2026-12-04"
   }
  }
 }

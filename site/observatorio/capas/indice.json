@@ -1,20 +1,53 @@
 {
   "geradoEm": "2026-12-04",
-  "totalArquivos": 64,
+  "totalArquivos": 133,
   "familias": {
+    "acai-cacau": [
+      "acai-cacau-1.webp"
+    ],
+    "administracao-organizacoes": [
+      "administracao-organizacoes-1.webp"
+    ],
     "agricultura-familiar": [
       "agricultura-familiar-1.webp",
       "agricultura-familiar-2.webp"
+    ],
+    "agricultura-geral": [
+      "agricultura-geral-1.webp"
     ],
     "agricultura-precisao": [
       "agricultura-precisao-1.webp",
       "agricultura-precisao-2.webp"
     ],
+    "agroecologia": [
+      "agroecologia-1.webp"
+    ],
     "agronegocio": [
       "agronegocio-1.webp"
     ],
+    "animais-silvestres": [
+      "animais-silvestres-1.webp"
+    ],
+    "apicultura": [
+      "apicultura-1.webp"
+    ],
+    "aquicultura": [
+      "aquicultura-1.webp"
+    ],
+    "bioeconomia": [
+      "bioeconomia-1.webp"
+    ],
+    "biologia-geral": [
+      "biologia-geral-1.webp"
+    ],
     "botanica-flora": [
       "botanica-flora-1.webp"
+    ],
+    "bovinocultura-corte": [
+      "bovinocultura-corte-1.webp"
+    ],
+    "bovinocultura-leite": [
+      "bovinocultura-leite-1.webp"
     ],
     "caes-gatos": [
       "caes-gatos-1.webp"
@@ -22,17 +55,35 @@
     "clinica-veterinaria": [
       "clinica-veterinaria-1.webp"
     ],
+    "conservacao-biodiversidade": [
+      "conservacao-biodiversidade-1.webp"
+    ],
     "contabilidade-financas": [
       "contabilidade-financas-1.webp"
     ],
     "cooperativismo": [
       "cooperativismo-1.webp"
     ],
+    "credito-rural": [
+      "credito-rural-1.webp"
+    ],
     "cultura-arte": [
       "cultura-arte-1.webp"
     ],
+    "dendrologia-arvores": [
+      "dendrologia-arvores-1.webp"
+    ],
+    "direitos-humanos": [
+      "direitos-humanos-1.webp"
+    ],
+    "doencas-infecciosas": [
+      "doencas-infecciosas-1.webp"
+    ],
     "educacao-ambiental": [
       "educacao-ambiental-1.webp"
+    ],
+    "educacao-basica": [
+      "educacao-basica-1.webp"
     ],
     "educacao-geral": [
       "educacao-geral-1.webp",
@@ -41,45 +92,201 @@
     "educacao-inclusiva": [
       "educacao-inclusiva-1.webp"
     ],
+    "empreendedorismo": [
+      "empreendedorismo-1.webp"
+    ],
+    "energia-renovavel": [
+      "energia-renovavel-1.webp"
+    ],
+    "enfermagem": [
+      "enfermagem-1.webp"
+    ],
     "engenharia-florestal": [
       "engenharia-florestal-1.webp"
     ],
     "engenharia-geral": [
       "engenharia-geral-1.webp"
     ],
+    "ensino-superior": [
+      "ensino-superior-1.webp"
+    ],
+    "equinocultura": [
+      "equinocultura-1.webp"
+    ],
+    "esporte-jogos": [
+      "esporte-jogos-1.webp"
+    ],
+    "estatistica-dados": [
+      "estatistica-dados-1.webp"
+    ],
     "eventos-academicos": [
       "eventos-academicos-1.webp"
+    ],
+    "extensao-rural": [
+      "extensao-rural-1.webp"
+    ],
+    "farmacologia-animal": [
+      "farmacologia-animal-1.webp"
+    ],
+    "formacao-docente": [
+      "formacao-docente-1.webp"
+    ],
+    "fruticultura": [
+      "fruticultura-1.webp"
     ],
     "gastronomia": [
       "gastronomia-1.webp"
     ],
+    "genero-raca": [
+      "genero-raca-1.webp"
+    ],
     "genetica-biotecnologia": [
       "genetica-biotecnologia-1.webp"
+    ],
+    "geoprocessamento": [
+      "geoprocessamento-1.webp"
+    ],
+    "gestao-publica": [
+      "gestao-publica-1.webp"
+    ],
+    "graos-cereais": [
+      "graos-cereais-1.webp"
+    ],
+    "idiomas": [
+      "idiomas-1.webp"
+    ],
+    "informatica-basica": [
+      "informatica-basica-1.webp"
+    ],
+    "inteligencia-artificial": [
+      "inteligencia-artificial-1.webp"
     ],
     "lattes-curriculo": [
       "lattes-curriculo-1.webp"
     ],
+    "licenciamento-ambiental": [
+      "licenciamento-ambiental-1.webp"
+    ],
     "literatura-sarau": [
       "literatura-sarau-1.webp"
+    ],
+    "madeira-tecnologia": [
+      "madeira-tecnologia-1.webp"
+    ],
+    "mandioca": [
+      "mandioca-1.webp"
+    ],
+    "manejo-florestal": [
+      "manejo-florestal-1.webp"
+    ],
+    "meio-ambiente-geral": [
+      "meio-ambiente-geral-1.webp"
     ],
     "metodologia-cientifica": [
       "metodologia-cientifica-1.webp",
       "metodologia-cientifica-2.webp"
     ],
+    "microbiologia": [
+      "microbiologia-1.webp"
+    ],
+    "mudancas-climaticas": [
+      "mudancas-climaticas-1.webp"
+    ],
+    "nutricao-animal": [
+      "nutricao-animal-1.webp"
+    ],
+    "olericultura-horta": [
+      "olericultura-horta-1.webp"
+    ],
+    "oratoria-comunicacao": [
+      "oratoria-comunicacao-1.webp"
+    ],
+    "organismos-aquaticos": [
+      "organismos-aquaticos-1.webp"
+    ],
+    "palmaceas-dende": [
+      "palmaceas-dende-1.webp"
+    ],
+    "pesca-artesanal": [
+      "pesca-artesanal-1.webp"
+    ],
+    "poluicao": [
+      "poluicao-1.webp"
+    ],
+    "povos-tradicionais": [
+      "povos-tradicionais-1.webp"
+    ],
     "pragas-doencas-plantas": [
       "pragas-doencas-plantas-1.webp",
       "pragas-doencas-plantas-2.webp"
     ],
+    "primeiros-socorros": [
+      "primeiros-socorros-1.webp"
+    ],
+    "programacao": [
+      "programacao-1.webp"
+    ],
+    "recursos-hidricos": [
+      "recursos-hidricos-1.webp"
+    ],
+    "reproducao-animal": [
+      "reproducao-animal-1.webp"
+    ],
+    "residuos-reciclagem": [
+      "residuos-reciclagem-1.webp"
+    ],
+    "restauracao-ecologica": [
+      "restauracao-ecologica-1.webp"
+    ],
     "saneamento": [
       "saneamento-1.webp"
     ],
+    "sanidade-animal": [
+      "sanidade-animal-1.webp"
+    ],
+    "saude-da-mulher": [
+      "saude-da-mulher-1.webp"
+    ],
     "saude-geral": [
       "saude-geral-1.webp"
+    ],
+    "saude-mental": [
+      "saude-mental-1.webp"
+    ],
+    "saude-unica": [
+      "saude-unica-1.webp"
+    ],
+    "sementes-mudas": [
+      "sementes-mudas-1.webp"
+    ],
+    "sensoriamento-remoto": [
+      "sensoriamento-remoto-1.webp"
+    ],
+    "sistemas-agroflorestais": [
+      "sistemas-agroflorestais-1.webp"
     ],
     "solos-fertilidade": [
       "solos-fertilidade-1.webp",
       "solos-fertilidade-2.webp",
       "solos-fertilidade-3.webp"
+    ],
+    "suinocultura": [
+      "suinocultura-1.webp"
+    ],
+    "tecnologia-alimentos": [
+      "tecnologia-alimentos-1.webp"
+    ],
+    "turismo-patrimonio": [
+      "turismo-patrimonio-1.webp"
+    ],
+    "vida-universitaria": [
+      "vida-universitaria-1.webp"
+    ],
+    "zoologia-fauna": [
+      "zoologia-fauna-1.webp"
+    ],
+    "zootecnia-geral": [
+      "zootecnia-geral-1.webp"
     ]
   },
   "formatos": {
