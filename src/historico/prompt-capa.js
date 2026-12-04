@@ -34,17 +34,34 @@
 
 const { FAMILIAS } = require('./familias-capa');
 
+// O LUGAR É A UNIVERSIDADE, e isso precisou ser dito.
+// A receita antiga dizia só "a Amazônia paraense, lugares simples e honestos",
+// e o gerador entendeu aldeia: escola de tábua no meio do mato, casa de palha,
+// beira de rio. Saía uma universidade ribeirinha, que a UFRA não é. O lugar
+// agora é nomeado — o campus de 1958 (arcada branca, esquadria verde, telha de
+// barro, gramado, o lago na frente), os laboratórios e a fazenda experimental.
+// A Amazônia continua inteira: muda de endereço, não de bioma.
+const LUGAR = [
+  'Place: a federal agricultural university in Belém, in the Brazilian Amazon (state of Pará) —',
+  'its campus, its laboratories and its experimental farm.',
+  'The campus: long two-storey 1950s institutional buildings in white plaster with round-arched arcades,',
+  'tall windows with green timber frames and red clay tile roofs; mown lawns, a still lake,',
+  'very tall mango trees and palms; humid tropical light.',
+  'Everything well kept, well equipped and professional — the working face of a public university.',
+].join(' ');
+
 const ESTILOS = {
   foto: [
     'Vertical documentary photograph, 2:3 aspect ratio, 35mm reportage style, natural available light,',
     'unsaturated true-to-life colours, shallow depth of field.',
-    'Setting: the Brazilian Amazon, state of Pará — humid light, tropical vegetation, simple honest places.',
+    LUGAR,
   ].join(' '),
   ilustracao: [
     'Vertical flat editorial illustration, 2:3 aspect ratio, simple geometric shapes, soft paper grain,',
     'no outlines, no photorealism.',
     'Strictly limited palette: deep forest green, cream, warm sand, one terracotta accent.',
-    'Setting: the Brazilian Amazon, state of Pará. Figures are stylised silhouettes with no facial features.',
+    LUGAR,
+    'Figures are stylised silhouettes with no facial features.',
   ].join(' '),
 };
 
@@ -56,6 +73,10 @@ const REGRAS = [
   'Nothing important may touch the top or bottom edge.',
   'People are seen from behind, at a distance, or only their hands; no recognizable faces, no portraits.',
   'Absolutely no text, letters, numbers, signage, logos, watermarks or university branding.',
+  'This is a university, not a village: no stilt houses, no wooden shacks, no thatched roofs,',
+  'no canoes or river boats, no earth-floor huts, no improvised furniture, no imagery of poverty —',
+  'unless the subject itself is river fishing or a visit to a family farm, and even then the work',
+  'shown is skilled and dignified.',
 ].join(' ');
 
 // A cena de cada família. Uma linha por família, na ordem de familias-capa.js.
@@ -144,7 +165,7 @@ const CENAS = {
   odontologia: 'a dental chair and instruments in a clean clinic, overhead lamp',
   'farmacia-humana': 'medicine boxes on pharmacy shelves, hands checking a prescription',
   'saude-unica': 'a veterinarian and a health worker side by side in a rural community, animals nearby',
-  'saude-geral': 'a small community health unit seen from the waiting area, light through windows',
+  'saude-geral': 'a university health unit seen from the waiting area, clean benches, light through tall windows',
 
   // ---------- Alimentos ----------
   'tecnologia-alimentos': 'a food processing laboratory, stainless steel, jars of processed pulp',
@@ -154,22 +175,22 @@ const CENAS = {
   gastronomia: 'regional Amazonian dishes being plated on a rustic table, fresh herbs',
 
   // ---------- Educação ----------
-  'educacao-inclusiva': 'a classroom with a ramp, braille material and hands signing, warm light',
-  'formacao-docente': 'teachers in a workshop around a table of lesson materials, seen from behind',
+  'educacao-inclusiva': 'a university classroom with a ramp, braille material and hands signing, warm light',
+  'formacao-docente': 'teachers in a university workshop room around a table of lesson materials, seen from behind',
   'educacao-do-campo': 'a small rural school building with a dirt yard and green surroundings',
   alfabetizacao: 'an exercise book with large handwriting, a pencil and a child-sized chair',
-  'literatura-sarau': 'a circle of chairs for a poetry reading, open books and a microphone, warm evening light',
+  'literatura-sarau': 'a circle of chairs for a poetry reading under a university arcade, open books and a microphone, warm evening light',
   'vestibular-enem': 'a study desk with answer sheet, pencil and a stack of revision books',
-  'ensino-superior': 'a university lecture hall seen from the back, empty tiered seats, daylight',
+  'ensino-superior': 'a university lecture hall seen from the back, empty tiered seats, daylight through tall green-framed windows',
   'educacao-basica': 'a primary school classroom with coloured chairs and children seen from behind',
-  'educacao-geral': 'an open notebook, chalk and a blackboard corner in soft classroom light',
+  'educacao-geral': 'an open notebook and chalk on a desk in a bright university classroom, whitewashed wall and a green-framed window onto the lawn',
 
   // ---------- Pesquisa e técnica ----------
-  'metodologia-cientifica': 'a desk with a research notebook, printed articles and a pen, focused work',
+  'metodologia-cientifica': 'a desk in a university study room with a research notebook, printed articles and a pen, focused work',
   'lattes-curriculo': 'a tidy desk with a printed curriculum vitae, laptop and coffee cup',
   idiomas: 'language study materials — dictionaries, flashcards and headphones — on a desk',
-  'oratoria-comunicacao': 'a microphone on a stand facing an empty auditorium, stage light',
-  'informatica-basica': 'a simple computer lab with rows of monitors, daylight through windows',
+  'oratoria-comunicacao': 'a microphone on a stand facing an empty university auditorium, stage light',
+  'informatica-basica': 'a university computer lab with rows of monitors, daylight through tall windows',
   programacao: 'a laptop showing abstract code shapes on a desk with a notebook of diagrams',
   geoprocessamento: 'a large printed map with coloured zones, GPS unit and ruler on a table',
   'sensoriamento-remoto': 'a satellite image of forest and rivers displayed on a screen in a lab',
@@ -182,7 +203,7 @@ const CENAS = {
   empreendedorismo: 'a small business counter with handmade local products and a price board',
   'contabilidade-financas': 'ledger books, a calculator and receipts arranged on a wooden desk',
   cooperativismo: 'a co-operative meeting room with a round table and the group seen from behind',
-  'gestao-publica': 'a public service counter in a civic building, orderly files and daylight',
+  'gestao-publica': 'a public service counter in an arcaded civic building, orderly files and daylight',
   'administracao-organizacoes': 'a planning board with sticky notes and a meeting table, seen from the side',
   'direitos-humanos': 'open hands raised together in a community hall, banner cloth without writing',
   'genero-raca': 'a diverse group of people seen from behind in a community gathering, colourful cloth',
@@ -190,8 +211,8 @@ const CENAS = {
   'turismo-patrimonio': 'a historic tiled façade in a riverside town, boats on the water beyond',
   'cultura-arte': 'drums, strings and painted wooden craft of Amazonian culture on a stage edge',
   'esporte-jogos': 'an outdoor community sports court at golden hour, ball on the ground',
-  'vida-universitaria': 'a university campus walkway under tall trees, students seen from a distance',
-  'eventos-academicos': 'an auditorium before a conference, rows of seats and a lectern, banner without writing',
+  'vida-universitaria': 'a campus walkway under very tall mango trees, the white arcaded façade of the main building beyond, students seen from a distance',
+  'eventos-academicos': 'a university auditorium before a conference, rows of seats and a lectern, plain banner cloth without writing',
 };
 
 // O título do SIGAA vira dica de cena. Sai o que não é assunto — rótulo de

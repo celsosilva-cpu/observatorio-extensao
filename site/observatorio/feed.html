@@ -197,6 +197,17 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   gap:11px;padding:30px;text-align:center}
 .vazio h2{font-size:17px;-webkit-line-clamp:none}
 .vazio p{font-size:12.5px;color:var(--medio);line-height:1.55;max-width:300px}
+/* CARTÃO DE PASSAGEM. O feed não termina numa parede: acabado um trecho,
+   entra este cartão dizendo em que trecho a pessoa está entrando, e o deslize
+   segue direto para "Em cartaz" e depois para "Já aconteceu". */
+.passagem{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:9px;padding:34px;text-align:center}
+.passagem .fim{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--fraco)}
+.passagem .risco{width:34px;height:2px;background:var(--medio);border-radius:2px;opacity:.55;margin:2px 0}
+.passagem h2{font-size:23px;line-height:1.2;-webkit-line-clamp:none;cursor:default}
+.passagem p{font-size:12.5px;color:var(--medio);line-height:1.55;max-width:290px}
+.passagem .n{font-size:12px;color:var(--claro);font-weight:600}
+.passagem .dica{margin-top:8px}
 .carregando{text-align:center;padding:26px;font-size:12px;color:var(--fraco)}
 /* TELA BAIXA. No telefone a barra do navegador come altura, e aí a coluna de
    botões sobe até ficar debaixo do cabeçalho. Aqui o cartão se aperta: letra
@@ -364,7 +375,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   // outro fuso, ele diria outro dia e as abas mudariam de conteúdo.
   var HOJE = new Date().toISOString().slice(0, 10);
 
-  var estado = { acoes: [], indice: null, aba: 'abertas', lista: [], desenhados: 0 };
+  var estado = { acoes: [], indice: null, aba: 'abertas', vendo: 'abertas', lista: [], desenhados: 0 };
   var feedEl = document.getElementById('feed');
 
   // ---------- capa desenhada ----------
@@ -417,9 +428,11 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     return '<p class="linha"><i>' + ic + '</i><span>' + esc(texto) + '</span></p>';
   }
 
-  function montarCard(a) {
+  // A aba vem de fora porque a fila é contínua: numa mesma rolagem convivem
+  // cartões de inscrição aberta, de cartaz e de já aconteceu.
+  function montarCard(a, aba) {
     var capa = escolherCapa(a, estado.indice);
-    var aberta = estado.aba === 'abertas';
+    var aberta = aba === 'abertas';
     var prazo = rotuloDePrazo(a.inscAte, HOJE);
     var data = rotuloDeData(a.ini, a.fim);
     var link = linkDoSigaa(a.sid);
@@ -510,7 +523,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
         + esc(nomeCurto(a.coord)) + ' · Coordenação<span class="seta" aria-hidden="true">›</span></b></div>'
       : '';
 
-    return '<article class="card ' + movimentoDaCapa(a) + '" data-sid="' + esc(a.sid) + '">'
+    return '<article class="card ' + movimentoDaCapa(a) + '" data-sid="' + esc(a.sid) + '" data-aba="' + aba + '">'
       + '<div class="capa">' + visual + '</div><div class="veu"></div>' + selo
       + '<div class="corpo"><div class="texto">'
       + '<p class="classe">' + esc(classe) + '</p>'
@@ -530,8 +543,57 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   }
 
   // ---------- montagem ----------
-  function vazio(titulo, texto) {
+  // Aviso solto, com texto próprio: serve ao erro de carregamento, que não
+  // pertence a aba nenhuma.
+  function cartaoAviso(titulo, texto) {
     return '<article class="card"><div class="vazio"><h2>' + esc(titulo) + '</h2><p>' + esc(texto) + '</p></div></article>';
+  }
+
+  function vazio(aba) {
+    var v = VAZIAS[aba];
+    return '<article class="card" data-aba="' + aba + '"><div class="vazio">'
+      + '<h2>' + esc(v[0]) + '</h2><p>' + esc(v[1]) + '</p></div></article>';
+  }
+
+  var ORDEM = ['abertas', 'cartaz', 'passou'];
+  var NOMES = { abertas: 'Inscrições abertas', cartaz: 'Em cartaz', passou: 'Já aconteceu' };
+  var CHAMADA = {
+    abertas: 'O que ainda dá para se inscrever, do prazo mais apertado para o mais folgado.',
+    cartaz: 'O que já começou e ainda não terminou — e o que tem data marcada para começar.',
+    passou: 'O que a UFRA realizou neste ano, do mais recente para o mais antigo.'
+  };
+
+  function cartaoPassagem(aba, quantos) {
+    return '<article class="card" data-aba="' + aba + '"><div class="passagem">'
+      + '<span class="fim">Acabou este trecho</span>'
+      + '<span class="risco" aria-hidden="true"></span>'
+      + '<h2>' + esc(NOMES[aba]) + '</h2>'
+      + '<p>' + esc(CHAMADA[aba]) + '</p>'
+      + '<span class="n">' + quantos + (quantos === 1 ? ' ação a seguir' : ' ações a seguir') + '</span>'
+      + '<p class="dica">Deslize para continuar ↑</p>'
+      + '</div></article>';
+  }
+
+  // DESLIZAR NÃO TERMINA NUMA PAREDE. Acabadas as inscrições abertas, a fila
+  // emenda em "Em cartaz" e depois em "Já aconteceu", com um cartão de
+  // passagem no meio. Quem entra por uma aba do meio segue dali para a frente;
+  // só o fim do último trecho é fim de verdade.
+  function montarFila(abas, comeco) {
+    var inicio = Math.max(0, ORDEM.indexOf(comeco));
+    var fila = [];
+    for (var k = inicio; k < ORDEM.length; k++) {
+      var nome = ORDEM[k];
+      var lista = abas[nome] || [];
+      if (!lista.length) {
+        // O trecho de entrada aparece mesmo vazio: sumir com ele faria parecer
+        // que a aba escolhida não existe. Os de depois, vazios, são pulados.
+        if (k === inicio) fila.push({ aba: nome, vazio: true });
+        continue;
+      }
+      if (k > inicio) fila.push({ aba: nome, passagem: true, quantos: lista.length });
+      for (var j = 0; j < lista.length; j++) fila.push({ aba: nome, acao: lista[j] });
+    }
+    return fila;
   }
 
   var VAZIAS = {
@@ -550,7 +612,9 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     entradas.forEach(function (e) {
       // Meio cartão à vista já conta: com scroll-snap, o que está em cima nunca
       // divide a tela por muito tempo.
-      e.target.classList.toggle('vendo', e.isIntersecting && e.intersectionRatio >= 0.5);
+      var naTela = e.isIntersecting && e.intersectionRatio >= 0.5;
+      e.target.classList.toggle('vendo', naTela);
+      if (naTela) marcarAbaNaTela(e.target.dataset.aba);
     });
   }, { threshold: [0, 0.5, 1] }) : null;
 
@@ -566,7 +630,12 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     if (estado.desenhados >= estado.lista.length) return;
     var fim = Math.min(estado.desenhados + LOTE, estado.lista.length);
     var html = '';
-    for (var i = estado.desenhados; i < fim; i++) html += montarCard(estado.lista[i]);
+    for (var i = estado.desenhados; i < fim; i++) {
+      var it = estado.lista[i];
+      html += it.passagem ? cartaoPassagem(it.aba, it.quantos)
+        : it.vazio ? vazio(it.aba)
+        : montarCard(it.acao, it.aba);
+    }
     feedEl.insertAdjacentHTML('beforeend', html);
     estado.desenhados = fim;
     olharOsNovos();
@@ -586,6 +655,17 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     return ligados;
   }
 
+  // Deslizando, o trecho em que a pessoa está é o que fica aceso lá em cima.
+  // Sem isto ela atravessaria para "Em cartaz" com o topo ainda dizendo
+  // "Inscrições abertas".
+  function marcarAbaNaTela(aba) {
+    if (!aba || aba === estado.vendo) return;
+    estado.vendo = aba;
+    document.querySelectorAll('.aba').forEach(function (b) {
+      b.setAttribute('aria-selected', String(b.dataset.aba === aba));
+    });
+  }
+
   function redesenhar() {
     var escolha = {
       campus: document.getElementById('campus').value,
@@ -601,18 +681,13 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       b.setAttribute('aria-selected', String(b.dataset.aba === estado.aba));
     });
 
-    estado.lista = abas[estado.aba];
+    estado.lista = montarFila(abas, estado.aba);
+    estado.vendo = estado.aba;
     estado.desenhados = 0;
     // Os cartões antigos vão para o lixo: o olho solta todos antes, senão fica
     // vigiando nó que não existe mais.
     if (olho) olho.disconnect();
     feedEl.innerHTML = '';
-
-    if (!estado.lista.length) {
-      var v = VAZIAS[estado.aba];
-      feedEl.innerHTML = vazio(v[0], v[1]);
-      return;
-    }
     desenharLote();
     feedEl.scrollTop = 0;
   }
@@ -1017,7 +1092,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 
     redesenhar();
   }).catch(function (e) {
-    feedEl.innerHTML = vazio('Não consegui carregar', 'O arquivo feed.json não respondeu. Rode node scripts/gerar-feed.js e recarregue.');
+    feedEl.innerHTML = cartaoAviso('Não consegui carregar', 'O arquivo feed.json não respondeu. Rode node scripts/gerar-feed.js e recarregue.');
     console.error(e);
   });
 })();
