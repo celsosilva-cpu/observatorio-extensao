@@ -25,6 +25,7 @@ const path = require('node:path');
 const { createClient } = require('@supabase/supabase-js');
 const { partesDoCurso, nivelDoTexto } = require('../src/historico/linha-busca-discente');
 const { siglaPeloNome } = require('../src/historico/participantes/aluno-especial');
+const { semCurso } = require('../src/historico/participantes/repescar-sem-curso');
 
 // partesDoCurso devolve 'MESTRADO'/'DOUTORADO'; a página escreve por extenso.
 const NIVEL_ESCRITO = { MESTRADO: 'Mestrado', DOUTORADO: 'Doutorado' };
@@ -95,21 +96,6 @@ function universoDe(conferidas, universos) {
   return { universo: universos.comLista, escopo: 'todas as listas de participantes' };
 }
 
-// O programa do ALUNO ESPECIAL vem por extenso, da linha de busca
-// ("MESTRADO - PROGRAMA DE PÓS-GRADUAÇÃO EM AQUICULTURA..."), sem sigla e sem
-// campus. `partesDoCurso` é para o formato da ficha e aqui erraria feio: ela
-// tomaria o nome do programa como campus. Por isso o caso tem leitura própria.
-const NIVEL_POR_EXTENSO = { MESTRADO: 'Mestrado', DOUTORADO: 'Doutorado' };
-function lerProgramaPorExtenso(texto) {
-  const t = String(texto || '');
-  const nivel = NIVEL_POR_EXTENSO[nivelDoTexto(t)] || null;
-  // o nome é o que vem depois de "PÓS-GRADUAÇÃO EM" (ou de "EM", se a frase for
-  // mais curta); sem isso, o texto inteiro, que é melhor que nada
-  const m = t.match(/P[ÓO]S-?GRADUA[ÇC][ÃA]O\s+(?:INTEGRADO\s+)?EM\s+(.+)$/i) || t.match(/EM\s+(.+)$/i);
-  const nome = m ? m[1].trim() : t.replace(/^.*?-\s*/, '').trim() || null;
-  return { nivel, nome, sigla: null, campus: null };
-}
-
 function agregar(varredura) {
   const decisoes = varredura.decisoes || {};
   const pessoas = Object.values(decisoes);
@@ -119,10 +105,25 @@ function agregar(varredura) {
   const porSigla = new Map();
   const porCampus = new Map();
 
-  const especiais = [];
+  // DUAS PASSADAS, e a divisão NÃO é "especial ou não": é ter sigla ou não.
+  //
+  // O texto por extenso ("MESTRADO - PROGRAMA DE PÓS-GRADUAÇÃO EM AGRONOMIA")
+  // chega por duas portas — da linha de busca, no aluno especial, e da própria
+  // ficha, quando ela não traz sigla. Tratar só a primeira deixava a segunda
+  // cair fora da lista de programas: a pessoa era contada no nível e sumia dos
+  // programas. Hoje não há ninguém nesse caso, mas a armadilha estava armada.
+  //
+  // Quem tem sigla entra agora; quem não tem espera a segunda passada, que
+  // casa o nome com as siglas já conhecidas.
+  const semSigla = [];
   for (const pessoa of daPos) {
-    if (pessoa.especial) { especiais.push(pessoa); continue; }
+    // Quem está SEM CURSO também chega sem sigla, mas não é um programa: o
+    // texto é a frase que o robô grava entre parênteses quando não conseguiu
+    // ler. Deixá-lo passar criaria um "programa" chamado "(a ficha não trouxe
+    // o curso)" e zeraria semPrograma, escondendo a lacuna em vez de mostrá-la.
+    if (semCurso(pessoa)) { porNivel.semInformacao += 1; continue; }
     const p = partesDoCurso(pessoa.programa) || { nivel: null, nome: null, sigla: null, campus: null };
+    if (!p.sigla) { semSigla.push({ pessoa, p }); continue; }
     const nivel = NIVEL_ESCRITO[p.nivel] || null;
     if (nivel) porNivel[nivel] += 1; else porNivel.semInformacao += 1;
 
@@ -142,14 +143,15 @@ function agregar(varredura) {
     if (campus) porCampus.set(campus, (porCampus.get(campus) || 0) + 1);
   }
 
-  // Agora os alunos especiais. Vão para o MESMO programa de quem veio da ficha
-  // quando o nome casa; senão, viram um programa com o nome por extenso. Nunca
-  // ganham campus: a linha de busca não diz, e chutar "Belém" porque é o mais
-  // comum seria afirmar o que ninguém disse.
+  // Agora quem veio sem sigla. Vai para o MESMO programa de quem veio com ela
+  // quando o nome casa; senão, vira um programa com o nome por extenso. Nunca
+  // ganha campus: o texto por extenso não diz qual é, e chutar "Belém" porque
+  // é o mais comum seria afirmar o que ninguém disse.
   const jaConhecidos = [...porSigla.values()].map((x) => ({ sigla: x.sigla, nome: [...x.nomes][0] || x.nome }));
-  for (const pessoa of especiais) {
-    const p = lerProgramaPorExtenso(pessoa.programa);
-    if (p.nivel) porNivel[p.nivel] += 1; else porNivel.semInformacao += 1;
+  for (const { pessoa, p } of semSigla) {
+    const nivel = NIVEL_ESCRITO[p.nivel] || null;
+    if (nivel) porNivel[nivel] += 1; else porNivel.semInformacao += 1;
+    p.nivel = nivel;
 
     const sigla = siglaPeloNome(pessoa.programa, jaConhecidos) || p.nome;
     if (!sigla) continue;
@@ -184,7 +186,7 @@ function agregar(varredura) {
   const semPrograma = daPos.length - programas.reduce((s, p) => s + p.pessoas, 0);
 
   return {
-    pessoas: { analisadas: pessoas.length, daPos: daPos.length, semPrograma, especiais: especiais.length },
+    pessoas: { analisadas: pessoas.length, daPos: daPos.length, semPrograma, especiais: daPos.filter((x) => x.especial).length },
     porNivel,
     programas,
     campi,
