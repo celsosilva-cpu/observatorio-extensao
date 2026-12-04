@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const {
-  promptDaCapa, CENAS, CENAS_INTERNAS, CENAS_COM_AGUA, familiasSemCena, cenasOrfas,
+  promptDaCapa, CENAS, CENAS_INTERNAS, CENAS_RURAIS, CENAS_COM_AGUA, familiasSemCena, cenasOrfas,
 } = require('../src/historico/prompt-capa');
 const { FAMILIAS } = require('../src/historico/familias-capa');
 
@@ -107,6 +107,15 @@ test('cena de dentro de prédio não ganha descrição de paisagem', () => {
   const fora = promptDaCapa('vida-universitaria');
   assert.match(fora, /round-arched arcades/);
   assert.ok(!/INDOORS/.test(fora));
+
+  // E o que acontece no sítio não se passa no campus: a capa da agricultura
+  // familiar virou uma horta na frente do Prédio Central antes desta regra.
+  const sitio = promptDaCapa('agricultura-familiar');
+  assert.match(sitio, /small family farm in the countryside/);
+  assert.match(sitio, /not the campus/);
+  assert.ok(!/round-arched arcades/.test(sitio), 'cena de sítio não leva o campus');
+  // Nenhuma família está em duas listas de lugar ao mesmo tempo.
+  for (const slug of CENAS_RURAIS) assert.ok(!CENAS_INTERNAS.has(slug), `${slug} não pode ser sítio e interior`);
 });
 
 test('só tem água na capa quando a água é o assunto', () => {
@@ -122,8 +131,8 @@ test('só tem água na capa quando a água é o assunto', () => {
   assert.ok(!/still lake/.test(promptDaCapa('vida-universitaria')));
 });
 
-test('as duas listas de cena falam de famílias que existem', () => {
-  for (const slug of [...CENAS_INTERNAS, ...CENAS_COM_AGUA]) {
+test('as três listas de cena falam de famílias que existem', () => {
+  for (const slug of [...CENAS_INTERNAS, ...CENAS_RURAIS, ...CENAS_COM_AGUA]) {
     assert.ok(CENAS[slug], `${slug} está numa lista de cena, mas não tem cena escrita`);
   }
 });

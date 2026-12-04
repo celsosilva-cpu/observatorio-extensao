@@ -311,6 +311,17 @@ familiar pedia *"uma casa simples de madeira"*, os povos tradicionais pediam
 *"chão de terra batida"* e a escola do campo pedia *"terreiro de terra"*. Há
 teste varrendo todas as cenas atrás dessas palavras.
 
+**E apareceu um terceiro lugar: o sítio.** Com o campus no texto, a capa da
+agricultura familiar virou uma horta bem cuidada na frente do Prédio Central —
+parecia o campus, não um sítio de família. Antes era um barraco de tábua,
+agora era um canteiro institucional; nenhum dos dois é o que a agricultura
+familiar é. Extensão rural acontece **fora** do campus, na propriedade de quem
+produz, e essas quatro cenas (`CENAS_RURAIS`: agricultura familiar, extensão
+rural, escola do campo e saúde única) ganharam lugar próprio: casa de alvenaria
+simples com telha e varanda, terreiro varrido, fruteiras, roçado, alguma
+criação — *modesto, nunca miserável*. São, então, **três lugares**: o sítio, o
+campus e a sala de dentro.
+
 Das 31 capas, **19 foram refeitas** com a receita nova; as 12 que já se
 passavam ao ar livre por bom motivo — silo, drone sobre a lavoura, perfil de
 solo, trilha na mata — ficaram como estavam.

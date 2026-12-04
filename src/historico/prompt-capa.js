@@ -72,6 +72,29 @@ const LUGAR_INTERIOR = [
   'and if a window shows anything, it shows only lawn and trees.',
 ].join(' ');
 
+// O TERCEIRO LUGAR: O SÍTIO (04/12/2026, no mesmo dia e por excesso de zelo).
+// Depois que o campus entrou no texto, a capa da agricultura familiar virou
+// uma horta bem cuidada na frente do Prédio Central — parecia o campus, não um
+// sítio de família. Antes era um barraco de tábua; agora era um canteiro
+// institucional. Nenhum dos dois é o que a agricultura familiar é.
+//
+// Extensão rural acontece FORA do campus, na propriedade de quem produz, e
+// essas cenas precisavam de um lugar próprio: modesto, nunca miserável. Casa
+// de alvenaria simples com telha e varanda, terreiro varrido, fruteiras,
+// roçado, alguma criação — e ferramenta de verdade na mão de quem sabe usar.
+const LUGAR_RURAL = [
+  'Place: a small family farm in the countryside of Pará, in the Brazilian Amazon,',
+  "visited by the university's rural extension team — not the campus.",
+  'A modest, well-kept smallholding: a simple masonry house with a tiled roof and a shaded porch,',
+  'a swept yard, fruit trees, a vegetable plot, a few animals; humid tropical light.',
+  'Modest but never miserable: solid walls, proper tools, work done with skill.',
+].join(' ');
+
+// AS CENAS QUE SE PASSAM NO SÍTIO, e não no campus nem dentro de prédio.
+const CENAS_RURAIS = new Set([
+  'agricultura-familiar', 'extensao-rural', 'educacao-do-campo', 'saude-unica',
+]);
+
 // AS CENAS QUE ACONTECEM DENTRO DE PRÉDIO. Sem esta lista o gerador leva o
 // microscópio para o quintal. Quem acrescentar cena de laboratório, sala,
 // cozinha, clínica ou escritório tem que escrever o slug aqui — há teste
@@ -130,7 +153,11 @@ const ESTILOS = {
 };
 
 // Onde a cena se passa. Dentro de prédio, o lugar é a sala; fora, o campus.
-const lugarDaCena = (slug) => (CENAS_INTERNAS.has(slug) ? LUGAR_INTERIOR : LUGAR_EXTERIOR);
+const lugarDaCena = (slug) => {
+  if (CENAS_INTERNAS.has(slug)) return LUGAR_INTERIOR;
+  if (CENAS_RURAIS.has(slug)) return LUGAR_RURAL;
+  return LUGAR_EXTERIOR;
+};
 
 const REGRAS = [
   'Composition is critical: the main subject must be CENTRED IN THE UPPER-MIDDLE BAND of the frame,',
@@ -177,7 +204,7 @@ const CENAS = {
 
   // ---------- Agricultura ----------
   'solos-fertilidade': 'hands holding dark crumbly soil over an open soil profile pit, measuring tape along the layers',
-  'agricultura-familiar': 'a small family plot of mixed vegetables and fruit trees in neat beds, a wheelbarrow and hand tools, a tidy brick farmhouse with a tiled roof in the distance',
+  'agricultura-familiar': 'a worked plot of cassava, maize and vegetables beside fruit trees, a wheelbarrow and a hoe left in the row, the family house with its tiled roof and porch further back',
   agroecologia: 'a diverse polyculture bed with companion plants, compost heap, no machinery',
   'olericultura-horta': 'neat raised vegetable beds with lettuce and herbs under shade cloth',
   fruticultura: 'ripening tropical fruit on the branch — orange, guava, cupuaçu — in a tidy orchard',
@@ -336,6 +363,6 @@ function promptDaCapa(slug, { estilo = 'foto', titulo = null } = {}) {
 
 module.exports = {
   promptDaCapa, limparTitulo, CENAS, ESTILOS, REGRAS, SEM_AGUA,
-  LUGAR_INTERIOR, LUGAR_EXTERIOR, CENAS_INTERNAS, CENAS_COM_AGUA, lugarDaCena,
+  LUGAR_INTERIOR, LUGAR_EXTERIOR, LUGAR_RURAL, CENAS_INTERNAS, CENAS_RURAIS, CENAS_COM_AGUA, lugarDaCena,
   familiasSemCena, cenasOrfas, estiloValido,
 };

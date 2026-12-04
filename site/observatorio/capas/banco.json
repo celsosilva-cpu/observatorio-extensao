@@ -154,13 +154,6 @@
    "estilo": "foto",
    "em": "2026-12-04"
   },
-  "agricultura-familiar-1.webp": {
-   "fam": "agricultura-familiar",
-   "sid": "5880",
-   "titulo": "1º SIMPOSIO DE PESQUISAS E EXPERIÊNCIAS DA AGRICULTURA FAMILIAR POVOS E COMUNIDADES TRADICIONAIS",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
   "pragas-doencas-plantas-1.webp": {
    "fam": "pragas-doencas-plantas",
    "sid": "5687",
@@ -189,13 +182,6 @@
    "estilo": "foto",
    "em": "2026-12-04"
   },
-  "agricultura-familiar-2.webp": {
-   "fam": "agricultura-familiar",
-   "sid": "5616",
-   "titulo": "IX CICLO DE PALESTRAS DO GERFAM: MÉTRICAS DE QUALIDADE E ESTRATÉGIAS DE ESCOLHA DE PERIÓDICOS PARA PUBLICAÇÃO DO ARTIGO CIENTÍFICO",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
   "educacao-geral-2.webp": {
    "fam": "educacao-geral",
    "sid": "5871",
@@ -214,6 +200,20 @@
    "fam": "lattes-curriculo",
    "sid": "5758",
    "titulo": "V Feira Vocacional da UFRA Campus Capanema",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "agricultura-familiar-1.webp": {
+   "fam": "agricultura-familiar",
+   "sid": "5880",
+   "titulo": "1º SIMPOSIO DE PESQUISAS E EXPERIÊNCIAS DA AGRICULTURA FAMILIAR POVOS E COMUNIDADES TRADICIONAIS",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "agricultura-familiar-2.webp": {
+   "fam": "agricultura-familiar",
+   "sid": "5616",
+   "titulo": "IX CICLO DE PALESTRAS DO GERFAM: MÉTRICAS DE QUALIDADE E ESTRATÉGIAS DE ESCOLHA DE PERIÓDICOS PARA PUBLICAÇÃO DO ARTIGO CIENTÍFICO",
    "estilo": "foto",
    "em": "2026-12-04"
   }
