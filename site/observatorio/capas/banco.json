@@ -217,270 +217,6 @@
    "estilo": "foto",
    "em": "2026-12-04"
   },
-  "oficina-1.webp": {
-   "fam": "clinica-veterinaria",
-   "fo": "oficina",
-   "sid": "5872",
-   "titulo": "Workshop: Injetáveis na Prática Veterinária",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "oficina-2.webp": {
-   "fam": "solos-fertilidade",
-   "fo": "oficina",
-   "sid": "5864",
-   "titulo": "Oficina de Pintura com Tinta do Solo sobre os Ideogramas Africanos Adinkra",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "oficina-3.webp": {
-   "fam": null,
-   "fo": "oficina",
-   "sid": "5580",
-   "titulo": "OFICINA DE MONTAGEM E IDENTIFICAÇÃO DE FORMIGAS",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "oficina-4.webp": {
-   "fam": "geoprocessamento",
-   "fo": "oficina",
-   "sid": "5537",
-   "titulo": "Oficina de validação cartográfica",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "oficina-5.webp": {
-   "fam": "agroecologia",
-   "fo": "oficina",
-   "sid": "5533",
-   "titulo": "Oficina de troca de saberes sobre agroecologia e mercados institucionais",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "oficina-6.webp": {
-   "fam": "botanica-flora",
-   "fo": "oficina",
-   "sid": "5409",
-   "titulo": "Oficina: Diafanização de folhas como ferramenta para identificação botânica",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "oficina-7.webp": {
-   "fam": "metodologia-cientifica",
-   "fo": "oficina",
-   "sid": "5223",
-   "titulo": "III Oficina de TCC - Módulo Resumo",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "oficina-8.webp": {
-   "fam": "esporte-jogos",
-   "fo": "oficina",
-   "sid": "5503",
-   "titulo": "XAQUE-MATE ACADÊMICO: OFICINA DE XADREZ EDUCATIVO COM PARTICIPAÇÃO NO BANCO DE ECODESENVOLVIMENTO COMUNITÁRIO",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "oficina-9.webp": {
-   "fam": "educacao-geral",
-   "fo": "oficina",
-   "sid": "4962",
-   "titulo": "Oficina \"O planejamento e a avaliação no contexto da pesquisa em educação: olhares sobre a cultura amazônica\"",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-1.webp": {
-   "fam": "pragas-doencas-plantas",
-   "fo": "feira",
-   "sid": "5687",
-   "titulo": "1ª Edição - Fitopatologia na Praça",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-2.webp": {
-   "fam": "engenharia-geral",
-   "fo": "feira",
-   "sid": "5783",
-   "titulo": "2ª Feira Científica de Álgebra Linear e o Mundo da Tecnologia",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-3.webp": {
-   "fam": "genetica-biotecnologia",
-   "fo": "feira",
-   "sid": "5814",
-   "titulo": "Feira de Genética: desvendando o fenótipo",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-4.webp": {
-   "fam": "meio-ambiente-geral",
-   "fo": "feira",
-   "sid": "5859",
-   "titulo": "5 Mostra de Ecologia",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-5.webp": {
-   "fam": "animais-silvestres",
-   "fo": "feira",
-   "sid": "5873",
-   "titulo": "O MUSEU VAI À PRAÇA- Abordagem inclusiva em educação com Serpentes e Lagartos",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-6.webp": {
-   "fam": "engenharia-florestal",
-   "fo": "feira",
-   "sid": "5790",
-   "titulo": "Engenharia Florestal: Caminhos para o Futuro",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-7.webp": {
-   "fam": "educacao-basica",
-   "fo": "feira",
-   "sid": "5811",
-   "titulo": "Geas Carajás vai a escola Municipal Cora Coralina",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-8.webp": {
-   "fam": "literatura-sarau",
-   "fo": "feira",
-   "sid": "5751",
-   "titulo": "VI SEMANA DO LIVRO E DA BIBLIOTECA",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-9.webp": {
-   "fam": "botanica-flora",
-   "fo": "feira",
-   "sid": "5784",
-   "titulo": "Plantas medicinais: da botânica à xícara",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-10.webp": {
-   "fam": "turismo-patrimonio",
-   "fo": "feira",
-   "sid": "5641",
-   "titulo": "O museu vai à praça: Os vanguardistas da adaptação - Filo Arthropoda",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-11.webp": {
-   "fam": "solos-fertilidade",
-   "fo": "feira",
-   "sid": "5654",
-   "titulo": "ExpoSolos - Solos: a base da vida e da sustentabilidade na terra",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-12.webp": {
-   "fam": "clinica-veterinaria",
-   "fo": "feira",
-   "sid": "5738",
-   "titulo": "LACLIPAM vai á escola: Exposição da Medicina Veterinária e da Clinica médica de Pequenos Animais.",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-13.webp": {
-   "fam": "tecnologia-alimentos",
-   "fo": "feira",
-   "sid": "5617",
-   "titulo": "Da Matéria-Prima ao Produto: Exposição Tecnológica de Alimentos",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-14.webp": {
-   "fam": "nutricao-animal",
-   "fo": "feira",
-   "sid": "5479",
-   "titulo": "I Mostra Universitária de Conservação de Forragens",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-15.webp": {
-   "fam": "agronegocio",
-   "fo": "feira",
-   "sid": "5549",
-   "titulo": "UFRA-AGROPEC 2026",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-16.webp": {
-   "fam": "eventos-academicos",
-   "fo": "feira",
-   "sid": "5485",
-   "titulo": "ExpoFluxo - Edição Aurora do Pará: Exposição do fluxo e protótipos de produção.",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-17.webp": {
-   "fam": "madeira-tecnologia",
-   "fo": "feira",
-   "sid": "5474",
-   "titulo": "2ª Exposição Propriedades Sensoriais da Madeira",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-18.webp": {
-   "fam": "administracao-organizacoes",
-   "fo": "feira",
-   "sid": "5471",
-   "titulo": "I Exposição de Maquetes de Instalações Rurais de Abel Figueiredo - Instalações Rurais em Escala: Do Planejamento à Construção",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-19.webp": {
-   "fam": "zootecnia-geral",
-   "fo": "feira",
-   "sid": "5381",
-   "titulo": "UFRA NA ESCOLA: Conhecendo a Zootecnia e as Oportunidades da Educação Superior",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-20.webp": {
-   "fam": "microbiologia",
-   "fo": "feira",
-   "sid": "5375",
-   "titulo": "Lafav na praça da República: o uso racional de antibacterianos e os riscos de plantas tóxicas ornamentais",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-21.webp": {
-   "fam": "lattes-curriculo",
-   "fo": "feira",
-   "sid": "5154",
-   "titulo": "4ª FEIRA DAS PROFISSÕES",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-22.webp": {
-   "fam": "biologia-geral",
-   "fo": "feira",
-   "sid": "5087",
-   "titulo": "Mostra de Jogos Pedagógicos em Libras: explorando os sinais-termos da biologia e da computação.",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-23.webp": {
-   "fam": "educacao-ambiental",
-   "fo": "feira",
-   "sid": "5069",
-   "titulo": "Mostra Científica de projetos de educação ambiental",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "feira-24.webp": {
-   "fam": "genero-raca",
-   "fo": "feira",
-   "sid": "4993",
-   "titulo": "BANCO BITOCA na Feira Criativa Mulheres de Barro - Parauapebas, PA",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
   "tecnologia-alimentos-1.webp": {
    "fam": "tecnologia-alimentos",
    "fo": null,
@@ -1038,6 +774,270 @@
    "fo": null,
    "sid": "5825",
    "titulo": "GEAS Carajás vai à Mina Serra Norte visita II",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-1.webp": {
+   "fam": "pragas-doencas-plantas",
+   "fo": "feira",
+   "sid": "5687",
+   "titulo": "1ª Edição - Fitopatologia na Praça",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-2.webp": {
+   "fam": "engenharia-geral",
+   "fo": "feira",
+   "sid": "5783",
+   "titulo": "2ª Feira Científica de Álgebra Linear e o Mundo da Tecnologia",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-3.webp": {
+   "fam": "genetica-biotecnologia",
+   "fo": "feira",
+   "sid": "5814",
+   "titulo": "Feira de Genética: desvendando o fenótipo",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-4.webp": {
+   "fam": "animais-silvestres",
+   "fo": "feira",
+   "sid": "5873",
+   "titulo": "O MUSEU VAI À PRAÇA- Abordagem inclusiva em educação com Serpentes e Lagartos",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-5.webp": {
+   "fam": "meio-ambiente-geral",
+   "fo": "feira",
+   "sid": "5859",
+   "titulo": "5 Mostra de Ecologia",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-6.webp": {
+   "fam": "engenharia-florestal",
+   "fo": "feira",
+   "sid": "5790",
+   "titulo": "Engenharia Florestal: Caminhos para o Futuro",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-7.webp": {
+   "fam": "educacao-basica",
+   "fo": "feira",
+   "sid": "5811",
+   "titulo": "Geas Carajás vai a escola Municipal Cora Coralina",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-8.webp": {
+   "fam": "literatura-sarau",
+   "fo": "feira",
+   "sid": "5751",
+   "titulo": "VI SEMANA DO LIVRO E DA BIBLIOTECA",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-9.webp": {
+   "fam": "botanica-flora",
+   "fo": "feira",
+   "sid": "5784",
+   "titulo": "Plantas medicinais: da botânica à xícara",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-10.webp": {
+   "fam": "turismo-patrimonio",
+   "fo": "feira",
+   "sid": "5641",
+   "titulo": "O museu vai à praça: Os vanguardistas da adaptação - Filo Arthropoda",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-11.webp": {
+   "fam": "solos-fertilidade",
+   "fo": "feira",
+   "sid": "5654",
+   "titulo": "ExpoSolos - Solos: a base da vida e da sustentabilidade na terra",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-12.webp": {
+   "fam": "clinica-veterinaria",
+   "fo": "feira",
+   "sid": "5738",
+   "titulo": "LACLIPAM vai á escola: Exposição da Medicina Veterinária e da Clinica médica de Pequenos Animais.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-13.webp": {
+   "fam": "tecnologia-alimentos",
+   "fo": "feira",
+   "sid": "5617",
+   "titulo": "Da Matéria-Prima ao Produto: Exposição Tecnológica de Alimentos",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-14.webp": {
+   "fam": "nutricao-animal",
+   "fo": "feira",
+   "sid": "5479",
+   "titulo": "I Mostra Universitária de Conservação de Forragens",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-15.webp": {
+   "fam": "agronegocio",
+   "fo": "feira",
+   "sid": "5549",
+   "titulo": "UFRA-AGROPEC 2026",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-16.webp": {
+   "fam": "eventos-academicos",
+   "fo": "feira",
+   "sid": "5485",
+   "titulo": "ExpoFluxo - Edição Aurora do Pará: Exposição do fluxo e protótipos de produção.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-17.webp": {
+   "fam": "madeira-tecnologia",
+   "fo": "feira",
+   "sid": "5474",
+   "titulo": "2ª Exposição Propriedades Sensoriais da Madeira",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-18.webp": {
+   "fam": "administracao-organizacoes",
+   "fo": "feira",
+   "sid": "5471",
+   "titulo": "I Exposição de Maquetes de Instalações Rurais de Abel Figueiredo - Instalações Rurais em Escala: Do Planejamento à Construção",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-19.webp": {
+   "fam": "zootecnia-geral",
+   "fo": "feira",
+   "sid": "5381",
+   "titulo": "UFRA NA ESCOLA: Conhecendo a Zootecnia e as Oportunidades da Educação Superior",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-20.webp": {
+   "fam": "microbiologia",
+   "fo": "feira",
+   "sid": "5375",
+   "titulo": "Lafav na praça da República: o uso racional de antibacterianos e os riscos de plantas tóxicas ornamentais",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-21.webp": {
+   "fam": "lattes-curriculo",
+   "fo": "feira",
+   "sid": "5154",
+   "titulo": "4ª FEIRA DAS PROFISSÕES",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-22.webp": {
+   "fam": "biologia-geral",
+   "fo": "feira",
+   "sid": "5087",
+   "titulo": "Mostra de Jogos Pedagógicos em Libras: explorando os sinais-termos da biologia e da computação.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-23.webp": {
+   "fam": "educacao-ambiental",
+   "fo": "feira",
+   "sid": "5069",
+   "titulo": "Mostra Científica de projetos de educação ambiental",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "feira-24.webp": {
+   "fam": "genero-raca",
+   "fo": "feira",
+   "sid": "4993",
+   "titulo": "BANCO BITOCA na Feira Criativa Mulheres de Barro - Parauapebas, PA",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "oficina-1.webp": {
+   "fam": "clinica-veterinaria",
+   "fo": "oficina",
+   "sid": "5872",
+   "titulo": "Workshop: Injetáveis na Prática Veterinária",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "oficina-2.webp": {
+   "fam": "solos-fertilidade",
+   "fo": "oficina",
+   "sid": "5864",
+   "titulo": "Oficina de Pintura com Tinta do Solo sobre os Ideogramas Africanos Adinkra",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "oficina-3.webp": {
+   "fam": "pragas-doencas-plantas",
+   "fo": "oficina",
+   "sid": "5580",
+   "titulo": "OFICINA DE MONTAGEM E IDENTIFICAÇÃO DE FORMIGAS",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "oficina-4.webp": {
+   "fam": "geoprocessamento",
+   "fo": "oficina",
+   "sid": "5537",
+   "titulo": "Oficina de validação cartográfica",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "oficina-5.webp": {
+   "fam": "agroecologia",
+   "fo": "oficina",
+   "sid": "5533",
+   "titulo": "Oficina de troca de saberes sobre agroecologia e mercados institucionais",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "oficina-6.webp": {
+   "fam": "esporte-jogos",
+   "fo": "oficina",
+   "sid": "5503",
+   "titulo": "XAQUE-MATE ACADÊMICO: OFICINA DE XADREZ EDUCATIVO COM PARTICIPAÇÃO NO BANCO DE ECODESENVOLVIMENTO COMUNITÁRIO",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "oficina-7.webp": {
+   "fam": "botanica-flora",
+   "fo": "oficina",
+   "sid": "5409",
+   "titulo": "Oficina: Diafanização de folhas como ferramenta para identificação botânica",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "oficina-8.webp": {
+   "fam": "metodologia-cientifica",
+   "fo": "oficina",
+   "sid": "5223",
+   "titulo": "III Oficina de TCC - Módulo Resumo",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "oficina-9.webp": {
+   "fam": "educacao-geral",
+   "fo": "oficina",
+   "sid": "4962",
+   "titulo": "Oficina \"O planejamento e a avaliação no contexto da pesquisa em educação: olhares sobre a cultura amazônica\"",
    "estilo": "foto",
    "em": "2026-12-04"
   }

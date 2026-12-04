@@ -332,19 +332,11 @@
     ]
   },
   "assuntoDaCapa": {
-    "oficina-1.webp": "clinica-veterinaria",
-    "oficina-2.webp": "solos-fertilidade",
-    "oficina-4.webp": "geoprocessamento",
-    "oficina-5.webp": "agroecologia",
-    "oficina-6.webp": "botanica-flora",
-    "oficina-7.webp": "metodologia-cientifica",
-    "oficina-8.webp": "esporte-jogos",
-    "oficina-9.webp": "educacao-geral",
     "feira-1.webp": "pragas-doencas-plantas",
     "feira-2.webp": "engenharia-geral",
     "feira-3.webp": "genetica-biotecnologia",
-    "feira-4.webp": "meio-ambiente-geral",
-    "feira-5.webp": "animais-silvestres",
+    "feira-4.webp": "animais-silvestres",
+    "feira-5.webp": "meio-ambiente-geral",
     "feira-6.webp": "engenharia-florestal",
     "feira-7.webp": "educacao-basica",
     "feira-8.webp": "literatura-sarau",
@@ -363,7 +355,16 @@
     "feira-21.webp": "lattes-curriculo",
     "feira-22.webp": "biologia-geral",
     "feira-23.webp": "educacao-ambiental",
-    "feira-24.webp": "genero-raca"
+    "feira-24.webp": "genero-raca",
+    "oficina-1.webp": "clinica-veterinaria",
+    "oficina-2.webp": "solos-fertilidade",
+    "oficina-3.webp": "pragas-doencas-plantas",
+    "oficina-4.webp": "geoprocessamento",
+    "oficina-5.webp": "agroecologia",
+    "oficina-6.webp": "esporte-jogos",
+    "oficina-7.webp": "botanica-flora",
+    "oficina-8.webp": "metodologia-cientifica",
+    "oficina-9.webp": "educacao-geral"
   },
   "campi": {
     "belem": [

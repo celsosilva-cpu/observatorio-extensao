@@ -284,7 +284,15 @@ test('a equipe veste o verde da UFRA, e a folha é a única marca permitida', ()
   // nenhuma.
   const regras = promptDaCapa('apicultura');
   assert.match(regras, /Team shirts are UFRA green/i);
-  assert.match(regras, /small simple leaf emblem on the chest/i);
+  // A folha é a da UFRA, descrita forma por forma: gerador de imagem não cola
+  // arquivo, desenha. Se a descrição encolher, a folha vira folha qualquer.
+  assert.match(regras, /leaf emblem on the chest of those shirts/i);
+  assert.match(regras, /ONE small round hole cut clean through the leaf/i);
+  assert.match(regras, /curls over to one side like a flame/i);
+  // Esguia e inclinada: sem isso o gerador devolve uma gota bojuda, que foi
+  // o que saiu na primeira tentativa.
+  assert.match(regras, /three times as tall as it is wide/i);
+  assert.match(regras, /never a round teardrop/i);
   assert.match(regras, /NO letters, NO words/i);
   assert.match(regras, /no text, letters, numbers, signage, logos/i, 'fora a folha, nada escrito');
 

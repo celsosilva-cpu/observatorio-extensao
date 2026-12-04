@@ -575,6 +575,38 @@ falsa da UFRA é pior que marca nenhuma**. A marca de verdade entra onde dá par
 garantir que é a de verdade — no cartão e na imagem de prévia (§6.6), que são
 HTML nosso, não desenho de máquina.
 
+#### A folha da UFRA, descrita forma por forma
+
+O Celso mandou o arquivo oficial (`UFRA_Logo_oficial.svg`) e insistiu: a folha
+da UFRA, na camisa. Foi avisado do limite e manteve a decisão, que é dele.
+
+O limite é este: **o gerador não cola arquivo, ele desenha.** Então a única
+saída é descrever o desenho com precisão suficiente para ele chegar perto. A
+regra hoje diz, forma por forma: uma folha só, chapada, sem contorno, sem
+nervura e sem círculo ou escudo em volta; esguia e inclinada, **pelo menos três
+vezes mais alta que larga**, nunca gota bojuda nem oval gordo; ponta de cima
+puxada num fio fino que vira para o lado como chama; corpo alargando para baixo
+até um bico curto e arredondado; e **UM furo redondo** logo acima do bico, como
+um olho. Nenhuma letra ao lado, embaixo ou em volta.
+
+A primeira tentativa saiu **gota bojuda** — foi preciso acrescentar a proporção
+e o "nunca uma gota" para a forma virar a folha. Vale guardar: com descrição de
+forma, o gerador obedece ao que é **proibido** melhor do que ao que é pedido.
+
+O que NÃO entrou: a palavra "Ufra" em mostarda ao lado da folha. Letra é onde o
+gerador erra sempre, e "Ufro" escrito numa camiseta seria pior que folha
+nenhuma. E a folha gerada **não é o vetor oficial**: a curva não fecha igual e
+varia um pouco de capa para capa. Em tamanho de cartão não se nota; ao lado do
+manual da marca, nota-se.
+
+Existe um caminho para a marca EXATA, barato e já provado, caso um dia se
+queira: colar o SVG oficial por cima da foto pronta, como camada no cartão e na
+imagem de prévia (§6.6) — nunca gravado dentro do `.webp`, para poder mudar de
+ideia sem refazer imagem nenhuma. Foram feitas duas amostras, uma com o logo da
+UFRA em plaqueta branca (a plaqueta porque o verde e o mostarda somem em foto
+clara, e recolorir marca oficial não se faz) e outra com a assinatura branca da
+PROEX direto na foto.
+
 ### 6.2-d O classificador foi alargado, e ganhou mineração
 
 No mesmo dia, 30 ações que apareciam com capa desenhada passaram a ter assunto,
