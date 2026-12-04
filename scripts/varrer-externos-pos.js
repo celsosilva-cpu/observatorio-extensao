@@ -115,9 +115,21 @@ function resumir(decisoes) {
   const porPrograma = {};
   const porCampus = {};
   const porNivel = { MESTRADO: 0, DOUTORADO: 0, '(o curso não diz o nível)': 0 };
+  // O SIGAA escreve o Curso de dois jeitos: um traz a sigla ("MESTRADO EM
+  // AGRONOMIA/PPGAGRO - BELEM") e o outro nao ("MESTRADO - PROGRAMA DE
+  // POS-GRADUACAO EM AGRONOMIA", visto em 04/12/2026 nas acoes novas). Sem
+  // resolver, o mesmo PPGAGRO saía em duas linhas do relatorio. Primeiro
+  // junto os programas que JA vieram com sigla; depois, se o nome bater com
+  // um deles, uso a sigla dele — nunca a mais parecida, que seria palpite.
+  const conhecidos = [];
+  naPos.forEach((d) => {
+    const q = partesDoCurso(d.programa || '') || {};
+    if (q.sigla && q.nome && !conhecidos.some((c) => c.sigla === q.sigla)) conhecidos.push({ nome: q.nome, sigla: q.sigla });
+  });
   naPos.forEach((d) => {
     const bruto = d.programa || '(programa não lido)';
     const p = partesDoCurso(bruto) || {};
+    if (!p.sigla && p.nome) p.sigla = siglaPeloNome(p.nome, conhecidos);
     // Agrupa pela SIGLA, não pelo nome. O SIGAA escreve o mesmo programa de
     // jeitos diferentes conforme o nível — PPGSPAA é "SAÚDE E PRODUÇÃO ANIMAL
     // NA AMAZÔNIA" no mestrado e "DA AMAZÔNIA" no doutorado —, e agrupar pelo

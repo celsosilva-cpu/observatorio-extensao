@@ -170,3 +170,36 @@ test('curso sem sigla, sem campus ou vazio não inventa campo', () => {
   assert.equal(L.partesDoCurso(''), null);
   assert.equal(L.partesDoCurso(null), null);
 });
+
+// ── o SEGUNDO formato do campo Curso ────────────────────────────────────────
+// Visto em 04/12/2026, ao varrer as ações que entraram na base depois da
+// primeira passada. O SIGAA escreve o mesmo dado de dois jeitos.
+
+test('o formato sem sigla não inventa campus com o nome do programa', () => {
+  const p = L.partesDoCurso('MESTRADO - PROGRAMA DE PÓS-GRADUAÇÃO EM AGRONOMIA');
+  assert.equal(p.nivel, 'MESTRADO');
+  assert.equal(p.nome, 'AGRONOMIA');
+  assert.equal(p.sigla, null, 'este formato não traz sigla');
+  // O defeito que isto guarda: cortar no último " - " fazia o relatório listar
+  // "Programa de Pós-Graduação em Agronomia" na lista de CAMPI, em 12 pessoas.
+  assert.equal(p.campus, null, 'nome de programa não é lugar');
+});
+
+test('os dois formatos descrevem o mesmo programa', () => {
+  const comSigla = L.partesDoCurso('MESTRADO EM AGRONOMIA/PPGAGRO - BELÉM');
+  const semSigla = L.partesDoCurso('MESTRADO - PROGRAMA DE PÓS-GRADUAÇÃO EM AGRONOMIA');
+  assert.equal(comSigla.nome, semSigla.nome, 'é por aqui que um se liga ao outro');
+  assert.equal(comSigla.nivel, semSigla.nivel);
+});
+
+test('"INTEGRADO EM" não atrapalha o nome', () => {
+  const p = L.partesDoCurso('MESTRADO - PROGRAMA DE PÓS-GRADUAÇÃO INTEGRADO EM ZOOTECNIA NOS TRÓPICOS');
+  assert.equal(p.nome, 'ZOOTECNIA NOS TRÓPICOS');
+  assert.equal(p.campus, null);
+});
+
+test('campus de verdade continua saindo', () => {
+  // A guarda nova não pode engolir o caso normal.
+  assert.equal(L.partesDoCurso('MESTRADO EM CIÊNCIAS FLORESTAIS/PPGCF - BELÉM').campus, 'BELÉM');
+  assert.equal(L.partesDoCurso('MESTRADO PROFISSIONAL EM ADMINISTRAÇÃO PÚBLICA - PROFIAP/PROFIAP - TOMÉ-AÇU').campus, 'TOMÉ-AÇU');
+});

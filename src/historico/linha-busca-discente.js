@@ -145,8 +145,17 @@ function partesDoCurso(texto) {
   let campus = null;
   const corte = resto.lastIndexOf(' - ');
   if (corte > 0) {
-    campus = resto.slice(corte + 3).trim() || null;
-    resto = resto.slice(0, corte).trim();
+    const cauda = resto.slice(corte + 3).trim();
+    // SEGUNDO FORMATO DO CAMPO CURSO, visto em 04/12/2026 ao varrer as acoes
+    // novas: "MESTRADO - PROGRAMA DE POS-GRADUACAO EM AGRONOMIA", sem sigla e
+    // sem campus. Cortar no ultimo " - " fazia o nome do PROGRAMA virar campus,
+    // e o relatorio listava "Programa de Pos-Graduacao em Agronomia" como se
+    // fosse um lugar — em 12 pessoas. Um campus nunca se chama assim, entao a
+    // cauda so vira campus quando NAO parece nome de programa.
+    if (cauda && !/PROGRAMA|P[ÓO]S-? ?GRADUA/i.test(cauda)) {
+      campus = cauda || null;
+      resto = resto.slice(0, corte).trim();
+    }
   }
 
   let sigla = null;
