@@ -301,7 +301,10 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 /* Cabeçalho da ficha de pessoa: o retrato aqui é grande porque a ficha é dela. */
 .f-pessoa{display:flex;align-items:center;gap:13px}
 .f-pessoa .cara{width:62px;height:62px;flex:none;border-radius:50%;overflow:hidden;background:var(--fraco);color:var(--fundo);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;border:2px solid var(--medio)}
-.f-pessoa .cara img{width:100%;height:100%;object-fit:cover;display:block}
+.f-pessoa .cara img,.f-pessoa .cara svg{width:100%;height:100%;object-fit:cover;display:block}
+/* Com a capa dentro, o círculo não precisa do verde claro por trás nem do
+   número: a contagem já está escrita ao lado, em "13 pessoas na equipe". */
+.f-pessoa .cara.tem-capa{background:var(--fundo-2);border-color:var(--fraco)}
 .f-pessoa .nm{font-size:17px;font-weight:700;color:#fff;line-height:1.2}
 .f-pessoa .vc{font-size:12px;color:var(--medio);margin-top:3px}
 .f-linha-acao{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(225,245,238,.1);padding:10px 0;color:inherit;font:inherit;cursor:pointer}
@@ -325,6 +328,11 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   color:var(--claro);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;
   border:1px solid var(--medio)}
 .f-linha-gente .cara img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+/* QUEM COORDENA ABRE A LISTA, e com o rosto um pouco maior. Numa ação de
+   treze pessoas todas as linhas iguais não dizem quem responde por ela. */
+.f-linha-gente.manda .cara{width:46px;height:46px;border:2px solid var(--medio)}
+.f-linha-gente.manda .tx b{font-size:14px;color:#fff}
+.f-linha-gente.manda .tx span{color:var(--medio)}
 .f-linha-gente .tx{min-width:0;flex:1}
 .f-linha-gente .tx b{display:block;font-size:13px;font-weight:600;color:var(--claro);line-height:1.3}
 .f-linha-gente .tx span{display:block;font-size:11px;color:var(--fraco);margin-top:1px}
@@ -853,11 +861,44 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 
   var CAT_NOMES = ['Docentes', 'Estudantes', 'Técnicos e servidores', 'Participação externa'];
 
+  // Quem manda na lista. Coordenação em primeiro, adjunta logo atrás, o resto
+  // na ordem em que o SIGAA gravou. "Adjunto(a)" NÃO é coordenação — é o posto
+  // seguinte —, e por isso os dois não empatam.
+  function posto(func) {
+    var f = String(func || '').toUpperCase();
+    if (f.indexOf('COORDENADOR') !== 0) return 2;
+    return f.indexOf('ADJUNT') >= 0 ? 1 : 0;
+  }
+
   function corpoDaEquipe(gente, dic, a) {
     var por = [[], [], [], []];
     gente.forEach(function (g) { por[g[1]].push(g); });
+    // Dentro de cada categoria, quem coordena sobe. A ordenação do JavaScript é
+    // estável, então o resto da equipe mantém a ordem do SIGAA.
+    por.forEach(function (lista) {
+      lista.sort(function (x, y) { return posto(dic[x[2]]) - posto(dic[y[2]]); });
+    });
 
-    var h = '<div class="f-pessoa"><div class="cara">' + esc(String(gente.length))
+    // E a categoria de quem coordena vai para o alto da folha: em 54 das 579
+    // ações quem coordena é técnico(a), e sem isto a lista abriria por docentes
+    // que só integram a equipe.
+    var ordem = [0, 1, 2, 3];
+    for (var c = 0; c < 4; c++) {
+      if (por[c].length && posto(dic[por[c][0][2]]) === 0) {
+        ordem = [c].concat(ordem.filter(function (i) { return i !== c; }));
+        break;
+      }
+    }
+
+    // O círculo do topo mostra a CAPA da ação, a mesma do cartão — o número
+    // sozinho repetia o que a linha de baixo já diz por extenso.
+    var capa = a ? escolherCapa(a, estado.indice) : null;
+    var retrato = !capa ? esc(String(gente.length))
+      : (capa.tipo === 'desenho'
+        ? desenharCapa(a)
+        : '<img src="capas/' + esc(capa.arquivo) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">');
+
+    var h = '<div class="f-pessoa"><div class="cara' + (capa ? ' tem-capa' : '') + '">' + retrato
       + '</div><div><div class="nm">Quem faz esta ação</div>'
       + '<div class="vc">' + gente.length + (gente.length === 1 ? ' pessoa na equipe' : ' pessoas na equipe') + '</div>'
       + '</div></div>';
@@ -867,7 +908,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     }
 
     h += '<div>';
-    por.forEach(function (lista, i) {
+    ordem.forEach(function (i) {
+      var lista = por[i];
       if (!lista.length) return;
       h += '<p class="f-grupo">' + esc(CAT_NOMES[i]) + ' · ' + lista.length + '</p><div class="f-gente">';
       lista.forEach(function (g) {
@@ -876,7 +918,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
         var cara = g[3]
           ? '<img src="retratos/' + esc(g[3]) + '.png" alt="" aria-hidden="true" loading="lazy" decoding="async">'
           : esc(iniciais(g[0]) || '·');
-        h += '<div class="f-linha-gente"><span class="cara">' + cara + '</span>'
+        h += '<div class="f-linha-gente' + (posto(func) === 0 ? ' manda' : '') + '"><span class="cara">' + cara + '</span>'
           + '<span class="tx"><b>' + esc(nome) + '</b>'
           + (func ? '<span>' + esc(func.charAt(0) + func.slice(1).toLowerCase()) + '</span>' : '')
           + '</span></div>';

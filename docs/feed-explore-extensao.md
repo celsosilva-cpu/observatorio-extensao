@@ -573,6 +573,17 @@ no site aberto. Se a autorização mudar, a volta é simples: tirar
 `site/observatorio/feed-equipes.json` — sem o arquivo, o cartão volta sozinho a
 mostrar só a contagem.
 
+**Como a folha abre (ajustado em 04/12/2026).** No alto dela fica a **capa da
+ação**, a mesma do cartão — antes havia ali um círculo com o número da equipe,
+que repetia o que a linha de baixo já diz por extenso ("13 pessoas na equipe").
+E a lista começa por **quem coordena**, com o rosto um pouco maior que o dos
+demais: numa equipe de treze pessoas, todas as linhas do mesmo tamanho não
+dizem quem responde pela ação. "Coordenador(a) adjunto(a)" vem logo atrás, e
+não empata com a coordenação — adjunto não é coordenação. Em **54 das 579**
+ações quem coordena é técnico(a) e não docente; por isso é o GRUPO de quem
+coordena que sobe para o alto, senão a folha abriria por docentes que só
+integram a equipe.
+
 **De onde vem:** `scripts/gerar-feed-equipes.js` lê `agenda_publica.equipe`, a
 mesma tabela que alimenta o feed, onde o robô já guarda a lista que o SIGAA
 mostra na tela de membros. São **10.403 pessoas nas 579 ações** (1.509
