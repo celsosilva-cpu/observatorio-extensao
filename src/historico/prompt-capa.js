@@ -430,7 +430,7 @@ const CENAS = {
   alfabetizacao: 'an exercise book with large handwriting, a pencil and a child-sized chair',
   'literatura-sarau': 'a circle of wooden chairs for a poetry reading in a university hall, open books and a microphone on a stand, warm evening light',
   'vestibular-enem': 'a study desk with answer sheet, pencil and a stack of revision books',
-  'ensino-superior': 'a university lecture hall seen from the back, empty tiered seats, daylight through tall green-framed windows',
+  'ensino-superior': 'a university lecture hall with students in the tiered seats, seen from the back over their shoulders; at the front a teacher stands talking, one hand raised; daylight through tall green-framed windows',
   'educacao-basica': 'a primary school classroom with coloured chairs and children seen from behind',
   'educacao-geral': 'an open notebook and chalk on a desk in a bright university classroom, whitewashed wall and a green-framed window onto the lawn',
 
@@ -438,7 +438,7 @@ const CENAS = {
   'metodologia-cientifica': 'an open research notebook, printed articles and a pen on a desk in a quiet university study room, nobody in the frame',
   'lattes-curriculo': 'a printed curriculum vitae, a laptop and a pen seen close up on a desk from slightly above, the papers high in the frame',
   idiomas: 'language study materials — dictionaries, flashcards and headphones — on a desk',
-  'oratoria-comunicacao': 'a microphone on a stand facing an empty university auditorium, stage light',
+  'oratoria-comunicacao': 'a student speaking into a microphone on a stand, seen from the side of the stage, mid-sentence; below and beyond, the auditorium seats with people listening, their heads and shoulders in the near dark; one stage light on the speaker',
   'informatica-basica': 'a university computer lab with rows of monitors, daylight through tall windows',
   programacao: 'a laptop showing abstract code shapes on a desk with a notebook of diagrams',
   geoprocessamento: 'a large printed map with coloured zones, GPS unit and ruler on a table',

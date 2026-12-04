@@ -553,14 +553,6 @@
    "estilo": "foto",
    "em": "2026-12-04"
   },
-  "ensino-superior-1.webp": {
-   "fam": "ensino-superior",
-   "fo": null,
-   "sid": "5834",
-   "titulo": "Revisão Preparatória para o ENADE 2026",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
   "conservacao-biodiversidade-1.webp": {
    "fam": "conservacao-biodiversidade",
    "fo": null,
@@ -678,14 +670,6 @@
    "fo": null,
    "sid": "5750",
    "titulo": "DIA DE CAMPO I EM AMBIENTE URBANO E RURAL EM MARAPANIM E CURUÇÁ: Vivências em Área de Atuação da Engenharia Ambiental e de Energias Renováveis do Polo Marapanim do Programa Forma Pará 2026.2",
-   "estilo": "foto",
-   "em": "2026-12-04"
-  },
-  "oratoria-comunicacao-1.webp": {
-   "fam": "oratoria-comunicacao",
-   "fo": null,
-   "sid": "5731",
-   "titulo": "PRIMEIROS PASSOS NA PESQUISA E ESCRITA ACADÊMICA",
    "estilo": "foto",
    "em": "2026-12-04"
   },
@@ -1030,6 +1014,22 @@
    "fo": null,
    "sid": "5752",
    "titulo": "Do Leite à Carne: Desafios, Tecnologias e Perspectivas da Indústria de Produtos de Origem Animal.",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "ensino-superior-1.webp": {
+   "fam": "ensino-superior",
+   "fo": null,
+   "sid": "5834",
+   "titulo": "Revisão Preparatória para o ENADE 2026",
+   "estilo": "foto",
+   "em": "2026-12-04"
+  },
+  "oratoria-comunicacao-1.webp": {
+   "fam": "oratoria-comunicacao",
+   "fo": null,
+   "sid": "5731",
+   "titulo": "PRIMEIROS PASSOS NA PESQUISA E ESCRITA ACADÊMICA",
    "estilo": "foto",
    "em": "2026-12-04"
   }
