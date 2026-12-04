@@ -52,6 +52,16 @@ const porExtenso = (iso) => {
   return `${Number(m[3])} de ${MESES[Number(m[2]) - 1]} de ${m[1]}`;
 };
 
+// O começo de um intervalo só diz o que o fim não vai repetir: mesmo mês e
+// ano, fica só o dia; mesmo ano, dia e mês; anos diferentes, a data inteira.
+function encurtar(iniIso, fimIso) {
+  const a = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iniIso || ''));
+  const b = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(fimIso || ''));
+  if (!a || !b) return porExtenso(iniIso) || '';
+  if (a[1] !== b[1]) return porExtenso(iniIso);
+  if (a[2] !== b[2]) return `${Number(a[3])} de ${MESES[Number(a[2]) - 1]}`;
+  return String(Number(a[3]));
+}
 // A linha de resumo da prévia: o que a pessoa precisa saber antes de abrir.
 // Modalidade, quando, onde e quanto dura — nessa ordem, separados por ponto.
 function resumoDaAcao(a) {
@@ -59,9 +69,12 @@ function resumoDaAcao(a) {
   const classe = [a.tipo, a.tipoEsp].filter(Boolean)
     .map((t) => t.charAt(0) + t.slice(1).toLowerCase()).join(' · ');
   if (classe) partes.push(classe);
+  // Intervalo não repete o que já foi dito: dois dias do mesmo mês viram
+  // "de 23 a 24 de fevereiro de 2026", e não "de 23 de fevereiro de 2026 a
+  // 24 de fevereiro de 2026" — que é o que cabe na caixinha do WhatsApp.
   const ini = porExtenso(a.ini);
   const fim = porExtenso(a.fim);
-  if (ini && fim && fim !== ini) partes.push(`de ${ini} a ${fim}`);
+  if (ini && fim && fim !== ini) partes.push(`de ${encurtar(a.ini, a.fim)} a ${fim}`);
   else if (ini) partes.push(ini);
   if (a.mun || a.campus) partes.push(a.mun || a.campus);
   if (a.ch) partes.push(`${a.ch} h`);

@@ -30,9 +30,19 @@ test('o resumo diz o que é, quando, onde e quanto dura', () => {
   assert.ok(!/^de /.test(r.split(' · ')[1]), 'um dia só não é intervalo');
 });
 
-test('ação de vários dias vira intervalo, e prazo de inscrição entra', () => {
+test('o intervalo não repete o que o fim já diz', () => {
+  // Na caixinha do WhatsApp cabe pouco, e "de 23 de fevereiro de 2026 a 24 de
+  // fevereiro de 2026" gasta uma linha inteira dizendo duas vezes a mesma coisa.
+  const mesmoMes = resumoDaAcao({ ...ACAO, ini: '2026-02-23', fim: '2026-02-24' });
+  assert.match(mesmoMes, /de 23 a 24 de fevereiro de 2026/);
+  const mesmoAno = resumoDaAcao({ ...ACAO, ini: '2026-02-23', fim: '2026-03-02' });
+  assert.match(mesmoAno, /de 23 de fevereiro a 2 de março de 2026/);
+  // Virando o ano, a data vai inteira dos dois lados.
+  const viraAno = resumoDaAcao({ ...ACAO, ini: '2026-12-28', fim: '2027-01-05' });
+  assert.match(viraAno, /de 28 de dezembro de 2026 a 5 de janeiro de 2027/);
+
   const r = resumoDaAcao({ ...ACAO, fim: '2026-12-02', inscAte: '2026-11-20' });
-  assert.match(r, /de 30 de novembro de 2026 a 2 de dezembro de 2026/);
+  assert.match(r, /de 30 de novembro a 2 de dezembro de 2026/);
   assert.match(r, /inscrições até 20 de novembro de 2026/);
 });
 
