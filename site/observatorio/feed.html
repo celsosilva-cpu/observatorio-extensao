@@ -345,6 +345,24 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .f-linha-acao .tx span{display:block;font-size:11px;color:var(--fraco);margin-top:2px}
 .f-nota{font-size:11.5px;line-height:1.5;color:var(--fraco)}
+/* ---------- PERFIL DE QUEM COORDENA (proposta B) ---------- */
+.folha.cheia{max-height:100%;height:100%;border-radius:0}
+.folha.cheia .puxador{display:none}
+.folha.cheia .folha-corpo{gap:0;padding:6px 16px 26px}
+.p-voltar{align-self:flex-start;background:none;border:0;padding:8px 0;color:var(--vivo);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.p-cara{width:76px;height:76px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:12px 0;
+  background:var(--verde);color:var(--vivo);border:1px solid var(--vivo);font-family:var(--titulo);font-size:26px;font-weight:800}
+.p-cara img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.p-nome{font-family:var(--titulo);font-size:25px;font-weight:800;line-height:1.1;letter-spacing:-.045em;color:#fff;margin:10px 0 5px}
+.p-vinc{font-size:13px;color:var(--medio);margin:0 0 4px}
+.p-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px 0 10px}
+.p-stats div{background:var(--verde);padding:12px 6px;border-radius:10px;text-align:center;font-size:10px;color:var(--claro)}
+.p-stats strong{display:block;font-family:var(--titulo);font-size:25px;font-weight:800;line-height:1.15;color:#fff}
+.p-hist{font-size:11px;color:var(--medio);margin:0 0 4px}
+.p-sec{font-family:var(--titulo);font-size:16px;font-weight:700;color:#fff;margin:22px 0 4px}
+.f-linha-acao.p-item{display:block;padding:13px 0;border-bottom:0;border-top:1px solid rgba(247,248,244,.12)}
+.p-meta{display:block;font-size:11px;font-weight:700;color:var(--vivo);margin-bottom:3px;text-transform:uppercase;letter-spacing:.02em}
+.p-tit{display:block;font-size:13px;line-height:1.45;color:var(--claro)}
 /* A EQUIPE. Uma linha por pessoa, com o retrato quando ele já está no site e
    as iniciais quando não está. Agrupada por categoria, porque "quem é docente
    e quem é estudante" é a primeira pergunta de quem abre. */
@@ -1073,7 +1091,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       .toUpperCase().replace(/\s+/g, ' ').trim();
   }
 
-  function abrirFolha(eyebrow, html, temVolta) {
+  function abrirFolha(eyebrow, html, temVolta, cheia) {
+    folhaEl.classList.toggle('cheia', !!cheia);
     folhaOlho.textContent = eyebrow;
     folhaCorpo.innerHTML = html;
     folhaCorpo.scrollTop = 0;
@@ -1230,27 +1249,34 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       ? '<img src="' + esc(foto) + '" alt="" aria-hidden="true">'
       : esc(iniciais(nome));
 
-    var h = '<div class="f-pessoa"><span class="cara">' + cara + '</span>'
-      + '<div><div class="nm">' + esc(pessoa.n || nome) + '</div><div class="vc">' + esc(vinc) + '</div></div></div>';
+    // O PERFIL NO MOLDE DA PROPOSTA B (05/12/2026): a página é da pessoa, então
+    // ocupa a tela inteira, com retrato grande, nome em destaque, os números
+    // em três caixas e a trajetória como lista de revista.
+    var onde = campi.length === 1 ? 'Campus ' + campi[0] : campi.join(' · ');
+    var h = '<button class="p-voltar" type="button">← Voltar à oportunidade</button>'
+      + '<div class="p-topo"><span class="p-cara">' + cara + '</span>'
+      + '<h3 class="p-nome">' + esc(pessoa.n || nome) + '</h3>'
+      + '<p class="p-vinc">' + esc([vinc, onde].filter(Boolean).join(' · ')) + '</p></div>';
 
-    h += '<div class="f-nums">'
-      + '<div class="f-num"><span class="lab">Ações coordenadas</span><span class="n">' + acoes.length + '</span></div>'
-      + '<div class="f-num"><span class="lab">No período</span><span class="n">' + esc(periodo) + '</span></div>'
-      + '</div>';
-
-    h += '<div><div class="f-sec">Onde e de que tipo</div>'
-      + campo('Campus', campi.length ? campi.join(' · ') : 'não declarado', !campi.length)
-      + Object.keys(porTipo).sort().map(function (t) {
-          return campo(t.charAt(0) + t.slice(1).toLowerCase(), plural(porTipo[t], 'ação', 'ações'));
+    var ROTULO = { EVENTO: ['Evento', 'Eventos'], CURSO: ['Curso', 'Cursos'], PROJETO: ['Projeto', 'Projetos'],
+      PROGRAMA: ['Programa', 'Programas'], 'PRESTAÇÃO DE SERVIÇOS': ['Serviço', 'Serviços'] };
+    var tipos = Object.keys(porTipo).sort(function (x, y) { return porTipo[y] - porTipo[x]; });
+    // Até quatro caixas cabem numa linha; mais que isso, três por linha.
+    var caixas = 1 + tipos.length;
+    h += '<div class="p-stats" style="grid-template-columns:repeat(' + (caixas <= 4 ? caixas : 3) + ',1fr)">'
+      + '<div><strong>' + acoes.length + '</strong>' + (acoes.length === 1 ? 'Ação' : 'Ações') + '</div>'
+      + tipos.map(function (t) {
+          var r = ROTULO[t] || [t.charAt(0) + t.slice(1).toLowerCase(), t.charAt(0) + t.slice(1).toLowerCase()];
+          return '<div><strong>' + porTipo[t] + '</strong>' + (porTipo[t] === 1 ? r[0] : r[1]) + '</div>';
         }).join('')
-      + '</div>';
+      + '</div>'
+      + '<p class="p-hist">Histórico disponível: ' + esc(periodo) + '</p>';
 
-    h += '<div><div class="f-sec">Trajetória na extensão</div><div>'
+    h += '<div><h4 class="p-sec">Trajetória na extensão</h4><div>'
       + acoes.map(function (x) {
-          return '<button class="f-linha-acao" data-cod="' + esc(x.cod) + '">'
-            + '<span class="ano">' + (x.an || '') + '</span>'
-            + '<span class="tx"><b>' + esc(x.tt) + '</b>'
-            + '<span>' + esc([x.ti, x.te].filter(Boolean).join(' · ')) + '</span></span></button>';
+          return '<button class="f-linha-acao p-item" data-cod="' + esc(x.cod) + '">'
+            + '<b class="p-meta">' + esc([x.an, x.te || x.ti].filter(Boolean).join(' · ')) + '</b>'
+            + '<span class="p-tit">' + esc(x.tt) + '</span></button>';
         }).join('')
       + '</div></div>';
 
@@ -1274,7 +1300,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
         return;
       }
       var volta = function () { abrirPessoa(nome, foto); };
-      abrirFolha('Conheça quem faz acontecer', corpoDaPessoa(nome, foto, pessoa, d), false);
+      abrirFolha('Conheça quem faz acontecer', corpoDaPessoa(nome, foto, pessoa, d), false, true);
       FICHA.pessoaAberta = volta;
     });
   }
@@ -1285,6 +1311,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     if (FICHA.volta) FICHA.volta();
   });
   folhaCorpo.addEventListener('click', function (ev) {
+    if (ev.target.closest('.p-voltar')) { fecharFolha(); return; }
     var linha = ev.target.closest('.f-linha-acao');
     if (!linha) return;
     abrirAcao(null, linha.dataset.cod, FICHA.pessoaAberta);
