@@ -68,6 +68,89 @@ test('uma passada que explode não derruba o serviço nem o dia seguinte', async
   } finally { d.parar(); }
 });
 
+// 04 e 05/12/2026: dois dias sem agenda nova e nenhuma linha na área restrita.
+// Dia não cumprido tem que virar aviso, com a etapa em que parou.
+test('a passada que falha é anotada, com a etapa', async () => {
+  const falhas = [];
+  const erro = new Error('o portal não respondeu');
+  erro.etapa = 'leitura do SIGAA';
+  const d = ligar({
+    rodar: async () => { throw erro; },
+    ultimoDia: async () => '2000-01-01',
+    hora: 0,
+    log: { log() {}, error() {} },
+    carenciaMs: 1,
+    aoFalhar: async (f) => { falhas.push(f); },
+  });
+  try {
+    await new Promise((r) => setTimeout(r, 40));
+    assert.strictEqual(falhas.length, 1);
+    assert.strictEqual(falhas[0].etapa, 'leitura do SIGAA');
+    assert.match(falhas[0].erro, /não respondeu/);
+    assert.match(falhas[0].motivo, /recuperando/);
+  } finally { d.parar(); }
+});
+
+test('não saber da última passada também é anotado, e um aviso que falha não derruba nada', async () => {
+  const falhas = [];
+  const erros = [];
+  const d = ligar({
+    rodar: async () => {},
+    ultimoDia: async () => { throw new Error('fetch failed'); },
+    log: { log() {}, error: (m) => erros.push(m) },
+    carenciaMs: 1,
+    aoFalhar: async (f) => { falhas.push(f); throw new Error('banco fora'); },
+  });
+  try {
+    await new Promise((r) => setTimeout(r, 40));
+    assert.deepStrictEqual(falhas.map((f) => f.etapa), ['consulta ao banco']);
+    assert.ok(erros.some((m) => /não deu para anotar a falha: banco fora/.test(m)));
+    assert.ok(d.proxima, 'o despertador continua armado');
+  } finally { d.parar(); }
+});
+
+test('passada que passa do tempo é anotada, e continua dona da vez', async () => {
+  const falhas = [];
+  let solta;
+  const d = ligar({
+    rodar: () => new Promise((r) => { solta = r; }),
+    ultimoDia: async () => '2000-01-01',
+    hora: 0,
+    log: { log() {}, error() {} },
+    carenciaMs: 1,
+    limiteMs: 10,
+    aoFalhar: async (f) => { falhas.push(f); },
+  });
+  try {
+    await new Promise((r) => setTimeout(r, 50));
+    assert.deepStrictEqual(falhas.map((f) => f.etapa), ['tempo']);
+    assert.ok(d.rodando, 'a passada lenta continua dona da vez');
+  } finally { if (solta) solta(); d.parar(); }
+});
+
+test('a passada marca a etapa: leitura ou publicação', async () => {
+  const { passar, anotarFalha } = require('../src/agenda/passada');
+  const registros = [];
+  const registrar = async (r) => { registros.push(r); };
+  const log = { log() {}, error() {} };
+
+  await assert.rejects(
+    passar('teste', { coletar: async () => { throw new Error('caiu'); }, registrar, log, publicador: {} }),
+    (e) => e.etapa === 'leitura do SIGAA',
+  );
+  const resumo = { hoje: '2026-12-06', abertas: 3 };
+  await assert.rejects(
+    passar('teste', { coletar: async () => resumo, registrar, log, publicador: { publicar: async () => { throw new Error('git'); } } }),
+    (e) => e.etapa === 'publicação do site',
+  );
+
+  await anotarFalha({ motivo: 'm', etapa: 'tempo', erro: 'x'.repeat(500) }, { registrar });
+  const ultima = registros[registros.length - 1];
+  assert.strictEqual(ultima.acao, 'agenda.falhou');
+  assert.strictEqual(ultima.usuario, null, 'foi o servidor, não uma pessoa');
+  assert.strictEqual(ultima.detalhes.erro.length, 300, 'o erro vai cortado');
+});
+
 test('ligar() exige a passada', () => {
   assert.throws(() => ligar({}), /precisa de/);
 });

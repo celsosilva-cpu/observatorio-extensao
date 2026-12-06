@@ -85,6 +85,8 @@ if (process.env.AGENDA_DIARIA !== '0') {
   despertador = agendaDiaria.ligar({
     rodar: (motivo) => require('./agenda/passada').passar(motivo),
     ultimoDia: () => require('./historico/storage').ultimoDiaDaAgenda(),
+    // Dia não cumprido vira linha na área restrita, não só no log do servidor.
+    aoFalhar: (falha) => require('./agenda/passada').anotarFalha(falha),
   });
 }
 

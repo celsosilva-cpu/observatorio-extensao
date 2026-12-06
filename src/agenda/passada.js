@@ -21,7 +21,10 @@ async function passar(motivo = MOTIVO, deps = {}) {
   const registrar = deps.registrar || area.registrar;
   const log = deps.log || console;
 
-  const resumo = await coleta({ log });
+  // Cada etapa que explode leva o nome junto, para o registro dizer ONDE parou.
+  const naEtapa = (etapa) => (e) => { if (e && !e.etapa) e.etapa = etapa; throw e; };
+
+  const resumo = await coleta({ log }).catch(naEtapa('leitura do SIGAA'));
   await registrar({
     req: null,
     usuario: null,
@@ -43,11 +46,23 @@ async function passar(motivo = MOTIVO, deps = {}) {
   const resultado = await pub.publicar({
     motivo,
     mensagem: `data(observatorio): agenda do dia ${resumo.hoje} — ${resumo.abertas} com inscrição aberta`,
-  });
+  }).catch(naEtapa('publicação do site'));
   const linha = automatica.linhaDoResultado('publicacao.agenda', resultado, { dia: resumo.hoje });
   await registrar({ req: null, usuario: null, ...linha });
 
   return { resumo, publicacao: resultado };
 }
 
-module.exports = { passar, MOTIVO };
+// A linha do registro quando o dia NÃO foi cumprido (o despertador chama).
+// O erro é cortado: é para uma pessoa ler na tela, não um despejo técnico.
+async function anotarFalha({ motivo, etapa, erro }, deps = {}) {
+  const registrar = deps.registrar || area.registrar;
+  await registrar({
+    req: null,
+    usuario: null,
+    acao: 'agenda.falhou',
+    detalhes: { motivo, etapa, erro: String(erro || '').slice(0, 300) },
+  });
+}
+
+module.exports = { passar, anotarFalha, MOTIVO };

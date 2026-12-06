@@ -141,13 +141,11 @@ function lerDetalhe(html) {
   // Equipe: a tabela <table id="tbEquipe">, uma pessoa por <tr>.
   //
   // O ENDEREÇO do retrato de cada membro vem junto (/shared/verFoto), e fica
-  // guardado na tabela PRIVADA da agenda. Ele NÃO vai para o site: no
-  // Observatório, rosto só aparece com a concordância da pessoa, e quem tem
-  // essa concordância está em site/observatorio/fotos-coordenacao.js. O
-  // endereço fica aqui para o dia em que a PROEX decidir se os retratos de
-  // perfil do SIGAA podem ser republicados (ver docs/feed-explore-extensao.md,
-  // §6.5). Contato — e-mail e telefone — continua sem ser lido, nem aqui nem
-  // em lugar nenhum.
+  // guardado na tabela PRIVADA da agenda. O endereço em si não vai ao site:
+  // scripts/baixar-retratos.js copia e encolhe a foto, e o site serve a cópia.
+  // A PROEX autorizou o rosto da coordenação em 03/12/2026 e, por escrito, o
+  // da equipe inteira em 06/12/2026 (informado pelo Celso). Contato — e-mail
+  // e telefone — continua sem ser lido, nem aqui nem em lugar nenhum.
   // ATENÇÃO: cada membro é uma TABELA inteira, todas com o mesmo id="tbEquipe"
   // (id repetido é HTML inválido, mas é o que o SIGAA serve). Pegar só a
   // primeira devolvia 1 pessoa de 13.
@@ -205,8 +203,11 @@ function lerDetalhe(html) {
 
 // ── A ida à rede ─────────────────────────────────────────────────────────────
 // `buscar` entra por fora para o teste poder rodar sem internet.
+// Um minuto por página: uma página que não responde vira erro com nome, em vez
+// de segurar a passada do dia parada.
+const ESPERA_PAGINA_MS = 60 * 1000;
 async function baixar(url, buscar = fetch) {
-  const r = await buscar(url, { headers: { 'User-Agent': AGENTE } });
+  const r = await buscar(url, { headers: { 'User-Agent': AGENTE }, signal: AbortSignal.timeout(ESPERA_PAGINA_MS) });
   if (!r.ok) throw new Error(`${url} respondeu ${r.status}`);
   return r.text();
 }

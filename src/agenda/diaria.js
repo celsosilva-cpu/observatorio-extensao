@@ -62,12 +62,23 @@ function perdeuOHorario({ ultimoDia, hora = HORA_PADRAO, agora = new Date() }) {
 // Liga o despertador. Devolve { parar, proxima } — `proxima` em texto, para o
 // /api/status poder dizer quando é.
 // `rodar` é a passada; `ultimoDia` diz quando foi a última (ou null).
+//
+// `aoFalhar({ motivo, etapa, erro })` é chamado sempre que o dia NÃO foi
+// cumprido: a passada explodiu, passou do tempo, foi pulada porque a anterior
+// ainda não tinha terminado, ou não deu para saber da última. Até 06/12/2026 isso
+// só ia para o log do servidor — e os dias 04 e 05/12 passaram sem agenda nova e
+// sem uma linha sequer na área restrita. O servidor liga isto ao registro de
+// atividades; uma falha do próprio aviso não derruba nada.
+const LIMITE_PADRAO_MS = 60 * 60 * 1000;   // uma passada normal leva minutos
+
 function ligar({
   rodar,
   ultimoDia = async () => null,
   hora = HORA_PADRAO,
   log = console,
   carenciaMs = CARENCIA_MS,
+  aoFalhar = async () => {},
+  limiteMs = LIMITE_PADRAO_MS,
 } = {}) {
   if (typeof rodar !== 'function') throw new Error('ligar() precisa de `rodar`');
 
@@ -75,16 +86,37 @@ function ligar({
   let proxima = null;
   let rodando = false;
 
+  async function avisar(falha) {
+    try {
+      await aoFalhar(falha);
+    } catch (e) {
+      log.error(`[agenda] não deu para anotar a falha: ${e.message}`);
+    }
+  }
+
   async function passada(motivo) {
-    if (rodando) { log.log(`[agenda] já há uma passada em andamento; ${motivo} fica para a próxima`); return; }
+    if (rodando) {
+      log.log(`[agenda] já há uma passada em andamento; ${motivo} fica para a próxima`);
+      await avisar({ motivo, etapa: 'início', erro: 'a passada anterior ainda não tinha terminado; esta foi pulada' });
+      return;
+    }
     rodando = true;
+    // Passou do limite: o dia já está perdido, então avisa — mas a passada
+    // continua dona da vez até terminar de fato, para nunca rodarem duas juntas.
+    const vigia = setTimeout(() => {
+      log.error(`[agenda] a passada (${motivo}) passou de ${Math.round(limiteMs / 60000)} min`);
+      avisar({ motivo, etapa: 'tempo', erro: `não terminou em ${Math.round(limiteMs / 60000)} min` });
+    }, limiteMs);
+    if (vigia.unref) vigia.unref();
     try {
       log.log(`[agenda] passada começando (${motivo})`);
       await rodar(motivo);
     } catch (e) {
       // Uma passada que falha NÃO derruba o serviço nem cancela o dia seguinte.
       log.error(`[agenda] a passada falhou (${motivo}): ${e.message}`);
+      await avisar({ motivo, etapa: e.etapa || 'passada', erro: e.message });
     } finally {
+      clearTimeout(vigia);
       rodando = false;
     }
   }
@@ -112,6 +144,7 @@ function ligar({
       }
     } catch (e) {
       log.error(`[agenda] não deu para saber da última passada: ${e.message}`);
+      await avisar({ motivo: 'conferir se o dia foi perdido', etapa: 'consulta ao banco', erro: e.message });
     }
   }, carenciaMs);
   if (carencia.unref) carencia.unref();
@@ -123,4 +156,4 @@ function ligar({
   };
 }
 
-module.exports = { ligar, emBelem, msAteAHora, perdeuOHorario, HORA_PADRAO, FUSO_BELEM_H };
+module.exports = { ligar, emBelem, msAteAHora, perdeuOHorario, HORA_PADRAO, FUSO_BELEM_H, LIMITE_PADRAO_MS };
