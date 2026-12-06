@@ -43,6 +43,16 @@ body{
    controles quando a imagem de baixo for clara. */
 header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(10px + var(--topo)) 16px 16px;background:linear-gradient(180deg,rgba(12,36,30,.80) 0%,rgba(12,36,30,.62) 48%,rgba(12,36,30,.30) 80%,rgba(12,36,30,0) 100%);pointer-events:none}
 header > *{pointer-events:auto}
+/* O GRAFISMO DO TOPO (teste de 06/12/2026, a pedido do Celso: "retire o de
+   baixo e teste em cima"). Coluna de inspiração marajoara — espiral
+   retangular e escalonado, desenhados aqui, sem copiar peça nenhuma — na
+   borda esquerda do cabeçalho, cortada pela beirada da tela como na
+   referência. É o único ornamento do cartão; o cabeçalho anda para a direita
+   para dar lugar a ela. Cor de cobre, de cerâmica, só no traço. */
+header{padding-left:44px}
+header .grafismo{position:absolute;left:0;top:calc(8px + var(--topo));bottom:14px;width:32px;pointer-events:none;opacity:.9;
+  filter:drop-shadow(0 1px 3px rgba(5,20,16,.6));
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='58' viewBox='0 0 32 58'%3E%3Cg fill='none' stroke='%23C8874A' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M0 4H28V35H6V11H21V28H13V19'/%3E%3Cpath d='M0 44H7V51H14V44H21V51H28V44'/%3E%3C/g%3E%3C/svg%3E") 0 0/32px auto round}
 .marca{font-size:9px;letter-spacing:.12em;font-weight:800;color:var(--vivo);text-transform:uppercase;text-shadow:0 1px 5px rgba(5,20,16,.7)}
 .titulo-topo{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:3px 0 11px}
 .titulo-topo h1{font-family:var(--titulo);font-size:21px;line-height:1.1;font-weight:700;letter-spacing:-.045em;text-shadow:0 1px 6px rgba(5,20,16,.65)}
@@ -459,6 +469,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 
 <div class="telefone">
   <header>
+    <span class="grafismo" aria-hidden="true"></span>
     <p class="marca"><a class="volta" href="index.html">← UFRA · PROEX</a><span id="carimbo" class="carimbo"></span></p>
     <div class="titulo-topo">
       <h1>Feed da Extensão</h1>
