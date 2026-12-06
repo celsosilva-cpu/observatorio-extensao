@@ -6,6 +6,10 @@
 <title>Feed da Extensão — Observatório da Extensão da UFRA</title>
 <meta name="description" content="A agenda da extensão da UFRA num feed vertical de celular: o que está com inscrição aberta, o que está em cartaz e o que acabou de acontecer." />
 <meta name="theme-color" content="#0C241E" />
+<script>
+/* Aplica a cor escolhida antes de desenhar, para o feed não piscar no verde. */
+(function(){try{var c=localStorage.getItem("feed-atmosfera");if(c&&/^(argila|acai|rio|madeira)$/.test(c))document.documentElement.setAttribute("data-atmosfera",c);}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -18,7 +22,9 @@
      consolidada: Deep Forest no fundo (a experiência imersiva), Amazon Forest
      nas superfícies, Living Green SÓ no que pede toque ou atenção, Solar nos
      destaques editoriais e o laranja tropical no prazo que aperta. */
-  --fundo:#0C241E; --fundo-2:#103F35; --verde:#164B3D;
+  --fundo:#0C241E; --fundo-2:#103F35; --verde:#164B3D; --fundo-0:#06140f;
+  --fundo-rgb:12,36,30; --verde-rgb:22,75,61; --medio-rgb:182,215,205; --fundo0-rgb:2,20,16;
+  --acento:#B9F06A;
   --claro:#F7F8F4; --medio:#B4D5C6; --fraco:#84B6A1;
   --vivo:#B9F06A; --no-vivo:#0C241E; --solar:#D8BA80; --tropical:#FFB978;
   --titulo:'Sora','Inter',system-ui,sans-serif;
@@ -27,7 +33,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{
-  background:#06140f;color:var(--claro);
+  background:var(--fundo-0);color:var(--claro);
   font-family:'Inter',system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;overflow:hidden;
 }
@@ -41,7 +47,7 @@ body{
 /* O topo NÃO ocupa altura: ele flutua sobre a capa, para o cartão ser a tela
    inteira do celular. O degradê escuro é o que segura a leitura dos
    controles quando a imagem de baixo for clara. */
-header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(10px + var(--topo)) 16px 16px;background:linear-gradient(180deg,rgba(12,36,30,.80) 0%,rgba(12,36,30,.62) 48%,rgba(12,36,30,.30) 80%,rgba(12,36,30,0) 100%);pointer-events:none}
+header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(10px + var(--topo)) 16px 16px;background:linear-gradient(180deg,rgba(var(--fundo-rgb),.80) 0%,rgba(var(--fundo-rgb),.62) 48%,rgba(var(--fundo-rgb),.30) 80%,rgba(var(--fundo-rgb),0) 100%);pointer-events:none}
 header > *{pointer-events:auto}
 /* O GRAFISMO DO TOPO (teste de 06/12/2026, a pedido do Celso: "retire o de
    baixo e teste em cima"). Coluna de inspiração marajoara — espiral
@@ -53,7 +59,7 @@ header{padding-left:44px}
 header .grafismo{position:absolute;left:0;top:calc(8px + var(--topo));bottom:14px;width:32px;pointer-events:none;opacity:.9;
   filter:drop-shadow(0 1px 3px rgba(5,20,16,.6));
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='58' viewBox='0 0 32 58'%3E%3Cg fill='none' stroke='%23C8874A' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M0 4H28V35H6V11H21V28H13V19'/%3E%3Cpath d='M0 44H7V51H14V44H21V51H28V44'/%3E%3C/g%3E%3C/svg%3E") 0 0/32px auto round}
-.marca{font-size:9px;letter-spacing:.12em;font-weight:800;color:var(--vivo);text-transform:uppercase;text-shadow:0 1px 5px rgba(5,20,16,.7)}
+.marca{font-size:9px;letter-spacing:.12em;font-weight:800;color:var(--acento);text-transform:uppercase;text-shadow:0 1px 5px rgba(5,20,16,.7)}
 .titulo-topo{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:3px 0 11px}
 .titulo-topo h1{font-family:var(--titulo);font-size:21px;line-height:1.1;font-weight:700;letter-spacing:-.045em;text-shadow:0 1px 6px rgba(5,20,16,.65)}
 #busca{
@@ -102,12 +108,12 @@ header .grafismo{position:absolute;left:0;top:calc(8px + var(--topo));bottom:14p
 /* A gaveta: só aparece ao toque, e por isso pode ser larga e folgada. */
 .filtros{
   display:flex;flex-direction:column;gap:9px;margin-top:9px;padding:11px;
-  background:rgba(12,36,30,.93);backdrop-filter:blur(4px);
+  background:rgba(var(--fundo-rgb),.93);backdrop-filter:blur(4px);
   border:1px solid rgba(247,248,244,.2);border-radius:13px;
 }
 .filtros[hidden]{display:none}
 .filtros label{display:block;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--fraco);margin-bottom:4px}
-.filtros select,#busca{background:rgba(22,75,61,.92);backdrop-filter:blur(3px)}
+.filtros select,#busca{background:rgba(var(--verde-rgb),.92);backdrop-filter:blur(3px)}
 .filtros select{
   width:100%;background:var(--verde);border:0;border-radius:var(--r,8px);
   color:var(--claro);font:inherit;font-size:12.5px;padding:8px;cursor:pointer;
@@ -117,6 +123,35 @@ header .grafismo{position:absolute;left:0;top:calc(8px + var(--topo));bottom:14p
   text-decoration:underline;cursor:pointer;align-self:flex-start;padding:2px 0;
 }
 .limpar[hidden]{display:none}
+/* ATMOSFERAS (06/12/2026). O VISITANTE escolhe a cor do feed — o Celso quis
+   assim, por opção de quem usa, e não pelo assunto da ação. Mudam o fundo, os
+   painéis, o véu sob o texto e o tom de destaque. A foto, o botão principal e a
+   aba ativa continuam iguais em todas. Floresta é a de sempre. A escolha fica
+   guardada neste aparelho (feed-atmosfera no localStorage). */
+html[data-atmosfera="argila"]{--fundo:#2D1D18;--fundo-2:#473129;--verde:#5A3E33;--fundo-0:#1E130F;
+  --fundo-rgb:45,29,24;--verde-rgb:90,62,51;--medio:#E4CFC0;--fraco:#C4A897;--medio-rgb:228,207,192;--fundo0-rgb:30,19,15;--acento:#E8BA92}
+html[data-atmosfera="acai"]{--fundo:#251827;--fundo-2:#3D293E;--verde:#4D3550;--fundo-0:#180F19;
+  --fundo-rgb:37,24,39;--verde-rgb:77,53,80;--medio:#E1CBDE;--fraco:#BFA3BB;--medio-rgb:225,203,222;--fundo0-rgb:24,15,25;--acento:#D9B5D4}
+html[data-atmosfera="rio"]{--fundo:#102931;--fundo-2:#193C48;--verde:#21505E;--fundo-0:#0A1B21;
+  --fundo-rgb:16,41,49;--verde-rgb:33,80,94;--medio:#C5DFE4;--fraco:#9EC3CA;--medio-rgb:197,223,228;--fundo0-rgb:10,27,33;--acento:#9AD7DD}
+html[data-atmosfera="madeira"]{--fundo:#251E19;--fundo-2:#3A3028;--verde:#4A3D33;--fundo-0:#18130F;
+  --fundo-rgb:37,30,25;--verde-rgb:74,61,51;--medio:#DED0BD;--fraco:#BCAA92;--medio-rgb:222,208,189;--fundo0-rgb:24,19,15;--acento:#D8BA80}
+.btn-cores{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--claro);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.btn-cores svg{width:21px;height:21px;filter:drop-shadow(0 1px 4px rgba(5,20,16,.7));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn-cores:hover{background:rgba(247,248,244,.1)}
+.btn-cores[aria-expanded="true"]{color:var(--vivo)}
+.cores{margin-top:9px;padding:11px;background:rgba(var(--fundo-rgb),.93);backdrop-filter:blur(4px);
+  border:1px solid rgba(247,248,244,.2);border-radius:13px}
+.cores[hidden]{display:none}
+.cores p{font-size:11.5px;color:var(--medio);margin-bottom:9px;line-height:1.4}
+.cores-lista{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cor{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:1px solid transparent;border-radius:10px;
+  padding:7px 2px 6px;color:var(--claro);font:inherit;font-size:10.5px;cursor:pointer}
+.cor i{width:34px;height:34px;border-radius:50%;background:var(--amostra);box-shadow:inset 0 0 0 1px rgba(247,248,244,.25);
+  display:flex;align-items:center;justify-content:center}
+.cor i::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--amostra-acento)}
+.cor[aria-pressed="true"]{border-color:var(--vivo);background:rgba(247,248,244,.07)}
+.cor:focus-visible{outline:2px solid var(--vivo);outline-offset:2px}
 #feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
 #feed::-webkit-scrollbar{display:none}
 /* O cartão é UMA TELA. A capa ocupa o fundo inteiro e o texto vem por cima,
@@ -136,7 +171,7 @@ header .grafismo{position:absolute;left:0;top:calc(8px + var(--topo));bottom:14p
      que é a cor da interface, não da imagem. */
 .veu{position:absolute;inset:0;z-index:1;background:
   linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.16) calc(var(--cab,150px) * .75),rgba(0,0,0,0) calc(var(--cab,150px) + 40px)),
-  linear-gradient(180deg,rgba(12,36,30,0) 40%,rgba(12,36,30,.45) 50%,rgba(12,36,30,.86) 60%,rgba(12,36,30,.97) 72%,rgba(12,36,30,.99) 100%)}
+  linear-gradient(180deg,rgba(var(--fundo-rgb),0) 40%,rgba(var(--fundo-rgb),.45) 50%,rgba(var(--fundo-rgb),.86) 60%,rgba(var(--fundo-rgb),.97) 72%,rgba(var(--fundo-rgb),.99) 100%)}
 /* O MOVIMENTO DA CAPA. Imagem parada que cresce devagar: o olho lê como vídeo,
    e não custa um byte a mais nem um arquivo novo. Só roda no cartão que está
    na tela (classe .vendo), para não torrar bateria com 579 capas se mexendo.
@@ -208,7 +243,7 @@ header .grafismo{position:absolute;left:0;top:calc(8px + var(--topo));bottom:14p
 .carimbo{float:right;text-transform:none;letter-spacing:0;font-weight:500;color:var(--medio)}
 .volta{color:var(--vivo);text-decoration:none}
 .volta:hover{color:#fff}
-.classe{font-size:10.5px;letter-spacing:.08em;color:var(--vivo);margin:0 0 6px;text-transform:uppercase;font-weight:700;text-shadow:0 1px 6px rgba(5,20,16,.6)}
+.classe{font-size:10.5px;letter-spacing:.08em;color:var(--acento);margin:0 0 6px;text-transform:uppercase;font-weight:700;text-shadow:0 1px 6px rgba(5,20,16,.6)}
 h2{font-family:var(--titulo);color:#fff;font-size:24px;font-weight:800;line-height:1.12;letter-spacing:-.035em;text-shadow:0 2px 10px rgba(5,20,16,.5);
    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 /* Título longo fica em duas linhas; um toque abre o resto. */
@@ -232,7 +267,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .conta b{font-family:var(--titulo);font-size:17px;font-weight:800;color:#fff;margin-right:5px}
 .conta .dito{color:var(--medio)}
 /* A barra mostra o que AINDA cabe: cheia = muita vaga. */
-.barra{height:4px;background:rgba(182,215,205,.22);border-radius:10px;overflow:hidden;margin-top:7px}
+.barra{height:4px;background:rgba(var(--medio-rgb),.22);border-radius:10px;overflow:hidden;margin-top:7px}
 .barra div{height:100%;background:var(--vivo);border-radius:10px}
 .acao{padding:13px 0 7px}
 .botao{
@@ -249,8 +284,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .lado{position:absolute;right:0;bottom:calc(100% + 12px);display:flex;flex-direction:column;gap:8px;align-items:center}
 .lado button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   width:58px;min-height:54px;padding:6px 2px;border-radius:16px;cursor:pointer;font:inherit;
-  background:rgba(12,36,30,.72);border:1px solid rgba(255,255,255,.15);color:var(--claro)}
-.lado button:hover{background:rgba(12,36,30,.88)}
+  background:rgba(var(--fundo-rgb),.72);border:1px solid rgba(255,255,255,.15);color:var(--claro)}
+.lado button:hover{background:rgba(var(--fundo-rgb),.88)}
 /* Curtido, o coração enche de vermelho, como no Instagram. */
 .lado .salvar[aria-pressed="true"]{color:#FF3040}
 .lado .salvar[aria-pressed="true"] svg{fill:currentColor}
@@ -329,7 +364,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
    SIGAA e ela perdia o lugar. A folha sobe por cima do cartão, mostra a ficha
    e fecha deixando tudo onde estava. Serve para duas coisas: a ficha da AÇÃO e
    a ficha de QUEM COORDENA. */
-.scrim{position:absolute;inset:0;z-index:8;background:rgba(2,20,16,.6);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .22s ease}
+.scrim{position:absolute;inset:0;z-index:8;background:rgba(var(--fundo0-rgb),.6);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .22s ease}
 .scrim.aberta{opacity:1;visibility:visible}
 .folha{
   position:absolute;left:0;right:0;bottom:0;z-index:9;max-height:88%;
@@ -351,7 +386,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .f-cod{display:inline-block;margin-top:8px;font-size:11px;font-weight:600;color:var(--claro);background:var(--verde);border-radius:20px;padding:4px 10px;letter-spacing:.02em}
 .f-sec{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--fraco);padding-bottom:7px;border-bottom:1px solid rgba(247,248,244,.14);margin-bottom:9px}
 .f-nums{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.f-num{border:1px solid rgba(247,248,244,.16);border-radius:12px;padding:10px 12px;background:rgba(22,75,61,.22)}
+.f-num{border:1px solid rgba(247,248,244,.16);border-radius:12px;padding:10px 12px;background:rgba(var(--verde-rgb),.22)}
 .f-num .lab{display:block;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--medio);line-height:1.3}
 .f-num .n{display:block;font-family:var(--titulo);font-size:22px;font-weight:800;color:#fff;margin-top:5px;letter-spacing:-.02em}
 .f-num .n.mudo{font-size:12.5px;font-weight:500;color:var(--fraco);letter-spacing:0;line-height:1.3}
@@ -439,7 +474,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 /* A PAUSA DA ENTRADA (05/12/2026). Na primeira visita o feed para e explica
    os três gestos antes de começar. Some com "Começar" e não volta mais neste
    aparelho (feed-dica-vista no localStorage). */
-.boas-vindas{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:26px;background:rgba(6,20,15,.82);backdrop-filter:blur(3px)}
+.boas-vindas{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:26px;background:rgba(var(--fundo0-rgb),.82);backdrop-filter:blur(3px)}
 .boas-vindas[hidden]{display:none}
 .bv-caixa{width:100%;max-width:330px;background:var(--fundo-2);border:1px solid rgba(247,248,244,.14);border-radius:22px;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .bv-marca{font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--vivo);text-transform:uppercase}
@@ -468,12 +503,23 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       <h1>Feed da Extensão</h1>
       <button id="lupa" class="lupa" type="button" aria-label="Buscar: o que você quer aprender?" aria-controls="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <input id="busca" type="search" placeholder="O que você quer aprender?" aria-label="Buscar pelo título" />
+      <button id="btn-cores" class="btn-cores" type="button" aria-expanded="false" aria-controls="cores" aria-label="Cores do feed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.5 1.5 0 0 1 1-2.8h3a3 3 0 0 0 3-3C21 6 17 3 12 3Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="8" r="1"/></svg></button>
       <button id="btn-filtros" class="btn-filtros" type="button" aria-expanded="false" aria-controls="filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12M19 7h2M3 17h4M11 17h10"/><circle cx="17" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="rotulo">Filtros</span><span class="n"></span></button>
     </div>
     <div class="abas" role="tablist" aria-label="Onde a ação está no tempo">
       <button class="aba" role="tab" data-aba="abertas" aria-selected="true">Inscrições abertas<span class="n"></span></button>
       <button class="aba" role="tab" data-aba="cartaz" aria-selected="false">Acontecendo agora<span class="n"></span></button>
       <button class="aba" role="tab" data-aba="passou" aria-selected="false">Nossa trajetória<span class="n"></span></button>
+    </div>
+    <div class="cores" id="cores" hidden>
+      <p>Escolha as cores do feed. Fica guardado neste aparelho.</p>
+      <div class="cores-lista" role="group" aria-label="Cores do feed">
+        <button type="button" class="cor" data-cor="floresta" aria-pressed="false" style="--amostra:#103F35;--amostra-acento:#B9F06A"><i></i>Floresta</button>
+        <button type="button" class="cor" data-cor="argila" aria-pressed="false" style="--amostra:#473129;--amostra-acento:#E8BA92"><i></i>Argila</button>
+        <button type="button" class="cor" data-cor="acai" aria-pressed="false" style="--amostra:#3D293E;--amostra-acento:#D9B5D4"><i></i>Açaí</button>
+        <button type="button" class="cor" data-cor="rio" aria-pressed="false" style="--amostra:#193C48;--amostra-acento:#9AD7DD"><i></i>Rio</button>
+        <button type="button" class="cor" data-cor="madeira" aria-pressed="false" style="--amostra:#3A3028;--amostra-acento:#D8BA80"><i></i>Madeira</button>
+      </div>
     </div>
     <div class="filtros" id="filtros" hidden>
       <div>
@@ -1438,6 +1484,38 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' && !gaveta.hidden) abrirGaveta(false);
   });
+  // As CORES do feed: o visitante escolhe, e a escolha fica neste aparelho.
+  // Abrir as cores fecha os filtros e vice-versa: só uma gaveta por vez no topo.
+  var btnCores = document.getElementById('btn-cores');
+  var gavetaCores = document.getElementById('cores');
+  var FUNDOS = { floresta: '#0C241E', argila: '#2D1D18', acai: '#251827', rio: '#102931', madeira: '#251E19' };
+  function corAtual() { return document.documentElement.getAttribute('data-atmosfera') || 'floresta'; }
+  function marcarCor() {
+    var atual = corAtual();
+    gavetaCores.querySelectorAll('.cor').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cor === atual)); });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', FUNDOS[atual] || FUNDOS.floresta);
+  }
+  function abrirCores(abrir) {
+    gavetaCores.hidden = !abrir;
+    btnCores.setAttribute('aria-expanded', String(abrir));
+    if (abrir) abrirGaveta(false);
+  }
+  btnCores.addEventListener('click', function () { abrirCores(gavetaCores.hidden); });
+  btnFiltros.addEventListener('click', function () { if (!gaveta.hidden) abrirCores(false); });
+  gavetaCores.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.cor');
+    if (!b) return;
+    var cor = b.dataset.cor;
+    if (cor === 'floresta') document.documentElement.removeAttribute('data-atmosfera');
+    else document.documentElement.setAttribute('data-atmosfera', cor);
+    try { localStorage.setItem('feed-atmosfera', cor); } catch (e) {}
+    marcarCor();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && !gavetaCores.hidden) abrirCores(false);
+  });
+  marcarCor();
   var espera;
   // A pausa da entrada: só na primeira visita deste aparelho. Se o navegador
   // não deixar guardar (modo privado), mostra e segue, sem travar nada.
