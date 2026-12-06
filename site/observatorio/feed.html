@@ -145,11 +145,12 @@ header > *{pointer-events:auto}
 @keyframes capaCresce{from{transform:scale(1.02)}to{transform:scale(1.15)}}
 @keyframes capaRecua{from{transform:scale(1.15)}to{transform:scale(1.02)}}
 .selo{
-  /* Como no protótipo da proposta B: no canto de cima da foto, logo abaixo das
-     abas, plaquinha escura com letra branca. */
-  position:absolute;right:12px;top:calc(var(--cab,150px) - 2px);z-index:2;display:inline-block;
-  background:rgba(12,24,20,.86);color:#fff;font-size:10px;font-weight:500;
-  padding:4px 8px;border-radius:5px;letter-spacing:.01em;
+  /* No canto de cima da foto, logo abaixo das abas. Discreto (06/12/2026):
+     sem plaquinha, só letra miúda translúcida; a sombra segura a leitura
+     quando a foto é clara. O aviso continua lá, só não chama a atenção. */
+  position:absolute;right:12px;top:calc(var(--cab,150px) + 2px);z-index:2;display:inline-block;
+  color:rgba(255,255,255,.62);font-size:9px;font-weight:500;letter-spacing:.02em;
+  text-shadow:0 1px 2px rgba(0,0,0,.55);
 }
 .selo::first-letter{text-transform:uppercase}
 /* O cabeçalho flutua POR CIMA do cartão, então o texto do cartão tem um teto:
@@ -704,11 +705,15 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     var fora = totalEq - 1 - (outro ? 1 : 0);
     var maco = totalEq > 1
       ? '<div class="pilha maco" role="button" tabindex="0" aria-label="Ver as ' + totalEq + ' pessoas da equipe">'
-        + (outro ? '<span class="ava">' + esc(outro) + '</span>' : '')
+        // Com retrato (rosto2), a foto cobre as iniciais; se a imagem não
+        // carregar, o mesmo socorro do rosto da coordenação a retira.
+        + (outro ? '<span class="ava' + (a.rosto2 ? ' rosto' : '') + '">' + esc(outro)
+          + (a.rosto2 ? '<img src="' + esc(a.rosto2) + '" alt="" aria-hidden="true" loading="lazy" decoding="async" width="30" height="30">' : '')
+          + '</span>' : '')
         + (fora > 0 ? '<span class="ava mais">+' + fora + '</span>' : '')
         + '</div>'
       : '';
-    // O primeiro círculo é de quem coordena, e só ele pode ter rosto.
+    // O primeiro círculo é de quem coordena.
     // Duas fontes, nesta ordem:
     //   1. fotos-coordenacao.js — as fotos escolhidas e recortadas à mão, que a
     //      PROEX mandou e as outras nove páginas usam. Ganham sempre.

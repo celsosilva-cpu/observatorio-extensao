@@ -1,12 +1,13 @@
-// Quem é a coordenação de uma ação, e qual retrato dela pode ir ao ar.
+// Quem é a coordenação de uma ação, e quais retratos dela podem ir ao ar.
 //
-// A RÉGUA, de novo
-// O Observatório publica o NOME de quem exerce função pública e, do resto da
-// equipe, só contagem. O retrato segue a mesma régua, e nada além dela: vai ao
-// ar o rosto de quem COORDENA — que responde pela ação, assina o projeto e já
-// aparece de rosto na página aberta do SIGAA, acessível a qualquer pessoa sem
-// senha. Estudante bolsista, membro de equipe e pessoa externa NÃO têm retrato
-// publicado, ainda que o SIGAA sirva o deles do mesmo jeito.
+// A RÉGUA DO RETRATO
+// Até 06/12/2026 ia ao ar só o rosto de quem COORDENA (autorizado pela PROEX
+// em 03/12/2026). Em 06/12/2026 o Celso informou que a PROEX autorizou por
+// escrito também o rosto de toda a equipe — docentes, técnicos, estudantes e
+// pessoas externas —, o mesmo retrato que a página aberta do SIGAA já mostra
+// a qualquer pessoa sem senha. A coordenação continua sendo a primeira da
+// fila e ganha o retrato maior; o resto da equipe ganha um menor, porque
+// aparece num círculo pequeno.
 //
 // QUEM COORDENA
 // A ficha traz a função de cada pessoa. "COORDENADOR(A)" é quem coordena;
@@ -64,4 +65,20 @@ function retratoDaAcao({ equipe, responsavel }) {
   return { id, nome: quem.nome, de: quem.foto, arquivo: arquivoDoRetrato(id) };
 }
 
-module.exports = { quemCoordena, idDaFoto, arquivoDoRetrato, retratoDaAcao, achatar };
+// Todos os retratos publicáveis de uma ação: quem coordena (marcado) e cada
+// pessoa da equipe que tem foto no SIGAA. Um por foto, sem repetir.
+function retratosDaEquipe({ equipe, responsavel }) {
+  const lista = Array.isArray(equipe) ? equipe : [];
+  const chefe = quemCoordena(lista, responsavel);
+  const vistos = new Set();
+  const saida = [];
+  for (const p of chefe ? [chefe, ...lista] : lista) {
+    const id = idDaFoto(p && p.foto);
+    if (!id || vistos.has(id)) continue;
+    vistos.add(id);
+    saida.push({ id, nome: p.nome, de: p.foto, arquivo: arquivoDoRetrato(id), coordena: p === chefe });
+  }
+  return saida;
+}
+
+module.exports = { quemCoordena, idDaFoto, arquivoDoRetrato, retratoDaAcao, retratosDaEquipe, achatar };

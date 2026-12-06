@@ -63,8 +63,9 @@ const GERADORES = [
   { nome: 'quem conduz', args: ['scripts/gerar-coordenacao.js'] },
   // O feed lê a tabela da agenda, que o robô das 8h atualiza; entra aqui para
   // que toda publicação leve junto a agenda do dia. Os retratos vêm ANTES
-  // porque o feed só aponta para o rosto que já estiver gravado no site.
-  { nome: 'retratos da coordenação', args: ['scripts/baixar-retratos.js'] },
+  // porque o feed só aponta para o rosto que já estiver gravado no site. Desde
+  // 06/12/2026 entram os da equipe inteira, no máximo 200 novos por rodada.
+  { nome: 'retratos da equipe', args: ['scripts/baixar-retratos.js'] },
   { nome: 'feed da agenda', args: ['scripts/gerar-feed.js'] },
   // A ficha que o feed abre ao toque. Lê dados.json, não o banco, e por isso
   // vem depois dele — e depois do feed, para estarem sempre do mesmo dia.

@@ -26,10 +26,11 @@
 // PRIVACIDADE
 // A tabela da agenda guarda a equipe com nome, inclusive de estudantes. Daqui
 // sai o nome de quem coordena e de quem é docente ou servidor (função pública)
-// e, do resto, só contagem. O RETRATO para no mesmo ponto: vai ao ar o rosto de
-// quem COORDENA, autorizado pela PROEX em 03/12/2026, e de mais ninguém —
-// estudante bolsista e membro de equipe ficam nas iniciais, ainda que o SIGAA
-// sirva a foto deles do mesmo jeito. Quem tem foto escolhida à mão em
+// e, do resto, só contagem. O RETRATO: o rosto de quem COORDENA (autorizado
+// pela PROEX em 03/12/2026) e, desde 06/12/2026, o de alguém da equipe no
+// maço do cartão — autorização escrita da PROEX para a equipe inteira,
+// informada pelo Celso. O cartão leva só o rosto e as iniciais; o nome de
+// estudante continua fora do cartão. Quem tem foto escolhida à mão em
 // fotos-coordenacao.js continua com ela; a página resolve essa preferência.
 
 require('dotenv').config();
@@ -40,7 +41,7 @@ const { familiaDoTitulo } = require('../src/historico/familias-capa');
 const { formatoDaAcao } = require('../src/historico/formato-acao');
 const { textoDoSigaa } = require('../site/observatorio/feed.js');
 const { campusDeUnidade } = require('../src/historico/campus');
-const { retratoDaAcao } = require('../src/agenda/retrato');
+const { retratoDaAcao, retratosDaEquipe } = require('../src/agenda/retrato');
 const { hojeEmBelem } = require('./coletar-agenda');
 
 const RAIZ = path.join(__dirname, '..', 'site', 'observatorio');
@@ -136,6 +137,13 @@ async function gerar() {
     const fotos = Array.isArray(a.fotos) ? a.fotos : [];
     const retrato = retratoDaAcao({ equipe: a.equipe, responsavel: a.coordenacao || a.responsavel });
     const rosto = retrato && temNoSite(retrato.arquivo) ? retrato.arquivo : null;
+    // O MAÇO DA EQUIPE no cartão mostra um círculo de alguém do time. Vai
+    // primeiro quem tem retrato já gravado no site; sem ninguém assim, fica o
+    // círculo de iniciais que resumirEquipe escolheu.
+    const comRosto = retratosDaEquipe({ equipe: a.equipe, responsavel: a.coordenacao || a.responsavel })
+      .find((r) => !r.coordena && temNoSite(r.arquivo));
+    if (comRosto && iniciais(comRosto.nome)) avat.splice(1, avat.length - 1, iniciais(comRosto.nome));
+    const rosto2 = comRosto ? comRosto.arquivo : null;
 
     if (!fam) semFamilia += 1;
     if (fotos.length) comLinhaDeFoto += 1;
@@ -182,6 +190,8 @@ async function gerar() {
       foto: null,
       // O rosto de quem coordena, copiado do SIGAA e encolhido para o site.
       rosto,
+      // O rosto do círculo da equipe (o segundo de avat), quando há.
+      rosto2,
       eq,
       avat,
       // Só de quem já passou pela coleta pesada: participação CONFERIDA.
