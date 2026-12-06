@@ -90,6 +90,27 @@ test('aspas e travessões do SIGAA voltam a ser o que eram', () => {
   assert.strictEqual(textoDoSigaa(null), null);
 });
 
+test('a data do cartão cabe na linha: curta, sem repetir mês e ano', () => {
+  const { dataCurta } = require('../site/observatorio/feed.js');
+  assert.strictEqual(dataCurta('2026-12-04', '2026-12-04'), '4 dez. 2026');
+  assert.strictEqual(dataCurta('2026-05-03'), '3 maio 2026', 'maio não leva ponto');
+  assert.strictEqual(dataCurta('2026-11-27', '2026-11-30'), '27–30 nov. 2026');
+  assert.strictEqual(dataCurta('2026-11-27', '2026-12-15'), '27 nov. – 15 dez. 2026');
+  assert.strictEqual(dataCurta('2026-12-28', '2027-01-05'), '28 dez. 2026 – 5 jan. 2027');
+  assert.strictEqual(dataCurta(null), null);
+});
+
+test('o município sai das maiúsculas, a sigla do estado fica, e repetido não conta duas vezes', () => {
+  const { lugaresLegiveis, lugarLegivel } = require('../site/observatorio/feed.js');
+  assert.deepStrictEqual(lugaresLegiveis('SANTA IZABEL DO PARÁ - PA'), ['Santa Izabel do Pará – PA']);
+  assert.deepStrictEqual(lugaresLegiveis('TOMÉ-AÇU - PA'), ['Tomé-Açu – PA']);
+  assert.deepStrictEqual(lugaresLegiveis('Capanema'), ['Capanema']);
+  // O SIGAA emenda os municípios de uma ação num texto só.
+  assert.deepStrictEqual(lugaresLegiveis('BELÉM - PA BELÉM - PA MOJU - PA'), ['Belém – PA', 'Moju – PA']);
+  assert.strictEqual(lugarLegivel('AUGUSTO CORRÊA - PA BRAGANÇA - PA'), 'Augusto Corrêa – PA · Bragança – PA');
+  assert.deepStrictEqual(lugaresLegiveis(null), []);
+});
+
 test('toda ação do feed tem página completa, e o feed não tem caractere de controle', () => {
   const raiz = path.join(__dirname, '..', 'site', 'observatorio');
   const pasta = path.join(raiz, 'acao');

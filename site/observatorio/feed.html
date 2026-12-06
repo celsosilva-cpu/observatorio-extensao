@@ -111,8 +111,11 @@ header > *{pointer-events:auto}
 #feed::-webkit-scrollbar{display:none}
 /* O cartão é UMA TELA. A capa ocupa o fundo inteiro e o texto vem por cima,
    como num reels — não uma faixa de imagem no alto com o texto embaixo. */
-.card{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
-.capa{position:absolute;inset:0;z-index:0;background:var(--fundo-2)}
+.card{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:var(--fundo)}
+/* A capa ocupa a tela inteira e o texto vem por cima. Em 06/12/2026 o Celso
+   experimentou o texto num cartão verde de cantos redondos (proposta
+   "Conexões · Reels Social Premium") e preferiu assim: texto sobre a foto. */
+.capa{position:absolute;inset:0;z-index:0;background:var(--fundo-2);overflow:hidden}
 .capa img{width:100%;height:100%;object-fit:cover;display:block}
 .capa svg{width:100%;height:100%;display:block}
 /* EM MIÚDOS: a tradução da palavra técnica do título. Vem logo abaixo do h2,
@@ -152,18 +155,27 @@ header > *{pointer-events:auto}
 /* O cabeçalho flutua POR CIMA do cartão, então o texto do cartão tem um teto:
    a altura do cabeçalho (--cab, medida pelo próprio código). Passando disso,
    o bloco de texto encolhe e rola por dentro, em vez de sumir atrás da busca. */
-.corpo{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;padding:var(--cab,150px) 15px calc(6px + var(--base))}
+/* O teto do texto fica 190 px abaixo do cabeçalho: é o lugar da coluna de
+   botões, que mora logo acima do texto. */
+.corpo{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;padding:calc(var(--cab,150px) + 190px) 15px calc(4px + var(--base))}
 .card[data-sid] .corpo{cursor:pointer}
+.painel{position:relative;flex:0 1 auto;min-height:0;display:flex;flex-direction:column;cursor:auto}
 .texto{cursor:auto;flex:0 1 auto;min-width:0;min-height:0;overflow-y:auto;scrollbar-width:none}
 .texto::-webkit-scrollbar{display:none}
-.equipe{display:flex;align-items:center;gap:11px;margin:14px 0 0}
+/* Quem coordena fica entre dois fios, com a seta na ponta: a linha inteira
+   tem cara de "toque aqui". */
+.equipe{display:flex;align-items:center;gap:11px;margin:12px 0 0;padding:8px 0;min-height:56px;
+  border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.ir-quem{margin-left:auto;flex:none;background:none;border:0;color:var(--vivo);cursor:pointer;
+  width:36px;height:40px;display:flex;align-items:center;justify-content:flex-end;padding:0}
+.ir-quem svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pilha{display:flex;flex:0 0 auto;align-items:center;cursor:pointer}
 .ava{
   width:30px;height:30px;border-radius:50%;background:var(--fraco);color:var(--fundo);
   font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;
   border:2px solid var(--fundo);
 }
-.ava+.ava{margin-left:-9px;background:var(--medio)}
+.ava+.ava{margin-left:-7px;background:#245849;color:#fff;font-weight:700;min-width:32px;width:auto;height:32px;padding:0 4px}
 .ava+.ava+.ava{background:var(--verde);color:var(--claro)}
 /* O retrato de quem coordena. As iniciais ficam DEBAIXO da imagem: se o
    arquivo não carregar, a imagem é retirada e elas reaparecem sozinhas. */
@@ -191,21 +203,24 @@ h2{font-family:var(--titulo);color:#fff;font-size:24px;font-weight:800;line-heig
 /* Com o titulo aberto o cartao cresce; o aviso de deslizar cede o lugar. */
 .card.aberto .dica{display:none}
 h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius:4px}
-.linhas{margin-top:12px;display:flex;flex-direction:column;gap:7px}
-.linha{font-size:13px;color:var(--claro);display:flex;gap:9px;align-items:center}
-.linha i{flex:0 0 16px;height:16px;opacity:.85;font-style:normal;display:flex;align-items:center;justify-content:center}
+/* Data, lugar e horas numa linha só, cada um com seu ícone. Se não couber,
+   quebra entre os itens, nunca no meio de um. O prazo vem embaixo, inteiro. */
+.linhas{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px 14px}
+.linha{font-size:12.5px;font-weight:500;color:var(--claro);display:flex;gap:6px;align-items:center;white-space:nowrap;margin:0}
+.linha.prazo{flex-basis:100%}
+.linha i{flex:0 0 16px;height:16px;font-style:normal;display:flex;align-items:center;justify-content:center;color:var(--medio)}
 .linha svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.linha .div{width:1px;height:15px;background:rgba(247,248,244,.28);margin:0 3px;flex:none}
 /* AS VAGAS SAEM DA CAIXA. A caixa verde cobrava 10 px de cada lado — o único
    trecho do cartão mais estreito que os outros — e duas linhas de altura para
    dizer dois números. Vira UMA linha, da largura do resto, com o número em
    destaque e o resto em voz baixa; o fio fino embaixo mostra quanto já foi. */
-.conta{margin-top:11px}
+.conta{margin-top:12px}
 .conta p{font-size:13px;color:var(--claro);line-height:1.3}
 .conta b{font-family:var(--titulo);font-size:17px;font-weight:800;color:#fff;margin-right:5px}
 .conta .dito{color:var(--medio)}
-.barra{height:3px;background:rgba(247,248,244,.22);border-radius:2px;overflow:hidden;margin-top:7px}
-.barra div{height:100%;background:var(--vivo);border-radius:2px}
+/* A barra mostra o que AINDA cabe: cheia = muita vaga. */
+.barra{height:4px;background:rgba(182,215,205,.22);border-radius:10px;overflow:hidden;margin-top:7px}
+.barra div{height:100%;background:var(--vivo);border-radius:10px}
 .acao{padding:13px 0 7px}
 .botao{
   display:block;width:100%;text-align:center;font-size:14px;font-weight:700;
@@ -215,21 +230,28 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .botao.vazado{background:none;color:var(--claro);border:1px solid var(--fraco)}
 .botao:disabled{background:rgba(247,248,244,.14);color:var(--medio);cursor:default}
 .botao:focus-visible{outline:2px solid var(--claro);outline-offset:3px}
-/* Os ícones ficam à direita, acima do botão, como no reels. */
-.topo-txt{display:flex;align-items:flex-end;gap:10px}
-.cab-txt{flex:1;min-width:0}
-.lado{display:flex;flex-direction:column;gap:9px;align-items:center;flex:0 0 auto;padding-bottom:2px}
-.lado button{background:none;border:0;color:var(--medio);cursor:pointer;font:inherit;
-  display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;width:46px}
+/* Os botões ficam na foto, em caixinhas, logo acima do cartão de informações
+   e alinhados à direita dele. A caixinha garante que se vejam em qualquer
+   foto, clara ou escura. */
+.lado{position:absolute;right:0;bottom:calc(100% + 12px);display:flex;flex-direction:column;gap:8px;align-items:center}
+.lado button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:58px;min-height:54px;padding:6px 2px;border-radius:16px;cursor:pointer;font:inherit;
+  background:rgba(12,36,30,.72);border:1px solid rgba(255,255,255,.15);color:var(--claro)}
+.lado button:hover{background:rgba(12,36,30,.88)}
 /* Curtido, o coração enche de vermelho, como no Instagram. */
 .lado .salvar[aria-pressed="true"]{color:#FF3040}
 .lado .salvar[aria-pressed="true"] svg{fill:currentColor}
-.lado svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;
+.lado svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-.lado span{font-size:8px}
-.lado button{background:rgba(12,36,30,.58);border-radius:13px;padding:9px 0 7px;width:52px}
-.lado button:hover{background:rgba(12,36,30,.78)}
-.dica{text-align:center;font-size:10px;color:var(--fraco);padding:0}
+.lado span{font-size:9px}
+/* O rodapé do cartão: em que posição do trecho a pessoa está, e setas para
+   quem usa o computador, onde não há dedo para deslizar. */
+.dica{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--medio);padding:0;margin-top:2px;min-height:40px}
+.dica span{font-variant-numeric:tabular-nums;text-align:center}
+.dica button{background:none;border:0;color:var(--medio);cursor:pointer;width:44px;height:40px;display:flex;align-items:center;justify-content:center;padding:0}
+.dica button:disabled{opacity:.3;cursor:default}
+.dica svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.passagem .dica{display:block;text-align:center;color:var(--fraco);min-height:0}
 .vazio{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:11px;padding:30px;text-align:center}
 .vazio h2{font-size:17px;-webkit-line-clamp:none}
@@ -251,15 +273,18 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
    um ponto menor, respiros menores e plaquinhas mais justas. Nada some. */
 @media (max-height:740px){
   h2{font-size:20px}
-  .corpo{padding-bottom:calc(2px + var(--base))}
+  .corpo{padding-top:calc(var(--cab,150px) + 158px)}
   .estado{margin-top:6px;padding:6px 12px;font-size:11.5px}
-  .linhas{margin-top:7px;gap:4px}
-  .equipe{margin-top:8px}
+  .linhas{margin-top:8px;gap:4px 12px}
+  .equipe{margin-top:8px;padding:5px 0;min-height:48px}
   .conta{margin-top:8px}
-  .acao{padding:6px 0 3px}
-  .lado{gap:6px}
-  .lado button{padding:6px 0 5px}
-  .lado svg{width:17px;height:17px}
+  .acao{padding:8px 0 2px}
+  .dica{min-height:32px}
+  .dica button{height:32px}
+  .lado{gap:5px;bottom:calc(100% + 9px)}
+  .lado button{width:50px;min-height:46px;padding:4px 2px;border-radius:14px}
+  .lado svg{width:19px;height:19px}
+  .lado span{font-size:8px}
   .quem b{font-size:13px}
   .ava.chefe{width:38px;height:38px;font-size:12px}
   .ava{width:28px;height:28px}
@@ -272,11 +297,12 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   .ava.chefe{width:36px;height:36px;font-size:11px}
   .ava{width:26px;height:26px;font-size:9px}
   .linha{font-size:12px}
-  .corpo{padding-bottom:var(--base)}
-  .acao{padding:4px 0 2px}
+  .corpo{padding-top:calc(var(--cab,150px) + 140px)}
+  .corpo{padding-bottom:calc(2px + var(--base))}
+  .acao{padding:6px 0 0}
   .lado{gap:4px}
-  .lado button{padding:5px 0 4px;border-radius:11px}
-  .lado svg{width:16px;height:16px}
+  .lado button{width:46px;min-height:42px;border-radius:12px}
+  .lado svg{width:17px;height:17px}
 }
 /* Piso: tela de bolso minúscula, o título fica numa linha só (o toque abre). */
 @media (max-height:575px){
@@ -318,6 +344,11 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .f-num .n.mudo{font-size:12.5px;font-weight:500;color:var(--fraco);letter-spacing:0;line-height:1.3}
 .f-campo{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid rgba(247,248,244,.1);font-size:13px}
 .f-campo:last-child{border-bottom:none}
+.f-quadros{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f-quadros div{background:rgba(247,248,244,.07);border-radius:12px;padding:10px 12px;min-width:0}
+.f-quadros small{display:block;font-size:11.5px;color:var(--medio)}
+.f-quadros b{display:block;font-size:13.5px;font-weight:700;color:var(--claro);margin-top:2px;overflow-wrap:anywhere}
+.f-quadros b.mudo{color:var(--fraco);font-weight:500}
 .f-campo .k{color:var(--medio)}
 .f-campo .v{color:var(--claro);font-weight:600}
 .f-campo .v.mudo{color:var(--fraco);font-weight:400}
@@ -579,7 +610,13 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 
   // A aba vem de fora porque a fila é contínua: numa mesma rolagem convivem
   // cartões de inscrição aberta, de cartaz e de já aconteceu.
-  function montarCard(a, aba) {
+  var IC_SETA_DIR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  var IC_SOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';
+  var IC_DESCE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+  // pos/total: a posição do cartão dentro do seu trecho ("3 / 12").
+  // primeiro/ultimo: se é a ponta da fila inteira, para desligar a seta.
+  function montarCard(a, aba, pos, total, primeiro, ultimo) {
     var capa = escolherCapa(a, estado.indice);
     var aberta = aba === 'abertas';
     var prazo = rotuloDePrazo(a.inscAte, HOJE);
@@ -601,39 +638,43 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     var estadoRotulo = aberta
       ? (prazo && prazo.urgencia ? prazo.urgencia : 'Inscrições abertas')
       : (noTempo || 'Sem data no SIGAA');
+    estadoRotulo = estadoRotulo.charAt(0).toUpperCase() + estadoRotulo.slice(1);
     var estadoClasse = aberta
       ? (prazo && prazo.urgencia ? 'breve' : 'aberta')
       : (noTempo === 'acontecendo agora' ? 'cartaz' : '');
 
-    var lugar = a.mun || a.campus;
+    // Ação em vários municípios mostra o primeiro e quantos mais; a lista
+    // inteira está no "Sobre".
+    var lugares = lugaresLegiveis(a.mun);
+    var lugar = lugares.length
+      ? lugares[0] + (lugares.length > 1 ? ' +' + (lugares.length - 1) : '')
+      : a.campus;
     var dur = a.ch ? a.ch + ' h' : null;
     var classe = [a.tipo, a.tipoEsp].filter(Boolean).join(' · ');
     var icEstado = aberta ? IC_REL : IC_CAL;
 
+    // Data, lugar e horas numa linha só, na forma curta.
     var linhas = '';
-    if (data) linhas += linha(IC_CAL, data);
-    // Lugar e duração dividem a mesma linha, separados por um fio.
-    if (lugar || dur) {
-      linhas += '<p class="linha">'
-        + (lugar ? '<i>' + IC_PIN + '</i><span>' + esc(lugar) + '</span>' : '')
-        + (lugar && dur ? '<span class="div"></span>' : '')
-        + (dur ? '<i>' + IC_REL + '</i><span>' + esc(dur) + '</span>' : '')
-        + '</p>';
-    }
+    var curta = dataCurta(a.ini, a.fim);
+    if (curta) linhas += '<p class="linha" title="' + esc(data || '') + '"><i>' + IC_CAL + '</i><span>' + esc(curta) + '</span></p>';
+    if (lugar) linhas += linha(IC_PIN, lugar);
+    if (dur) linhas += linha(IC_REL, dur);
     // Quando a pílula já avisa que o prazo aperta, repetir a data seria dizer
     // duas vezes a mesma coisa; só entra quando a pílula diz apenas "abertas".
-    if (aberta && prazo && !prazo.urgencia) linhas += linha(IC_REL, 'Inscrições até ' + prazo.data);
+    if (aberta && prazo && !prazo.urgencia) linhas += linha(IC_REL, 'Inscrições até ' + prazo.data).replace('class="linha"', 'class="linha prazo"');
 
     var caixa = '';
     if (aberta && a.vagas && a.vagas.total) {
       var restam = a.vagas.restantes == null ? null : a.vagas.restantes;
-      var pct = restam == null ? 0 : Math.round((a.vagas.total - restam) * 100 / a.vagas.total);
+      // A barra mostra a parte que ainda cabe: 87 de 100 é barra quase cheia.
+      // Sem o número de restantes, não há barra — seria inventar.
+      var pct = restam == null ? null : Math.max(0, Math.min(100, Math.round(restam * 100 / a.vagas.total)));
       // Quem decide se vai quer saber se ainda cabe; o total é contexto.
       caixa = '<div class="conta"><p>'
         + (restam == null
             ? '<b>' + a.vagas.total + '</b><span class="dito">vagas oferecidas</span>'
             : '<b>' + restam + '</b><span class="dito">de ' + a.vagas.total + ' vagas ainda abertas</span>')
-        + '</p><div class="barra"><div style="width:' + pct + '%"></div></div></div>';
+        + '</p>' + (pct == null ? '' : '<div class="barra"><div style="width:' + pct + '%"></div></div>') + '</div>';
     } else if (a.part) {
       // Participação CONFERIDA: a ação já passou pela coleta detalhada.
       caixa = '<div class="conta"><p><b>' + a.part + '</b>'
@@ -649,7 +690,10 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
               : '<button class="botao" disabled>Sem link público</button>')
       : '<button class="botao conhecer" type="button">Conhecer esta atividade</button>';
 
-    var avat = a.avat && a.avat.length ? a.avat : (a.coord ? [iniciais(a.coord)] : []);
+    // No cartão, só o círculo de quem coordena e um "+N" com o resto da
+    // equipe: sobra largura para "equipe de 32 pessoas" caber inteiro. Os
+    // demais aparecem ao tocar no "+N", na lista da equipe.
+    var avat = a.avat && a.avat.length ? a.avat.slice(0, 1) : (a.coord ? [iniciais(a.coord)] : []);
     var fora = a.eq && a.eq.total ? a.eq.total - avat.length : 0;
     // O primeiro círculo é de quem coordena, e só ele pode ter rosto.
     // Duas fontes, nesta ordem:
@@ -671,32 +715,39 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     var nomes = a.coord
       ? '<div class="pilha" role="button" tabindex="0" aria-label="Ver quem está na equipe">' + pilha + '</div>'
         + '<div class="quem"><b role="button" tabindex="0" aria-label="Ver quem coordena: ' + esc(nomeCurto(a.coord)) + '">'
-        + esc(nomeCurto(a.coord)) + '<span class="seta" aria-hidden="true">›</span></b>'
+        + esc(nomeCurto(a.coord)) + '</b>'
         + '<small>Coordenação' + (a.eq && a.eq.total > 1 ? ' · equipe de ' + a.eq.total + ' pessoas' : '') + '</small></div>'
+        + '<button class="ir-quem" type="button" tabindex="-1" aria-hidden="true">' + IC_SETA_DIR + '</button>'
       : '';
+
+    // O rodapé: "3 / 12 · Deslize para a próxima", com as setas nas pontas.
+    var rodape = pos
+      ? pos + ' / ' + total + ' · ' + (!ultimo ? (pos < total ? 'Deslize para a próxima' : 'Deslize para continuar') : 'Fim da agenda')
+      : 'Deslize para a próxima';
 
     return '<article class="card ' + movimentoDaCapa(a) + '" data-sid="' + esc(a.sid) + '" data-aba="' + aba + '">'
       + '<div class="capa">' + visual + '</div><div class="veu"></div>' + selo
-      + '<div class="corpo"><div class="texto">'
-      // Os botões descem para o lado do título, como no Instagram: a coluna
-      // divide a linha com categoria e título, e o resto do cartão segue
-      // na largura toda.
-      + '<div class="topo-txt"><div class="cab-txt">'
-      + '<p class="classe">' + esc(classe) + '</p>'
-      + '<h2 role="button" tabindex="0" aria-expanded="false">' + esc(a.tit) + '</h2>'
-      + miudos(a.tit)
-      + '</div><div class="lado">'
+      + '<div class="corpo"><div class="painel">'
+      // Os botões moram na foto, logo acima do cartão de informações.
+      + '<div class="lado">'
       + '<button class="salvar" aria-pressed="' + salvo + '" aria-label="Curtir">' + icone(I_SALVAR) + '<span>Curtir</span></button>'
       + '<button class="compartilhar" aria-label="Compartilhar">' + icone(I_COMPARTILHAR) + '<span>Compartilhar</span></button>'
       + '<button class="detalhes" aria-label="Sobre esta oportunidade">' + icone(I_DETALHES) + '<span>Sobre</span></button>'
-      + '</div></div>'
+      + '</div><div class="texto">'
+      + '<p class="classe">' + esc(classe) + '</p>'
+      + '<h2 role="button" tabindex="0" aria-expanded="false">' + esc(a.tit) + '</h2>'
+      + miudos(a.tit)
       + '<div><span class="estado ' + estadoClasse + '">' + icEstado + esc(estadoRotulo) + '</span></div>'
       + '<div class="linhas">' + linhas + '</div>'
       + (nomes ? '<div class="equipe">' + nomes + '</div>' : '')
       + caixa
       + '<div class="acao">' + botao + '</div>'
-      + '<p class="dica">Deslize para a próxima ↑</p>'
-      + '</div></div>'
+      + '<div class="dica">'
+      + '<button class="ir-ant" type="button" aria-label="Oportunidade anterior"' + (primeiro ? ' disabled' : '') + '>' + IC_SOBE + '</button>'
+      + '<span>' + esc(rodape) + '</span>'
+      + '<button class="ir-prox" type="button" aria-label="Próxima oportunidade"' + (ultimo ? ' disabled' : '') + '>' + IC_DESCE + '</button>'
+      + '</div>'
+      + '</div></div></div>'
       + '</article>';
   }
 
@@ -749,7 +800,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
         continue;
       }
       if (k > inicio) fila.push({ aba: nome, passagem: true, quantos: lista.length });
-      for (var j = 0; j < lista.length; j++) fila.push({ aba: nome, acao: lista[j] });
+      for (var j = 0; j < lista.length; j++) fila.push({ aba: nome, acao: lista[j], pos: j + 1, total: lista.length });
     }
     return fila;
   }
@@ -792,7 +843,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       var it = estado.lista[i];
       html += it.passagem ? cartaoPassagem(it.aba, it.quantos)
         : it.vazio ? vazio(it.aba)
-        : montarCard(it.acao, it.aba);
+        : montarCard(it.acao, it.aba, it.pos, it.total, i === 0, i === estado.lista.length - 1);
     }
     feedEl.insertAdjacentHTML('beforeend', html);
     estado.desenhados = fim;
@@ -923,7 +974,16 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     var maco = ev.target.closest('.pilha');
     if (maco && !ev.target.closest('.ava.chefe')) { abrirEquipe(card.dataset.sid, acao); return; }
 
-    var quem = ev.target.closest('.ava.chefe, .quem b');
+    // As setas do rodapé andam um cartão para cima ou para baixo — o mesmo
+    // que deslizar, para quem está no computador.
+    var seta = ev.target.closest('.ir-ant, .ir-prox');
+    if (seta) {
+      var passo = seta.classList.contains('ir-prox') ? 1 : -1;
+      feedEl.scrollBy({ top: passo * feedEl.clientHeight, behavior: 'smooth' });
+      return;
+    }
+
+    var quem = ev.target.closest('.ava.chefe, .quem b, .ir-quem');
     if (quem && acao) {
       var fc = window.FotosCoordenacao;
       abrirPessoa(acao.coord, (fc && acao.coord ? fc.fotoDeCoordenador(acao.coord) : null) || acao.rosto || null);
@@ -1152,6 +1212,19 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     h += '<div><div class="f-tit">' + esc((a && a.tit) || (det && det.tt) || 'Sem título') + '</div>'
       + (cod ? '<span class="f-cod">' + esc(cod) + '</span>' : '') + '</div>';
 
+    // O essencial em quatro quadradinhos, para ler de relance antes do resto.
+    var modalidade = [(a && a.tipo) || (det && det.ti) || '', (a && a.tipoEsp) || (det && det.te) || ''].filter(Boolean).join(' · ');
+    var campusDito = (a && a.campus) || (det && det.cp) || '';
+    var quadro = function (k, v, mudo) {
+      return '<div><small>' + esc(k) + '</small><b' + (mudo ? ' class="mudo"' : '') + '>' + esc(v) + '</b></div>';
+    };
+    h += '<div class="f-quadros">'
+      + quadro('Realização', (a && dataCurta(a.ini, a.fim)) || periodo || '—', !periodo)
+      + quadro('Campus', campusDito || 'não declarado', !campusDito)
+      + quadro('Carga horária', ch ? ch + ' horas' : 'não declarada', !ch)
+      + quadro('Modalidade', caixaDeLugar(modalidade) || '—', !modalidade)
+      + '</div>';
+
     // Participações: medidas, não estimadas. Onde não houve lista, diz-se isso
     // com todas as letras, em vez de mostrar um zero que pareceria resultado.
     if (det && det.pt) {
@@ -1166,13 +1239,11 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
         + '</div>';
     }
 
+    // Modalidade, campus, data e horas já estão nos quadradinhos lá em cima.
+    var lugaresDitos = lugaresLegiveis(lugar);
     h += '<div><div class="f-sec">A ação</div>'
-      + campo('Modalidade', [(a && a.tipo) || (det && det.ti) || '', (a && a.tipoEsp) || (det && det.te) || ''].filter(Boolean).join(' · ') || '—')
-      + campo('Campus', (a && a.campus) || (det && det.cp) || 'não declarado', !((a && a.campus) || (det && det.cp)))
-      + campo('Município', lugar || 'não declarado', !lugar)
-      + campo('Área temática', area || 'não declarada', !area)
-      + campo('Quando', periodo || '—')
-      + campo('Carga horária', ch ? ch + ' h' : 'não declarada', !ch)
+      + campo(lugaresDitos.length > 1 ? 'Municípios' : 'Município', lugaresDitos.length ? lugaresDitos.join(' · ') : 'não declarado', !lugaresDitos.length)
+      + campo('Área temática', area ? caixaDeLugar(area) : 'não declarada', !area)
       + campo('Equipe', equipe ? plural(equipe, 'pessoa', 'pessoas') : 'nenhuma no cadastro', !equipe)
       + (det && det.si ? campo('Situação', det.si) : '')
       + '</div>';

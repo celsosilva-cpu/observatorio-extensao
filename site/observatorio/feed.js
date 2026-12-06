@@ -103,6 +103,51 @@ function rotuloDeData(ini, fim) {
   return `${inicio} de ${ai} a ${df} de ${MESES[mf - 1]} de ${af}`;
 }
 
+// A data do cartão, curta, para caber na mesma linha que lugar e horas:
+// "4 dez. 2026", "27–30 nov. 2026", "27 nov. – 15 dez. 2026",
+// "28 dez. 2026 – 5 jan. 2027". "maio" é curto demais para levar ponto.
+const MES_ABREV = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+function dataCurta(ini, fim) {
+  if (!dataValida(ini)) return null;
+  const [ai, mi, di] = ini.split('-').map(Number);
+  if (!dataValida(fim) || fim === ini) return `${di} ${MES_ABREV[mi - 1]} ${ai}`;
+  const [af, mf, df] = fim.split('-').map(Number);
+  if (ai === af && mi === mf) return `${di}–${df} ${MES_ABREV[mi - 1]} ${ai}`;
+  if (ai === af) return `${di} ${MES_ABREV[mi - 1]} – ${df} ${MES_ABREV[mf - 1]} ${ai}`;
+  return `${di} ${MES_ABREV[mi - 1]} ${ai} – ${df} ${MES_ABREV[mf - 1]} ${af}`;
+}
+
+// "SANTA IZABEL DO PARÁ - PA" → "Santa Izabel do Pará – PA". O SIGAA grava o
+// município em maiúsculas, que no cartão grita e ocupa o dobro. A sigla do
+// estado continua em maiúsculas; o nome não muda, só a caixa das letras.
+// Ação em vários municípios chega com todos emendados ("BELÉM - PA BELÉM - PA
+// MOJU - PA"): cada um vira um item, sem repetir.
+const MIUDAS_LUGAR = new Set(['de', 'da', 'do', 'das', 'dos', 'e']);
+function caixaDeLugar(nome) {
+  return nome.toLowerCase().split(/\s+/).filter(Boolean).map((p, i) =>
+    (i > 0 && MIUDAS_LUGAR.has(p)) ? p
+      : p.split('-').map((q) => q.charAt(0).toUpperCase() + q.slice(1)).join('-')).join(' ');
+}
+function lugaresLegiveis(lugar) {
+  const texto = String(lugar ?? '').trim();
+  if (!texto) return [];
+  const achados = [];
+  const re = /(.+?)\s+-\s+([A-Za-z]{2})(?=\s|$)/g;
+  let m;
+  let fim = 0;
+  while ((m = re.exec(texto))) {
+    achados.push(`${caixaDeLugar(m[1])} – ${m[2].toUpperCase()}`);
+    fim = re.lastIndex;
+  }
+  const sobra = texto.slice(fim).trim();
+  if (sobra) achados.push(caixaDeLugar(sobra));
+  return [...new Set(achados)];
+}
+function lugarLegivel(lugar) {
+  const l = lugaresLegiveis(lugar);
+  return l.length ? l.join(' · ') : lugar;
+}
+
 // "4 de dezembro", e o aviso de quanto falta quando falta pouco.
 function rotuloDePrazo(inscAte, hoje) {
   if (!dataValida(inscAte)) return null;
@@ -322,5 +367,6 @@ if (typeof module !== 'undefined') {
     FAMILIAS_INSTITUCIONAIS, TITULOS_INSTITUCIONAIS, USAR_FOTO_DE_CAMPUS,
     movimentoDaCapa, MOVIMENTOS, iniciais,
     nomeCurto, linkDoSigaa, filtrar, diasEntre, semente, textoDoSigaa,
+    dataCurta, lugarLegivel, lugaresLegiveis,
   };
 }
