@@ -175,8 +175,12 @@ header > *{pointer-events:auto}
   font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;
   border:2px solid var(--fundo);
 }
-.ava+.ava{margin-left:-7px;background:#245849;color:#fff;font-weight:700;min-width:32px;width:auto;height:32px;padding:0 4px}
-.ava+.ava+.ava{background:var(--verde);color:var(--claro)}
+.ava+.ava{margin-left:-8px}
+/* O maço da equipe, na ponta direita da linha: um círculo de iniciais e o "+N". */
+.maco{margin-left:auto}
+.maco .ava{width:30px;height:30px;font-size:10px;border-color:var(--fundo)}
+.ava.mais{background:#245849;color:#fff;font-weight:700;min-width:30px;width:auto;padding:0 5px;border-radius:999px}
+.ava.chefe{cursor:pointer;flex:none}
 /* O retrato de quem coordena. As iniciais ficam DEBAIXO da imagem: se o
    arquivo não carregar, a imagem é retirada e elas reaparecem sozinhas. */
 /* O circulo de quem coordena e o unico que pode ter rosto, entao ele manda:
@@ -690,11 +694,20 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
               : '<button class="botao" disabled>Sem link público</button>')
       : '<button class="botao conhecer" type="button">Conhecer esta atividade</button>';
 
-    // No cartão, só o círculo de quem coordena e um "+N" com o resto da
-    // equipe: sobra largura para "equipe de 32 pessoas" caber inteiro. Os
-    // demais aparecem ao tocar no "+N", na lista da equipe.
+    // A LINHA DE QUEM COORDENA (06/12/2026, como o Celso escolheu): rosto de
+    // quem coordena à esquerda, nome com "›" e, na ponta direita, um maço
+    // pequeno com a equipe — um círculo de iniciais e o "+N" do resto. Tocar no
+    // maço abre a lista da equipe; no rosto ou no nome, o perfil.
     var avat = a.avat && a.avat.length ? a.avat.slice(0, 1) : (a.coord ? [iniciais(a.coord)] : []);
-    var fora = a.eq && a.eq.total ? a.eq.total - avat.length : 0;
+    var totalEq = a.eq && a.eq.total ? a.eq.total : 0;
+    var outro = a.avat && a.avat.length > 1 ? a.avat[1] : null;
+    var fora = totalEq - 1 - (outro ? 1 : 0);
+    var maco = totalEq > 1
+      ? '<div class="pilha maco" role="button" tabindex="0" aria-label="Ver as ' + totalEq + ' pessoas da equipe">'
+        + (outro ? '<span class="ava">' + esc(outro) + '</span>' : '')
+        + (fora > 0 ? '<span class="ava mais">+' + fora + '</span>' : '')
+        + '</div>'
+      : '';
     // O primeiro círculo é de quem coordena, e só ele pode ter rosto.
     // Duas fontes, nesta ordem:
     //   1. fotos-coordenacao.js — as fotos escolhidas e recortadas à mão, que a
@@ -709,15 +722,15 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       var rosto = n === 0 && fotoCoord
         ? '<img src="' + esc(fotoCoord) + '" alt="" aria-hidden="true" loading="lazy" decoding="async" width="32" height="32">'
         : '';
-      return '<span class="ava' + (n === 0 ? ' chefe' : '') + (rosto ? ' rosto' : '') + '">' + esc(i) + rosto + '</span>';
-    }).join('')
-      + (fora > 0 ? '<span class="ava">+' + fora + '</span>' : '');
+      return '<span class="ava' + (n === 0 ? ' chefe' : '') + (rosto ? ' rosto' : '') + '"'
+        + (n === 0 ? ' role="button" tabindex="-1" aria-hidden="true"' : '') + '>' + esc(i) + rosto + '</span>';
+    }).join('');
     var nomes = a.coord
-      ? '<div class="pilha" role="button" tabindex="0" aria-label="Ver quem está na equipe">' + pilha + '</div>'
+      ? pilha
         + '<div class="quem"><b role="button" tabindex="0" aria-label="Ver quem coordena: ' + esc(nomeCurto(a.coord)) + '">'
-        + esc(nomeCurto(a.coord)) + '</b>'
-        + '<small>Coordenação' + (a.eq && a.eq.total > 1 ? ' · equipe de ' + a.eq.total + ' pessoas' : '') + '</small></div>'
-        + '<button class="ir-quem" type="button" tabindex="-1" aria-hidden="true">' + IC_SETA_DIR + '</button>'
+        + esc(nomeCurto(a.coord)) + '<span class="seta" aria-hidden="true">›</span></b>'
+        + '<small>Coordenação' + (totalEq > 1 ? ' · equipe de ' + totalEq + ' pessoas' : '') + '</small></div>'
+        + maco
       : '';
 
     // O rodapé: "3 / 12 · Deslize para a próxima", com as setas nas pontas.
