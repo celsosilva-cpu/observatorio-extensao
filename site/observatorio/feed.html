@@ -41,11 +41,11 @@ body{
 /* O topo NÃO ocupa altura: ele flutua sobre a capa, para o cartão ser a tela
    inteira do celular. O degradê escuro é o que segura a leitura dos
    controles quando a imagem de baixo for clara. */
-header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(10px + var(--topo)) 15px 16px;background:linear-gradient(180deg,rgba(12,36,30,.80) 0%,rgba(12,36,30,.62) 48%,rgba(12,36,30,.30) 80%,rgba(12,36,30,0) 100%);pointer-events:none}
+header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(10px + var(--topo)) 16px 16px;background:linear-gradient(180deg,rgba(12,36,30,.80) 0%,rgba(12,36,30,.62) 48%,rgba(12,36,30,.30) 80%,rgba(12,36,30,0) 100%);pointer-events:none}
 header > *{pointer-events:auto}
-.marca{font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--vivo);text-transform:uppercase;text-shadow:0 1px 5px rgba(5,20,16,.7)}
-.titulo-topo{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:2px 0 11px}
-.titulo-topo h1{font-family:var(--titulo);font-size:19px;font-weight:700;letter-spacing:-.03em;text-shadow:0 1px 6px rgba(5,20,16,.65)}
+.marca{font-size:9px;letter-spacing:.12em;font-weight:800;color:var(--vivo);text-transform:uppercase;text-shadow:0 1px 5px rgba(5,20,16,.7)}
+.titulo-topo{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:3px 0 11px}
+.titulo-topo h1{font-family:var(--titulo);font-size:21px;line-height:1.1;font-weight:700;letter-spacing:-.045em;text-shadow:0 1px 6px rgba(5,20,16,.65)}
 #busca{
   width:0;min-width:0;flex:1;background:var(--verde);border:0;border-radius:18px;
   color:var(--claro);font:inherit;font-size:13px;padding:7px 12px;transition:width .2s;
@@ -55,17 +55,17 @@ header > *{pointer-events:auto}
    título num celular; espremida, virava "O que voc". Fechada, fica só a lupa;
    um toque e o campo toma a linha do título, com a frase inteira. */
 #busca{display:none}
-.lupa{flex:none;width:36px;height:34px;margin-left:auto;border-radius:999px;border:1px solid rgba(247,248,244,.45);background:rgba(12,36,30,.45);color:var(--claro);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.lupa svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.lupa.ativo{background:var(--vivo);color:var(--no-vivo);border-color:var(--vivo)}
+.lupa{flex:none;width:32px;height:32px;margin-left:auto;border-radius:8px;border:0;background:none;color:var(--claro);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.lupa svg{width:21px;height:21px;filter:drop-shadow(0 1px 4px rgba(5,20,16,.7));fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.lupa.ativo{color:var(--vivo)}
 .titulo-topo.buscando h1,.titulo-topo.buscando .lupa{display:none}
 .titulo-topo.buscando #busca{display:block}
 #busca:focus{outline:2px solid var(--vivo)}
-.abas{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-right:-15px;padding-right:15px}
+.abas{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
 .abas::-webkit-scrollbar{display:none}
 .aba{
-  background:rgba(12,36,30,.45);border:0;color:var(--claro);font:inherit;font-size:11px;
-  padding:5px 11px;border-radius:20px;cursor:pointer;white-space:nowrap;
+  background:var(--verde);border:0;color:var(--claro);font:inherit;font-size:10px;line-height:1.45;font-weight:500;
+  padding:7px 10px;border-radius:20px;cursor:pointer;white-space:nowrap;
 }
 .aba[aria-selected="true"]{background:var(--vivo);color:var(--no-vivo);font-weight:700}
 .aba .n{opacity:.65;margin-left:4px}
@@ -73,19 +73,21 @@ header > *{pointer-events:auto}
    do topo o tempo todo, e quase nunca se mexe neles. Viraram um botão: a capa
    ganha essa fileira de volta e os filtros continuam a um toque de distância. */
 .btn-filtros{
-  display:inline-flex;align-items:center;gap:6px;flex:none;
-  background:rgba(12,36,30,.45);border:1px solid rgba(247,248,244,.45);
-  color:var(--claro);font:inherit;font-size:11.5px;
-  padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:32px;height:32px;background:none;border:0;border-radius:8px;
+  color:var(--claro);font:inherit;padding:0;cursor:pointer;
 }
-.btn-filtros svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.btn-filtros:hover{background:rgba(12,36,30,.7)}
+/* A palavra "Filtros" continua lá para o leitor de tela; na tela, só o ícone. */
+.btn-filtros .rotulo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn-filtros svg{width:22px;height:22px;filter:drop-shadow(0 1px 4px rgba(5,20,16,.7));flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.btn-filtros:hover,.lupa:hover{background:rgba(247,248,244,.1)}
 /* Aberto, ou com filtro ligado, o botão acende: senão o leitor não tem como
    saber que está vendo só uma parte da agenda. */
-.btn-filtros[aria-expanded="true"],.btn-filtros.ativo{background:var(--vivo);color:var(--no-vivo);border-color:var(--vivo);font-weight:700}
+.btn-filtros[aria-expanded="true"],.btn-filtros.ativo{color:var(--vivo)}
 .btn-filtros .n:not(:empty){
-  background:var(--no-vivo);color:var(--vivo);border-radius:999px;
-  font-size:9.5px;min-width:15px;padding:1px 4px;text-align:center;
+  position:absolute;top:-1px;right:-2px;
+  background:var(--vivo);color:var(--no-vivo);border-radius:999px;font-weight:700;
+  font-size:9px;min-width:15px;padding:1px 4px;text-align:center;
 }
 /* A gaveta: só aparece ao toque, e por isso pode ser larga e folgada. */
 .filtros{
@@ -151,7 +153,8 @@ header > *{pointer-events:auto}
    a altura do cabeçalho (--cab, medida pelo próprio código). Passando disso,
    o bloco de texto encolhe e rola por dentro, em vez de sumir atrás da busca. */
 .corpo{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;padding:var(--cab,150px) 15px calc(6px + var(--base))}
-.texto{flex:0 1 auto;min-width:0;min-height:0;overflow-y:auto;scrollbar-width:none}
+.card[data-sid] .corpo{cursor:pointer}
+.texto{cursor:auto;flex:0 1 auto;min-width:0;min-height:0;overflow-y:auto;scrollbar-width:none}
 .texto::-webkit-scrollbar{display:none}
 .equipe{display:flex;align-items:center;gap:11px;margin:14px 0 0}
 .pilha{display:flex;flex:0 0 auto;align-items:center;cursor:pointer}
@@ -178,8 +181,8 @@ header > *{pointer-events:auto}
 .estado.breve{background:var(--tropical);color:#3D1F00;font-weight:700}
 .estado.cartaz{background:var(--medio);color:var(--no-vivo);font-weight:700}
 .carimbo{float:right;text-transform:none;letter-spacing:0;font-weight:500;color:var(--medio)}
-.volta{color:var(--fraco);text-decoration:none}
-.volta:hover{color:var(--medio)}
+.volta{color:var(--vivo);text-decoration:none}
+.volta:hover{color:#fff}
 .classe{font-size:10.5px;letter-spacing:.08em;color:var(--vivo);margin:0 0 6px;text-transform:uppercase;font-weight:700;text-shadow:0 1px 6px rgba(5,20,16,.6)}
 h2{font-family:var(--titulo);color:#fff;font-size:24px;font-weight:800;line-height:1.12;letter-spacing:-.035em;text-shadow:0 2px 10px rgba(5,20,16,.5);
    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
@@ -213,10 +216,14 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .botao:disabled{background:rgba(247,248,244,.14);color:var(--medio);cursor:default}
 .botao:focus-visible{outline:2px solid var(--claro);outline-offset:3px}
 /* Os ícones ficam à direita, acima do botão, como no reels. */
-.lado{display:flex;flex-direction:column;gap:9px;align-items:center;align-self:flex-end;order:-1;padding-bottom:12px;flex:0 0 auto}
+.topo-txt{display:flex;align-items:flex-end;gap:10px}
+.cab-txt{flex:1;min-width:0}
+.lado{display:flex;flex-direction:column;gap:9px;align-items:center;flex:0 0 auto;padding-bottom:2px}
 .lado button{background:none;border:0;color:var(--medio);cursor:pointer;font:inherit;
   display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;width:46px}
-.lado button[aria-pressed="true"]{color:var(--vivo)}
+/* Curtido, o coração enche de vermelho, como no Instagram. */
+.lado .salvar[aria-pressed="true"]{color:#FF3040}
+.lado .salvar[aria-pressed="true"] svg{fill:currentColor}
 .lado svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
 .lado span{font-size:8px}
@@ -250,7 +257,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   .equipe{margin-top:8px}
   .conta{margin-top:8px}
   .acao{padding:6px 0 3px}
-  .lado{gap:6px;padding-bottom:8px}
+  .lado{gap:6px}
   .lado button{padding:6px 0 5px}
   .lado svg{width:17px;height:17px}
   .quem b{font-size:13px}
@@ -267,7 +274,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   .linha{font-size:12px}
   .corpo{padding-bottom:var(--base)}
   .acao{padding:4px 0 2px}
-  .lado{gap:4px;padding-bottom:5px}
+  .lado{gap:4px}
   .lado button{padding:5px 0 4px;border-radius:11px}
   .lado svg{width:16px;height:16px}
 }
@@ -365,6 +372,26 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .quem small{display:block;font-size:11.5px;color:var(--medio);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .quem b:focus-visible,.ava.chefe:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:no-preference){ #feed{scroll-behavior:smooth} }
+/* A PAUSA DA ENTRADA (05/12/2026). Na primeira visita o feed para e explica
+   os três gestos antes de começar. Some com "Começar" e não volta mais neste
+   aparelho (feed-dica-vista no localStorage). */
+.boas-vindas{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:26px;background:rgba(6,20,15,.82);backdrop-filter:blur(3px)}
+.boas-vindas[hidden]{display:none}
+.bv-caixa{width:100%;max-width:330px;background:var(--fundo-2);border:1px solid rgba(247,248,244,.14);border-radius:22px;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.bv-marca{font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--vivo);text-transform:uppercase}
+.bv-tit{font-family:var(--titulo);font-size:23px;font-weight:800;letter-spacing:-.03em;color:#fff;margin:4px 0 16px;line-height:1.15}
+.bv-passo{display:flex;align-items:center;gap:13px;padding:10px 0;border-top:1px solid rgba(247,248,244,.1)}
+.bv-passo p{font-size:14px;line-height:1.4;color:var(--medio)}
+.bv-passo b{color:#fff;font-weight:700}
+.bv-ic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--verde);color:var(--vivo);display:flex;align-items:center;justify-content:center}
+.bv-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bv-caixa .botao{margin-top:14px}
+@media (prefers-reduced-motion:no-preference){
+  .bv-ic.toque svg{animation:bvToque 1.6s ease-in-out infinite}
+  .bv-ic.desliza svg{animation:bvDesliza 1.6s ease-in-out infinite}
+}
+@keyframes bvToque{0%,100%{transform:scale(1)}50%{transform:scale(.82)}}
+@keyframes bvDesliza{0%{transform:translateY(5px);opacity:.4}60%{transform:translateY(-5px);opacity:1}100%{transform:translateY(-5px);opacity:0}}
 </style>
 </head>
 <body>
@@ -376,7 +403,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       <h1>Feed da Extensão</h1>
       <button id="lupa" class="lupa" type="button" aria-label="Buscar: o que você quer aprender?" aria-controls="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <input id="busca" type="search" placeholder="O que você quer aprender?" aria-label="Buscar pelo título" />
-      <button id="btn-filtros" class="btn-filtros" type="button" aria-expanded="false" aria-controls="filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12M19 7h2M3 17h4M11 17h10"/><circle cx="17" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Filtros<span class="n"></span></button>
+      <button id="btn-filtros" class="btn-filtros" type="button" aria-expanded="false" aria-controls="filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12M19 7h2M3 17h4M11 17h10"/><circle cx="17" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="rotulo">Filtros</span><span class="n"></span></button>
     </div>
     <div class="abas" role="tablist" aria-label="Onde a ação está no tempo">
       <button class="aba" role="tab" data-aba="abertas" aria-selected="true">Inscrições abertas<span class="n"></span></button>
@@ -414,6 +441,17 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     </div>
     <div class="folha-corpo" id="folha-corpo"></div>
   </section>
+
+  <div class="boas-vindas" id="boas-vindas" role="dialog" aria-modal="true" aria-labelledby="bv-tit" hidden>
+    <div class="bv-caixa">
+      <p class="bv-marca">Feed da Extensão</p>
+      <p class="bv-tit" id="bv-tit">Antes de começar</p>
+      <div class="bv-passo"><span class="bv-ic toque" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 16a1.6 1.6 0 0 1 2.5-2L9 16"/></svg></span><p><b>Toque na imagem</b> para conhecer a atividade</p></div>
+      <div class="bv-passo"><span class="bv-ic desliza" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><p><b>Deslize para cima</b> para ver a próxima</p></div>
+      <div class="bv-passo"><span class="bv-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.6-9.4-9.4C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.7 1.2 5 3 1.3-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.4 6.6-1.8 4.8-9.4 9.4-9.4 9.4z"/></svg></span><p><b>Toque no coração</b> para curtir</p></div>
+      <button class="botao" id="bv-ok" type="button">Começar</button>
+    </div>
+  </div>
 </div>
 
 <script src="fotos-coordenacao.js"></script>
@@ -493,7 +531,9 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   }
 
   function icone(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
-  var I_SALVAR = '<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>';
+  // O coração, no lugar do marcador de "Guardar" (05/12/2026). Curtir continua
+  // ficando só neste aparelho, como antes.
+  var I_SALVAR = '<path d="M12 20.5s-7.6-4.6-9.4-9.4C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.7 1.2 5 3 1.3-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.4 6.6-1.8 4.8-9.4 9.4-9.4 9.4z"/>';
   var I_COMPARTILHAR = '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/>';
   var I_DETALHES = '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>';
 
@@ -616,19 +656,24 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     return '<article class="card ' + movimentoDaCapa(a) + '" data-sid="' + esc(a.sid) + '" data-aba="' + aba + '">'
       + '<div class="capa">' + visual + '</div><div class="veu"></div>' + selo
       + '<div class="corpo"><div class="texto">'
+      // Os botões descem para o lado do título, como no Instagram: a coluna
+      // divide a linha com categoria e título, e o resto do cartão segue
+      // na largura toda.
+      + '<div class="topo-txt"><div class="cab-txt">'
       + '<p class="classe">' + esc(classe) + '</p>'
       + '<h2 role="button" tabindex="0" aria-expanded="false">' + esc(a.tit) + '</h2>'
       + miudos(a.tit)
+      + '</div><div class="lado">'
+      + '<button class="salvar" aria-pressed="' + salvo + '" aria-label="Curtir">' + icone(I_SALVAR) + '<span>Curtir</span></button>'
+      + '<button class="compartilhar" aria-label="Compartilhar">' + icone(I_COMPARTILHAR) + '<span>Compartilhar</span></button>'
+      + '<button class="detalhes" aria-label="Sobre esta oportunidade">' + icone(I_DETALHES) + '<span>Sobre</span></button>'
+      + '</div></div>'
       + '<div><span class="estado ' + estadoClasse + '">' + icEstado + esc(estadoRotulo) + '</span></div>'
       + '<div class="linhas">' + linhas + '</div>'
       + (nomes ? '<div class="equipe">' + nomes + '</div>' : '')
       + caixa
       + '<div class="acao">' + botao + '</div>'
       + '<p class="dica">Deslize para a próxima ↑</p>'
-      + '</div><div class="lado">'
-      + '<button class="salvar" aria-pressed="' + salvo + '" aria-label="Guardar para depois">' + icone(I_SALVAR) + '<span>Guardar</span></button>'
-      + '<button class="compartilhar" aria-label="Compartilhar">' + icone(I_COMPARTILHAR) + '<span>Compartilhar</span></button>'
-      + '<button class="detalhes" aria-label="Sobre esta oportunidade">' + icone(I_DETALHES) + '<span>Sobre</span></button>'
       + '</div></div>'
       + '</article>';
   }
@@ -855,6 +900,14 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     }
 
     if (ev.target.closest('.detalhes, .conhecer')) { if (acao) abrirAcao(acao); return; }
+
+    // TOCAR NA IMAGEM ABRE O "SOBRE" (05/12/2026). A foto é o maior alvo da
+    // tela; o toque nela faz o mesmo que o botão "Sobre". Só vale para a área
+    // da imagem: texto, nomes e botões continuam com o que já faziam.
+    if (acao && (ev.target.classList.contains('corpo') || ev.target.closest('.capa, .veu, .selo'))) {
+      abrirAcao(acao);
+      return;
+    }
 
     var tit = ev.target.closest('h2');
     if (tit) {
@@ -1257,6 +1310,26 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     if (ev.key === 'Escape' && !gaveta.hidden) abrirGaveta(false);
   });
   var espera;
+  // A pausa da entrada: só na primeira visita deste aparelho. Se o navegador
+  // não deixar guardar (modo privado), mostra e segue, sem travar nada.
+  (function () {
+    var CHAVE = 'feed-dica-vista';
+    var caixa = document.getElementById('boas-vindas');
+    var visto = false;
+    try { visto = localStorage.getItem(CHAVE) === '1'; } catch (e) {}
+    if (visto) return;
+    caixa.hidden = false;
+    var ok = document.getElementById('bv-ok');
+    setTimeout(function () { ok.focus(); }, 50);
+    function fechar() {
+      caixa.hidden = true;
+      try { localStorage.setItem(CHAVE, '1'); } catch (e) {}
+      feedEl.focus({ preventScroll: true });
+    }
+    ok.addEventListener('click', fechar);
+    caixa.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fechar(); });
+  })();
+
   // A lupa abre o campo; sair dele vazio devolve o título. Com texto, a lupa
   // fica acesa para lembrar que a lista está filtrada.
   (function () {
