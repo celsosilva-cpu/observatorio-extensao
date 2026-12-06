@@ -267,6 +267,17 @@ function movimentoDaCapa(acao) {
   return MOVIMENTOS[semente(chave) % MOVIMENTOS.length];
 }
 
+// Aspas e travessões que o SIGAA grava no padrão antigo do Windows chegam
+// trocados por caracteres de controle invisíveis (U+0080 a U+009F), e a tela
+// desenha um quadradinho no lugar. Aqui eles voltam a ser o que eram: “ ” – —.
+// Não é reescrever o título oficial: é ler direito o que o SIGAA gravou.
+const CP1252 = { 0x80: '€', 0x82: '‚', 0x84: '„', 0x85: '…', 0x91: '‘', 0x92: '’',
+  0x93: '“', 0x94: '”', 0x95: '•', 0x96: '–', 0x97: '—', 0x99: '™' };
+function textoDoSigaa(t) {
+  if (t == null) return t;
+  return String(t).replace(/[\u0080-\u009f]/g, (c) => CP1252[c.charCodeAt(0)] || '');
+}
+
 // "Gilson Sergio Bastos de Matos" → "GM". Nome de uma palavra só → "GI".
 function iniciais(nome) {
   const partes = String(nome ?? '').trim().split(/\s+/).filter(Boolean);
@@ -310,6 +321,6 @@ if (typeof module !== 'undefined') {
     situacaoNoTempo, escolherCapa, slugDoCampus, ehInstitucional,
     FAMILIAS_INSTITUCIONAIS, TITULOS_INSTITUCIONAIS, USAR_FOTO_DE_CAMPUS,
     movimentoDaCapa, MOVIMENTOS, iniciais,
-    nomeCurto, linkDoSigaa, filtrar, diasEntre, semente,
+    nomeCurto, linkDoSigaa, filtrar, diasEntre, semente, textoDoSigaa,
   };
 }

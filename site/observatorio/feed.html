@@ -326,6 +326,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .f-resumo{font-size:13px;line-height:1.6;color:var(--claro);white-space:pre-line}
 .f-resumo.mudo{color:var(--fraco);font-style:italic}
 .f-sigaa{display:block;text-align:center;border:1px solid rgba(247,248,244,.3);border-radius:999px;padding:11px;color:var(--claro);text-decoration:none;font-size:13.5px;font-weight:600}
+.f-pagina{display:block;text-align:center;border-radius:999px;padding:12px;background:var(--vivo);color:var(--no-vivo);text-decoration:none;font-size:14px;font-weight:700}
+.f-pagina:focus-visible{outline:2px solid var(--claro);outline-offset:3px}
 .f-sigaa:hover{background:rgba(247,248,244,.1)}
 /* Cabeçalho da ficha de pessoa: o retrato aqui é grande porque a ficha é dela. */
 .f-pessoa{display:flex;align-items:center;gap:13px}
@@ -846,6 +848,15 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       // Cartão que os filtros esconderam, ou que saiu do ar, simplesmente não
       // é encontrado: o feed abre normal, em vez de abrir vazio.
       if (ondeEsta > 0) estado.lista = estado.lista.slice(ondeEsta);
+      // "&quem=1" no endereço abre também o perfil de quem coordena: é o que a
+      // página completa da ação usa em "Ver a trajetória … no feed".
+      var achada = ondeEsta >= 0 ? estado.lista[0].acao : null;
+      if (achada && achada.coord && /[?&]quem=1(&|$)/.test(location.search)) {
+        setTimeout(function () {
+          var fc = window.FotosCoordenacao;
+          abrirPessoa(achada.coord, (fc ? fc.fotoDeCoordenador(achada.coord) : null) || achada.rosto || null);
+        }, 0);
+      }
       estado.alvo = null;
     }
     estado.vendo = estado.aba;
@@ -1186,6 +1197,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       h += '<p class="f-nota">Esta ação ainda não passou pela coleta detalhada do Observatório: o que está aqui é o que o portal público anuncia.</p>';
     }
 
+    // O segundo nível: a página própria da ação, com endereço que o Google acha.
+    if (a && a.sid) h += '<a class="f-pagina" href="acao/' + encodeURIComponent(a.sid) + '.html">Ver página completa →</a>';
     var link = a ? linkDoSigaa(a.sid) : null;
     if (link) h += '<a class="f-sigaa" href="' + esc(link) + '" target="_blank" rel="noopener">Abrir no SIGAA ↗</a>';
     return h;

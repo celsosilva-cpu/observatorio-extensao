@@ -38,6 +38,7 @@ const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
 const { familiaDoTitulo } = require('../src/historico/familias-capa');
 const { formatoDaAcao } = require('../src/historico/formato-acao');
+const { textoDoSigaa } = require('../site/observatorio/feed.js');
 const { campusDeUnidade } = require('../src/historico/campus');
 const { retratoDaAcao } = require('../src/agenda/retrato');
 const { hojeEmBelem } = require('./coletar-agenda');
@@ -145,7 +146,7 @@ async function gerar() {
     return {
       sid: String(a.sigaa_id),
       cod,
-      tit: a.titulo,
+      tit: textoDoSigaa(a.titulo),
       coord: a.coordenacao || a.responsavel || null,
       tipo: a.tipo || null,
       tipoEsp: a.tipo_especifico || null,

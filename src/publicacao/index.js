@@ -45,7 +45,12 @@ const SAIDAS_FIXAS = ['dados.json', 'curricularizacao.json', 'envolvidos.json', 
 // nome só de algarismos, extensão .png — para que nenhum outro arquivo entre no
 // repositório, que é público, por descuido de um gerador.
 const EH_RETRATO = /^retratos\/\d+\.png$/;
-const ehSaida = (relativo) => SAIDAS_FIXAS.includes(relativo) || /^resumos\/\d{4}\.json$/.test(relativo) || EH_RETRATO.test(relativo);
+// As páginas de cada ação da agenda (scripts/gerar-paginas-acao.js): a de
+// passagem, que é o link compartilhado (a/), e a completa (acao/). Mesmo molde
+// fechado: pasta fixa, nome só de algarismos, extensão .html.
+const EH_PAGINA_DE_ACAO = /^(a|acao)\/\d+\.html$/;
+const ehSaida = (relativo) => SAIDAS_FIXAS.includes(relativo) || /^resumos\/\d{4}\.json$/.test(relativo)
+  || EH_RETRATO.test(relativo) || EH_PAGINA_DE_ACAO.test(relativo);
 // Arquivos do site mantidos por gente, que a área restrita pode ler e gravar.
 const EDITAVEIS = ['institucional.json'];
 
@@ -67,6 +72,10 @@ const GERADORES = [
   // Quem está na equipe de cada ação da agenda. Vem depois dos retratos,
   // porque só põe rosto no que já está gravado em site/observatorio/retratos.
   { nome: 'equipes do feed', args: ['scripts/gerar-feed-equipes.js'] },
+  // Uma página por ação da agenda: a de passagem (o link compartilhado) e a
+  // completa. Vem por último porque lê o feed, a ficha e os resumos. Sem
+  // imagens: aqui não se fotografa nada; capa sem imagem usa a padrão.
+  { nome: 'páginas das ações', args: ['scripts/gerar-paginas-acao.js', '--sem-imagens'] },
 ];
 // No servidor não há planilha nem arquivo de perfil; forçar as tabelas deixa
 // isso explícito, e EXIGIR_RH faz o gerador parar em vez de publicar tudo
@@ -207,7 +216,7 @@ function criarPublicador({
 
   function saidasLocais() {
     const lista = [...SAIDAS_FIXAS];
-    for (const pasta of ['resumos', 'retratos']) {
+    for (const pasta of ['resumos', 'retratos', 'a', 'acao']) {
       try {
         for (const f of fs.readdirSync(caminhoLocal(pasta))) if (ehSaida(`${pasta}/${f}`)) lista.push(`${pasta}/${f}`);
       } catch (_) { /* pasta ainda não existe */ }

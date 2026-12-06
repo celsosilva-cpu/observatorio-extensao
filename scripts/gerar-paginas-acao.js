@@ -3,6 +3,18 @@
 //
 //     node scripts/gerar-paginas-acao.js            gera o que falta
 //     node scripts/gerar-paginas-acao.js --refazer  refaz também as imagens
+//     node scripts/gerar-paginas-acao.js --sem-imagens  só o texto (o servidor)
+//
+// Escreve DUAS páginas por ação (05/12/2026):
+//   a/<sid>.html     a de passagem, só para a prévia do compartilhamento — é o
+//                    link que se manda, e cai no cartão do feed;
+//   acao/<sid>.html  a página completa (scripts/pagina-acao-completa.js), que
+//                    a folha do feed abre em "Ver página completa".
+//
+// O servidor roda com --sem-imagens a cada publicação, para que ação nova da
+// agenda já nasça com as duas páginas: sem isso o link compartilhado de uma
+// ação nova cairia numa página inexistente. Lá não há Chromium para fotografar,
+// então ação cuja capa ainda não tem imagem deitada usa share/padrao.jpg.
 //
 // O PROBLEMA. Quando alguém manda no WhatsApp o endereço de um cartão do feed,
 // chega só o nome do site: nenhuma imagem, nenhum título da ação. O motivo é
@@ -28,11 +40,13 @@
 
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('playwright');
 const { escolherCapa } = require('../site/observatorio/feed.js');
+const { paginaCompleta } = require('./pagina-acao-completa');
+const FotosCoordenacao = require('../site/observatorio/fotos-coordenacao.js');
 
 const RAIZ = path.join(__dirname, '..', 'site', 'observatorio');
 const PASTA_PAGINAS = path.join(RAIZ, 'a');
+const PASTA_COMPLETAS = path.join(RAIZ, 'acao');
 const PASTA_IMAGENS = path.join(RAIZ, 'share');
 const BASE = 'https://celsosilva-cpu.github.io/observatorio-extensao';
 const LARGURA = 800;
@@ -126,7 +140,7 @@ function paginaDaAcao({ acao, imagem }) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(titulo)} — Feed da Extensão da UFRA</title>
 <meta name="description" content="${esc(resumo)}" />
-<link rel="canonical" href="${BASE}/feed.html?acao=${encodeURIComponent(acao.sid)}" />
+<link rel="canonical" href="${BASE}/acao/${encodeURIComponent(acao.sid)}.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Observatório da Extensão da UFRA" />
 <meta property="og:locale" content="pt_BR" />
@@ -161,21 +175,40 @@ function paginaDaAcao({ acao, imagem }) {
 }
 
 // ── o trabalho ─────────────────────────────────────────────────────────────
-async function gerar({ refazer = false, log = console } = {}) {
+const chaveDePessoa = (nome) => String(nome || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .toUpperCase().replace(/\s+/g, ' ').trim();
+const VINCULO = { D: 'Docente', T: 'Técnico-administrativo' };
+
+function lerJson(arquivo, padrao) {
+  try { return JSON.parse(fs.readFileSync(arquivo, 'utf8')); } catch (_) { return padrao; }
+}
+
+async function gerar({ refazer = false, semImagens = false, log = console } = {}) {
   const feed = JSON.parse(fs.readFileSync(path.join(RAIZ, 'feed.json'), 'utf8'));
   const indice = JSON.parse(fs.readFileSync(path.join(RAIZ, 'capas', 'indice.json'), 'utf8'));
+  const ficha = lerJson(path.join(RAIZ, 'feed-detalhes.json'), { acoes: {}, pessoas: {}, publicos: [] });
+  const resumos = {};
+  const resumoDe = (a) => {
+    if (!a.cod || !a.ano) return null;
+    if (!(a.ano in resumos)) resumos[a.ano] = lerJson(path.join(RAIZ, 'resumos', a.ano + '.json'), {});
+    return resumos[a.ano][a.cod] || null;
+  };
   fs.mkdirSync(PASTA_PAGINAS, { recursive: true });
+  fs.mkdirSync(PASTA_COMPLETAS, { recursive: true });
   fs.mkdirSync(PASTA_IMAGENS, { recursive: true });
 
   // 1) de que capa cada ação precisa, e quais capas distintas aparecem.
   const porAcao = new Map();
+  const capaDe = new Map();
   const capas = new Map();           // nome do jpg → { arquivoCapa, selo }
   for (const a of feed.acoes) {
     const capa = escolherCapa(a, indice);
     const nome = capa.arquivo
       ? capa.arquivo.replace(/[\\/]/g, '-').replace(/\.(webp|png|jpe?g)$/i, '') + '.jpg'
       : 'padrao.jpg';
-    porAcao.set(a.sid, nome);
+    capaDe.set(a.sid, capa);
+    // Sem Chromium, capa sem imagem deitada usa a padrão em vez de um endereço morto.
+    porAcao.set(a.sid, semImagens && !fs.existsSync(path.join(PASTA_IMAGENS, nome)) ? 'padrao.jpg' : nome);
     if (!capas.has(nome)) {
       capas.set(nome, {
         arquivoCapa: capa.arquivo ? 'capas/' + capa.arquivo.replace(/\\/g, '/') : null,
@@ -185,7 +218,7 @@ async function gerar({ refazer = false, log = console } = {}) {
   }
 
   // 2) as imagens que faltam.
-  const faltam = [...capas.entries()]
+  const faltam = semImagens ? [] : [...capas.entries()]
     .filter(([nome]) => refazer || !fs.existsSync(path.join(PASTA_IMAGENS, nome)));
   log.log(`capas distintas em uso: ${capas.size}  ·  imagens a gerar: ${faltam.length}`);
 
@@ -195,6 +228,7 @@ async function gerar({ refazer = false, log = console } = {}) {
     // pela memória deixava o Chromium sem endereço de origem, e ele recusava
     // abrir as imagens — saíam 129 retângulos verdes iguais.
     const molde = path.join(RAIZ, '.previa-tmp.html');
+    const { chromium } = require('playwright');
     const navegador = await chromium.launch();
     const pagina = await navegador.newPage({ viewport: { width: LARGURA, height: ALTURA } });
     try {
@@ -218,19 +252,36 @@ async function gerar({ refazer = false, log = console } = {}) {
     vivas.add(arquivo);
     fs.writeFileSync(path.join(PASTA_PAGINAS, arquivo),
       paginaDaAcao({ acao: a, imagem: porAcao.get(a.sid) }));
+    const pessoa = a.coord ? ficha.pessoas[chaveDePessoa(a.coord)] : null;
+    fs.writeFileSync(path.join(PASTA_COMPLETAS, arquivo), paginaCompleta({
+      acao: a,
+      det: a.cod ? ficha.acoes[a.cod] || null : null,
+      resumo: resumoDe(a),
+      publicos: ficha.publicos || [],
+      vinculo: pessoa ? VINCULO[pessoa.v] || null : null,
+      nomeCompleto: pessoa ? pessoa.n : null,
+      foto: (a.coord && FotosCoordenacao.fotoDeCoordenador(a.coord)) || a.rosto || null,
+      capa: capaDe.get(a.sid),
+      imagem: porAcao.get(a.sid),
+      base: BASE,
+      descricao: resumoDaAcao(a),
+    }));
   }
 
   // 4) página de ação que saiu do feed não pode ficar no ar apontando para um
   //    cartão que não existe mais.
   let apagadas = 0;
-  for (const arquivo of fs.readdirSync(PASTA_PAGINAS)) {
-    if (/\.html$/.test(arquivo) && !vivas.has(arquivo)) {
-      fs.unlinkSync(path.join(PASTA_PAGINAS, arquivo)); apagadas += 1;
+  for (const pasta of [PASTA_PAGINAS, PASTA_COMPLETAS]) {
+    for (const arquivo of fs.readdirSync(pasta)) {
+      if (/\.html$/.test(arquivo) && !vivas.has(arquivo)) {
+        fs.unlinkSync(path.join(pasta, arquivo)); apagadas += 1;
+      }
     }
   }
-  // 5) o mesmo para as imagens que nenhuma ação usa mais.
+  // 5) o mesmo para as imagens que nenhuma ação usa mais. No servidor (sem
+  //    imagens) nada se apaga: ele não refaz as que faltariam.
   let sobras = 0;
-  for (const arquivo of fs.readdirSync(PASTA_IMAGENS)) {
+  if (!semImagens) for (const arquivo of fs.readdirSync(PASTA_IMAGENS)) {
     if (/\.jpg$/.test(arquivo) && !capas.has(arquivo)) {
       fs.unlinkSync(path.join(PASTA_IMAGENS, arquivo)); sobras += 1;
     }
@@ -244,7 +295,7 @@ async function gerar({ refazer = false, log = console } = {}) {
 }
 
 if (require.main === module) {
-  gerar({ refazer: process.argv.includes('--refazer') })
+  gerar({ refazer: process.argv.includes('--refazer'), semImagens: process.argv.includes('--sem-imagens') })
     .catch((e) => { console.error(e); process.exit(1); });
 }
 

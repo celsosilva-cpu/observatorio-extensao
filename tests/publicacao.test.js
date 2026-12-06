@@ -108,10 +108,12 @@ test('coleta nova: gera, grava UM commit só com o que mudou, e o site passa a t
     assert.equal(JSON.parse(t.repo.conteudo(`${PASTA}/dados.json`)).acoes.length, 103);
     // Os geradores, na ordem, lendo das tabelas e exigindo o RH. Os retratos
     // vêm antes do feed porque o feed só aponta para o que já está gravado, e a
-    // ficha do feed vem por último porque lê o dados.json recém-escrito.
+    // ficha do feed vem depois porque lê o dados.json recém-escrito, e as
+    // páginas de cada ação fecham a fila porque leem o feed e a ficha prontos.
     assert.deepEqual(t.rodadas.map((x) => x.args), ['scripts/nivel-perfil-discente.js --exportar',
       'scripts/gerar-dados-observatorio.js', 'scripts/gerar-envolvidos.js', 'scripts/gerar-coordenacao.js',
-      'scripts/baixar-retratos.js', 'scripts/gerar-feed.js', 'scripts/gerar-feed-detalhes.js', 'scripts/gerar-feed-equipes.js']);
+      'scripts/baixar-retratos.js', 'scripts/gerar-feed.js', 'scripts/gerar-feed-detalhes.js', 'scripts/gerar-feed-equipes.js',
+      'scripts/gerar-paginas-acao.js --sem-imagens']);
     assert.deepEqual(t.rodadas[1].ambiente, { RH_FONTE: 'tabela', PERFIL_FONTE: 'tabela', OBSERVATORIO_EXIGIR_RH: '1', TZ: 'America/Belem' });
     assert.equal(t.publicador.situacao().ultima.publicado, true);
     // A situação mostra a impressão da chave — e nunca a chave.
@@ -219,6 +221,15 @@ test('só entra no commit o que está na lista de saídas, mesmo que um gerador 
     assert.equal(ehSaida('retratos/559720.html'), false);
     assert.equal(ehSaida('retratos/../.env'), false);
     assert.equal(ehSaida('outra/559720.png'), false);
+    // As páginas das ações (05/12/2026): duas pastas fixas, nome só de
+    // algarismos, extensão .html — nada além disso.
+    assert.equal(ehSaida('a/5845.html'), true);
+    assert.equal(ehSaida('acao/5845.html'), true);
+    assert.equal(ehSaida('acao/pagina.css'), false);
+    assert.equal(ehSaida('acao/x.html'), false);
+    assert.equal(ehSaida('a/5845.js'), false);
+    assert.equal(ehSaida('acao/../.env'), false);
+    assert.equal(ehSaida('acoes/5845.html'), false);
   } finally { t.limpar(); }
 });
 

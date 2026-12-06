@@ -58,8 +58,8 @@ test('a página carrega título, resumo e imagem no cabeçalho', () => {
   assert.match(html, /og:image:width" content="800"/);
   assert.match(html, /twitter:card" content="summary_large_image"/);
   assert.match(html, new RegExp(`og:url" content="${BASE}/a/5845\\.html"`));
-  // O endereço de verdade da ação continua sendo o cartão no feed.
-  assert.match(html, new RegExp(`rel="canonical" href="${BASE}/feed\\.html\\?acao=5845"`));
+  // Para o Google, o endereço de verdade da ação é a página completa.
+  assert.match(html, new RegExp(`rel="canonical" href="${BASE}/acao/5845\\.html"`));
 });
 
 test('gente nenhuma fica nessa página: ela devolve ao cartão', () => {
