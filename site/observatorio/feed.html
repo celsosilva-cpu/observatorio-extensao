@@ -430,6 +430,24 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .folha.cheia{max-height:100%;height:100%;border-radius:0}
 .folha.cheia .puxador{display:none}
 .folha.cheia .folha-corpo{gap:0;padding:6px 16px 26px}
+.p-destaque{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid rgba(247,248,244,.1);
+  padding:10px 0 14px;color:var(--claro);text-align:left;font:inherit;cursor:pointer}
+.p-destaque .th{width:64px;height:64px;flex:none;border-radius:12px;overflow:hidden;background:var(--fundo-2)}
+.p-destaque .th img,.p-destaque .th svg{width:100%;height:100%;object-fit:cover;display:block}
+.p-destaque .tx{flex:1;min-width:0}
+.p-destaque .mt{display:block;font-size:11px;color:var(--medio)}
+.p-destaque .tt{display:block;font-family:var(--titulo);font-size:15px;font-weight:700;color:#fff;line-height:1.25;margin:3px 0;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.p-destaque .lc{display:block;font-size:11px;color:var(--fraco)}
+.p-destaque .chev svg{width:18px;height:18px;fill:none;stroke:var(--claro);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* "Conhecer a equipe" (06/12/2026): abre a equipe numa segunda folha, que sobe
+   por cima do perfil e cobre só parte da tela — o perfil continua ali atrás. */
+.p-equipe{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;margin-top:14px;padding:11px 16px;border-radius:12px;
+  border:1px solid rgba(247,248,244,.25);background:rgba(247,248,244,.04);color:var(--claro);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.p-equipe:hover{background:rgba(247,248,244,.1)}
+.p-equipe svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.scrim-2{z-index:10}
+.folha-2{z-index:11;max-height:78%}
 .p-voltar{align-self:flex-start;background:none;border:0;padding:8px 0;color:var(--vivo);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .p-cara{width:76px;height:76px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:12px 0;
   background:var(--verde);color:var(--vivo);border:1px solid var(--vivo);font-family:var(--titulo);font-size:26px;font-weight:800}
@@ -551,6 +569,16 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       <button class="folha-bt" id="folha-x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="folha-corpo" id="folha-corpo"></div>
+  </section>
+
+  <div class="scrim scrim-2" id="scrim-2" hidden></div>
+  <section class="folha folha-2" id="folha-2" role="dialog" aria-modal="true" aria-labelledby="folha2-eyebrow" aria-hidden="true">
+    <div class="folha-topo">
+      <span class="puxador" aria-hidden="true"></span>
+      <span class="folha-eyebrow" id="folha2-eyebrow">Equipe da ação</span>
+      <button class="folha-bt" id="folha2-x" type="button" aria-label="Fechar a equipe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="folha-corpo" id="folha2-corpo"></div>
   </section>
 
   <div class="boas-vindas" id="boas-vindas" role="dialog" aria-modal="true" aria-labelledby="bv-tit" hidden>
@@ -967,7 +995,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       if (achada && achada.coord && /[?&]quem=1(&|$)/.test(location.search)) {
         setTimeout(function () {
           var fc = window.FotosCoordenacao;
-          abrirPessoa(achada.coord, (fc ? fc.fotoDeCoordenador(achada.coord) : null) || achada.rosto || null);
+          abrirPessoa(achada.coord, (fc ? fc.fotoDeCoordenador(achada.coord) : null) || achada.rosto || null, achada);
         }, 0);
       }
       estado.alvo = null;
@@ -1048,7 +1076,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     var quem = ev.target.closest('.ava.chefe, .quem b, .ir-quem');
     if (quem && acao) {
       var fc = window.FotosCoordenacao;
-      abrirPessoa(acao.coord, (fc && acao.coord ? fc.fotoDeCoordenador(acao.coord) : null) || acao.rosto || null);
+      abrirPessoa(acao.coord, (fc && acao.coord ? fc.fotoDeCoordenador(acao.coord) : null) || acao.rosto || null, acao);
       return;
     }
 
@@ -1241,6 +1269,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   }
 
   function fecharFolha() {
+    if (typeof fecharEquipeSobre === 'function') fecharEquipeSobre();
     folhaEl.classList.remove('aberta');
     folhaEl.setAttribute('aria-hidden', 'true');
     scrimEl.classList.remove('aberta');
@@ -1379,7 +1408,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   // Só existe para a coordenação. Membro de equipe e estudante aparecem no
   // cartão em contagem, nunca em nome: é a mesma régua das outras páginas, e
   // não muda por aqui ser um feed.
-  function corpoDaPessoa(nome, foto, pessoa, dados) {
+  function corpoDaPessoa(nome, foto, pessoa, dados, acao) {
     var acoes = (pessoa.a || []).map(function (c) {
       var f = dados.acoes[c];
       return f ? { cod: c, tt: f.tt, an: f.an, ti: f.ti, te: f.te, cp: f.cp } : null;
@@ -1418,7 +1447,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
           return '<div><strong>' + porTipo[t] + '</strong>' + (porTipo[t] === 1 ? r[0] : r[1]) + '</div>';
         }).join('')
       + '</div>'
-      + '<p class="p-hist">Histórico disponível: ' + esc(periodo) + '</p>';
+      + '<p class="p-hist">Histórico disponível: ' + esc(periodo) + '</p>'
+      + blocoDestaque(acao);
 
     h += '<div><h4 class="p-sec">Trajetória na extensão</h4><div>'
       + acoes.map(function (x) {
@@ -1429,12 +1459,70 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       + '</div></div>';
 
     h += '<p class="f-nota">Coordenação registrada no SIGAA e já lida pela coleta do Observatório — '
-      + 'ações ainda não conferidas não entram nesta conta. O resto da equipe aparece em número, nunca em nome: '
-      + 'no site público, nome e rosto são de quem exerce função pública na ação.</p>';
+      + 'ações ainda não conferidas não entram nesta conta. A equipe inteira de cada ação, '
+      + 'como o SIGAA a registra, abre no botão “Conhecer a equipe”.</p>';
     return h;
   }
 
-  function abrirPessoa(nome, foto) {
+  // A AÇÃO DE ONDE O PERFIL FOI ABERTO, no alto da página da pessoa, e logo
+  // abaixo o botão da equipe (06/12/2026, a pedido do Celso). Sem ação — o
+  // perfil aberto pela trajetória de outra pessoa — não aparece nenhum dos dois.
+  var IC_EQUIPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+  function primeiraMaiuscula(t) { t = String(t || '').toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function blocoDestaque(a) {
+    if (!a) return '';
+    var capa = escolherCapa(a, estado.indice);
+    var th = !capa ? '' : (capa.tipo === 'desenho'
+      ? desenharCapa(a)
+      : '<img src="capas/' + esc(capa.arquivo) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">');
+    var meta = [a.tipo, a.tipoEsp, situacaoNoTempo(a, HOJE)].filter(Boolean).map(primeiraMaiuscula).join(' · ');
+    var onde = [a.campus, a.ch ? a.ch + ' h' : ''].filter(Boolean).join(' · ');
+    return '<h4 class="p-sec">Atividade em destaque</h4>'
+      + '<button class="p-destaque" type="button"><span class="th">' + th + '</span>'
+      + '<span class="tx"><span class="mt">' + esc(meta) + '</span><span class="tt">' + esc(a.tit) + '</span>'
+      + (onde ? '<span class="lc">' + esc(onde) + '</span>' : '') + '</span>'
+      + '<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>'
+      + '<button class="p-equipe" type="button">' + IC_EQUIPE + 'Conhecer a equipe</button>';
+  }
+
+  // A SEGUNDA FOLHA: a equipe sobe por cima do perfil, sem tirá-lo da tela.
+  var folha2El = document.getElementById('folha-2');
+  var folha2Corpo = document.getElementById('folha2-corpo');
+  var scrim2El = document.getElementById('scrim-2');
+  var foco2 = null;
+  function abrirEquipeSobre(a) {
+    if (!a) return;
+    pedirEquipes().then(function (d) {
+      var gente = d && d.acoes ? d.acoes[String(a.sid)] : null;
+      folha2Corpo.innerHTML = gente && gente.length
+        ? corpoDaEquipe(gente, (d && d.funcoes) || [], a)
+        : '<p class="f-nota">O SIGAA não registrou a equipe desta ação.</p>';
+      folha2Corpo.scrollTop = 0;
+      foco2 = document.activeElement;
+      scrim2El.hidden = false;
+      scrim2El.classList.add('aberta');
+      folha2El.classList.add('aberta');
+      folha2El.setAttribute('aria-hidden', 'false');
+      document.getElementById('folha2-x').focus();
+    });
+  }
+  function fecharEquipeSobre() {
+    if (!folha2El.classList.contains('aberta')) return;
+    folha2El.classList.remove('aberta');
+    folha2El.setAttribute('aria-hidden', 'true');
+    scrim2El.classList.remove('aberta');
+    setTimeout(function () { if (!folha2El.classList.contains('aberta')) scrim2El.hidden = true; }, 260);
+    if (foco2 && foco2.focus) foco2.focus();
+    foco2 = null;
+  }
+  document.getElementById('folha2-x').addEventListener('click', fecharEquipeSobre);
+  scrim2El.addEventListener('click', fecharEquipeSobre);
+  // Esc fecha primeiro a folha de cima; a do perfil só no Esc seguinte.
+  window.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && folha2El.classList.contains('aberta')) { ev.stopPropagation(); fecharEquipeSobre(); }
+  }, true);
+
+  function abrirPessoa(nome, foto, acao) {
     pedirFicha().then(function (d) {
       if (!d) return;
       if (!FICHA.publicos) FICHA.publicos = d.publicos || [];
@@ -1444,11 +1532,14 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
         abrirFolha('Conheça quem faz acontecer', '<div class="f-pessoa"><span class="cara">'
           + (foto ? '<img src="' + esc(foto) + '" alt="" aria-hidden="true">' : esc(iniciais(nome)))
           + '</span><div><div class="nm">' + esc(nomeCurto(nome)) + '</div><div class="vc">Coordenação</div></div></div>'
-          + '<p class="f-nota">Esta ação ainda não passou pela coleta detalhada, então o Observatório ainda não tem o histórico desta coordenação.</p>', false);
+          + '<p class="f-nota">Esta ação ainda não passou pela coleta detalhada, então o Observatório ainda não tem o histórico desta coordenação.</p>'
+          + blocoDestaque(acao), false);
+        FICHA.acaoDoPerfil = acao || null;
         return;
       }
-      var volta = function () { abrirPessoa(nome, foto); };
-      abrirFolha('Conheça quem faz acontecer', corpoDaPessoa(nome, foto, pessoa, d), false, true);
+      var volta = function () { abrirPessoa(nome, foto, acao); };
+      FICHA.acaoDoPerfil = acao || null;
+      abrirFolha('Conheça quem faz acontecer', corpoDaPessoa(nome, foto, pessoa, d, acao), false, true);
       FICHA.pessoaAberta = volta;
     });
   }
@@ -1460,6 +1551,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   });
   folhaCorpo.addEventListener('click', function (ev) {
     if (ev.target.closest('.p-voltar')) { fecharFolha(); return; }
+    if (ev.target.closest('.p-equipe')) { abrirEquipeSobre(FICHA.acaoDoPerfil); return; }
+    if (ev.target.closest('.p-destaque')) { if (FICHA.acaoDoPerfil) abrirAcao(FICHA.acaoDoPerfil, null, FICHA.pessoaAberta); return; }
     var linha = ev.target.closest('.f-linha-acao');
     if (!linha) return;
     abrirAcao(null, linha.dataset.cod, FICHA.pessoaAberta);
