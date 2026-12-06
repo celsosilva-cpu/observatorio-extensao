@@ -57,9 +57,9 @@
     "5770.webp": {
       "sid": "5770",
       "titulo": "QGIS APLICADO ÀS CIÊNCIAS AGRÁRIAS: GEOPROCESSAMENTO, ANÁLISE ESPACIAL E AGRICULTURA DIGITAL",
-      "universo": "Geotecnologias",
-      "tratamento": "reportagem",
-      "em": "2026-12-06"
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 05\"",
+      "substitui": "capa gerada pela API em 2026-12-06 (direção em capas-proprias.js)"
     },
     "5771.webp": {
       "sid": "5771",
@@ -150,9 +150,9 @@
     "5880.webp": {
       "sid": "5880",
       "titulo": "1º SIMPOSIO DE PESQUISAS E EXPERIÊNCIAS DA AGRICULTURA FAMILIAR POVOS E COMUNIDADES TRADICIONAIS",
-      "universo": "Comunidades e territórios",
-      "tratamento": "reportagem",
-      "em": "2026-12-06"
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 05\"",
+      "substitui": "capa gerada pela API em 2026-12-06 (direção em capas-proprias.js)"
     },
     "5891.webp": {
       "sid": "5891",
@@ -293,6 +293,42 @@
       "titulo": "“O MERCADO DE PETRÓLEO NA ATUALIDADE: PRINCIPAIS EMPRESAS, OPORTUNIDADES DE EMPREGO E PERSPECTIVAS DE CARREIRA PARA OS PROFISSIONAIS DO SETOR”",
       "em": "2026-12-06",
       "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 04\""
+    },
+    "5859.webp": {
+      "sid": "5859",
+      "titulo": "5 Mostra de Ecologia",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 05\""
+    },
+    "5841.webp": {
+      "sid": "5841",
+      "titulo": "Diálogos Literários: Consciência Negra",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 05\""
+    },
+    "5825.webp": {
+      "sid": "5825",
+      "titulo": "GEAS Carajás vai à Mina Serra Norte visita II",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 05\""
+    },
+    "5873.webp": {
+      "sid": "5873",
+      "titulo": "O MUSEU VAI À PRAÇA- Abordagem inclusiva em educação com Serpentes e Lagartos",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 05\""
+    },
+    "5835.webp": {
+      "sid": "5835",
+      "titulo": "Oficina de Redação Científica - Pro-Semeia",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 05\""
+    },
+    "5866.webp": {
+      "sid": "5866",
+      "titulo": "Promoção da Saúde Única e do Bem-Estar Animal: Ação Extensionista de Adoção Responsável de Cães e Gatos e Vacinação Antirrábica.",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 05\""
     }
   }
 }
