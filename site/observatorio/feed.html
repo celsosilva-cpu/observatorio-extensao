@@ -126,9 +126,14 @@ header > *{pointer-events:auto}
 .miudos b{color:var(--claro);font-weight:600}
 .card.aberto .miudos{-webkit-line-clamp:none;overflow:visible}
 
-/* O véu: sem ele o texto branco some em cima de uma capa clara. Começa quase
-   transparente no alto, para a imagem respirar, e fecha embaixo, onde lê-se. */
-.veu{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,36,30,.04) 0%,rgba(12,36,30,.10) 36%,rgba(12,36,30,.42) 50%,rgba(12,36,30,.86) 60%,rgba(12,36,30,.97) 72%,rgba(12,36,30,.99) 100%)}
+/* O véu, em três zonas (orientação do Celso, 06/12/2026):
+   • no alto, uma sombra NEUTRA curta que protege o cabeçalho;
+   • no meio, nada: a foto com as cores dela, sem filtro verde;
+   • embaixo, o degradê que entrega a foto ao painel — só aqui entra o verde,
+     que é a cor da interface, não da imagem. */
+.veu{position:absolute;inset:0;z-index:1;background:
+  linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.16) calc(var(--cab,150px) * .75),rgba(0,0,0,0) calc(var(--cab,150px) + 40px)),
+  linear-gradient(180deg,rgba(12,36,30,0) 40%,rgba(12,36,30,.45) 50%,rgba(12,36,30,.86) 60%,rgba(12,36,30,.97) 72%,rgba(12,36,30,.99) 100%)}
 /* O MOVIMENTO DA CAPA. Imagem parada que cresce devagar: o olho lê como vídeo,
    e não custa um byte a mais nem um arquivo novo. Só roda no cartão que está
    na tela (classe .vendo), para não torrar bateria com 579 capas se mexendo.
