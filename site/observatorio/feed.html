@@ -5,24 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Feed da Extensão — Observatório da Extensão da UFRA</title>
 <meta name="description" content="A agenda da extensão da UFRA num feed vertical de celular: o que está com inscrição aberta, o que está em cartaz e o que acabou de acontecer." />
-<meta name="theme-color" content="#04342C" />
+<meta name="theme-color" content="#0C241E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
 /* Esta página NÃO carrega escala-painel.js de propósito. Aquele sistema foi
    feito para painel em tela grande, com zoom na raiz; aqui o alvo é o celular,
    onde o card ocupa a tela inteira e o zoom atrapalharia o scroll-snap. */
 :root{
-  --fundo:#04342C; --fundo-2:#085041; --verde:#0F6E56;
-  --claro:#E1F5EE; --medio:#9FE1CB; --fraco:#5DCAA5;
+  /* FEED DA EXTENSÃO 2.0 — proposta B, "Conexões" (05/12/2026). Paleta
+     consolidada: Deep Forest no fundo (a experiência imersiva), Amazon Forest
+     nas superfícies, Living Green SÓ no que pede toque ou atenção, Solar nos
+     destaques editoriais e o laranja tropical no prazo que aperta. */
+  --fundo:#0C241E; --fundo-2:#103F35; --verde:#164B3D;
+  --claro:#F7F8F4; --medio:#B4D5C6; --fraco:#84B6A1;
+  --vivo:#B9F06A; --no-vivo:#0C241E; --solar:#D8BA80; --tropical:#FFB978;
+  --titulo:'Sora','Inter',system-ui,sans-serif;
   --topo:env(safe-area-inset-top,0px); --base:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{
-  background:#06211c;color:var(--claro);
-  font-family:'IBM Plex Sans',system-ui,sans-serif;
+  background:#06140f;color:var(--claro);
+  font-family:'Inter',system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;overflow:hidden;
 }
 /* No computador a página não vira grade: fica uma coluna com proporção de
@@ -35,51 +41,61 @@ body{
 /* O topo NÃO ocupa altura: ele flutua sobre a capa, para o cartão ser a tela
    inteira do celular. O degradê escuro é o que segura a leitura dos
    controles quando a imagem de baixo for clara. */
-header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(10px + var(--topo)) 15px 16px;background:linear-gradient(180deg,rgba(4,52,44,.80) 0%,rgba(4,52,44,.62) 48%,rgba(4,52,44,.30) 80%,rgba(4,52,44,0) 100%);pointer-events:none}
+header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(10px + var(--topo)) 15px 16px;background:linear-gradient(180deg,rgba(12,36,30,.80) 0%,rgba(12,36,30,.62) 48%,rgba(12,36,30,.30) 80%,rgba(12,36,30,0) 100%);pointer-events:none}
 header > *{pointer-events:auto}
-.marca{font-size:10px;letter-spacing:.09em;color:var(--fraco);text-transform:uppercase;text-shadow:0 1px 5px rgba(4,33,28,.7)}
+.marca{font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--vivo);text-transform:uppercase;text-shadow:0 1px 5px rgba(5,20,16,.7)}
 .titulo-topo{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:2px 0 11px}
-.titulo-topo h1{font-size:18px;font-weight:600;letter-spacing:-.01em;text-shadow:0 1px 6px rgba(4,33,28,.65)}
+.titulo-topo h1{font-family:var(--titulo);font-size:19px;font-weight:700;letter-spacing:-.03em;text-shadow:0 1px 6px rgba(5,20,16,.65)}
 #busca{
   width:0;min-width:0;flex:1;background:var(--verde);border:0;border-radius:18px;
   color:var(--claro);font:inherit;font-size:13px;padding:7px 12px;transition:width .2s;
 }
-#busca::placeholder{color:var(--fraco)}
-#busca:focus{outline:2px solid var(--medio)}
-.abas{display:flex;gap:5px}
+#busca::placeholder{color:var(--medio)}
+/* A BUSCA VIRA LUPA. A frase "O que você quer aprender?" não cabe ao lado do
+   título num celular; espremida, virava "O que voc". Fechada, fica só a lupa;
+   um toque e o campo toma a linha do título, com a frase inteira. */
+#busca{display:none}
+.lupa{flex:none;width:36px;height:34px;margin-left:auto;border-radius:999px;border:1px solid rgba(247,248,244,.45);background:rgba(12,36,30,.45);color:var(--claro);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.lupa svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.lupa.ativo{background:var(--vivo);color:var(--no-vivo);border-color:var(--vivo)}
+.titulo-topo.buscando h1,.titulo-topo.buscando .lupa{display:none}
+.titulo-topo.buscando #busca{display:block}
+#busca:focus{outline:2px solid var(--vivo)}
+.abas{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-right:-15px;padding-right:15px}
+.abas::-webkit-scrollbar{display:none}
 .aba{
-  background:rgba(4,52,44,.45);border:0;color:var(--claro);font:inherit;font-size:11px;
+  background:rgba(12,36,30,.45);border:0;color:var(--claro);font:inherit;font-size:11px;
   padding:5px 11px;border-radius:20px;cursor:pointer;white-space:nowrap;
 }
-.aba[aria-selected="true"]{background:var(--claro);color:var(--fundo);font-weight:600}
+.aba[aria-selected="true"]{background:var(--vivo);color:var(--no-vivo);font-weight:700}
 .aba .n{opacity:.65;margin-left:4px}
 /* UM BOTÃO NO LUGAR DE DOIS MENUS. Campus e tipo ocupavam uma fileira inteira
    do topo o tempo todo, e quase nunca se mexe neles. Viraram um botão: a capa
    ganha essa fileira de volta e os filtros continuam a um toque de distância. */
 .btn-filtros{
   display:inline-flex;align-items:center;gap:6px;flex:none;
-  background:rgba(4,52,44,.45);border:1px solid rgba(225,245,238,.45);
+  background:rgba(12,36,30,.45);border:1px solid rgba(247,248,244,.45);
   color:var(--claro);font:inherit;font-size:11.5px;
   padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;
 }
 .btn-filtros svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.btn-filtros:hover{background:rgba(4,52,44,.7)}
+.btn-filtros:hover{background:rgba(12,36,30,.7)}
 /* Aberto, ou com filtro ligado, o botão acende: senão o leitor não tem como
    saber que está vendo só uma parte da agenda. */
-.btn-filtros[aria-expanded="true"],.btn-filtros.ativo{background:var(--claro);color:var(--fundo);border-color:var(--claro);font-weight:600}
+.btn-filtros[aria-expanded="true"],.btn-filtros.ativo{background:var(--vivo);color:var(--no-vivo);border-color:var(--vivo);font-weight:700}
 .btn-filtros .n:not(:empty){
-  background:var(--verde);color:var(--claro);border-radius:999px;
+  background:var(--no-vivo);color:var(--vivo);border-radius:999px;
   font-size:9.5px;min-width:15px;padding:1px 4px;text-align:center;
 }
 /* A gaveta: só aparece ao toque, e por isso pode ser larga e folgada. */
 .filtros{
   display:flex;flex-direction:column;gap:9px;margin-top:9px;padding:11px;
-  background:rgba(4,52,44,.93);backdrop-filter:blur(4px);
-  border:1px solid rgba(225,245,238,.2);border-radius:13px;
+  background:rgba(12,36,30,.93);backdrop-filter:blur(4px);
+  border:1px solid rgba(247,248,244,.2);border-radius:13px;
 }
 .filtros[hidden]{display:none}
 .filtros label{display:block;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--fraco);margin-bottom:4px}
-.filtros select,#busca{background:rgba(15,110,86,.92);backdrop-filter:blur(3px)}
+.filtros select,#busca{background:rgba(22,75,61,.92);backdrop-filter:blur(3px)}
 .filtros select{
   width:100%;background:var(--verde);border:0;border-radius:var(--r,8px);
   color:var(--claro);font:inherit;font-size:12.5px;padding:8px;cursor:pointer;
@@ -100,14 +116,14 @@ header > *{pointer-events:auto}
 /* EM MIÚDOS: a tradução da palavra técnica do título. Vem logo abaixo do h2,
    menor e em verde claro, para ler como legenda e não competir com o título. */
 .miudos{margin-top:7px;font-size:12.5px;line-height:1.45;color:var(--medio);
-  text-shadow:0 1px 6px rgba(4,33,28,.6);max-width:30em;
+  text-shadow:0 1px 6px rgba(5,20,16,.6);max-width:30em;
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .miudos b{color:var(--claro);font-weight:600}
 .card.aberto .miudos{-webkit-line-clamp:none;overflow:visible}
 
 /* O véu: sem ele o texto branco some em cima de uma capa clara. Começa quase
    transparente no alto, para a imagem respirar, e fecha embaixo, onde lê-se. */
-.veu{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,52,44,.04) 0%,rgba(4,52,44,.10) 36%,rgba(4,52,44,.42) 50%,rgba(4,52,44,.86) 60%,rgba(4,52,44,.97) 72%,rgba(4,52,44,.99) 100%)}
+.veu{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,36,30,.04) 0%,rgba(12,36,30,.10) 36%,rgba(12,36,30,.42) 50%,rgba(12,36,30,.86) 60%,rgba(12,36,30,.97) 72%,rgba(12,36,30,.99) 100%)}
 /* O MOVIMENTO DA CAPA. Imagem parada que cresce devagar: o olho lê como vídeo,
    e não custa um byte a mais nem um arquivo novo. Só roda no cartão que está
    na tela (classe .vendo), para não torrar bateria com 579 capas se mexendo.
@@ -124,7 +140,7 @@ header > *{pointer-events:auto}
 @keyframes capaCresce{from{transform:scale(1.02)}to{transform:scale(1.15)}}
 @keyframes capaRecua{from{transform:scale(1.15)}to{transform:scale(1.02)}}
 .selo{
-  position:absolute;right:9px;top:calc(150px + var(--topo));z-index:2;background:rgba(4,52,44,.72);color:var(--medio);
+  position:absolute;right:9px;top:calc(150px + var(--topo));z-index:2;background:rgba(12,36,30,.72);color:var(--medio);
   font-size:9px;padding:3px 7px;border-radius:6px;letter-spacing:.02em;
 }
 /* O cabeçalho flutua POR CIMA do cartão, então o texto do cartão tem um teto:
@@ -147,21 +163,21 @@ header > *{pointer-events:auto}
 /* O circulo de quem coordena e o unico que pode ter rosto, entao ele manda:
    maior, com aro claro e POR CIMA dos outros. Sem o z-index, os circulos de
    iniciais tapam metade dele, porque vem depois no codigo. */
-.ava.chefe{width:42px;height:42px;border-color:var(--medio);position:relative;z-index:2;font-size:13px}
+.ava.chefe{width:44px;height:44px;border-color:var(--vivo);position:relative;z-index:2;font-size:13px}
 .ava.rosto{position:relative;overflow:hidden}
 .ava.rosto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .quem{min-width:0}
-.quem b{display:block;font-size:14px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quem b{display:block;font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .estado{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:7px 14px;border-radius:999px;background:var(--verde);color:var(--claro);font-weight:600;margin-top:11px}
 .estado svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.estado.aberta{background:var(--medio);color:var(--fundo);font-weight:600}
-.estado.breve{background:#FAC775;color:#412402;font-weight:600}
-.estado.cartaz{background:var(--fraco);color:var(--fundo);font-weight:600}
-.carimbo{float:right;text-transform:none;letter-spacing:0;opacity:.8}
+.estado.aberta{background:var(--vivo);color:var(--no-vivo);font-weight:700}
+.estado.breve{background:var(--tropical);color:#3D1F00;font-weight:700}
+.estado.cartaz{background:var(--medio);color:var(--no-vivo);font-weight:700}
+.carimbo{float:right;text-transform:none;letter-spacing:0;font-weight:500;color:var(--medio)}
 .volta{color:var(--fraco);text-decoration:none}
 .volta:hover{color:var(--medio)}
-.classe{font-size:10.5px;letter-spacing:.08em;color:var(--medio);margin:0 0 5px;text-transform:uppercase;font-weight:600;text-shadow:0 1px 6px rgba(4,33,28,.6)}
-h2{color:#fff;font-size:23px;font-weight:700;line-height:1.14;letter-spacing:-.02em;text-shadow:0 2px 10px rgba(4,33,28,.5);
+.classe{font-size:10.5px;letter-spacing:.08em;color:var(--vivo);margin:0 0 6px;text-transform:uppercase;font-weight:700;text-shadow:0 1px 6px rgba(5,20,16,.6)}
+h2{font-family:var(--titulo);color:#fff;font-size:24px;font-weight:800;line-height:1.12;letter-spacing:-.035em;text-shadow:0 2px 10px rgba(5,20,16,.5);
    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 /* Título longo fica em duas linhas; um toque abre o resto. */
 .card.aberto h2{-webkit-line-clamp:unset;overflow:visible}
@@ -172,34 +188,36 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .linha{font-size:13px;color:var(--claro);display:flex;gap:9px;align-items:center}
 .linha i{flex:0 0 16px;height:16px;opacity:.85;font-style:normal;display:flex;align-items:center;justify-content:center}
 .linha svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.linha .div{width:1px;height:15px;background:rgba(225,245,238,.28);margin:0 3px;flex:none}
+.linha .div{width:1px;height:15px;background:rgba(247,248,244,.28);margin:0 3px;flex:none}
 /* AS VAGAS SAEM DA CAIXA. A caixa verde cobrava 10 px de cada lado — o único
    trecho do cartão mais estreito que os outros — e duas linhas de altura para
    dizer dois números. Vira UMA linha, da largura do resto, com o número em
    destaque e o resto em voz baixa; o fio fino embaixo mostra quanto já foi. */
 .conta{margin-top:11px}
 .conta p{font-size:13px;color:var(--claro);line-height:1.3}
-.conta b{font-size:16px;font-weight:700;color:#fff;margin-right:4px}
+.conta b{font-family:var(--titulo);font-size:17px;font-weight:800;color:#fff;margin-right:5px}
 .conta .dito{color:var(--medio)}
-.barra{height:3px;background:rgba(225,245,238,.22);border-radius:2px;overflow:hidden;margin-top:7px}
-.barra div{height:100%;background:var(--medio);border-radius:2px}
+.barra{height:3px;background:rgba(247,248,244,.22);border-radius:2px;overflow:hidden;margin-top:7px}
+.barra div{height:100%;background:var(--vivo);border-radius:2px}
 .acao{padding:13px 0 7px}
 .botao{
-  display:block;width:100%;text-align:center;font-size:13.5px;font-weight:600;
-  padding:11px;border-radius:24px;background:var(--claro);color:var(--fundo);
+  display:block;width:100%;text-align:center;font-size:14px;font-weight:700;
+  padding:12px;border-radius:30px;background:var(--vivo);color:var(--no-vivo);
   text-decoration:none;border:0;cursor:pointer;font-family:inherit;
 }
 .botao.vazado{background:none;color:var(--claro);border:1px solid var(--fraco)}
+.botao:disabled{background:rgba(247,248,244,.14);color:var(--medio);cursor:default}
+.botao:focus-visible{outline:2px solid var(--claro);outline-offset:3px}
 /* Os ícones ficam à direita, acima do botão, como no reels. */
 .lado{display:flex;flex-direction:column;gap:9px;align-items:center;align-self:flex-end;order:-1;padding-bottom:12px;flex:0 0 auto}
 .lado button{background:none;border:0;color:var(--medio);cursor:pointer;font:inherit;
   display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;width:46px}
-.lado button[aria-pressed="true"]{color:#FAC775}
+.lado button[aria-pressed="true"]{color:var(--vivo)}
 .lado svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
 .lado span{font-size:8px}
-.lado button{background:rgba(4,52,44,.58);border-radius:13px;padding:9px 0 7px;width:52px}
-.lado button:hover{background:rgba(4,52,44,.78)}
+.lado button{background:rgba(12,36,30,.58);border-radius:13px;padding:9px 0 7px;width:52px}
+.lado button:hover{background:rgba(12,36,30,.78)}
 .dica{text-align:center;font-size:10px;color:var(--fraco);padding:0}
 .vazio{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:11px;padding:30px;text-align:center}
@@ -211,8 +229,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .passagem{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:9px;padding:34px;text-align:center}
 .passagem .fim{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--fraco)}
-.passagem .risco{width:34px;height:2px;background:var(--medio);border-radius:2px;opacity:.55;margin:2px 0}
-.passagem h2{font-size:23px;line-height:1.2;-webkit-line-clamp:none;cursor:default}
+.passagem .risco{width:34px;height:3px;background:var(--vivo);border-radius:2px;opacity:.55;margin:2px 0}
+.passagem h2{font-size:26px;line-height:1.2;-webkit-line-clamp:none;cursor:default}
 .passagem p{font-size:12.5px;color:var(--medio);line-height:1.55;max-width:290px}
 .passagem .n{font-size:12px;color:var(--claro);font-weight:600}
 .passagem .dica{margin-top:8px}
@@ -270,24 +288,24 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   transform:translateY(102%);transition:transform .28s cubic-bezier(.4,0,.1,1);visibility:hidden;
 }
 .folha.aberta{transform:none;visibility:visible}
-.folha-topo{position:relative;display:flex;align-items:center;gap:10px;padding:14px 15px 9px;border-bottom:1px solid rgba(225,245,238,.14);flex:none}
-.puxador{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:2px;background:rgba(225,245,238,.28)}
-.folha-eyebrow{flex:1;min-width:0;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--medio);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.folha-bt{width:30px;height:30px;flex:none;border-radius:9px;border:1px solid rgba(225,245,238,.25);background:none;color:var(--claro);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.folha-bt:hover{background:rgba(225,245,238,.1)}
+.folha-topo{position:relative;display:flex;align-items:center;gap:10px;padding:14px 15px 9px;border-bottom:1px solid rgba(247,248,244,.14);flex:none}
+.puxador{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:2px;background:rgba(247,248,244,.28)}
+.folha-eyebrow{flex:1;min-width:0;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--vivo);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folha-bt{width:30px;height:30px;flex:none;border-radius:9px;border:1px solid rgba(247,248,244,.25);background:none;color:var(--claro);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.folha-bt:hover{background:rgba(247,248,244,.1)}
 .folha-bt[hidden]{display:none}
 .folha-bt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .folha-corpo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 15px 22px;display:flex;flex-direction:column;gap:15px}
 .folha-corpo::-webkit-scrollbar{width:0}
-.f-tit{font-size:17px;font-weight:700;color:#fff;line-height:1.22;letter-spacing:-.01em}
+.f-tit{font-family:var(--titulo);font-size:18px;font-weight:800;color:#fff;line-height:1.22;letter-spacing:-.01em}
 .f-cod{display:inline-block;margin-top:8px;font-size:11px;font-weight:600;color:var(--claro);background:var(--verde);border-radius:20px;padding:4px 10px;letter-spacing:.02em}
-.f-sec{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--fraco);padding-bottom:7px;border-bottom:1px solid rgba(225,245,238,.14);margin-bottom:9px}
+.f-sec{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--fraco);padding-bottom:7px;border-bottom:1px solid rgba(247,248,244,.14);margin-bottom:9px}
 .f-nums{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.f-num{border:1px solid rgba(225,245,238,.16);border-radius:12px;padding:10px 12px;background:rgba(15,110,86,.22)}
+.f-num{border:1px solid rgba(247,248,244,.16);border-radius:12px;padding:10px 12px;background:rgba(22,75,61,.22)}
 .f-num .lab{display:block;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--medio);line-height:1.3}
-.f-num .n{display:block;font-size:22px;font-weight:700;color:#fff;margin-top:5px;letter-spacing:-.02em}
+.f-num .n{display:block;font-family:var(--titulo);font-size:22px;font-weight:800;color:#fff;margin-top:5px;letter-spacing:-.02em}
 .f-num .n.mudo{font-size:12.5px;font-weight:500;color:var(--fraco);letter-spacing:0;line-height:1.3}
-.f-campo{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid rgba(225,245,238,.1);font-size:13px}
+.f-campo{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid rgba(247,248,244,.1);font-size:13px}
 .f-campo:last-child{border-bottom:none}
 .f-campo .k{color:var(--medio)}
 .f-campo .v{color:var(--claro);font-weight:600}
@@ -296,21 +314,21 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .f-tags span{font-size:11px;color:var(--claro);background:var(--verde);border-radius:20px;padding:4px 10px}
 .f-resumo{font-size:13px;line-height:1.6;color:var(--claro);white-space:pre-line}
 .f-resumo.mudo{color:var(--fraco);font-style:italic}
-.f-sigaa{display:block;text-align:center;border:1px solid rgba(225,245,238,.3);border-radius:999px;padding:11px;color:var(--claro);text-decoration:none;font-size:13.5px;font-weight:600}
-.f-sigaa:hover{background:rgba(225,245,238,.1)}
+.f-sigaa{display:block;text-align:center;border:1px solid rgba(247,248,244,.3);border-radius:999px;padding:11px;color:var(--claro);text-decoration:none;font-size:13.5px;font-weight:600}
+.f-sigaa:hover{background:rgba(247,248,244,.1)}
 /* Cabeçalho da ficha de pessoa: o retrato aqui é grande porque a ficha é dela. */
 .f-pessoa{display:flex;align-items:center;gap:13px}
-.f-pessoa .cara{width:62px;height:62px;flex:none;border-radius:50%;overflow:hidden;background:var(--fraco);color:var(--fundo);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;border:2px solid var(--medio)}
+.f-pessoa .cara{width:68px;height:68px;flex:none;border-radius:50%;overflow:hidden;background:var(--verde);color:var(--vivo);display:flex;align-items:center;justify-content:center;font-family:var(--titulo);font-size:22px;font-weight:800;border:2px solid var(--vivo)}
 .f-pessoa .cara img,.f-pessoa .cara svg{width:100%;height:100%;object-fit:cover;display:block}
 /* Com a capa dentro, o círculo não precisa do verde claro por trás nem do
    número: a contagem já está escrita ao lado, em "13 pessoas na equipe". */
 .f-pessoa .cara.tem-capa{background:var(--fundo-2);border-color:var(--fraco)}
-.f-pessoa .nm{font-size:17px;font-weight:700;color:#fff;line-height:1.2}
+.f-pessoa .nm{font-family:var(--titulo);font-size:19px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.2}
 .f-pessoa .vc{font-size:12px;color:var(--medio);margin-top:3px}
-.f-linha-acao{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(225,245,238,.1);padding:10px 0;color:inherit;font:inherit;cursor:pointer}
+.f-linha-acao{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(247,248,244,.1);padding:10px 0;color:inherit;font:inherit;cursor:pointer}
 .f-linha-acao:last-child{border-bottom:none}
-.f-linha-acao:hover{background:rgba(225,245,238,.05)}
-.f-linha-acao .ano{flex:0 0 34px;font-size:12px;font-weight:700;color:var(--medio);padding-top:1px}
+.f-linha-acao:hover{background:rgba(247,248,244,.05)}
+.f-linha-acao .ano{flex:0 0 34px;font-size:12px;font-weight:700;color:var(--solar);padding-top:1px}
 .f-linha-acao .tx{min-width:0;flex:1}
 .f-linha-acao .tx b{display:block;font-size:13px;font-weight:600;color:var(--claro);line-height:1.3;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -322,7 +340,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .f-grupo{font-size:11px;color:var(--medio);margin:0 0 7px;font-weight:600}
 .f-gente{display:flex;flex-direction:column}
 .f-gente + .f-grupo{margin-top:15px}
-.f-linha-gente{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(225,245,238,.1)}
+.f-linha-gente{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(247,248,244,.1)}
 .f-linha-gente:last-child{border-bottom:none}
 .f-linha-gente .cara{width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;background:var(--verde);
   color:var(--claro);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;
@@ -330,7 +348,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .f-linha-gente .cara img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 /* QUEM COORDENA ABRE A LISTA, e com o rosto um pouco maior. Numa ação de
    treze pessoas todas as linhas iguais não dizem quem responde por ela. */
-.f-linha-gente.manda .cara{width:46px;height:46px;border:2px solid var(--medio)}
+.f-linha-gente.manda .cara{width:46px;height:46px;border:2px solid var(--vivo)}
 .f-linha-gente.manda .tx b{font-size:14px;color:#fff}
 .f-linha-gente.manda .tx span{color:var(--medio)}
 .f-linha-gente .tx{min-width:0;flex:1}
@@ -339,7 +357,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 /* O retrato e o nome de quem coordena viram área de toque no cartão. */
 .ava.chefe{cursor:pointer}
 .quem b{cursor:pointer}
-.quem .seta{font-weight:400;color:var(--medio);margin-left:3px}
+.quem .seta{font-weight:400;color:var(--vivo);margin-left:4px}
+.quem small{display:block;font-size:11.5px;color:var(--medio);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .quem b:focus-visible,.ava.chefe:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:no-preference){ #feed{scroll-behavior:smooth} }
 </style>
@@ -348,16 +367,17 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 
 <div class="telefone">
   <header>
-    <p class="marca"><a class="volta" href="index.html">← Observatório</a><span id="carimbo" class="carimbo"></span></p>
+    <p class="marca"><a class="volta" href="index.html">← UFRA · PROEX</a><span id="carimbo" class="carimbo"></span></p>
     <div class="titulo-topo">
       <h1>Feed da Extensão</h1>
-      <input id="busca" type="search" placeholder="Buscar" aria-label="Buscar pelo título" />
+      <button id="lupa" class="lupa" type="button" aria-label="Buscar: o que você quer aprender?" aria-controls="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <input id="busca" type="search" placeholder="O que você quer aprender?" aria-label="Buscar pelo título" />
       <button id="btn-filtros" class="btn-filtros" type="button" aria-expanded="false" aria-controls="filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12M19 7h2M3 17h4M11 17h10"/><circle cx="17" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Filtros<span class="n"></span></button>
     </div>
     <div class="abas" role="tablist" aria-label="Onde a ação está no tempo">
       <button class="aba" role="tab" data-aba="abertas" aria-selected="true">Inscrições abertas<span class="n"></span></button>
-      <button class="aba" role="tab" data-aba="cartaz" aria-selected="false">Em cartaz<span class="n"></span></button>
-      <button class="aba" role="tab" data-aba="passou" aria-selected="false">Já aconteceu<span class="n"></span></button>
+      <button class="aba" role="tab" data-aba="cartaz" aria-selected="false">Acontecendo agora<span class="n"></span></button>
+      <button class="aba" role="tab" data-aba="passou" aria-selected="false">Nossa trajetória<span class="n"></span></button>
     </div>
     <div class="filtros" id="filtros" hidden>
       <div>
@@ -555,14 +575,13 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     } else if (a.pubEst) {
       // Expectativa de quem cadastrou, e dito como tal — não é medição.
       caixa = '<div class="conta"><p><b>' + a.pubEst + '</b>'
-        + '<span class="dito">pessoas · estimativa do cadastro</span></p></div>';
+        + '<span class="dito">pessoas · público previsto no cadastro</span></p></div>';
     }
 
     var botao = aberta
       ? (link ? '<a class="botao" href="' + esc(link) + '" target="_blank" rel="noopener">Inscrever-se no SIGAA</a>'
               : '<button class="botao" disabled>Sem link público</button>')
-      : (link ? '<a class="botao vazado" href="' + esc(link) + '" target="_blank" rel="noopener">Ver no SIGAA</a>'
-              : '<button class="botao vazado" disabled>Sem link público</button>');
+      : '<button class="botao conhecer" type="button">Conhecer esta atividade</button>';
 
     var avat = a.avat && a.avat.length ? a.avat : (a.coord ? [iniciais(a.coord)] : []);
     var fora = a.eq && a.eq.total ? a.eq.total - avat.length : 0;
@@ -586,7 +605,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     var nomes = a.coord
       ? '<div class="pilha" role="button" tabindex="0" aria-label="Ver quem está na equipe">' + pilha + '</div>'
         + '<div class="quem"><b role="button" tabindex="0" aria-label="Ver quem coordena: ' + esc(nomeCurto(a.coord)) + '">'
-        + esc(nomeCurto(a.coord)) + ' · Coordenação<span class="seta" aria-hidden="true">›</span></b></div>'
+        + esc(nomeCurto(a.coord)) + '<span class="seta" aria-hidden="true">›</span></b>'
+        + '<small>Coordenação' + (a.eq && a.eq.total > 1 ? ' · equipe de ' + a.eq.total + ' pessoas' : '') + '</small></div>'
       : '';
 
     return '<article class="card ' + movimentoDaCapa(a) + '" data-sid="' + esc(a.sid) + '" data-aba="' + aba + '">'
@@ -602,9 +622,9 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       + '<div class="acao">' + botao + '</div>'
       + '<p class="dica">Deslize para a próxima ↑</p>'
       + '</div><div class="lado">'
-      + '<button class="salvar" aria-pressed="' + salvo + '" aria-label="Salvar">' + icone(I_SALVAR) + '<span>Salvar</span></button>'
+      + '<button class="salvar" aria-pressed="' + salvo + '" aria-label="Guardar para depois">' + icone(I_SALVAR) + '<span>Guardar</span></button>'
       + '<button class="compartilhar" aria-label="Compartilhar">' + icone(I_COMPARTILHAR) + '<span>Compartilhar</span></button>'
-      + '<button class="detalhes" aria-label="Detalhes da ação">' + icone(I_DETALHES) + '<span>Detalhes</span></button>'
+      + '<button class="detalhes" aria-label="Sobre esta oportunidade">' + icone(I_DETALHES) + '<span>Sobre</span></button>'
       + '</div></div>'
       + '</article>';
   }
@@ -623,7 +643,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   }
 
   var ORDEM = ['abertas', 'cartaz', 'passou'];
-  var NOMES = { abertas: 'Inscrições abertas', cartaz: 'Em cartaz', passou: 'Já aconteceu' };
+  var NOMES = { abertas: 'Inscrições abertas', cartaz: 'Acontecendo agora', passou: 'Nossa trajetória' };
   var CHAMADA = {
     abertas: 'O que ainda dá para se inscrever, do prazo mais apertado para o mais folgado.',
     cartaz: 'O que já começou e ainda não terminou — e o que tem data marcada para começar.',
@@ -666,8 +686,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   var VAZIAS = {
     abertas: ['Nenhuma inscrição aberta agora',
       'O SIGAA não está com inscrição aberta para curso ou evento de extensão neste momento. A lista é relida todo dia às 8h da manhã.'],
-    cartaz: ['Nada em cartaz com esses filtros',
-      'Em cartaz é o que já começou e ainda não terminou, ou o que vai começar. Tente outro campus, outro tipo, ou limpe a busca.'],
+    cartaz: ['Nada acontecendo com esses filtros',
+      'Aqui entra o que já começou e ainda não terminou, ou o que vai começar. Tente outro campus, outro tipo, ou limpe a busca.'],
     passou: ['Nada por aqui com esses filtros',
       'Esta aba guarda o que aconteceu neste ano. O acervo inteiro, de 2021 para cá, está nas outras páginas do Observatório.']
   };
@@ -827,7 +847,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       return;
     }
 
-    if (ev.target.closest('.detalhes')) { if (acao) abrirAcao(acao); return; }
+    if (ev.target.closest('.detalhes, .conhecer')) { if (acao) abrirAcao(acao); return; }
 
     var tit = ev.target.closest('h2');
     if (tit) {
@@ -849,7 +869,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     if (ev.target.closest('.compartilhar') && acao) {
       // O que se compartilha é O CARTÃO, não a ficha do SIGAA: quem recebe o
       // link cai no feed, nesta ação, e pode continuar deslizando. O caminho
-      // para o SIGAA continua no botão "Ver no SIGAA", dentro do cartão.
+      // para o SIGAA continua na ficha, em "Abrir no SIGAA".
       var url = enderecoDoCartao(acao.sid);
       if (navigator.share) navigator.share({ title: acao.tit, text: acao.tit, url: url }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(url);
@@ -1049,7 +1069,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
         + '</div>';
     } else if (a && a.pubEst) {
       h += '<div class="f-nums">'
-        + '<div class="f-num"><span class="lab">Público estimado no cadastro</span><span class="n">' + a.pubEst + '</span></div>'
+        + '<div class="f-num"><span class="lab">Público previsto no cadastro</span><span class="n">' + a.pubEst + '</span></div>'
         + '<div class="f-num"><span class="lab">Participações conferidas</span><span class="n mudo">sem lista de participantes</span></div>'
         + '</div>';
     }
@@ -1123,7 +1143,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       var det = d && c ? d.acoes[c] : null;
       if (!a && !det) return;
       FICHA.volta = volta || null;
-      abrirFolha('Detalhes da ação', corpoDaAcao(a, det, c), !!volta);
+      abrirFolha('Sobre esta oportunidade', corpoDaAcao(a, det, c), !!volta);
       carregarResumo(c, (a && a.ano) || (det && det.an));
     });
   }
@@ -1165,7 +1185,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
         }).join('')
       + '</div>';
 
-    h += '<div><div class="f-sec">O que já coordenou</div><div>'
+    h += '<div><div class="f-sec">Trajetória na extensão</div><div>'
       + acoes.map(function (x) {
           return '<button class="f-linha-acao" data-cod="' + esc(x.cod) + '">'
             + '<span class="ano">' + (x.an || '') + '</span>'
@@ -1187,14 +1207,14 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       var chave = chaveDePessoa(nome);
       var pessoa = d.pessoas[chave];
       if (!pessoa) {
-        abrirFolha('Quem coordena', '<div class="f-pessoa"><span class="cara">'
+        abrirFolha('Conheça quem faz acontecer', '<div class="f-pessoa"><span class="cara">'
           + (foto ? '<img src="' + esc(foto) + '" alt="" aria-hidden="true">' : esc(iniciais(nome)))
           + '</span><div><div class="nm">' + esc(nomeCurto(nome)) + '</div><div class="vc">Coordenação</div></div></div>'
           + '<p class="f-nota">Esta ação ainda não passou pela coleta detalhada, então o Observatório ainda não tem o histórico desta coordenação.</p>', false);
         return;
       }
       var volta = function () { abrirPessoa(nome, foto); };
-      abrirFolha('Quem coordena', corpoDaPessoa(nome, foto, pessoa, d), false);
+      abrirFolha('Conheça quem faz acontecer', corpoDaPessoa(nome, foto, pessoa, d), false);
       FICHA.pessoaAberta = volta;
     });
   }
@@ -1230,6 +1250,24 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     if (ev.key === 'Escape' && !gaveta.hidden) abrirGaveta(false);
   });
   var espera;
+  // A lupa abre o campo; sair dele vazio devolve o título. Com texto, a lupa
+  // fica acesa para lembrar que a lista está filtrada.
+  (function () {
+    var lupa = document.getElementById('lupa');
+    var campo = document.getElementById('busca');
+    var linhaTopo = campo.parentNode;
+    lupa.addEventListener('click', function () {
+      linhaTopo.classList.add('buscando');
+      campo.focus();
+    });
+    campo.addEventListener('blur', function () {
+      if (!campo.value.trim()) linhaTopo.classList.remove('buscando');
+      else { linhaTopo.classList.remove('buscando'); lupa.classList.add('ativo'); }
+    });
+    campo.addEventListener('focus', function () { lupa.classList.remove('ativo'); });
+    campo.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' || ev.key === 'Enter') campo.blur(); });
+  })();
+
   document.getElementById('busca').addEventListener('input', function () {
     clearTimeout(espera); espera = setTimeout(redesenhar, 220);
   });

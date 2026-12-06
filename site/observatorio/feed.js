@@ -32,8 +32,8 @@ const DIAS_BREVE = 3;
 // Nome e ordem das abas, para a tela não precisar saber disso.
 const ABAS = [
   ['abertas', 'Inscrições abertas'],
-  ['cartaz', 'Em cartaz'],
-  ['passou', 'Já aconteceu'],
+  ['cartaz', 'Acontecendo agora'],
+  ['passou', 'Nossa trajetória'],
 ];
 
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
