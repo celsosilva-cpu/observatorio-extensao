@@ -140,9 +140,13 @@ header > *{pointer-events:auto}
 @keyframes capaCresce{from{transform:scale(1.02)}to{transform:scale(1.15)}}
 @keyframes capaRecua{from{transform:scale(1.15)}to{transform:scale(1.02)}}
 .selo{
-  position:absolute;right:9px;top:calc(150px + var(--topo));z-index:2;background:rgba(12,36,30,.72);color:var(--medio);
-  font-size:9px;padding:3px 7px;border-radius:6px;letter-spacing:.02em;
+  /* Como no protótipo da proposta B: no canto de cima da foto, logo abaixo das
+     abas, plaquinha escura com letra branca. */
+  position:absolute;right:12px;top:calc(var(--cab,150px) - 2px);z-index:2;display:inline-block;
+  background:rgba(12,24,20,.86);color:#fff;font-size:10px;font-weight:500;
+  padding:4px 8px;border-radius:5px;letter-spacing:.01em;
 }
+.selo::first-letter{text-transform:uppercase}
 /* O cabeçalho flutua POR CIMA do cartão, então o texto do cartão tem um teto:
    a altura do cabeçalho (--cab, medida pelo próprio código). Passando disso,
    o bloco de texto encolhe e rola por dentro, em vez de sumir atrás da busca. */
@@ -809,7 +813,10 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     // Mede até o fim das abas, NÃO o cabeçalho inteiro: a gaveta dos filtros
     // é passageira e deve cobrir o cartão, não empurrar o texto dele.
     var alvo = cabEl.querySelector('.abas') || cabEl;
-    var h = Math.round(alvo.getBoundingClientRect().bottom) + 10;
+    // Conta a partir do alto do "telefone", não da janela: no computador ele
+    // fica centralizado e começa mais abaixo, e a medida sairia inflada.
+    var base = cabEl.parentNode.getBoundingClientRect().top;
+    var h = Math.round(alvo.getBoundingClientRect().bottom - base) + 10;
     document.documentElement.style.setProperty('--cab', h + 'px');
   }
   medirCabecalho();
