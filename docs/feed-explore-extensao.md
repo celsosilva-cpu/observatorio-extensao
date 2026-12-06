@@ -221,38 +221,15 @@ arquivo original da ASCOM. **Capitão Poço ainda não tem foto**: a arte que
 existe tem a palavra "Dia do Estudante" escrita por cima do céu, e o único
 pedaço limpo é pequeno demais.
 
-### 6.1-b "Em miúdos": a palavra difícil traduzida
+### 6.1-b "Em miúdos": a linha que saiu
 
-O título que o cartão mostra é o do SIGAA, letra por letra — é o nome oficial da
-ação e ninguém tem o direito de reescrevê-lo. Mas *"Workshop em Preparação de
-Amostras para Análises Proteômicas"* não diz nada a quem não é da área, e este
-feed existe para quem quer PARTICIPAR, não para quem já está dentro. Por isso,
-**abaixo** do título entra uma linha curta explicando a palavra:
-
-> **Proteômica** Estudo de todas as proteínas de um ser vivo de uma vez só — as
-> peças que fazem o corpo funcionar.
-
-O glossário vive em `site/observatorio/glossario.js`: **115 verbetes**, escritos
-a partir de uma varredura dos 578 títulos distintos da agenda. Alcançam **165
-das 579 ações**; nos outros cartões não aparece linha nenhuma, que é o certo.
-
-Três regras governam o que entra (e o teste `tests/glossario.test.js` cobra duas
-delas):
-
-1. **Só o que alguém de fora não entenderia.** "Seminário", "capacitação" e
-   "fruticultura" ficam de fora: a linha extra só se paga se ensinar algo.
-2. **Só explicação conferida.** O que eu não sabia de cor foi pesquisado em
-   fonte — bula veterinária para a capromorelina, cartilha da Secretaria de
-   Saúde do Paraná para a bacia de evapotranspiração, manual de campo do
-   RAINFOR, artigos de botânica para a diafanização.
-3. **Entre 30 e 170 letras**, para caber em três linhas de celular.
-
-A busca é por pedaço de palavra, sem acento e em minúsculas, e o PRIMEIRO
-verbete que casar é o que aparece — por isso a ordem da lista importa, e o termo
-raro vem antes do geral (`uveite` antes de `leishmaniose`, `antineoplasic` antes
-de `neoplasia`). Pedaço curto demais é armadilha: `ater` casa dentro de
-"caráter" e `ods` dentro de outras palavras, então alguns verbetes carregam o
-espaço ou a palavra vizinha (`' eso '`, `'de ater'`, `'rede ods'`).
+De 04/12 a 06/12/2026 o cartão trouxe, embaixo do título, uma linha curta
+explicando a palavra técnica (ex.: **Proteômica** Estudo de todas as proteínas
+de um ser vivo...). Eram 115 verbetes em `site/observatorio/glossario.js`, que
+alcançavam 166 das 583 ações. Em 06/12/2026 o Celso pediu que a linha saísse
+de todos os cartões: o cartão mostra o título do SIGAA e nada mais embaixo
+dele. O glossário e o teste foram apagados; os verbetes, já pesquisados em
+fonte, continuam no histórico do git (commit 7a6f5af) se um dia voltarem.
 
 ### 6.2 A oficina das capas: um banco que cresce até parar
 

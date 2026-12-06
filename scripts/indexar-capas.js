@@ -43,6 +43,9 @@ const PASTA = path.join(__dirname, '..', 'site', 'observatorio', 'capas');
 const INDICE = path.join(PASTA, 'indice.json');
 const BANCO = path.join(PASTA, 'banco.json');
 const PASTA_CAMPUS = path.join(PASTA, 'campus');
+// As capas PRÓPRIAS (06/12/2026): uma imagem feita para uma ação só, com o
+// código dela no nome — capas/acao/5846.webp. Ver scripts/gerar-capas-proprias.js.
+const PASTA_ACAO = path.join(PASTA, 'acao');
 const EXTENSOES = new Set(['.webp', '.jpg', '.jpeg', '.png']);
 const SLUGS = new Set(FAMILIAS.map((f) => f[0]));
 const SLUGS_DE_FORMATO = new Set(SLUGS_FORMATO);
@@ -83,6 +86,21 @@ function indexarCampi(desconhecidos) {
 //
 // Sai do banco.json, que é só memória: se ele sumir, o mapa fica vazio e o feed
 // volta a sortear. Nenhuma imagem se perde por isso.
+function indexarProprias(desconhecidos) {
+  const porAcao = {};
+  let bytes = 0;
+  if (!fs.existsSync(PASTA_ACAO)) return { porAcao, bytes };
+  for (const arquivo of fs.readdirSync(PASTA_ACAO).sort()) {
+    const ext = path.extname(arquivo).toLowerCase();
+    if (!EXTENSOES.has(ext)) continue;
+    const sid = path.basename(arquivo, ext);
+    if (!/^\d+$/.test(sid)) { desconhecidos.push(`acao/${arquivo}`); continue; }
+    porAcao[sid] = `acao/${arquivo}`;
+    bytes += fs.statSync(path.join(PASTA_ACAO, arquivo)).size;
+  }
+  return { porAcao, bytes };
+}
+
 function assuntoDasCapas(formatos) {
   const doFormato = new Set(Object.values(formatos).flat());
   const mapa = {};
@@ -107,6 +125,8 @@ function indexar() {
 
   const { campi, bytes: bytesCampus } = indexarCampi(desconhecidos);
   bytes += bytesCampus;
+  const { porAcao, bytes: bytesProprias } = indexarProprias(desconhecidos);
+  bytes += bytesProprias;
 
   for (const arquivo of fs.readdirSync(PASTA).sort()) {
     const ext = path.extname(arquivo).toLowerCase();
@@ -134,6 +154,7 @@ function indexar() {
     formatos,
     assuntoDaCapa: assuntoDasCapas(formatos),
     campi,
+    porAcao,
     desconhecidos,
   };
 
@@ -157,6 +178,7 @@ function relatorio({ indice, bytes }) {
     console.log(`  ${rotuloDoFormato(slug)}: ${tem.length ? tem.length : 'nenhuma'}`);
   }
 
+  console.log(`capas próprias (uma ação só): ${Object.keys(indice.porAcao || {}).length}`);
   const campi = Object.keys(indice.campi || {});
   console.log(`fotos de campus: ${campi.length} de ${Object.keys(CAMPI).length}`);
   for (const slug of Object.keys(CAMPI)) {

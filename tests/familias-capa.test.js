@@ -119,3 +119,70 @@ test('três buracos de vocabulário que o feed mostrou', () => {
   // Educação segue sendo educação.
   assert.strictEqual(familiaDoTitulo('DIÁLOGOS COM A EDUCAÇÃO BÁSICA: gestão e avaliação'), 'educacao-basica');
 });
+
+// A auditoria de fotografia do feed (06/12/2026) achou estes oito na imagem
+// errada. Em todos, uma palavra do título falava de QUEM (o curso da atlética,
+// o público veterinário) ou de ONDE ("no ambiente de trabalho"), e não do
+// assunto da ação.
+test('quem organiza ou onde acontece não decide o assunto', () => {
+  // A atlética é de Medicina Veterinária; a ação é um torneio.
+  assert.strictEqual(
+    familiaDoTitulo('III COPA BRUTAL - Associação Atlética Acadêmica Brutal de Medicina Veterinária – UFRA'),
+    'esporte-jogos',
+  );
+  // O público é veterinário; o assunto é comunicação.
+  assert.strictEqual(
+    familiaDoTitulo('Treinamento: Mais que Marketing: organização, conteúdo e propósito na construção do profissional veterinário'),
+    'oratoria-comunicacao',
+  );
+  // "ambiente corporativo" e "ambiente de trabalho" não são meio ambiente.
+  assert.strictEqual(
+    familiaDoTitulo('Curso Básico de Inteligência Artificial no Ambiente Corporativo'),
+    'inteligencia-artificial',
+  );
+  assert.strictEqual(
+    familiaDoTitulo('Evento em alusão à conscientização e ao combate ao assédio moral e sexual no ambiente de trabalho'),
+    'direitos-humanos',
+  );
+  // Meio ambiente de verdade continua lá.
+  assert.strictEqual(familiaDoTitulo('Semana do Meio Ambiente'), 'meio-ambiente-geral');
+});
+
+test('o objeto da ação vence a palavra genérica', () => {
+  // "qualidade" mandava para administração; o assunto é ovo.
+  assert.strictEqual(familiaDoTitulo('II Curso de Capacitação em Qualidade de Ovos'), 'avicultura');
+  // "redação" mandava para idiomas; é escrita científica.
+  assert.strictEqual(familiaDoTitulo('Oficina sobre Redação Técnico-Científica'), 'metodologia-cientifica');
+  // Proteômica é laboratório, não evento genérico nem cozinha.
+  assert.strictEqual(
+    familiaDoTitulo('Workshop em Preparação de Amostras para Análises Proteômicas'),
+    'genetica-biotecnologia',
+  );
+  assert.strictEqual(
+    familiaDoTitulo('Abordagem metaproteômica como ferramenta para controle de qualidade do Queijo do Marajó'),
+    'genetica-biotecnologia',
+  );
+  // Plano de marketing de um negócio é empreendedorismo.
+  assert.strictEqual(
+    familiaDoTitulo('Pesquisa de Mercado e Plano de Marketing para Uniformes em Alfaiataria em Paragominas – PA'),
+    'empreendedorismo',
+  );
+});
+
+test('palavras de esporte com outro sentido não viram esporte', () => {
+  // Torneio leiteiro é concurso de produção de leite.
+  assert.notStrictEqual(
+    familiaDoTitulo('II Exposição do Estande da Turma de Agronomia de Abel Figueiredo no Torneio Leiteiro'),
+    'esporte-jogos',
+  );
+  // "Copa" da árvore.
+  assert.notStrictEqual(familiaDoTitulo('Oficina - Monte sua Árvore – Do solo a Copa'), 'esporte-jogos');
+  // Marketing de organização não é comunicação pessoal.
+  assert.notStrictEqual(
+    familiaDoTitulo('Marketing Aplicado à Administração Pública e ao Agronegócio'),
+    'oratoria-comunicacao',
+  );
+  // E os jogos de verdade continuam esporte.
+  assert.strictEqual(familiaDoTitulo('InterUFRA 25/26 — Fase Final Dos campi à COP30'), 'esporte-jogos');
+  assert.strictEqual(familiaDoTitulo('Torneio Esportivo Super Copa das Atléticas 2026'), 'esporte-jogos');
+});

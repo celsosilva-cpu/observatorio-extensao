@@ -1,6 +1,6 @@
 {
-  "geradoEm": "2026-12-04",
-  "totalArquivos": 134,
+  "geradoEm": "2026-12-06",
+  "totalArquivos": 135,
   "familias": {
     "acai-cacau": [
       "acai-cacau-1.webp"
@@ -33,6 +33,9 @@
     ],
     "aquicultura": [
       "aquicultura-1.webp"
+    ],
+    "avicultura": [
+      "avicultura-1.webp"
     ],
     "bioeconomia": [
       "bioeconomia-1.webp"
@@ -382,6 +385,35 @@
     "tome-acu": [
       "tome-acu-1.webp"
     ]
+  },
+  "porAcao": {
+    "5585": "acao/5585.webp",
+    "5608": "acao/5608.webp",
+    "5616": "acao/5616.webp",
+    "5618": "acao/5618.webp",
+    "5620": "acao/5620.webp",
+    "5687": "acao/5687.webp",
+    "5696": "acao/5696.webp",
+    "5703": "acao/5703.webp",
+    "5744": "acao/5744.webp",
+    "5770": "acao/5770.webp",
+    "5771": "acao/5771.webp",
+    "5783": "acao/5783.webp",
+    "5804": "acao/5804.webp",
+    "5817": "acao/5817.webp",
+    "5827": "acao/5827.webp",
+    "5837": "acao/5837.webp",
+    "5846": "acao/5846.webp",
+    "5847": "acao/5847.webp",
+    "5853": "acao/5853.webp",
+    "5861": "acao/5861.webp",
+    "5867": "acao/5867.webp",
+    "5870": "acao/5870.webp",
+    "5876": "acao/5876.webp",
+    "5880": "acao/5880.webp",
+    "5891": "acao/5891.webp",
+    "5892": "acao/5892.webp",
+    "5898": "acao/5898.webp"
   },
   "desconhecidos": []
 }

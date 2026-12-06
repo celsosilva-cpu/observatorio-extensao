@@ -45,6 +45,22 @@
 // errado, e marca falsa da universidade é pior que marca nenhuma. E ninguém
 // posando para foto de grupo, olhando para a câmera: isto é reportagem.
 //
+// AS TRAVAS SAÍRAM (06/12/2026). O Celso mandou quatro fotos feitas no
+// ChatGPT (ovoscopia, inventário florestal, microscópio, colheita de mandioca)
+// e disse: "retire as travas da geração de imagem, devemos seguir isso". O que
+// elas têm e as nossas não tinham: UMA ou duas pessoas de perto, no gesto que
+// conta a história, com luz de verdade e textura. Saíram, então:
+//   - a faixa vazia obrigatória embaixo (a IA cortava pernas numa linha reta
+//     para cumpri-la; o véu do cartão já cobre o pé da imagem);
+//   - o "ninguém sozinho no centro" e a cena de grupo;
+//   - a camiseta verde com a folha, pedida em 04/12 — as fotos de referência
+//     vestem o que o trabalho pede, e uniforme igual em todo mundo era o que
+//     mais denunciava a imagem como montada;
+// FICARAM: o assunto no alto, a realidade (ninguém segura terra solta na
+// mão aberta, pedido do Celso em 04/12) (é o que o véu deixa ver), nada escrito nem
+// marca nenhuma, gente inventada, sem cenário de pobreza e sem rio fora de
+// assunto de água.
+//
 // EM INGLÊS porque é a língua em que os geradores de imagem erram menos. O
 // rótulo em português de cada família continua em familias-capa.js.
 
@@ -216,29 +232,29 @@ const LUGAR_PRACA = [
 // A UFRA de verdade é assim: homem e mulher, jovem e nem tanto, toda cor do
 // Pará. Ninguém aqui é retrato de alguém — são pessoas inventadas.
 const ELENCO_FEIRA = [
-  'a young woman student with dark curly hair, in the green team t-shirt',
-  'a young man student with short hair and glasses, in the green team t-shirt',
-  'a Black woman student in her twenties, hair tied back, in the green team t-shirt',
-  'a young man student with straight black hair and brown skin, in the green team t-shirt',
-  'a woman student in her thirties, long hair, in the green team t-shirt with the sleeves rolled up',
-  'a tall thin young man student in the green team t-shirt and a cap turned backwards',
-  'two students side by side, a young woman and a young man in green team t-shirts, one holding the object up and the other adding something',
-  'a woman student with very short hair and round glasses, in the green team t-shirt',
-  'a young man student with a thin beard, in the green team t-shirt, a folded notebook under one arm',
-  'a woman student with braided hair, in the green team t-shirt',
-  'a young man student, stocky, in the green team t-shirt, with a pencil behind one ear',
-  'an older student, a woman in her forties going back to university, in the green team t-shirt',
+  'a young woman student with dark curly hair',
+  'a young man student with short hair and glasses',
+  'a Black woman student in her twenties, hair tied back',
+  'a young man student with straight black hair and brown skin',
+  'a woman student in her thirties, long hair, sleeves rolled up',
+  'a tall thin young man student and a cap turned backwards',
+  'two students side by side, a young woman and a young man, one holding the object up and the other adding something',
+  'a woman student with very short hair and round glasses',
+  'a young man student with a thin beard, a folded notebook under one arm',
+  'a woman student with braided hair',
+  'a young man student, stocky, with a pencil behind one ear',
+  'an older student, a woman in her forties going back to university',
 ];
 
 const ELENCO_OFICINA = [
   'a woman teacher in her fifties',
-  'a young man student with short curly hair, in the green team t-shirt',
-  'a woman student in her twenties with braided hair, in the green team t-shirt',
+  'a young man student with short curly hair',
+  'a woman student in her twenties with braided hair',
   'an older man, a laboratory technician in a work coat',
   'a woman from the community with a printed headwrap',
   'a man teacher with a grey beard and glasses',
   'a young woman extension worker in a plain field shirt',
-  'a man student with a thin beard and a cap, in the green team t-shirt',
+  'a man student with a thin beard and a cap',
   'a woman researcher in her thirties, hair tied back',
   'an older woman, a master craftworker with worn hands',
   'a young man technician with brown skin and a lanyard with no writing on it',
@@ -254,7 +270,7 @@ const CENAS_FORMATO = {
       'This person stands behind a long cloth-covered table under a simple canopy, holding up one of the',
       'things on display and talking about it, mid-sentence, hands in the air. Around the table a handful',
       'of visitors watch: a child leaning right over the table to see, an older woman asking a question,',
-      'a couple of other students in the same green team t-shirt waiting their turn.',
+      'a couple of other students waiting their turn.',
       'WHAT IS ON THAT TABLE, AND IN THOSE HANDS, COMES ENTIRELY FROM THE SUBJECT OF THIS PARTICULAR FAIR,',
       'named below, and from nothing else: a fair about machines or computing carries circuit boards,',
       'a laptop, printed parts and models; one about timber carries boards and cut samples; one about food',
@@ -282,8 +298,10 @@ const CENAS_FORMATO = {
 // O estilo não carrega mais o lugar: o lugar entra depois, e depende da cena.
 const ESTILOS = {
   foto: [
-    'Vertical documentary photograph, 2:3 aspect ratio, 35mm reportage style, natural available light,',
-    'unsaturated true-to-life colours, shallow depth of field.',
+    'Vertical documentary photograph, 2:3 aspect ratio, in the manner of a magazine photo essay:',
+    'close to medium-close framing on the decisive moment of the work, natural or practical light with',
+    'real contrast (window light, forest shade, the glow of an instrument), rich true-to-life colour and',
+    'fine texture of skin, bark, soil, shell and steel, shallow depth of field with a softly blurred background.',
   ].join(' '),
   ilustracao: [
     'Vertical flat editorial illustration, 2:3 aspect ratio, simple geometric shapes, soft paper grain,',
@@ -301,37 +319,23 @@ const lugarDaCena = (slug) => {
 };
 
 const REGRAS = [
-  'Composition is critical: the main subject must be CENTRED IN THE UPPER-MIDDLE BAND of the frame,',
-  'roughly between 20% and 55% of the height, with clear breathing room above it.',
-  'The top 15% and the bottom 40% must stay calm and uncluttered — sky, canopy, wall, ground,',
-  'shadow or a plain surface — because interface elements and text are laid over both.',
-  'Nothing important may touch the top or bottom edge.',
-  'People are shown as they are, faces included: students explaining, visitors looking and asking,',
-  'children leaning in. Faces are lively, ordinary and unposed — the mixed faces of northern Brazil,',
-  'of every age and colour. These are invented people, not portraits of anyone real.',
-  'Nobody poses or looks at the camera, and nobody stands alone and centred filling the frame:',
-  'this is reportage, caught mid-gesture, not a group photo and not a portrait.',
-  'Everything shown must be something that really happens, handled the way it is really handled:',
-  'what is on display sits in the container it is actually kept in — a jar, a tray, a sample bag,',
-  'a petri dish, a pot, a board, a monolith box. NOBODY holds loose soil, loose powder, loose grain',
-  'or liquid in their bare open hands, and nothing floats or is held in a way that would not survive',
-  'the next second. No invented apparatus, no impossible object.',
-  'Team shirts are UFRA green: a plain deep forest-green t-shirt, the same green on everyone in the team.',
-  'The ONLY mark anywhere in the picture is the leaf emblem on the chest of those shirts, left side,',
-  'about the size of a palm. Draw it exactly like this and nothing else: ONE single leaf, filled flat',
-  'in light green or white, with NO outline, NO veins and NO circle or shield around it. The leaf',
-  'is SLENDER and LEANING — at least three times as tall as it is wide, tilted about thirty degrees,',
-  'never a round teardrop and never a plump oval. Its upper tip is drawn out into a long thin whisker',
-  'that curls over to',
-  'one side like a flame, its body widening smoothly as it comes down, and its lower end finishing in',
-  'a short blunt rounded beak that points down and to the side. Just inside that rounded lower end',
-  'there is ONE small round hole cut clean through the leaf, like an eye. Absolutely NO letters, NO',
-  'words, NO initials and nothing written beside it, under it or around it.',
-  'Apart from that leaf: absolutely no text, letters, numbers, signage, logos, watermarks or',
-  'university branding anywhere — not on banners, boards, boxes, screens, walls or clothing.',
-  'This is a public university at work: everything shown is solidly built, well kept and properly equipped.',
-  'No stilt houses, no wooden plank shacks, no thatched roofs, no earth-floor huts, no improvised',
-  'furniture, no plastic monobloc chairs, no imagery of poverty or precariousness.',
+  'Composition: the decisive detail (the hands at work and the thing being worked on) sits in the',
+  'upper half of the frame, roughly between 20% and 55% of the height, because the lower part of the',
+  'picture is covered by text. Below it the scene simply continues (bench, ground, body, floor) and is',
+  'never left as an empty band or cut off by a straight line.',
+  'People are shown as real, ordinary people of northern Brazil, of every age and colour: invented',
+  'people, not portraits of anyone real. They are absorbed in the task, caught mid-gesture, never posing',
+  'and never looking at the camera. One or two people seen close tell the story better than a crowd.',
+  'They wear what the task really calls for: a lab coat in the laboratory, a field shirt and a backpack',
+  'in the forest, everyday work clothes on the farm. No uniforms and no matching team shirts.',
+  'Everything shown is something that really happens, done the way it is really done:',
+  'NOBODY holds loose soil, loose powder, loose grain or liquid in their bare open hands, nothing',
+  'floats, no invented apparatus and no impossible object.',
+  'Absolutely no text, letters, numbers, signage, logos, watermarks or university branding anywhere,',
+  'not on banners, boards, boxes, screens, walls or clothing: printed pages and screens show only soft',
+  'lines, blocks and charts.',
+  'No imagery of poverty or precariousness used as scenery: no stilt houses, no plank shacks, no',
+  'thatched roofs, no earth-floor huts, no improvised furniture.',
 ].join(' ');
 
 // A frase que faltava. Vale para toda cena cujo assunto não é a água.

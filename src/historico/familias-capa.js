@@ -53,7 +53,7 @@ const FAMILIAS = [
   ['equinocultura',            'Equinos',                       /equin|equideo|cavalo|cabresto|hipi/],
   ['caprinos-ovinos',          'Caprinos e ovinos',             /caprin|ovino|ovinocultura|cabra | ovelh/],
   ['suinocultura',             'Suinocultura',                  /suin|suinocultura| porco/],
-  ['avicultura',               'Avicultura',                    /avicult| aves |frango|galinha|postura|codorn/],
+  ['avicultura',               'Avicultura',                    /avicult| aves |frango|galinha|postura|codorn| ovo | ovos |poedeir/],
   ['apicultura',               'Apicultura e meliponicultura',  /apicult|apicol|melipon|abelha| mel |colmeia/],
   ['caes-gatos',               'Cães e gatos',                  / caes | cao | gato|canino|felin| pets | pet |prevpet|castrac/],
   ['animais-silvestres',       'Animais silvestres',            /silvestre|quelonio|primata|peconhent|serpente|jacare/],
@@ -116,7 +116,9 @@ const FAMILIAS = [
   ['poluicao',                 'Poluição e contaminação',       /poluic|contamina| oleo |derramament|agrotoxic|metal pesado/],
   ['energia-renovavel',        'Energia renovável',             /energia|renovavel| solar |biodiesel|bioenergia|biogas|fotovoltaic/],
   ['bioeconomia',              'Bioeconomia',                   /bioeconomia|economia verde|produto da sociobio/],
-  ['meio-ambiente-geral',      'Meio ambiente',                 /ambient|sustentab|sustentavel|socioambient|ecolog/],
+  // "ambient" solto pegava "no AMBIENTE corporativo" e "no AMBIENTE de trabalho"
+  // (06/12/2026): o lugar onde a coisa acontece não é meio ambiente.
+  ['meio-ambiente-geral',      'Meio ambiente',                 /ambiental|meio ambiente|ambientes naturais|sustentab|sustentavel|socioambient|ecolog/],
 
   // ---------- Pesca e vida aquática ----------
   ['pesca-artesanal',          'Pesca artesanal',               / pesca|pescad|pescaria|defeso/],
@@ -127,7 +129,7 @@ const FAMILIAS = [
   ['zoologia-fauna',           'Zoologia e fauna',              /zoolog| fauna|mastofauna|avifauna|herpetolog|ictiolog/],
   ['botanica-flora',           'Botânica e flora',              /botanic| flora|orquide|orchidace| folhas |herbario|vegetal|taxonom|fitossociolog|diafaniza|nervura|identificacao botanica/],
   ['microbiologia',            'Microbiologia',                 /microbiolog|bacteri| fungo|micolog|levedur/],
-  ['genetica-biotecnologia',   'Genética e biotecnologia',      /genetic|biotecnolog| dna |melhorament|biologia molecular|filogenet|sequencias 16s/],
+  ['genetica-biotecnologia',   'Genética e biotecnologia',      /genetic|biotecnolog| dna |melhorament|biologia molecular|filogenet|sequencias 16s|proteom/],
   ['parasitologia',            'Parasitologia',                 /parasitolog|parasita|verminose|helmint/],
   ['biologia-geral',           'Ciências biológicas',           /biolog|biologo|ciencias biologicas|bioetica/],
 
@@ -167,7 +169,7 @@ const FAMILIAS = [
   ['educacao-geral',           'Educação e ensino',             /educac(?!ao financeira)| ensino |aprendiz|didatic/],
 
   // ---------- Método e carreira ----------
-  ['metodologia-cientifica',   'Metodologia científica',        /metodolog| ebsco |base de dados cientific|periodicos capes| abnt |normalizac|artigo cientific|monografi| tcc |resumo|plagio|redacao cientific|referencia/],
+  ['metodologia-cientifica',   'Metodologia científica',        /metodolog| ebsco |base de dados cientific|periodicos capes| abnt |normalizac|artigo cientific|monografi| tcc |resumo|plagio|redacao cientific|redacao tecnic|tecnico cientific|escrita cientific|referencia/],
   // "curriculo" solto roubava "CURRÍCULO escolar" e "CURRICULArização".
   ['lattes-curriculo',         'Currículo Lattes e carreira',   / lattes |curriculo lattes|carreira|formacao profissional|mercado de trabalho|profissoes|vocacional|empregabilidade|entrevista de emprego/],
   ['idiomas',                  'Idiomas',                       /ingles|lingua inglesa|espanhol|frances|idioma|proficienc|lingua portuguesa|redacao/],
@@ -185,12 +187,12 @@ const FAMILIAS = [
   ['engenharia-geral',         'Engenharia e tecnologia',       /engenhar|tecnolog|inovac|automac|robotic|mecaniz/],
 
   // ---------- Gestão, economia e sociedade ----------
-  ['empreendedorismo',         'Empreendedorismo',              /empreend|negocio|startup| mei |microempreend|plano de negocio/],
+  ['empreendedorismo',         'Empreendedorismo',              /empreend|negocio|startup| mei |microempreend|plano de negocio|plano de marketing|pesquisa de mercado/],
   ['contabilidade-financas',   'Contabilidade e finanças',      /contab|suficiencia|financ|imposto de renda|fluxo de caixa|investiment|tributar|custo/],
   ['cooperativismo',           'Cooperativismo e economia solidária', /cooperativ|economia solidaria|banco de trocas|associac|icoopeb|associativ/],
   ['gestao-publica',           'Gestão pública e políticas',    /politica publica|gestao publica|admissibilidade|sindicanci|processo administrativo|municipal|prefeitura|estado|licitac|governanca/],
   ['administracao-organizacoes','Administração e organizações', /administrac|organizac|gestao|lideranc|planejament|estrategic| esg |logistic|qualidade/],
-  ['direitos-humanos',         'Direitos humanos e cidadania',  /direito|cidadan| humanos|violenc|justica|assistencia social|seguranca publica/],
+  ['direitos-humanos',         'Direitos humanos e cidadania',  /direito|cidadan| humanos|violenc|justica|assistencia social|seguranca publica|assedio/],
   ['genero-raca',              'Gênero, raça e diversidade',    / genero| mulher|negr|racial| lgbt|feminis|diversidade|consciencia negra/],
   ['povos-tradicionais',       'Povos e comunidades tradicionais', /indigen|quilombol|ribeirinh|tradicional|povos| marajo |extrativist/],
   ['turismo-patrimonio',       'Turismo e patrimônio',          /turismo|ecoturis| trilha|hotelar|patrimonio| museu /],
@@ -202,9 +204,25 @@ const FAMILIAS = [
   ['eventos-academicos',       'Encontros e eventos acadêmicos',/seminari|simposi|congress|jornada| mostra |coloquio| feira |workshop|encontro| ciclo |palestra|debate|roda de conversa|dialogo|exposicao| semana | forum | live |webinar|circuito|papo|mesa redonda|visita|pesquisa|cientific|academic/],
 ];
 
+// ANTES DA LISTA: o que a ação FAZ vence a área de quem a faz. A ordem das
+// famílias põe a veterinária lá no alto, e aí "Copa Brutal — Atlética de
+// Medicina Veterinária" virava clínica, e "Mais que Marketing ... profissional
+// veterinário" também (auditoria de 06/12/2026). Torneio é esporte e marketing
+// pessoal é comunicação, seja de que curso for. Lista curta de propósito: cada
+// linha aqui passa na frente de todas as famílias.
+const PRIMEIRO = [
+  // "torneio leiteiro" é concurso de vaca, e "do solo à copa" é a copa da
+  // árvore: os dois ficam de fora.
+  ['esporte-jogos',        /(?<! a| da| na) copa |torneio(?! leiteir)|campeonato|interufra|atletica academica|jogos universitarios/],
+  // Só o marketing de si e da carreira. "Plano de marketing" de um negócio e
+  // "marketing aplicado à administração" seguem o caminho normal.
+  ['oratoria-comunicacao', /marketing pessoal|marca pessoal| marketing .{0,80}profission/],
+];
+
 // A que família o título pertence; null quando nenhuma casa.
 function familiaDoTitulo(titulo) {
   const t = normalizar(titulo);
+  for (const [slug, padrao] of PRIMEIRO) if (padrao.test(t)) return slug;
   for (const [slug, , padrao] of FAMILIAS) if (padrao.test(t)) return slug;
   return null;
 }

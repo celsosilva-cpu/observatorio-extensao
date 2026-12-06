@@ -239,16 +239,23 @@ function slugDoCampus(nome) {
 
 // Qual capa usar. Ordem de preferência (docs/feed-explore-extensao.md §6.1):
 //   1. foto real da ação, cadastrada no SIGAA
-//   2. foto do campus, quando a ação é institucional e a foto existe
+//   2. imagem feita PARA esta ação, contando a história do título
+//      (capas/acao/<sid>, desde 06/12/2026 — scripts/gerar-capas-proprias.js)
+//   3. foto do campus, quando a ação é institucional e a foto existe
 //      (DESLIGADO hoje: veja USAR_FOTO_DE_CAMPUS logo acima)
-//   3. imagem da família do título
-//   4. capa desenhada por código
+//   4. imagem do formato (feira, oficina) e, depois, da família do título
+//   5. capa desenhada por código
 //
 // Por que a foto do campus vem ANTES da imagem da família: numa ação
 // institucional a imagem de IA desenharia uma universidade genérica, e nós
 // temos a nossa. Foto real ganha de desenho sempre que as duas servem.
 function escolherCapa(acao, indice) {
   if (acao && acao.foto) return { tipo: 'foto', arquivo: acao.foto, selo: null };
+
+  // A CAPA PRÓPRIA. Uma imagem que nasceu do título desta ação diz mais do que
+  // qualquer imagem do banco, que serve a várias ações parecidas.
+  const propria = acao && indice && indice.porAcao && indice.porAcao[acao.sid];
+  if (propria) return { tipo: 'imagem', arquivo: propria, selo: 'imagem ilustrativa · IA' };
 
   const familia = acao && acao.fam;
 

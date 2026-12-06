@@ -300,3 +300,19 @@ test('compartilhar manda o CARTÃO, e não a ficha do SIGAA', () => {
   assert.match(html, /URLSearchParams\(location\.search\)\.get\('acao'\)/, 'e a página lê esse parâmetro');
   assert.match(html, /estado\.lista\.slice\(ondeEsta\)/, 'e a fila começa no cartão pedido');
 });
+
+test('a capa feita para a ação vence o banco, e só perde para a foto real', () => {
+  // 06/12/2026, auditoria de fotografia: a imagem que conta a história do
+  // título ("Do Mel ao Lucro" com mel e planilha) vale mais que a imagem
+  // genérica da família ou da feira. Foto real do SIGAA continua na frente.
+  const indice = {
+    familias: { 'caes-gatos': ['caes-gatos-1.webp'] },
+    formatos: { feira: ['feira-1.webp'] },
+    porAcao: { 5831: 'acao/5831.webp' },
+  };
+  const propria = escolherCapa(acao({ fam: 'caes-gatos', fo: 'feira' }), indice);
+  assert.deepStrictEqual(propria, { tipo: 'imagem', arquivo: 'acao/5831.webp', selo: 'imagem ilustrativa · IA' });
+  assert.strictEqual(escolherCapa(acao({ foto: 'real.jpg', fam: 'caes-gatos' }), indice).tipo, 'foto');
+  // Ação sem capa própria segue o caminho de sempre.
+  assert.strictEqual(escolherCapa({ sid: '9999', tit: 'x', fam: 'caes-gatos' }, indice).arquivo, 'caes-gatos-1.webp');
+});

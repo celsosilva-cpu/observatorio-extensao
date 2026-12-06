@@ -1,0 +1,202 @@
+{
+  "imagens": {
+    "5608.webp": {
+      "sid": "5608",
+      "titulo": "Epidemiologia de Doenças de Plantas: Avaliação, Quantificação em Softwares Digitais e Análise Gráfica no RStudio",
+      "universo": "Agricultura e pragas",
+      "tratamento": "natureza",
+      "em": "2026-12-06"
+    },
+    "5616.webp": {
+      "sid": "5616",
+      "titulo": "IX CICLO DE PALESTRAS DO GERFAM: MÉTRICAS DE QUALIDADE E ESTRATÉGIAS DE ESCOLHA DE PERIÓDICOS PARA PUBLICAÇÃO DO ARTIGO CIENTÍFICO",
+      "universo": "Formação acadêmica",
+      "tratamento": "natureza",
+      "em": "2026-12-06"
+    },
+    "5620.webp": {
+      "sid": "5620",
+      "titulo": "Vivências em patologia clínica 2026.2",
+      "universo": "Saúde animal",
+      "tratamento": "reportagem",
+      "em": "2026-12-06",
+      "origem": "ChatGPT, enviada pelo Celso em 06/12/2026 como referência do estilo",
+      "brasao": {
+        "nota": "Brasão oficial da UFRA (arquivo da ASCOM) colado na manga do jaleco em 06/12/2026, a pedido do Celso; a IA não desenhou o brasão. Se a imagem for refeita, o brasão tem de ser colado de novo.",
+        "centro": [
+          130,
+          880
+        ],
+        "largura": 100,
+        "giro": 22
+      }
+    },
+    "5687.webp": {
+      "sid": "5687",
+      "titulo": "1ª Edição - Fitopatologia na Praça",
+      "universo": "Agricultura e pragas",
+      "tratamento": "reportagem",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 01\""
+    },
+    "5703.webp": {
+      "sid": "5703",
+      "titulo": "CURSO DE LIBRAS - NIVEL INTERMEDIÁRIO",
+      "universo": "Inclusão e acessibilidade",
+      "tratamento": "reportagem",
+      "em": "2026-12-06"
+    },
+    "5744.webp": {
+      "sid": "5744",
+      "titulo": "Treinamento em Inventário de Florestas Tropicais, com aplicação do Protocolo RAINFOR",
+      "universo": "Florestas",
+      "tratamento": "reportagem",
+      "em": "2026-12-06",
+      "origem": "ChatGPT, enviada pelo Celso em 06/12/2026 como referência do estilo"
+    },
+    "5770.webp": {
+      "sid": "5770",
+      "titulo": "QGIS APLICADO ÀS CIÊNCIAS AGRÁRIAS: GEOPROCESSAMENTO, ANÁLISE ESPACIAL E AGRICULTURA DIGITAL",
+      "universo": "Geotecnologias",
+      "tratamento": "reportagem",
+      "em": "2026-12-06"
+    },
+    "5771.webp": {
+      "sid": "5771",
+      "titulo": "Drones Agrícolas e Agricultura Digital: Formação em Tecnologia de Aplicação, Operação e Manutenção de Equipamentos",
+      "universo": "Geotecnologias",
+      "tratamento": "reportagem",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 01\""
+    },
+    "5783.webp": {
+      "sid": "5783",
+      "titulo": "2ª Feira Científica de Álgebra Linear e o Mundo da Tecnologia",
+      "universo": "Educação e tecnologia",
+      "tratamento": "reportagem",
+      "em": "2026-12-06"
+    },
+    "5804.webp": {
+      "sid": "5804",
+      "titulo": "XVI Integrar Produção: perspectivas para formação profissional na era de Transformação Digital",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 02\""
+    },
+    "5817.webp": {
+      "sid": "5817",
+      "titulo": "III Encontro da Cultura Popular e dos Saberes Tradicionais.",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 02\""
+    },
+    "5827.webp": {
+      "sid": "5827",
+      "titulo": "Elaboração de resumos científicos: as redes e nós da pesquisa científica na Amazônia Paraense.",
+      "universo": "Formação acadêmica",
+      "tratamento": "reportagem",
+      "em": "2026-12-06"
+    },
+    "5837.webp": {
+      "sid": "5837",
+      "titulo": "I AgroProcessa – Mostra de Tecnologia e Processamento de Produtos Agropecuários",
+      "universo": "Agroindústria",
+      "tratamento": "reportagem",
+      "em": "2026-12-06"
+    },
+    "5846.webp": {
+      "sid": "5846",
+      "titulo": "Abordagem metaproteômica como ferramenta para controle de qualidade do Queijo do Marajó",
+      "universo": "Ciência de alimentos",
+      "tratamento": "natureza",
+      "em": "2026-12-06"
+    },
+    "5847.webp": {
+      "sid": "5847",
+      "titulo": "Bactérias rizosféricas e rizorremediação: uma estratégia biotecnológica para solos contaminados",
+      "universo": "Laboratório e solo",
+      "tratamento": "macro",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 01\""
+    },
+    "5853.webp": {
+      "sid": "5853",
+      "titulo": "Encontro Mensal LiterUFRA: Discussão da leitura de 100% da obra Harry Potter e a Pedra Filosofal, de J. K. Rolling.",
+      "universo": "Literatura",
+      "tratamento": "reportagem",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 01\""
+    },
+    "5861.webp": {
+      "sid": "5861",
+      "titulo": "FEIRA DE CIÊNCIA E EXTENSÃO - Entomologia, Microbiologia e Clima",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 02\""
+    },
+    "5867.webp": {
+      "sid": "5867",
+      "titulo": "PALESTRA | REFORMA TRIBUTÁRIA",
+      "universo": "Gestão e contabilidade",
+      "tratamento": "natureza",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 01\""
+    },
+    "5870.webp": {
+      "sid": "5870",
+      "titulo": "III FEIRA PRODUTOS FLORESTAIS NÃO MADEIREIROS (PFNM)",
+      "universo": "Florestas e comunidades",
+      "tratamento": "reportagem",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 01\""
+    },
+    "5880.webp": {
+      "sid": "5880",
+      "titulo": "1º SIMPOSIO DE PESQUISAS E EXPERIÊNCIAS DA AGRICULTURA FAMILIAR POVOS E COMUNIDADES TRADICIONAIS",
+      "universo": "Comunidades e territórios",
+      "tratamento": "reportagem",
+      "em": "2026-12-06"
+    },
+    "5891.webp": {
+      "sid": "5891",
+      "titulo": "OFICINA DE COLETA DE DADOS DO FINANCIAMENTO DA EDUCAÇÃO BÁSICA NO RREO/SIOPE",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 02\""
+    },
+    "5618.webp": {
+      "sid": "5618",
+      "titulo": "CULTIVO E MANEJO DA MANDIOCA",
+      "universo": "Agricultura",
+      "tratamento": "reportagem",
+      "em": "2026-12-06",
+      "origem": "ChatGPT, enviada pelo Celso em 06/12/2026 como referência do estilo"
+    },
+    "5585.webp": {
+      "sid": "5585",
+      "titulo": "I Encontro de Extensionistas do PHYTOLAB UFRA",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 01\""
+    },
+    "5696.webp": {
+      "sid": "5696",
+      "titulo": "3 Mostra científica de práticas de educação ambiental em letras/português",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 02\""
+    },
+    "5892.webp": {
+      "sid": "5892",
+      "titulo": "Ação única integrada",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 02\""
+    },
+    "5898.webp": {
+      "sid": "5898",
+      "titulo": "COLOQUIO CIENTIFICO II",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 02\""
+    },
+    "5876.webp": {
+      "sid": "5876",
+      "titulo": "III EDIÇÃO DO BANCO DE TROCAS BITOCA EM PARAUAPEBAS, PA",
+      "em": "2026-12-06",
+      "origem": "enviada pelo Celso em 06/12/2026, pasta \"Feed da Extensão UFRA – Lote 02\""
+    }
+  }
+}
