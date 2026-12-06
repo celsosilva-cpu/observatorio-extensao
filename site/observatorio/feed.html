@@ -280,10 +280,11 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .botao:focus-visible{outline:2px solid var(--claro);outline-offset:3px}
 /* Os botões ficam na foto, em caixinhas, logo acima do cartão de informações
    e alinhados à direita dele. A caixinha garante que se vejam em qualquer
-   foto, clara ou escura. */
+   foto, clara ou escura. Só o ícone, sem a palavra embaixo (06/12/2026, a
+   pedido do Celso); o nome continua no aria-label, para o leitor de tela. */
 .lado{position:absolute;right:0;bottom:calc(100% + 6px);display:flex;flex-direction:column;gap:8px;align-items:center}
 .lado button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  width:58px;min-height:54px;padding:6px 2px;border-radius:16px;cursor:pointer;font:inherit;
+  width:48px;height:48px;padding:0;border-radius:15px;cursor:pointer;font:inherit;
   background:rgba(var(--fundo-rgb),.72);border:1px solid rgba(255,255,255,.15);color:var(--claro)}
 .lado button:hover{background:rgba(var(--fundo-rgb),.88)}
 /* Curtido, o coração enche de vermelho, como no Instagram. */
@@ -291,7 +292,6 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
 .lado .salvar[aria-pressed="true"] svg{fill:currentColor}
 .lado svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-.lado span{font-size:9px}
 /* O rodapé do cartão: em que posição do trecho a pessoa está, e setas para
    quem usa o computador, onde não há dedo para deslizar. */
 .dica{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--medio);padding:0;margin-top:2px;min-height:40px}
@@ -325,9 +325,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   .conta{margin-top:8px}
   .acao{padding:8px 0 2px}
   .lado{gap:5px;bottom:calc(100% + 5px)}
-  .lado button{width:50px;min-height:46px;padding:4px 2px;border-radius:14px}
+  .lado button{width:44px;height:44px;border-radius:13px}
   .lado svg{width:19px;height:19px}
-  .lado span{font-size:8px}
   .quem b{font-size:13px}
   .ava.chefe{width:38px;height:38px;font-size:12px}
   .ava{width:28px;height:28px}
@@ -344,7 +343,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   .corpo{padding-bottom:calc(10px + var(--base))}
   .acao{padding:6px 0 0}
   .lado{gap:4px}
-  .lado button{width:46px;min-height:42px;border-radius:12px}
+  .lado button{width:42px;height:42px;border-radius:12px}
   .lado svg{width:17px;height:17px}
 }
 /* Piso: tela de bolso minúscula, o título fica numa linha só (o toque abre). */
@@ -816,8 +815,8 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       // O "Sobre" saiu em 06/12/2026 a pedido do Celso: tocar no cartão, no
       // título ou em "Conhecer esta atividade" já abre a mesma folha.
       + '<div class="lado">'
-      + '<button class="salvar" aria-pressed="' + salvo + '" aria-label="Curtir">' + icone(I_SALVAR) + '<span>Curtir</span></button>'
-      + '<button class="compartilhar" aria-label="Compartilhar">' + icone(I_COMPARTILHAR) + '<span>Compartilhar</span></button>'
+      + '<button class="salvar" aria-pressed="' + salvo + '" aria-label="Curtir">' + icone(I_SALVAR) + '</button>'
+      + '<button class="compartilhar" aria-label="Compartilhar">' + icone(I_COMPARTILHAR) + '</button>'
       + '</div><div class="texto">'
       + '<p class="classe">' + esc(classe) + '</p>'
       + '<h2 role="button" tabindex="0" aria-expanded="false">' + esc(a.tit) + '</h2>'
