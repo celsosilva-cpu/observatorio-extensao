@@ -31,7 +31,7 @@
   --topo:env(safe-area-inset-top,0px); --base:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+html,body{height:100%;overflow:hidden}
 body{
   background:var(--fundo-0);color:var(--claro);
   font-family:'Inter',system-ui,sans-serif;
@@ -1265,7 +1265,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     scrimEl.classList.add('aberta');
     folhaEl.classList.add('aberta');
     folhaEl.setAttribute('aria-hidden', 'false');
-    document.getElementById('folha-x').focus();
+    document.getElementById('folha-x').focus({ preventScroll: true });
   }
 
   function fecharFolha() {
@@ -1275,7 +1275,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     scrimEl.classList.remove('aberta');
     FICHA.volta = null;
     setTimeout(function () { if (!folhaEl.classList.contains('aberta')) scrimEl.hidden = true; }, 260);
-    if (devolverFoco && devolverFoco.focus) devolverFoco.focus();
+    if (devolverFoco && devolverFoco.focus) devolverFoco.focus({ preventScroll: true });
     devolverFoco = null;
   }
 
@@ -1490,6 +1490,22 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   var folha2Corpo = document.getElementById('folha2-corpo');
   var scrim2El = document.getElementById('scrim-2');
   var foco2 = null;
+  // A MOLDURA NÃO ROLA (06/12/2026). Ao pôr o foco num botão da folha que
+  // ainda está subindo, o navegador empurrava a moldura do celular para cima
+  // (445 px no computador) para mostrar o botão — e o topo do feed sumia até
+  // recarregar a página. Quem rola é o #feed e o corpo das folhas; a moldura e
+  // a página voltam sempre para o zero.
+  (function () {
+    var tel = document.querySelector('.telefone');
+    function zerar() {
+      if (tel && tel.scrollTop) tel.scrollTop = 0;
+      if (tel && tel.scrollLeft) tel.scrollLeft = 0;
+      if (window.scrollY || window.scrollX) window.scrollTo(0, 0);
+    }
+    if (tel) tel.addEventListener('scroll', zerar);
+    window.addEventListener('scroll', zerar);
+  })();
+
   function abrirEquipeSobre(a) {
     if (!a) return;
     pedirEquipes().then(function (d) {
@@ -1503,7 +1519,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
       scrim2El.classList.add('aberta');
       folha2El.classList.add('aberta');
       folha2El.setAttribute('aria-hidden', 'false');
-      document.getElementById('folha2-x').focus();
+      document.getElementById('folha2-x').focus({ preventScroll: true });
     });
   }
   function fecharEquipeSobre() {
@@ -1512,7 +1528,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     folha2El.setAttribute('aria-hidden', 'true');
     scrim2El.classList.remove('aberta');
     setTimeout(function () { if (!folha2El.classList.contains('aberta')) scrim2El.hidden = true; }, 260);
-    if (foco2 && foco2.focus) foco2.focus();
+    if (foco2 && foco2.focus) foco2.focus({ preventScroll: true });
     foco2 = null;
   }
   document.getElementById('folha2-x').addEventListener('click', fecharEquipeSobre);
