@@ -516,8 +516,8 @@
         const noPeriodo = a => a.mes!=null && a.mes<=corte;
         cur = cur.filter(noPeriodo); base = base.filter(noPeriodo); periodo = 'jan–'+MESES_ABREV[corte];
       }
-      const vCur = calcularTerritorio(cur, TABELAS).municipios;
-      const vBase = calcularTerritorio(base, TABELAS).municipios;
+      const vCur = calcularTerritorio(cur, TABELAS).munPara;
+      const vBase = calcularTerritorio(base, TABELAS).munPara;
       if (vBase>0){
         const dv=(vCur-vBase)/vBase*100;
         delta = { pct:(dv>=0?'+':'')+dv.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%',
@@ -532,11 +532,17 @@
     const parcial = (d.ano === DADOS.anoParcial);
 
     setText('meta-atualizado', DADOS.atualizado);
-    setText('hero-num', t.municipios.toLocaleString('pt-BR'));
+    // MUNICÍPIOS ALCANÇADOS (corrigido em 07/12/2026). O número grande somava as
+    // cidades de fora do estado (52 em 2025) ao lado de um percentual calculado
+    // só sobre as paraenses (49 de 144 = 34%). Agora o número e o percentual
+    // falam da mesma coisa — a regra da capa — e as de fora vão na nota.
+    const munFora = t.municipios - t.munPara;
+    setText('hero-num', t.munPara.toLocaleString('pt-BR'));
     setText('hero-trust', 'Base '+pctBR(d.covPct)+' coletada');
 
     const delta=$('hero-delta');
     let sub = (t.munPara ? Math.round(t.munPara/TOTAL_MUN_PARA*100)+'% dos 144 municípios do Pará' : 'Ciclo '+d.ano)
+      + (munFora ? ' · +'+munFora+' fora do estado' : '')
       + (parcial ? ' · ciclo em andamento' : '');
     if (d.delta){
       delta.style.display='';
