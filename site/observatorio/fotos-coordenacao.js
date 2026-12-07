@@ -35,6 +35,8 @@
     'WALBER GONCALVES DE ABREU':       'walber-goncalves-de-abreu.webp',
     'THAISA PEGORARO COMASSETTO':      'thaisa-pegoraro-comassetto.webp',
     'EULALIA CARVALHO DA MATA':        'eulalia-carvalho-da-mata.webp',
+    // 07/12/2026, a pedido do Celso, para o ranking de Cursos.
+    'MARCELO SPITZNER':                'marcelo-spitzner.webp',
     // 15/11/2026 — coordenações de Prestação de Serviços
     'ANDREA MAGALHAES BEZERRA':        'andrea-magalhaes-bezerra.webp',
     'DEBORAH MARA COSTA DE OLIVEIRA':  'deborah-mara-costa-de-oliveira.webp',

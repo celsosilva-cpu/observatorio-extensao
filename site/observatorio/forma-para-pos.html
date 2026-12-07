@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-pagina="formapos">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Forma Pará e Pós-Graduação — Observatório</title>
+<meta name="description" content="O Programa Forma Pará e a pós-graduação na extensão da UFRA: os 38 polos, as ações registradas e a presença de mestrandos e doutorandos nas equipes e no público." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<!-- Confluência Design System 1.2 (07/12/2026): tokens e componentes de base. -->
+<link rel="stylesheet" href="confluencia.css" />
+<style>
+  /* ===== Redesenho v2 (Claude Design, 25/08/2026): documento corrido em seções numeradas ===== */
+  :root{
+    /* Confluência Design System 1.2 (07/12/2026). Os nomes antigos (--green-…,
+       --amber-…) continuam, agora apontando para os tokens do sistema: assim as
+       centenas de regras da página mudam de cor sem mudar uma por uma. */
+    --green-900:var(--cds-forest); --green-800:var(--cds-forest); --green-700:var(--cds-green); --green-600:var(--cds-green); --green-500:var(--cds-green);
+    --green-300:var(--cds-history); --green-100:var(--cds-sub); --green-50:#EDF1EB;
+    --ink:var(--cds-ink); --slate:var(--cds-muted); --muted:var(--cds-muted); --line:var(--cds-line); --line-2:var(--cds-sub); --line-3:var(--cds-line);
+    --bg:var(--cds-page); --amber:var(--cds-gold); --amber-ink:var(--cds-ochre); --amber-bg:#FBF8EE; --amber-line:var(--cds-sand); --amber-soft:#FBF8EE;
+    --shadow-sm:0 1px 1px #513e2810;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);font-family:var(--cds-font-ui);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;min-width:1100px;}
+  a{color:var(--green-700);text-decoration:none;}
+  button{font-family:inherit;}
+  .num{font-variant-numeric:tabular-nums;}
+  /* A largura de desenho deixou de ser fixa: ela segue os pixels REAIS da
+     tela (ver ALVO_FISICO no escala-painel.js), para a pagina aparecer do
+     mesmo tamanho das de painel. Este teto so existe para um monitor muito
+     largo nao esticar os cartoes sem limite. */
+  .page{max-width:2100px;margin:0 auto;padding-bottom:26px;}
+  /* Rede de seguranca contra rolagem HORIZONTAL. Um balao de nota fechado
+     ainda ocupa espaco (e visibility:hidden, nao display:none); o JS o vira
+     para a esquerda quando ele passaria da borda, mas esse calculo corre
+     atras do layout, que muda com a escala, o recorte e os dados. `clip`
+     impede a barra de aparecer sem criar contexto de rolagem — ao contrario
+     de `hidden`, ele NAO quebra o `position:sticky` do cabecalho. */
+  body{overflow-x:clip;}
+
+  /* ---------- SIDE DRAWER (igual às outras páginas) ---------- */
+  /* --nav-s é a escala do painel, posta por escala-painel.js: sem ela o menu
+     sairia 17% maior aqui do que nas páginas de painel, que encolhem a tela
+     inteira para caber. O fallback 1 mantém o comportamento antigo se o
+     script não carregar. A ordem scale() antes de translateX() importa: o
+     -101% é da largura sem escala, e assim o menu fechado some por completo. */
+
+  /* ---------- CABEÇALHO ---------- */
+  .topo{background:var(--bg);border-bottom:1px solid #DDD5C8;}
+  .topo-in{padding:12px 26px 0;display:flex;flex-direction:column;gap:14px;}
+  .topo-row{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;}
+  .brand{display:flex;align-items:center;gap:14px;}
+  .menu-btn{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;}
+  .menu-btn:hover{background:var(--green-50);}
+  .brand-bar{width:5px;height:46px;border-radius:2px;background:var(--cds-forest);flex:none;}
+  .title-row{display:flex;align-items:center;gap:10px;}
+  h1{font-size:20px;font-weight:700;letter-spacing:-.3px;color:var(--green-900);line-height:1.1;}
+  .pill-dev{font-size:10.5px;font-weight:700;letter-spacing:.3px;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);padding:3px 9px;border-radius:20px;}
+  .sub{font-size:12.5px;color:var(--slate);font-weight:500;margin-top:3px;}
+  .topo-right{display:flex;align-items:center;gap:10px;flex:none;}
+  .sync{font-size:12px;color:var(--slate);font-weight:500;text-align:right;line-height:1.4;}
+  .sync strong{color:var(--ink);font-weight:600;}
+  .btn-export{display:flex;align-items:center;gap:8px;background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:6px;padding:9px 15px;font-size:12.5px;font-weight:600;cursor:pointer;}
+  .btn-export:hover{background:var(--green-50);}
+
+  .ctl-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;position:relative;}
+  .seg{display:flex;align-items:center;gap:2px;background:#E9EEE6;border-radius:6px;padding:3px;}
+  .seg button{font-size:12.5px;font-weight:600;color:var(--slate);background:transparent;border:none;padding:7px 11px;border-radius:5px;cursor:pointer;white-space:nowrap;}
+  .seg button.parcial{color:var(--slate);}
+  .seg button.on{font-size:13px;font-weight:700;color:#fff;background:var(--cds-forest);padding:7px 13px;}
+  .vsep{width:1px;height:24px;background:var(--line-3);}
+  .recorte{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;}
+  .btn-recorte{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--green-700);background:#fff;border:1px dashed #A7C2B5;border-radius:6px;padding:7px 13px;cursor:pointer;}
+  .btn-recorte:hover,.btn-recorte.on{border-color:var(--green-500);background:var(--green-50);}
+  .recorte-hint{font-size:12px;color:var(--muted);font-weight:500;}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--green-800);background:#fff;border:1px solid #CFDDD5;border-radius:20px;padding:5px 6px 5px 11px;}
+  .chip b{font-weight:500;color:var(--muted);}
+  .chip button{border:none;background:var(--green-50);color:var(--green-800);width:18px;height:18px;border-radius:50%;cursor:pointer;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;}
+  .chip button:hover{background:var(--green-100);}
+  .painel{position:absolute;top:calc(100% + 8px);left:0;z-index:30;background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:0 18px 40px -18px rgba(12,40,28,.35);padding:16px 18px;display:none;grid-template-columns:repeat(5,minmax(170px,1fr));gap:12px;min-width:920px;}
+  .painel.open{display:grid;}
+  .painel label{display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);}
+  .painel select{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:#F7F8F5;max-width:100%;}
+  .painel .acts{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:6px;border-top:1px solid var(--line-2);font-size:12px;color:var(--muted);}
+  .painel .acts button{border:none;background:transparent;color:var(--green-700);font-weight:600;cursor:pointer;font-size:12.5px;}
+  .cover{margin-left:auto;display:flex;align-items:center;gap:9px;}
+  .pill-base{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid #CFDDD5;border-radius:20px;padding:4px 10px;}
+  .pill-base.parcial{color:var(--amber-ink);background:var(--amber-bg);border-color:var(--amber-line);}
+  /* Bloco de confiança: a cobertura tem DOIS níveis e exibir só o primeiro ("100% das
+     ações detalhadas") dá selo de completude a um painel cujo indicador principal cobre
+     ~53% dos eventos. O segundo nível reage ao recorte; o primeiro não pode reagir
+     (dados.json só traz cobertura por ciclo), e por isso é rotulado "no ciclo". */
+  .cov2{display:flex;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden;}
+  .cv{display:flex;flex-direction:column;gap:1px;padding:5px 12px;}
+  .cv + .cv{border-left:1px solid var(--line-2);}
+  .cv b{font-size:13px;font-weight:700;color:var(--green-800);letter-spacing:-.2px;}
+  .cv span{font-size:11px;font-weight:500;color:var(--muted);}
+  .cv.amb{background:var(--amber-soft);}
+  .cv.amb b{color:var(--amber-ink);}
+
+  /* ---------- CORPO ---------- */
+  .corpo{padding:24px 26px 0;display:flex;flex-direction:column;gap:22px;}
+  section{display:flex;flex-direction:column;gap:16px;break-inside:avoid;}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line-3);padding-bottom:10px;}
+  .sec-head .tit{display:flex;align-items:baseline;gap:12px;}
+  /* era --green-300 (#7FA898): 2,03:1 sobre o fundo claro. O número da seção é rótulo
+     de navegação, não enfeite — passa a --green-600 (4,56:1). */
+  .sec-num{font-family:var(--cds-font-ui);font-size:13px;font-weight:700;color:var(--green-600);letter-spacing:1px;}
+  .sec-num.ambar{color:#805B24;}
+  h2{font-size:19px;font-weight:700;color:var(--green-900);letter-spacing:-.3px;}
+  .sec-note{font-size:12.5px;color:var(--muted);font-weight:500;max-width:64ch;text-align:right;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;}
+  .card-tt{font-size:15.5px;font-weight:700;color:var(--green-900);}
+  .card-sub{font-size:12px;color:var(--slate);margin-top:2px;}
+  .card-sub .pd-total{font-weight:750;color:var(--cds-forest,#173F35);font-variant-numeric:tabular-nums;}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--green-700);border:1px solid #CFDDD5;border-radius:5px;padding:2px 6px;}
+  .tag.ambar{color:var(--amber-ink);border-color:#E6D3AE;}
+  .pill{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid var(--green-100);border-radius:20px;padding:4px 9px;white-space:nowrap;}
+  .pill.cinza{color:var(--slate);background:#F7F8F5;border-color:var(--line);}
+  .empty{font-size:13px;color:var(--muted);font-weight:500;padding:14px 0;}
+
+  /* headline do ciclo */
+  .headline{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  .headline .l{display:flex;align-items:baseline;gap:12px;min-width:0;}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);flex:none;}
+  .headline .frase{font-size:17px;font-weight:600;color:var(--green-900);letter-spacing:-.2px;}
+  .headline .r{font-size:12.5px;color:var(--slate);font-weight:500;flex:none;}
+  .headline .r strong{color:var(--green-800);font-weight:700;}
+
+  /* KPIs */
+  .kpis{display:grid;grid-template-columns:1.5fr minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:7px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);}
+  .kpi .k-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .kpi .k-lab{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);}
+  .kpi .k-num{font-size:36px;font-weight:700;letter-spacing:-1.4px;line-height:1;color:var(--green-900);}
+  .kpi .k-delta{font-size:12px;font-weight:600;color:var(--green-700);}
+  .kpi .k-delta.neg{color:#A13232;}
+  .kpi .k-delta.mudo{color:var(--muted);font-weight:500;}
+  .kpi .k-foot{margin-top:auto;font-size:12.5px;color:var(--muted);font-weight:500;padding-top:8px;border-top:1px solid var(--line-2);}
+  /* O número e a sua unidade na mesma linha de base. A contagem passou a ser
+     a manchete do cartão em 13/11/2026, e o percentual desceu para a linha
+     de baixo: percentual é o que a comunidade ainda está aprendendo a ler,
+     contagem é o que ela já entende. O conceito do indicador não mudou. */
+  .kpi .k-linha{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+  .kpi .k-chip{font-size:13px;font-weight:700;color:var(--slate);background:#F7F8F5;border:1px solid var(--line);border-radius:7px;padding:3px 8px;white-space:nowrap;}
+  .kpi.ambar{background:var(--amber-soft);border-color:var(--amber-line);box-shadow:none;}
+  .kpi.ambar .k-lab,.kpi.ambar .k-num,.kpi.ambar .k-delta{color:var(--amber-ink);}
+  .kpi.ambar .k-foot{color:#805B24;border-top-color:#F4EBDA;}
+  /* O indicador principal é o .cds-hero do sistema: verde-floresta liso, filete
+     dourado no pé e a trama dourada só na metade direita — a única trama da página. */
+  .hero{position:relative;isolation:isolate;overflow:hidden;background:var(--cds-forest);border-bottom:3px solid var(--cds-gold);border-radius:7px;padding:18px 22px;color:#fff;display:flex;flex-direction:column;gap:10px;}
+  .hero::after{content:'';position:absolute;z-index:-1;inset:0 0 0 auto;width:var(--cds-trama-width);background:var(--cds-trama) repeat;background-size:126px 134px;background-position:right -13px top -10px;opacity:var(--cds-trama-opacity);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 45%,#000 100%);pointer-events:none;}
+  .hero .h-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;}
+  .hero .h-lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cds-gold);}
+  .hero .tag{color:var(--cds-gold);border-color:#cfb17a77;}
+  .hero .h-chip{font-size:11px;font-weight:600;color:rgba(255,255,255,.9);background:rgba(255,255,255,.13);padding:4px 10px;border-radius:20px;white-space:nowrap;}
+  .hero .h-numwrap{display:flex;align-items:baseline;gap:12px;}
+  .hero .h-num{font-size:56px;font-weight:750;letter-spacing:-.045em;line-height:.9;}
+  .hero .h-delta{font-size:14px;font-weight:700;color:var(--cds-gold);background:rgba(207,177,122,.16);padding:4px 10px;border-radius:5px;}
+  .hero .h-delta.neg{color:#EBC7C2;background:rgba(255,255,255,.13);}
+  .hero .h-foot{margin-top:auto;font-size:12.5px;font-weight:500;color:#dbe8df;padding-top:9px;border-top:1px solid #cfb17a55;}
+  /* Três, não quatro: "Eventos com público declarado" saiu em 09/11/2026 — a
+     seção 04 já diz o mesmo com mais contexto ("419 de 437 eventos com público
+     reconhecido", mais as categorias em si). O número repetido no topo só
+     ocupava lugar. */
+
+  /* 01 evolução */
+  /* Duas peças. O "Eventos por tipo" saiu daqui em 12/11/2026 para a seção de
+     declarações, e o gráfico ficou sozinho numa faixa larga e vazia. No mesmo
+     dia o cartão âmbar de alcance subiu da antiga seção 03 para esse lugar: as
+     duas peças respondem sobre o MESMO ciclo e desenhavam, separadas, a mesma
+     figura de seis anos — uma embaixo da outra, pareciam o mesmo gráfico duas
+     vezes. Lado a lado, uma é o volume e a outra é a fração dele que veio de
+     fora, e isso se lê de uma vez. */
+  .g-evo{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;}
+  .tipos{padding:12px 18px 10px;}
+  /* O wrap estica: a altura da linha é imposta pela tabela ao lado, e a rosca
+     com a legenda se centram no que sobrar em vez de empilhar tudo em cima
+     e deixar o vão embaixo. */
+  .tipo-wrap{display:flex;align-items:center;gap:20px;padding:6px 0 4px;flex:1;}
+  /* `.tipo-wrap > svg` e nao `.tipos svg`: o segundo pegava TAMBEM o svg do
+     icone de nota dentro do titulo do cartao, e com especificidade maior que
+     `.nota-bt svg` — o icone saia desenhado do tamanho da rosca. */
+  .tipo-wrap > svg{width:180px;height:180px;flex:none;}
+  .tipo-rows{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 22px;align-content:space-between;}
+  .tipo-row{display:grid;grid-template-columns:11px 1fr auto auto;align-items:center;gap:9px;font-size:13.5px;padding:2px 0;}
+  .tipo-row .sw{width:11px;height:11px;border-radius:3px;}
+  .tipo-row .nm{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .tipo-row .pc{font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;}
+  .tipo-row .qt{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums;min-width:30px;text-align:right;}
+  .rosca-mid{font-size:19px;font-weight:700;fill:var(--green-900);}
+  .rosca-sub{font-size:8px;font-weight:600;fill:var(--muted);letter-spacing:.6px;text-transform:uppercase;}
+  /* Era @media (min-width:1560px). Virou classe porque a página pode ser
+     DESENHADA mais larga do que a janela (ver escala-painel.js): o `zoom`
+     alarga a área de desenho, mas a media query continua medindo a janela e
+     não dispararia. Quem põe e tira a classe é escala-painel.js, pela largura
+     de desenho — que, sem zoom, é a própria janela. */
+  /* A rosca mora na seção 04 desde 12/11/2026, numa faixa de largura inteira
+     em cima das três tabelas. Largura sobrando, altura curta: a lista flui em
+     COLUNA (cinco linhas por coluna, três colunas para os 14 tipos), senão as
+     linhas ficariam de 800px com um vão entre o nome e o número. */
+  html.largo .g-evo{grid-template-columns:minmax(0,1fr) 620px;}
+  html.largo .g-evo .alc{grid-column:2;grid-row:1;}
+  html.largo .tipo-wrap{gap:26px;}
+  /* 180, e não 220: com as tabelas apertadas em 13/11/2026 a rosca passou a ser
+     ela a mandar na altura da linha. 180 a põe logo abaixo do piso das
+     tabelas (5 linhas de 28px), que é quem deve mandar. */
+  html.largo .tipo-wrap > svg{width:180px;height:180px;}
+  /* Duas colunas, nao uma. Em coluna unica os 11 tipos faziam o cartao ter 826
+     pixels de altura, e como ele e o mais alto da linha, arrastava o grafico
+     junto e deixava 325 de vao embaixo dele. Em duas, o cartao cai para 647 e
+     nenhum tipo precisa sair da lista — cortar para 7 jogaria `Outros` para
+     33%, acima de qualquer tipo real. Só `Feira de Exposicao` fica com
+     reticencias, e o nome inteiro continua no title da linha. */
+  html.largo .tipo-rows{grid-template-columns:none;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px 18px;}
+  .evo-card{padding:12px 20px 10px;}
+  .evo-legend{display:flex;align-items:center;gap:20px;font-size:12.5px;font-weight:600;color:var(--slate);padding-bottom:4px;}
+  .evo-legend span{display:flex;align-items:center;gap:7px;}
+  .evo-legend .sq{width:13px;height:9px;border-radius:2px;background:var(--green-700);}
+  .evo-legend .ln{width:16px;height:2px;background:var(--amber);display:inline-block;}
+  .evo-legend .dot{width:8px;height:8px;border-radius:50%;border:2px solid var(--amber);background:#fff;margin-left:-12px;}
+  .evo-legend .hat{width:13px;height:9px;border-radius:2px;background:repeating-linear-gradient(45deg,#E9EEE6,#E9EEE6 3px,#F7F8F5 3px,#F7F8F5 7px);}
+  .evo-legend .mudo{color:var(--muted);}
+  #evo{width:100%;height:auto;display:block;font-family:var(--cds-font-ui);}
+
+  /* 02 quem chega e quem leva */
+  /* Três cartões desde 13/11/2026: quem chega, quem leva e quem conduz. O de
+     participantes fica o mais largo porque a barra empilhada é quem mais sofre
+     com estreitamento; o de coordenadores, o mais estreito, tem três linhas. */
+  /* Quatro cartões em 2×2 (15/11/2026). Na mesma fileira cada um ficava com
+     ~290px a 1280: a rosca empilhava, os rótulos quebravam em duas linhas e o
+     rodapé do perfil ocupava quatro — a fileira ia a 543px. Em 2×2 nada quebra.
+     O perfil fica EMBAIXO do cartão de equipe, porque a aba de sexo saiu de lá.
+     A rosca ainda sabe empilhar se o cartão estreitar (regra de container). */
+  .g-quem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.9fr);gap:14px;}
+  /* O perfil discente ocupa a terceira coluna nas DUAS fileiras: a altura dele
+     é a soma das duas, e os outros quatro fluem no 2×2 que sobra. */
+  #pd-card{grid-column:3;grid-row:1 / span 2;}
+  /* Três colunas (15/11/2026): à esquerda participantes em cima e coordenadores
+     embaixo, da mesma largura; no meio o cartão de equipe com a altura dos dois
+     somados; à direita o perfil discente, também alto. As posições são
+     explícitas para nenhum cartão cair no lugar do outro pela ordem do HTML. */
+  #qm-card{grid-column:2;grid-row:1 / span 2;}
+  #qc-card{grid-column:1;grid-row:2;}
+  .g-quem > .card{container-type:inline-size;min-width:0;}
+  @container (max-width: 330px){
+    .perfil{flex-direction:column;align-items:stretch;gap:12px;}
+    .rosca{align-self:center;width:118px;height:118px;}
+  }
+  /* O cartão de sexo ocupa a linha inteira embaixo dos dois: a barra é uma só
+     e fica mais legível larga do que espremida numa terceira coluna. */
+  /* O gênero deixou de ser um cartão solto embaixo em 12/11/2026. Ele mede o
+     sexo de QUEM ESTÁ NA EQUIPE: mesma lista, mesmo total de registros do
+     cartão que agora o abriga. Como fileira própria ele repetia o recorte do
+     cartão de cima e custava à seção a altura que faltava para ela caber na
+     mesma tela da seção 01. */
+  .quem .sub-bloco{border-top:1px solid var(--line);padding-top:11px;display:flex;flex-direction:column;gap:8px;}
+  .gen-barra{display:flex;height:32px;border-radius:8px;overflow:hidden;background:#F7F8F5;}
+  .gen-barra > div{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;padding:0 11px;min-width:0;letter-spacing:0;text-transform:none;}
+  .gen-barra .gen-f{background:#216B50;color:#fff;}
+  .gen-barra .gen-m{background:#7FA898;color:#103E32;}
+  .gen-barra span{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  /* O símbolo fica DENTRO da faixa, do lado do número, e herda a cor dela. */
+  .gen-barra svg.sx{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.92;}
+  /* Faixa de duas cores do cartão de coordenação: mesma altura e mesmo lugar
+     da faixa de sexo do cartão ao lado. */
+  .conc-barra{display:flex;height:26px;border-radius:8px;overflow:hidden;background:#F7F8F5;}
+  .conc-barra > div{display:flex;align-items:center;padding:0 11px;min-width:0;}
+  .conc-barra span{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .faixa-leg{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--ink);}
+  .faixa-leg .sq{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:7px;}
+  .faixa-leg i,.gen-leg i{font-style:normal;font-weight:600;color:var(--muted);}
+  .gen-leg{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--ink);}
+  .gen-leg .sq{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:7px;}
+  .gen-leg svg.sx{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:4px;color:var(--slate);}
+  /* A ampliação de 1,4 que esta seção teve sozinha virou a escala da PÁGINA
+     inteira em 10/11/2026 (LARGURA_DESENHO caiu de 1880 para 1340), então ela
+     não precisa mais de tratamento próprio. */
+  .quem{padding:20px 24px;gap:16px;}
+  .quem .head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+  .duo{display:flex;height:44px;border-radius:6px;overflow:hidden;gap:2px;flex:none;margin-top:16px;}
+  /* Quatro faixas, não duas. O verde se abre nos mesmos três tons do cartão de
+     equipe ao lado, para que os dois leiam pela MESMA régua; o âmbar continua
+     separado porque "externo" não é uma categoria como as outras — define-se
+     por ausência, é quem não foi achado nas bases. A cor guarda isso: verde é
+     "achei dentro", âmbar é "não achei". */
+  .duo .seg{display:flex;align-items:center;min-width:3px;overflow:hidden;}
+  .duo .seg.rotulo{padding-left:12px;}
+  .duo .seg.ext{justify-content:center;min-width:36px;}
+  .duo span{font-size:13px;font-weight:700;white-space:nowrap;}
+  .duo .seg span{color:#fff;}
+  .duo .seg.ext span{color:#5E4219;}
+  /* A legenda em DUAS colunas (até 12/11/2026) fazia o olho pular — discentes,
+     docentes, técnicos, externo em zigue-zague — e deixava 80px vazios embaixo,
+     porque quatro itens em duas linhas não ocupam a altura que o cartão vizinho
+     impõe. Em coluna única, de uma linha cada, a leitura desce na mesma ordem
+     do cartão ao lado E preenche a altura. */
+  /* A altura do cartão é imposta pelo vizinho, que tem um bloco a mais. Em vez
+     de chutar um espaçamento que só serve para um ano e uma escala, o corpo
+     estica e a legenda DISTRIBUI os quatro itens no que sobrar — o rodapé dos
+     dois cartões cai sempre na mesma linha, com qualquer recorte. */
+  #qp-body{flex:1;display:flex;flex-direction:column;}
+  .duo-leg{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-between;}
+  .duo-leg .it{display:flex;align-items:center;justify-content:space-between;gap:14px;}
+  .duo-leg .nm{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);}
+  .duo-leg .sq{width:10px;height:10px;border-radius:3px;flex:none;}
+  .duo-leg .ds{font-size:12.5px;color:var(--muted);white-space:nowrap;}
+  .bars{display:flex;flex-direction:column;gap:10px;}
+  /* Anatomia dos cartões de equipe e de coordenação: título, subtítulo com o
+     total, bloco NOMEADO com as colunas no cabeçalho, fio, segundo bloco
+     nomeado. O nome do bloco voltou porque agora ele carrega o cabeçalho das
+     colunas — sem ele, "95" e "53,1%" eram dois números sem nome em cima.
+     As colunas da direita do cabeçalho e das linhas têm a MESMA medida, então
+     o rótulo cai exatamente sobre o número que nomeia. */
+  .bloco-tt{display:flex;align-items:baseline;gap:6px;font-size:12.5px;font-weight:700;color:var(--green-800);margin-bottom:8px;}
+  .bloco-tt .base{font-weight:600;color:var(--muted);}
+
+  /* ── PERFIL DOS MEMBROS (sexo) e PERFIL DISCENTE ─────────────────────── */
+  /* Duas populações, dois cartões. "Perfil dos membros" é o sexo de TODOS os
+     registros de equipe (docente, técnico, externo também) e acompanha os
+     filtros. "Perfil discente" é só de discentes de graduação DISTINTOS, por
+     ano, e não acompanha — vem agregado e protegido na origem. Até 15/11/2026
+     eram duas abas do mesmo cartão; com cartão próprio e a altura das duas
+     fileiras, as quatro réguas cabem de uma vez, sem esconder três atrás de
+     clique. */
+  .pf-painel{display:flex;flex-direction:column;gap:9px;}
+  .pf-painel .bloco-tt{margin-bottom:0;}
+  /* Quatro números e um detalhe (15/11/2026). Pedido do uso: o que importa é
+     a fatia de cada grupo — "X% quilombolas" —, não as contagens nem as linhas
+     de "não" e "sem informação". O que sobrou do cuidado com o vazio é UMA
+     frase, e só onde ele muda a leitura: quando menos de 95% responderam, o
+     número é de quem respondeu, e o cartão diz isso embaixo dele. */
+  /* O cartão é alto (ocupa as duas fileiras); o detalhe estica para ocupar o
+     que sobra, em vez de deixar um vão entre a nota e o total. */
+  #pd-blocos{flex:1;display:flex;flex-direction:column;}
+  .pd-corpo{display:flex;flex-direction:column;gap:16px;flex:1;}
+  .pd-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}  /* 3 colunas desde 15/11/2026: seis quadros em duas linhas, sem crescer o cartão */
+  .pd-tile{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:6px;background:#F7F8F5;border:1px solid var(--line-2);}
+  .pd-tile b{font-size:22px;font-weight:700;color:var(--green-800);letter-spacing:-.4px;font-variant-numeric:tabular-nums;line-height:1.1;}
+  .pd-tile span{font-size:12px;font-weight:700;color:var(--ink);}
+  .pd-tile i{font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.3;}
+  .pd-detalhe{display:flex;flex-direction:column;justify-content:space-around;gap:10px;flex:1;}
+  .pd-tt{font-size:12px;font-weight:700;color:var(--green-800);}
+  .pd-classe{display:flex;flex-direction:column;gap:4px;}
+  .pd-classe .lin{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;}
+  .pd-classe .lin span{font-weight:600;color:var(--ink);}
+  .pd-classe .lin b{font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .pd-classe .pista{display:flex;height:11px;border-radius:4px;background:#F7F8F5;overflow:hidden;}
+  .pd-classe .pista i{display:block;height:100%;}
+  /* A parte DEDUZIDA da ampla concorrência é listrada: é dedução, não leitura,
+     e a tela precisa mostrar a diferença sem texto. */
+  .pd-classe .pista i.ded{background:repeating-linear-gradient(135deg,#A7C2B5 0 4px,#E9EEE6 4px 7px);}
+  .pf-aviso{font-size:11.5px;color:var(--muted);line-height:1.4;padding:6px 0;}
+  /* Seção 02 mais baixa (15/11/2026): menos respiro dentro dos quatro cartões,
+     a rosca e os quadros do perfil menores. "Por onde entraram" mantém o
+     desenho de nome em cima e barra embaixo — a versão em uma linha só
+     achatou demais e foi recusada. */
+  .g-quem > .card.quem{padding:14px 20px;gap:10px;}
+  .g-quem .rosca{width:112px;height:112px;}
+  .g-quem .rosca-leg{gap:9px;}
+  .g-quem .quem .sub-bloco{padding-top:9px;gap:6px;}
+  .g-quem .base-nota{padding-top:8px;}
+  .pd-corpo{gap:10px;}
+  .pd-tiles{gap:8px;}
+  .pd-tile{padding:7px 10px;gap:1px;}
+  .pd-tile b{font-size:20px;}
+  /* Os quadros viram botões de escolha, no desenho do modelo Confluência
+     (07/12/2026): cartão branco de borda fina; o escolhido ganha a borda verde.
+     O detalhe do grupo vem num quadro só, logo abaixo. */
+  .pd-fam{grid-column:1/-1;font-size:11.5px;font-weight:750;letter-spacing:0;color:var(--cds-muted);margin:0 0 -3px;}
+  .pd-fam ~ .pd-fam{margin-top:4px;}
+  .pd-tile{font:inherit;text-align:left;cursor:pointer;background:var(--cds-card);border:1px solid var(--cds-line);transition:border-color var(--cds-motion),box-shadow var(--cds-motion);}
+  .pd-tile:hover{border-color:var(--cds-green);}
+  .pd-tile:focus-visible{outline:2px solid var(--cds-green);outline-offset:2px;}
+  .pd-tile.on{border-color:var(--cds-forest);box-shadow:inset 0 0 0 1px var(--cds-forest);background:#F7F8F5;}
+  .pd-painel{flex:1;justify-content:flex-start;gap:9px;background:#F7F8F5;border:1px solid var(--cds-line);border-radius:6px;padding:12px 14px;}
+  .pd-painel .pd-tt{font-size:13px;color:var(--cds-forest);margin-bottom:2px;}
+  .pd-painel .pd-classe .pista{background:var(--cds-card);height:9px;}
+  /* "Por onde entraram" mais justo dentro do quadro: com ele, o cartão não pode
+     passar da altura dos vizinhos da fileira. */
+  .pd-painel:has(.pd-classe){gap:3px;padding:9px 14px;}
+  .pd-painel .pd-classe{gap:2px;}
+  .pd-pilha{flex:1;display:grid;}
+  .pd-pilha > .pd-painel{grid-area:1 / 1;}
+  .pd-pilha > .pd-oculto{visibility:hidden;}
+  .pd-serie{display:flex;flex-direction:column;flex:1;min-height:96px;max-height:220px;padding-top:4px;}
+  /* Linha com um ponto por ano (07/12/2026, a pedido; antes eram barras). As
+     colunas não têm vão entre si, então o centro de cada ano cai em (i+½)/n
+     da largura, e a linha (SVG esticado) e os pontos (HTML) se encontram. */
+  .pd-plot{position:relative;flex:1;min-height:70px;border-bottom:1px solid var(--cds-line);margin:0 6px;}
+  .pd-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+  .pd-plot polyline{fill:none;stroke:var(--cds-green);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+  .pd-plot polyline.tr{stroke-dasharray:4 4;}
+  .pd-plot polyline.salto{stroke:var(--cds-history,#A7C2B5);stroke-width:2;stroke-dasharray:1 5;}
+  .pd-pt{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:var(--cds-green);box-shadow:0 0 0 2px var(--cds-card);}
+  .pd-pt.on{width:14px;height:14px;margin:0 0 -7px -7px;background:var(--cds-forest);}
+  .pd-pt.parcial{background:var(--cds-card);border:2px solid var(--cds-green);box-shadow:none;}
+  .pd-lb{position:absolute;transform:translateX(-50%);margin-bottom:10px;font-size:11.5px;font-weight:700;color:var(--cds-muted);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;}
+  .pd-lb.on{color:var(--cds-forest);font-size:13px;margin-bottom:12px;}
+  .pd-lb.prot{font-weight:600;}
+  .pd-anos{display:flex;margin:5px 6px 0;}
+  .pd-anos span{flex:1;min-width:0;font-size:11px;font-weight:600;color:var(--cds-muted);display:flex;flex-direction:column;align-items:center;line-height:1.15;min-height:26px;}
+  .pd-anos span em{font-style:normal;font-size:9.5px;font-weight:500;}
+  .pd-anos span.on{color:var(--cds-ink);font-weight:700;}
+  .pd-ex{font-size:11.5px;line-height:1.45;color:var(--cds-muted);margin:2px 0 0;}
+
+  /* ── ROSCA (participantes) ───────────────────────────────────────────── */
+  .perfil{display:flex;align-items:center;gap:20px;}
+  .rosca{position:relative;width:138px;height:138px;flex:none;}
+  .rosca svg{display:block;width:100%;height:100%;}
+  .rosca .meio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.02em;color:var(--slate);}
+  .rosca-leg{display:flex;flex-direction:column;gap:13px;min-width:0;flex:1;}
+  .rosca-leg .it{display:flex;align-items:center;gap:9px;font-size:12.5px;white-space:nowrap;}
+  .rosca-leg .sq{width:11px;height:11px;border-radius:3px;flex:none;}
+  .rosca-leg .nm{font-weight:700;color:var(--ink);}
+  .rosca-leg .vl{margin-left:auto;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;}
+  .rosca-leg .pc{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;}
+  .base-nota{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:11px;margin-top:auto;}
+
+  /* ── COLUNAS (membros de equipe) ─────────────────────────────────────── */
+  /* A pista das colunas CRESCE com o cartão: a fileira é esticada pelo perfil
+     discente, que ocupa as duas, e uma pista fixa deixava um vão branco embaixo.
+     112px é o piso, não a medida. */
+  #qm-body{flex:1;display:flex;flex-direction:column;min-height:0;}
+  .colunas{display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:minmax(112px,1fr) auto;gap:0 8px;flex:1;}
+  .colunas .eixo-y{position:relative;font-size:9.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .colunas .eixo-y span{position:absolute;right:0;transform:translateY(50%);}
+  .colunas .plot{position:relative;display:flex;align-items:flex-end;gap:10px;border-bottom:1px solid var(--line-3);}
+  .colunas .grade{position:absolute;left:0;right:0;height:1px;background:var(--line-2);}
+  .colunas .col{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%;}
+  .colunas .col .v{font-size:12px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;}
+  .colunas .col .barra{width:100%;max-width:46px;border-radius:4px 4px 0 0;min-height:2px;}
+  .colunas .rots{grid-column:2;display:flex;gap:10px;margin-top:6px;}
+  .colunas .rots > span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;}
+  .colunas .rots b{font-size:11.5px;font-weight:600;color:var(--ink);}
+  .colunas .rots i{font-size:12px;font-style:normal;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;}
+
+  /* ── PIRULITO (coordenadores) ────────────────────────────────────────── */
+  /* Ponto no lugar da barra: sao tres faixas de UMA distribuicao, e o ponto
+     diz "e aqui" sem o peso visual de tres retangulos cheios. */
+  .pirulito .linha{display:grid;grid-template-columns:minmax(0,auto) minmax(60px,1fr) auto;gap:10px;align-items:center;margin-bottom:10px;}
+  .pirulito .rot{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;}
+  .pirulito .pista{position:relative;height:13px;}
+  .pirulito .pista::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line-2);}
+  .pirulito .haste{position:absolute;left:0;top:50%;height:2px;transform:translateY(-50%);border-radius:1px;}
+  .pirulito .bola{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;transform:translate(-50%,-50%);}
+  .pirulito .vl{font-size:12.5px;font-weight:700;color:var(--green-800);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .pirulito .vl i{font-style:normal;font-weight:600;color:var(--muted);}
+  .pirulito .eixo-x{display:grid;grid-template-columns:minmax(0,auto) minmax(60px,1fr) auto;gap:10px;}
+  .pirulito .eixo-x .ticks{grid-column:2;display:flex;justify-content:space-between;font-size:9.5px;font-weight:600;color:var(--muted);}
+
+  /* 03 alcance */
+  /* EM PÉ desde 12/11/2026: ao lado do gráfico o cartão tem 620px, não os
+     1.500 de antes, então o número vai para cima e a série para baixo. */
+  .alc{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:7px;padding:18px 24px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;}
+  /* O número gigante saiu em 12/11/2026. Com o cartão ao lado do gráfico, ele
+     ficava na MESMA tela que o KPI "Índice de externalização" do topo — mesmo
+     17,6%, mesmo selo "+7,4 p.p." — e era o primeiro par que o olho encontrava.
+     O KPI é o dono do número; aqui ficam os seis ciclos, que ele não tem. */
+  .alc .alc-tt{display:flex;align-items:baseline;gap:10px;font-size:13.5px;font-weight:700;color:var(--amber-ink);letter-spacing:.2px;}
+  .alc .alc-escala{margin-left:auto;font-size:11px;font-weight:600;color:#CFB17A;letter-spacing:0;}
+  .alc .txt{font-size:13px;color:#5E4219;font-weight:500;line-height:1.45;}
+
+  /* gap 5, nao 8: com 8 o cartao âmbar passava a ser o MAIS ALTO da fileira e
+     voltava a mandar na altura da secao, desfazendo o encolhimento do grafico. */
+  /* ÁREA, não barras. Barra é marca de magnitude: responde "qual é maior".
+     Deitada, o tempo passava a correr de cima para baixo e a inclinação — que
+     é a informação — sumia; e como barra exige base zero, os primeiros 40% de
+     cada uma eram terreno que nenhum ano usa. A área mantém a base zero (ela
+     precisa dela, então não há régua mentirosa), mostra o caminho e marca o
+     ciclo escolhido como um ponto sobre ele. Trocada em 12/11/2026. */
+  .alc .serie-wrap{border-top:1px solid var(--amber-line);padding-top:7px;margin-top:2px;}
+  .alc #alc-serie{width:100%;height:auto;display:block;font-family:var(--cds-font-ui);}
+
+  /* 04 para quem e sobre o quê */
+  /* Duas colunas, não três com a rosca atravessando por cima (até 12/11/2026).
+     A rosca ocupava a largura inteira para uma legenda que cabia em metade
+     dela, e deixava o canto inferior direito vazio; a linha de baixo, por
+     sua vez, apertava três tabelas em três colunas estreitas. Em 2×2 a rosca
+     divide a primeira linha com a tabela de públicos-alvo, e as duas que
+     sobram ficam mais largas do que eram. */
+  .g-decl{display:grid;grid-template-columns:1.75fr 1fr 1fr;gap:16px;align-items:stretch;}
+  /* Primeira linha: as três perguntas da seção, uma em cada cartão — de que
+     tipo, para quem, sobre qual ODS. Áreas temáticas desce inteira para a
+     segunda: é a única tabela com cinco colunas de números, e era a que mais
+     sofria espremida numa coluna estreita. */
+  .g-decl .tipos{grid-column:1;grid-row:1;}
+  .g-decl .ods{grid-column:3;grid-row:1;}
+  .g-decl .temas{grid-column:1 / -1;grid-row:2;}
+  .decl{padding:14px 20px;gap:10px;}
+  /* Públicos-alvo e ODS perderam o subtítulo em 13/11/2026 — os dois juntos, que
+     é o que mantém as duas tabelas começando na mesma linha. A reserva de 57px
+     que segurava o alinhamento saiu com eles. */
+  .decl .head{display:flex;flex-direction:column;gap:2px;min-height:22px;}
+  .th{display:grid;gap:0 10px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px;}
+  .th .r,.tr .r{text-align:right;}
+  .tr{display:grid;gap:0 10px;align-items:center;min-height:38px;padding:4px 0;border-bottom:1px solid #F7F8F5;}
+  /* A altura da linha dos cartões é ditada pelas CINCO linhas das tabelas,
+     não pela rosca — que é o cartão mais baixo e só parece alto por ser
+     esticado até a altura dos vizinhos. 32px continua acima do alvo de
+     toque de 24px e tira 40px da linha inteira. */
+  .decl .tr{min-height:28px;}
+  .tr .nm{font-size:12.5px;line-height:1.25;text-wrap:pretty;font-weight:600;color:var(--ink);}
+  .tr .bar{height:7px;border-radius:4px;background:var(--green-50);overflow:hidden;}
+  .tr .bar span{display:block;height:100%;border-radius:4px;background:#216B50;}
+  .tr .bar span.social{background:var(--amber);}
+  .tr .n{text-align:right;font-weight:700;color:var(--green-800);font-size:12.5px;}
+  .tr .n.ambar{color:var(--amber-ink);}
+  .tr .n.mudo{font-weight:600;color:var(--muted);}
+  .cols-pub{grid-template-columns:minmax(0,1fr) 58px 34px;}
+  .cols-tema{grid-template-columns:minmax(0,1fr) 58px 34px 62px 54px;}
+  /* Na linha inteira, a folga vai para a BARRA e não para a coluna do nome:
+     com 1.556px de largura, 58px de barra ao lado de um nome com 1.300 de
+     respiro não é gráfico, é um toco. */
+  /* Cinco blocos lado a lado, não cinco linhas empilhadas (13/11/2026). A
+     largura inteira estava sendo paga com altura: em linhas, o cartão gastava
+     250px para cinco áreas. Em colunas ele usa a largura que já tinha e cai
+     para menos da metade da altura — e a barra continua comparando as áreas,
+     porque todos os blocos têm a mesma largura e a mesma escala. */
+  /* minmax de 150, não de 200: na escala estreita (desenho de ~1.050px) o
+     piso de 200 cabia só quatro blocos e o quinto descia para uma segunda
+     fila, devolvendo ao cartão a altura que a mudança tinha tirado. */
+  .temas-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 14px;}
+  .temas-grade .bloco{display:flex;flex-direction:column;gap:6px;padding:10px 14px;border:1px solid var(--line-2);border-radius:7px;background:#FFFFFF;}
+  .temas-grade .nome{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .temas-grade .valor{display:flex;align-items:baseline;gap:6px;}
+  .temas-grade .valor b{font-size:21px;font-weight:700;color:var(--green-800);letter-spacing:-.6px;line-height:1;}
+  .temas-grade .valor span{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+  .temas-grade .bar{height:6px;border-radius:3px;background:var(--green-50);overflow:hidden;}
+  .temas-grade .bar span{display:block;height:100%;border-radius:3px;background:#216B50;}
+  .temas-grade .pe{font-size:11.5px;font-weight:600;color:var(--muted);}
+  .temas-grade .pe b{color:var(--amber-ink);font-weight:700;}
+  .cols-ods{grid-template-columns:22px minmax(0,1fr) 58px 34px;}
+  /* A barra cede 14px para o nome: "Ação Contra a Mudança Global do Clima"
+     quebrava em duas linhas e, sozinha, levantava a linha inteira dos três
+     cartões. A barra aqui só compara entre si cinco valores próximos. */
+  .ods .cols-ods{grid-template-columns:22px minmax(0,1fr) 44px 34px;}
+  .ods-badge{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10.5px;font-weight:700;}
+  .leg{display:flex;gap:14px;font-size:12px;font-weight:600;color:var(--muted);height:16px;align-items:center;}
+  .leg span{display:flex;align-items:center;gap:6px;}
+  .leg .d{width:8px;height:8px;border-radius:50%;}
+
+  /* 05 onde */
+  /* O mapa fica um pouco maior que a coluna das listas: ele é a figura, elas
+     são a legenda detalhada. Duas listas empilhadas, e não uma só: "onde a
+     UFRA está" e "até onde ela chegou" são perguntas diferentes, e numa lista
+     única as seis sedes ocupam as cinco primeiras linhas e escondem a segunda. */
+  /* A faixa que abre a seção: uma barra só, com a proporção entre sede e o
+     resto. Os três cartões-número que estavam aqui diziam o mesmo em mais
+     espaço — e a pergunta da seção cabe numa linha. */
+  .terr-faixa{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:11px 16px;margin-bottom:16px;}
+  .terr-faixa .tf-tt{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;}
+  .terr-faixa .tf-rot{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;}
+  .terr-faixa .tf-rot b{color:var(--green-800);font-weight:700;margin-left:4px;}
+  .terr-faixa .tf-rot.r b{color:var(--amber-ink);}
+  .terr-faixa .tf-barra{flex:1;display:flex;height:12px;border-radius:6px;overflow:hidden;background:#F7F8F5;gap:2px;min-width:120px;}
+  .terr-faixa .tf-s{background:var(--green-700);}
+  .terr-faixa .tf-a{background:#A7C2B5;}
+  /* No pé do card de municípios a faixa deixa de ser um cartão e vira o
+     fechamento da tabela — ela resume em uma linha as duas colunas que vêm
+     acima (nas sedes × além das sedes). Cartão dentro de cartão duplicaria
+     moldura; o fio em cima basta para separar. */
+  .card.onde .terr-faixa{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:13px 0 0;margin:4px 0 0;}
+  .seg-terr{display:flex;gap:2px;background:#F7F8F5;border-radius:6px;padding:3px;flex:none;}
+  .seg-terr button{font-size:11.5px;font-weight:600;color:var(--slate);background:transparent;border:none;border-radius:7px;padding:5px 11px;cursor:pointer;white-space:nowrap;}
+  .seg-terr button.on{background:#fff;color:var(--green-800);font-weight:700;box-shadow:var(--shadow-sm);}
+  .busca-mun{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:#FFFFFF;flex:none;}
+  .busca-mun svg{width:14px;height:14px;color:var(--muted);flex:none;}
+  .busca-mun input{border:none;background:transparent;font:inherit;font-size:12px;font-weight:600;color:var(--ink);width:128px;outline:none;}
+  /* Os dois grupos lado a lado (13/11/2026). Um embaixo do outro, "além das
+     sedes" começava só depois de seis linhas de sede — e é ele que responde a
+     pergunta da seção. Lado a lado, a comparação fica imediata e a tabela
+     perde metade da altura. */
+  /* O fio é uma COLUNA da grade, não uma borda da coluna da direita: assim os
+     dois lados continuam com exatamente a mesma largura (uma borda comeria a
+     largura de um deles e os nomes longos de "além das sedes" seriam cortados). */
+  .mun-duplo{display:grid;grid-template-columns:1fr 1px 1fr;gap:0 20px;align-items:stretch;}
+  .mun-duplo .mun-col{min-width:0;}
+  .mun-divisor{background:var(--line);border-radius:1px;}
+  .mun-duplo .mun-th,.mun-duplo .mun-tr{grid-template-columns:minmax(0,1fr) 40px 56px 50px;gap:7px;}
+  /* A linha perde 22px de altura (13/11/2026) para o cartão acompanhar o
+     mapa, que encolheu: o nome e a região passam a dividir a mesma linha. */
+  .mun-duplo .mun-tr{padding:5px 0;}
+  /* Nome em cima, região embaixo: em uma linha só a região competia com o
+     nome do município, que é o que se procura na tabela. */
+  .mun-duplo .mun-tr > div{gap:1px;}
+  .mun-duplo .mun-tr .ri{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .mun-duplo .mun-th{font-size:10px;letter-spacing:.3px;padding-bottom:4px;}
+  .mun-duplo .mun-th{margin-top:6px;}
+  .mun-grupo{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border-radius:7px;padding:4px 9px;margin:6px 0 2px;}
+  .mun-grupo:first-child{margin-top:4px;}
+  .mun-grupo i{width:9px;height:9px;border-radius:3px;flex:none;}
+  .mun-rodape{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:12px;font-weight:600;color:var(--muted);}
+  .bt-todos{font-size:11.5px;font-weight:700;color:var(--green-800);background:var(--green-50);border:1px solid var(--green-100);border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap;}
+  .mun-nota{display:flex;align-items:center;gap:7px;margin-top:9px;padding-top:9px;border-top:1px solid var(--line-2);font-size:11.5px;font-weight:500;color:var(--muted);}
+  .mun-nota .ic{width:14px;height:14px;border-radius:50%;border:1px solid var(--line-3);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex:none;}
+  /* O campo de busca da 05 mora no cabeçalho da seção, encostado à direita. */
+  #s-05 .sec-head{display:flex;align-items:center;gap:12px;}
+  #s-05 .sec-head .tit{flex:1;min-width:0;}
+  .busca-coord{margin-left:auto;}
+  .busca-coord input{width:164px;}
+  .coord-aviso{grid-column:1 / -1;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:-4px;}
+  .terr-base{margin-top:14px;font-size:12px;font-weight:600;color:var(--muted);}
+  /* O mapa ficou com a coluna ESTREITA (13/11/2026): com 950px de largura
+     sobrava branco dos dois lados do Pará, que é uma forma vertical. A
+     largura foi para a tabela, que tem duas colunas de números. `stretch`
+     mantém os dois cartões da mesma altura. */
+  .g-onde{display:grid;grid-template-columns:.62fr 1fr;gap:16px;align-items:stretch;}
+  .col-terr{display:grid;gap:16px;align-content:start;}
+  .kpis.terr{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px;}
+  .ri-leg{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.3px;}
+  .ri-leg i{display:block;width:26px;height:9px;border-radius:2px;}
+  .ri-leg b{font-weight:700;color:var(--slate);}
+  .alem-resto{font-size:12px;font-weight:600;color:var(--muted);border-top:1px solid var(--line-2);padding-top:9px;}
+  .onde{padding:20px 22px;gap:12px;}
+  .onde .head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+  .geo-leg{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted);flex:none;}
+  .geo-leg span{display:flex;align-items:center;gap:6px;}
+  .geo-leg .dot{width:11px;height:11px;border-radius:50%;background:#103E32;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--line);}
+  .geo-leg .ring{width:11px;height:11px;border-radius:50%;border:2.2px solid var(--green-800);background:#fff;}
+  .geo-leg .geo-marcas{flex-wrap:wrap;gap:4px 16px;}
+  /* Altura fixa, metade do que o mapa ocupava quando esticava até a coluna
+     de listas (13/11/2026): o desenho é referência de onde, não a medida —
+     quem carrega os números é a tabela ao lado. `meet` mantém a proporção
+     e centra o Pará na caixa. */
+  /* Altura travada: com `flex:1` o SVG assumia a altura natural do viewBox
+     (quase quadrado) e era ELE que esticava a linha. 422 é 20% menos que
+     os 527 que ele ocupava — e a tabela ao lado acompanha pelo stretch. */
+  /* 322: é a altura em que o cartão do mapa termina junto com a tabela ao
+     lado — nem vão branco embaixo do mapa, nem mapa esticando a linha. */
+  #paramap{width:100%;height:322px;flex:none;display:block;}
+  /* A região deixou de ser só contorno em 13/11/2026: o tom diz quantos
+     eventos aconteceram nela. Cinco degraus, do vazio ao mais intenso. */
+  #paramap path.ri{fill:#F7F8F5;stroke:#fff;stroke-width:2.4;stroke-linejoin:round;}
+  /* 144 areas no lugar de 12: com a borda de 2,4 do mapa de regioes o branco
+     entre os municipios comia o desenho. Mesma rampa de tons (.i1 a .i4), que
+     continua depois desta regra justamente para sobrepor o cinza de base. */
+  #paramap path.munarea{fill:#EDF1EB;stroke:#fff;stroke-width:0.8;stroke-linejoin:round;}
+  /* Rampa própria, mais forte que a das regiões: Belém tem 144 eventos e a
+     mediana tem 1, então 31 dos 37 municípios caem no degrau mais claro — com
+     o tom das regiões ali, "1 evento" ficava igual a "nenhum evento". */
+  #paramap path.munarea.i1{fill:#CFDDD5;}
+  #paramap path.munarea.i2{fill:#A7C2B5;}
+  #paramap path.munarea.i3{fill:#7FA898;}
+  #paramap path.munarea.i4{fill:#4F8A72;}
+  #paramap path.munarea:hover{fill:var(--amber);}
+  /* A faixa de tons da legenda nunca teve regra: os <i> nasciam com 0x0 e a
+     legenda aparecia como "menos    mais", sem cor nenhuma no meio. Vale para
+     os dois modos, regiões inclusive. */
+  .geo-leg .ri-escala{flex-wrap:wrap;gap:4px;}
+  .geo-leg .ri-escala i{width:17px;height:9px;border-radius:2px;display:block;flex:none;}
+  .geo-leg .ri-escala b{font-weight:700;color:var(--slate);}
+  #paramap path.i1{fill:#E9EEE6;}
+  #paramap path.i2{fill:#A7C2B5;}
+  #paramap path.i3{fill:#7FA898;}
+  #paramap path.i4{fill:#4F8A72;}
+  /* Escuro com anel branco: \u00e9 o \u00fanico par leg\u00edvel tanto sobre o tom mais
+     claro da rampa quanto sobre o mais fechado. O ponto n\u00e3o carrega volume. */
+  #paramap circle.mun{fill:#103E32;stroke:#fff;stroke-width:1.6;}
+  #paramap circle.sede{fill:rgba(255,255,255,.6);stroke:var(--green-800);stroke-width:2.6;}
+  #paramap circle:hover{fill:var(--amber);stroke:var(--amber-ink);}
+  .mun-th,.mun-tr{display:grid;grid-template-columns:1fr 62px 84px 74px;gap:10px;}
+  .mun-th{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px;}
+  .mun-th .r,.mun-tr .r{text-align:right;}
+  .mun-tr{align-items:center;padding:9px 0;border-bottom:1px solid var(--line-2);}
+  .mun-tr .nm{font-size:13px;font-weight:600;color:var(--ink);}
+  .mun-tr .ri{font-size:12px;color:var(--muted);font-weight:500;}
+  .mun-tr .ev{font-size:13.5px;font-weight:700;color:var(--green-800);}
+  .mun-tr .pt{font-size:13px;font-weight:600;color:var(--slate);}
+  .mun-tr .ex{font-size:13.5px;font-weight:700;color:var(--amber-ink);}
+  .alem{display:flex;flex-direction:column;gap:8px;background:#F7F8F5;border-radius:7px;padding:14px 16px;}
+  .alem .cap{font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);}
+  .alem .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .alem .chips span{font-size:12px;font-weight:600;color:var(--green-800);background:#fff;border:1px solid var(--green-100);border-radius:20px;padding:5px 11px;}
+
+  /* 06 destaques */
+  .g-dest{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .dest{padding:20px 22px;gap:12px;}
+  .dest .lista{display:flex;flex-direction:column;gap:6px;}
+  .ev-row{display:grid;grid-template-columns:44px minmax(0,1fr) 86px 88px;gap:12px;align-items:center;padding:11px 12px;border-radius:6px;border:1px solid transparent;}
+  .ev-row.top{background:#F7F8F5;border-color:var(--green-100);}
+  .ev-row.top.ambar{background:var(--amber-soft);border-color:#F4EBDA;}
+  .ev-row .rk{width:24px;height:24px;border-radius:8px;justify-self:center;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);background:#F7F8F5;}
+  .ev-row.top .rk{color:#fff;background:var(--green-700);}
+  .ev-row.top.ambar .rk{background:var(--amber);}
+  /* No pódio o rosto ocupa a coluna da numeração e o número vira uma marca
+     pequena no canto: é a posição que é secundária, não a pessoa. Da 4ª linha
+     em diante volta o selo numerado comum, centralizado na mesma coluna para
+     que as cinco linhas continuem alinhadas. */
+  .rk-foto{position:relative;width:44px;height:44px;justify-self:center;}
+  .rk-foto .cav{width:44px;height:44px;}
+  .rk-mini{position:absolute;left:-4px;bottom:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:6px;background:var(--green-800);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(12,40,28,.2);}
+  .ev-row.ambar .rk-mini{background:var(--amber-ink);}
+  .ev-row .info{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .ev-row .nm{line-height:1.25;text-wrap:pretty;font-size:12.5px;font-weight:600;color:#536B5F;}
+  .ev-row.top .nm{font-size:14.5px;font-weight:700;color:var(--green-900);}
+  /* Título em UMA linha; o que não cabe vira "…" e o título inteiro aparece
+     ao passar o mouse (atributo title do próprio texto). Pedido de 15/11/2026:
+     títulos de duas linhas deixavam o ranking desigual. */
+  .ev-row .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ev-row .meta{font-size:12px;color:var(--muted);font-weight:500;}
+  /* A linha de quem coordena ganhou avatar em 07/11/2026, então ao lado do
+     nome e com 22px. Em 08/11/2026 passou a 44px, restrito às três primeiras
+     posições, e ocupando a coluna da numeração: o pódio ganha peso e a lista
+     não vira uma fileira de dez rostos competindo entre si.
+     O risco de pôr o rosto na frente da linha é ser lido como foto do evento.
+     Três coisas seguram a leitura certa: o círculo (foto de pessoa, não de
+     capa), o `title` com o nome de quem coordena, e o nome escrito logo
+     adiante na mesma linha. A foto continua `aria-hidden` porque esse nome
+     já é anunciado — um leitor de tela diria a mesma pessoa duas vezes. */
+  .ev-row .coord{font-size:12px;color:var(--slate);font-weight:500;display:flex;align-items:center;gap:10px;margin-top:3px;}
+  .ev-row.top .coord{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:6px;}
+  .cav{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#EDF1EB;border:1.5px solid #fff;box-shadow:0 0 0 1.5px var(--green-100),0 2px 5px rgba(12,40,28,.14);}
+  .cav img{width:100%;height:100%;object-fit:cover;display:block;}
+  .cav.ini{font-size:14.5px;font-weight:700;color:var(--green-700);letter-spacing:.3px;}
+  .ev-row.ambar .cav{background:#F4EBDA;box-shadow:0 0 0 1.5px #DFD6C6,0 2px 5px rgba(60,45,10,.14);}
+  .ev-row.ambar .cav.ini{color:var(--amber-ink);}
+  .ev-row .c{text-align:right;}
+  .ev-row .c .big{font-weight:700;color:var(--green-800);letter-spacing:-.5px;line-height:1;font-size:15px;}
+  .ev-row.top .c .big{font-size:21px;}
+  .ev-row .c .big.ambar{color:var(--amber-ink);}
+  .ev-row .c .mid{font-size:15px;font-weight:700;color:var(--amber-ink);}
+  .ev-row .c .mid.verde{color:var(--green-800);}
+  .ev-row .c .cap{font-size:11.5px;color:var(--muted);font-weight:600;}
+
+  /* rodapé de cobertura */
+  .cov{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:14px 22px;flex-wrap:wrap;}
+  .cov .l{display:flex;flex-direction:column;gap:9px;}
+  .cov-row{display:grid;grid-template-columns:190px 170px 52px auto;align-items:center;gap:14px;}
+  .cov-row .bar span{background:linear-gradient(90deg,var(--green-500),var(--green-700));}
+  .cov-row.amb .pct{color:var(--amber-ink);}
+  .cov-row.amb .bar{background:#F4EBDA;}
+  .cov-row.amb .bar span{background:linear-gradient(90deg,#CFB17A,var(--amber));}
+  .cov .lab{font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);}
+  .cov .pct{font-size:15px;font-weight:700;color:var(--green-800);}
+  .cov .bar{width:170px;height:8px;background:var(--green-50);border-radius:5px;overflow:hidden;display:block;}
+  .cov .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--green-500),var(--green-700));border-radius:5px;}
+  .cov .meta{font-size:12px;color:var(--muted);font-weight:500;}
+  .cov .r{font-size:12px;color:var(--slate);font-weight:500;}
+
+  .cov-nota{font-size:12px;color:var(--muted);font-weight:500;line-height:1.5;max-width:104ch;padding:0 4px;}
+
+  /* ressalva metodológica dentro da seção 03 — "público externo" é categoria residual */
+  .ressalva{margin-top:14px;padding-top:12px;border-top:1px solid var(--amber-line);font-size:12px;line-height:1.5;color:var(--slate);font-weight:500;}
+  .ressalva strong{color:var(--amber-ink);font-weight:700;}
+
+  /* tarja de amostra pequena: variação percentual sobre poucos eventos com lista não
+     é informação, é ruído com aparência de indicador. */
+  .tarja{display:flex;align-items:center;gap:10px;background:#FBF8EE;border:1px solid var(--amber-line);border-radius:6px;padding:9px 14px;font-size:12.5px;font-weight:500;color:#805B24;line-height:1.45;}
+  .tarja b{font-weight:700;}
+  .tarja .ic{flex:none;width:17px;height:17px;border-radius:50%;background:var(--amber-ink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+  .evo-legend .sq.reg{background:#A7C2B5;}
+
+  /* carregamento e falha: antes, a página ficava ~1,9 s cheia de "—" e, se o dados.json
+     não viesse, exibia "Sem eventos para os recortes selecionados" — como se a base
+     estivesse vazia, e não inacessível. */
+  .aviso-carga{display:none;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 16px;font-size:12.5px;font-weight:600;color:var(--slate);}
+  body.carregando .aviso-carga{display:flex;}
+  body.carregando .corpo{opacity:.35;pointer-events:none;}
+  .spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--green-100);border-top-color:var(--green-600);animation:gira .8s linear infinite;flex:none;}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .erro-carga{display:none;background:#F8E9E7;border:1px solid #EBC7C2;border-radius:7px;padding:18px 22px;color:#A13232;}
+  body.falhou .erro-carga{display:block;}
+  body.falhou .corpo,body.falhou .ctl-row{display:none;}
+  .erro-carga .t{font-size:16px;font-weight:700;margin-bottom:6px;}
+  .erro-carga p{font-size:13px;line-height:1.55;font-weight:500;}
+  .erro-carga button{margin-top:12px;font-family:inherit;font-size:12.5px;font-weight:600;color:#fff;background:#A13232;border:none;border-radius:6px;padding:9px 16px;cursor:pointer;}
+
+  @media print{
+    @page{size:A4 landscape;margin:8mm;}
+    /* O zoom da raiz é inline, posto pelo escala-painel.js; sem o !important
+       ele acompanharia o papel e sairia um PDF encolhido. */
+    :root{zoom:1 !important;width:auto !important;}
+    html,body{background:#fff;min-width:0;}
+    .page{max-width:none;margin-left:0;}
+    .sidenav,.nav-scrim,.menu-btn,.btn-export,.btn-recorte,.painel,.recorte-hint,.det,.det-scrim{display:none !important;}
+    .nota-bt{display:none !important;}
+    .nota{display:block;margin:6px 0 0;}
+    .nota-balao{position:static;opacity:1;visibility:visible;width:auto;max-width:72ch;border:none;box-shadow:none;padding:0;background:transparent;}
+    .sec-quebra{break-before:page;padding-top:8px;}
+  }
+  /* ---------- marca da PROEX no topo do menu (08/11/2026) ----------
+     Versão NEGATIVA oficial (toda branca), do design system da PROEX — não é
+     recolorização nossa: o manual proíbe contorno, distorção e recomposição do
+     símbolo, e a área livre mínima é a altura do "X". Por isso o logotipo
+     vertical entra inteiro e centrado, com folga nas laterais, em vez de
+     recortado em símbolo + palavra. */
+  /* contraste do menu alinhado ao da página (08/11/2026): as legendas de grupo
+     estavam em 3,16:1 sobre o verde, abaixo do mínimo da norma. */
+  /* ---------- menu: produto em cima, assinatura embaixo (08/11/2026) ----------
+     O topo do menu e onde a pessoa se orienta: ele diz ONDE ELA ESTA. A marca
+     da PROEX e quem publica — assinatura institucional, que vai no rodape. De
+     quebra, o logotipo vertical ocupava 208px dos 900 da tela la em cima.
+     A regua dourada de 4px e o recurso de marca do design system ("a marca
+     aparece pela cor e pela regua, nao por ornamento"). */
+
+
+  @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth;} }
+
+  /* ---------- PAINEL DE DETALHE DO EVENTO (09/11/2026) ----------
+     O ranking mostra cinco eventos e quatro números de cada. Quem quer saber
+     "mas que evento é esse?" não tinha para onde ir — a página acabava ali.
+     O painel abre a ficha sem tirar a pessoa do ranking: fecha e ela está onde
+     estava. Não há número novo aqui, só o que a base já tem sobre a ação. */
+  .ev-row{font:inherit;text-align:left;width:100%;background:transparent;cursor:pointer;}
+  .ev-row:hover{background:var(--green-50);border-color:var(--green-100);}
+  .ev-row.top:hover{background:#EDF1EB;}
+  .ev-row.ambar:hover{background:#FBF8EE;}
+  .ev-row:focus-visible{outline:2px solid var(--green-500);outline-offset:2px;}
+  .det-scrim{position:fixed;inset:0;background:rgba(8,30,20,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .24s ease;z-index:60;}
+  .det-scrim.open{opacity:1;visibility:visible;}
+  .det{position:fixed;top:0;right:0;bottom:0;width:430px;max-width:94vw;z-index:70;background:#fff;box-shadow:none;transform:translateX(102%);transition:transform .3s cubic-bezier(.4,0,.1,1),box-shadow .3s;display:flex;flex-direction:column;}
+  /* A sombra só com o painel aberto: fechado, ela vazava na borda direita da tela. */
+  .det.open{transform:none;box-shadow:-26px 0 70px -30px rgba(0,0,0,.5);}
+  .det-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 12px;border-bottom:1px solid var(--line-2);}
+  .det-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid #E9EEE6;border-radius:20px;padding:5px 12px;}
+  .det-x{width:32px;height:32px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--slate);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  .det-x:hover{background:var(--green-50);color:var(--green-800);}
+  .det-x svg{width:16px;height:16px;}
+  .det-body{flex:1;overflow-y:auto;padding:18px 22px 10px;display:flex;flex-direction:column;gap:16px;}
+  .det-tit{font-size:19px;font-weight:700;color:var(--green-900);line-height:1.22;letter-spacing:-.3px;}
+  .det-cod{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--green-800);background:var(--green-50);border:1px solid #CFDDD5;border-radius:20px;padding:4px 11px;}
+  .det-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  /* Quem coordena, com a foto (15/11/2026): o mesmo avatar dos rankings,
+     maior, porque aqui o detalhe é de UMA ação só. */
+  .det-coord{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line-2);border-radius:7px;background:#FFFFFF;}
+  .det-coord .cav{width:56px;height:56px;}
+  .det-coord .cav.ini{font-size:18px;}
+  .det-coord .tx{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .det-coord .k{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);}
+  .det-coord .nm{font-size:15px;font-weight:700;color:var(--green-900);line-height:1.25;}
+  .det-coord .vc{font-size:12.5px;font-weight:600;color:var(--slate);}
+  .det-num{border:1px solid var(--line);border-radius:7px;padding:12px 14px;background:#FFFFFF;}
+  .det-num.amb{background:var(--amber-soft);border-color:var(--amber-line);}
+  .det-num .lab{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);line-height:1.3;}
+  .det-num .n{font-size:26px;font-weight:700;color:var(--green-900);letter-spacing:-.8px;line-height:1.1;margin-top:6px;display:block;}
+  .det-num.amb .lab,.det-num.amb .n{color:var(--amber-ink);}
+  .det-num .n.vazio{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0;}
+  .det-barra{border:1px solid var(--line);border-radius:7px;padding:12px 14px;}
+  .det-barra .topo-l{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .det-barra .lab{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);}
+  .det-barra .v{font-size:17px;font-weight:700;color:var(--amber-ink);}
+  .det-barra .tr{height:8px;border-radius:5px;background:#F5F3EB;overflow:hidden;margin-top:9px;}
+  .det-barra .tr span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#CFB17A,var(--amber));}
+  .det-sec{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding-bottom:7px;border-bottom:1px solid var(--line-2);}
+  .det-campos{display:flex;flex-direction:column;gap:0;}
+  .det-campo{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:13px;}
+  .det-campo:last-child{border-bottom:none;}
+  .det-campo .k{font-weight:600;color:var(--slate);}
+  .det-campo .v{font-weight:600;color:var(--ink);}
+  .det-campo .v.mudo{font-weight:500;color:var(--muted);}
+  .det-tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .det-tags span{font-size:11.5px;font-weight:600;color:var(--green-800);background:var(--green-50);border:1px solid #CFDDD5;border-radius:20px;padding:4px 10px;}
+  /* Resumo da ação, no lugar do antigo "Como ler" (15/11/2026). */
+  .det-resumo-tx{padding-top:10px;font-size:13px;color:#20332D;font-weight:500;line-height:1.6;white-space:pre-line;text-wrap:pretty;}
+  .det-resumo-tx.mudo{color:var(--muted);font-style:italic;}
+  .det-foot{padding:12px 22px 16px;border-top:1px solid var(--line-2);}
+  .det-voltar{width:100%;background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:6px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;}
+  .det-voltar:hover{background:var(--green-50);}
+
+  /* ---------- RESSALVA EM ÍCONE (09/11/2026) ----------
+     A página tinha uma camada de texto metodológico sempre aberta: uma nota
+     comprida em cada seção, mais a do rodapé. Era muita letra competindo com
+     o número, que é o que a pessoa veio ver. O texto não sumiu — mudou de
+     lugar: fica atrás do ℹ ao lado do título, aparece passando o mouse, com
+     o foco do teclado ou com um clique (que prende aberto, para poder ler com
+     calma e para funcionar no celular, onde não existe passar o mouse).
+     NA IMPRESSÃO o balão volta a ser texto corrido: no papel não há mouse, e
+     uma ressalva que some no PDF é uma ressalva que não existe. */
+  .nota{position:relative;display:inline-flex;margin-left:9px;vertical-align:middle;}
+  .nota-bt{width:19px;height:19px;border-radius:50%;border:1px solid var(--line-3);background:#fff;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;}
+  .nota-bt svg{width:12px;height:12px;}
+  .nota-bt:hover,.nota:focus-within .nota-bt,.nota.aberta .nota-bt{border-color:var(--green-500);background:var(--green-50);color:var(--green-700);}
+  .nota-bt:focus-visible{outline:2px solid var(--green-500);outline-offset:2px;}
+  .nota-balao{position:absolute;top:calc(100% + 9px);left:-8px;z-index:45;width:min(380px,76vw);background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:0 18px 44px -18px rgba(12,40,28,.42);padding:12px 15px;font-size:12.5px;font-weight:500;line-height:1.52;color:var(--slate);text-align:left;opacity:0;visibility:hidden;transition:opacity .16s ease;pointer-events:none;}
+  .nota-balao.esq{left:auto;right:-8px;}
+  .nota-balao strong{color:var(--ink);font-weight:600;}
+  .nota:hover .nota-balao,.nota:focus-within .nota-balao,.nota.aberta .nota-balao{opacity:1;visibility:visible;pointer-events:auto;}
+  /* Ficha metodológica dentro do balão — mesma peça da página de Indicadores,
+     para que o leitor encontre objetivo, unidade, fórmula e fonte sempre no
+     mesmo lugar, em vez de um parágrafo corrido diferente a cada cartão. */
+  .nota-balao.ficha-nota{width:min(620px,88vw);padding:13px;display:flex;flex-direction:column;gap:10px;}
+  .ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:7px;overflow:hidden;}
+  .ficha > div{padding:9px 12px 11px;}
+  .ficha > div:nth-child(n+3){border-top:1px solid var(--line-2);}
+  .ficha > div:nth-child(even){border-left:1px solid var(--line-2);}
+  .ficha .ft{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--green-800);margin-bottom:3px;letter-spacing:.2px;}
+  .ficha .ft svg.ic{width:13px;height:13px;flex:none;}
+  .ficha .fv{font-size:12.5px;color:var(--slate);font-weight:500;line-height:1.42;}
+  .ficha .fv b{color:var(--ink);font-weight:600;}
+  .metodo{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:6px;padding:9px 13px;font-size:12.5px;line-height:1.48;color:var(--slate);font-weight:500;}
+  .metodo h3{font-size:12.5px;font-weight:700;color:var(--amber-ink);margin-bottom:3px;letter-spacing:.2px;}
+  .metodo b{color:var(--ink);font-weight:600;}
+  .metodo.alerta{background:#F8E9E7;border-color:#EBC7C2;}
+  .metodo.alerta h3{color:#A13232;}
+  .metodo ul{margin:5px 0 0 16px;}
+  .metodo li{margin-top:4px;}
+  .cov .r{display:inline-flex;align-items:center;}
+  /* Dentro do título de um cartão o ícone vem junto do texto, menor e alinhado
+     à base da letra. Um cartão cujo rodapé esteja vazio naquele recorte some
+     com o ícone: ℹ que abre nada é pior do que ℹ nenhum. */
+  .card-tt .nota{margin-left:7px;}
+  .card-tt .nota-bt{width:17px;height:17px;}
+  .card-tt .nota-bt svg{width:11px;height:11px;}
+  .nota.vazia{display:none;}
+
+  /* ---------- SELOS DE ÍCONE NOS CARTÕES (09/11/2026) ----------
+     Decoração com função: num bloco de oito números parecidos, o ícone é o que
+     deixa o olho reencontrar o cartão certo sem reler os rótulos. Ficam
+     aria-hidden porque não acrescentam informação — o rótulo ao lado já diz. */
+  .ic-tile{width:30px;height:30px;border-radius:6px;background:var(--green-50);border:1px solid #E9EEE6;display:flex;align-items:center;justify-content:center;flex:none;}
+  .ic-tile svg{width:16px;height:16px;fill:none;stroke:var(--green-700);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .kpi.ambar .ic-tile{background:rgba(201,162,39,.13);border-color:var(--amber-line);}
+  .kpi.ambar .ic-tile svg{stroke:var(--amber-ink);}
+
+  /* ---------- CAPA + BARRA DE RECORTES (09/11/2026) ----------
+     Antes era um cabeçalho só, com título e recortes juntos. Separar resolve
+     duas coisas de uma vez: a identificação da página (capa) rola embora,
+     porque só precisa ser lida uma vez; os recortes (barra) grudam no topo,
+     porque valem para a página inteira e o leitor pode querer mudar de ano
+     estando na seção 05. Antes, para trocar o ano lá embaixo, era preciso
+     voltar ao começo. */
+  /* Cabeçalho claro, o mesmo da Visão Geral (Confluência, 07/12/2026): título
+     em verde-floresta sobre o marfim, selos de Fonte e Atualizado, Feed dourado
+     (a ação de descoberta do sistema) e Exportar como botão secundário. */
+  .capa{background:var(--cds-page);color:var(--cds-ink);position:relative;}
+  .capa-in{padding:16px 26px 8px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;z-index:1;}
+  .capa h1{font-size:27px;font-weight:800;color:var(--cds-forest);letter-spacing:-.04em;line-height:1.05;}
+  .capa .brand{align-items:center;}
+  .capa .sub{font-size:13px;color:var(--cds-muted);font-weight:500;margin-top:4px;}
+  .capa .pill-dev{color:var(--cds-warning);background:#FBF8EE;border:1px solid var(--cds-sand);border-radius:5px;letter-spacing:.06em;}
+  .meta-chip{display:flex;align-items:center;gap:8px;background:var(--cds-card);border:1px solid var(--cds-line);border-radius:var(--cds-radius-control);padding:2px 11px;min-height:33px;}
+  .meta-chip svg{width:16px;height:16px;color:var(--cds-green);flex:none;}
+  .meta-chip .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--cds-muted);font-weight:700;line-height:1.15;}
+  .meta-chip .v{font:500 12px/1.2 var(--cds-font-mono);color:var(--cds-ink);}
+  .capa .btn-export{min-height:33px;font-size:12.5px;padding:4px 12px;gap:7px;border-width:1px;}
+  .capa .btn-export svg{width:15px;height:15px;flex:none;}
+
+  /* Os quatro recortes mais usados ficam à vista, fora do menu suspenso: o
+     leitor vê QUE existe o corte antes de precisar descobrir o botão. Campus
+     vem primeiro porque é por onde quem trabalha na UFRA entra no dado. */
+  .f{display:flex;flex-direction:column;gap:3px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  /* appearance:none + seta desenhada: a seta nativa do Windows pesava mais que o filtro inteiro. */
+  .f select{appearance:none;-webkit-appearance:none;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);border:1px solid color-mix(in srgb, var(--cds-control) 35%, transparent);border-radius:5px;padding:6px 30px 6px 10px;min-height:34px;background:color-mix(in srgb, var(--cds-card) 45%, transparent) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23536B5F%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m6 9 6 6 6-6%22/%3E%3C/svg%3E") no-repeat right 9px center / 15px;max-width:176px;min-width:150px;cursor:pointer;transition:border-color var(--cds-motion),background-color var(--cds-motion);}
+  /* Os quatro filtros dividem a sobra da linha (07/12/2026): encolhem juntos até
+     118px em vez de um deles cair para a linha de baixo. */
+  @media (min-width:1000px){
+    .ctl-row{gap:12px;}
+    .ctl-row > .f{flex:1 1 128px;min-width:118px;max-width:200px;}
+    .ctl-row > .f select{width:100%;min-width:0;max-width:none;}
+  }
+  @media (min-width:1000px) and (max-width:1700px){ .recorte-hint{display:none;} }
+  .f select:hover{border-color:var(--cds-green);background-color:var(--cds-card);}
+  .painel{grid-template-columns:minmax(220px,1fr);min-width:310px;}
+
+  /* O topo gruda: os recortes e os anos valem para a página toda, então sumir
+     com eles depois da primeira seção é esconder o próprio controle — antes,
+     para trocar o ano estando na seção 05, era preciso voltar ao começo. */
+  .topo{position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:0 1px 0 var(--cds-line);}
+  section[id],#s-cobertura{scroll-margin-top:var(--snap-topo,172px);}
+  /* Atalhos das seções, no desenho do modelo Confluência: botões brancos de
+     borda fina; o da seção que está na tela ganha o verde. */
+  .atalhos{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 10px;}
+  .atalhos a{display:inline-flex;align-items:center;min-height:30px;padding:3px 13px;font-size:13px;font-weight:500;color:var(--cds-green);text-decoration:none;background:var(--cds-card);border:1px solid var(--cds-line);border-radius:5px;transition:border-color var(--cds-motion),background-color var(--cds-motion);}
+  .atalhos a:hover{border-color:var(--cds-green);}
+  .atalhos a:focus-visible{outline:2px solid var(--cds-green);outline-offset:2px;}
+  .atalhos a.on{background:var(--cds-forest);border-color:var(--cds-forest);color:#fff;font-weight:600;}
+  .ctl-row{padding-bottom:10px;}
+  @media print{.atalhos{display:none;}}
+  /* No celular a barra volta a grudar, mas recuada para cima: os filtros
+     (altos demais para ficar na tela) saem de vista e só a fileira de atalhos
+     fica presa no topo, numa linha que desliza para o lado.
+     --topo-recuo = altura dos filtros, medida no script. */
+  @media (max-width:999px){
+    html[data-pagina="formapos"] .topo{position:sticky !important;top:var(--topo-recuo,0px) !important;box-shadow:0 1px 0 var(--cds-line) !important;}
+    .atalhos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:8px;margin:0 -16px;padding-left:16px;padding-right:16px;}
+    .atalhos::-webkit-scrollbar{display:none;}
+    .atalhos a{flex:none;}
+  }
+
+  /* ÍMÃ DE ROLAGEM (15/11/2026). Quando a rolagem para PERTO do começo de uma
+     seção, a página desliza e encaixa a seção logo abaixo da barra de
+     recortes. "proximity" e não "mandatory": parada no meio de uma seção
+     comprida (a 02 e a 05 passam da altura da tela) fica onde está — o ímã
+     forte puxaria para a próxima e esconderia o pé da seção.
+     --snap-topo é a altura da barra que gruda, medida no script (no celular
+     a barra não gruda e a folga cai para quase nada). */
+  html{scroll-snap-type:y proximity;}
+  section[id]{scroll-snap-align:start;}
+  /* O cabeçalho também é ponto de encaixe (07/12/2026): sem ele, ao abrir a
+     página o ímã puxava para a primeira seção e o título nunca aparecia. */
+  .capa{scroll-snap-align:start;}
+  /* A cobertura fica no pé da página e é alvo do atalho: precisa ser ponto de
+     encaixe, senão o ímã devolve a rolagem para a seção 05. */
+  #s-cobertura{scroll-snap-align:end;}
+  @media print{html{scroll-snap-type:none;}}
+
+  /* ── CONCEITO DO PROTÓTIPO "TRAMA · TIPOGRAFIA" (07/12/2026, a pedido) ──
+     A página vira uma leitura em capítulos: trilha + título serifado no topo,
+     capítulos numerados com título serifado, cartões com título e subtítulo
+     (sem ícone nem etiqueta), a cobertura como capítulo de método e a faixa
+     de fonte no pé. Nenhum número nem função mudou. */
+  /* O título do topo voltou ao antigo (07/12/2026, a pedido): "Eventos de
+     Extensão" em Manrope, com o filete verde. O resto do conceito fica. */
+  .sec-head{border-bottom:0;padding-bottom:0;}
+  .sec-head .tit{gap:10px;}
+  .sec-num{font-size:12px;font-weight:700;color:var(--cds-green);letter-spacing:.04em;}
+  .sec-head h2{font-family:var(--cds-font-editorial);font-weight:400;font-size:26px;letter-spacing:-.02em;line-height:1.15;color:var(--cds-forest);}
+  #s-visao .sec-head{margin-bottom:-4px;}
+  .headline .frase{font-family:var(--cds-font-editorial);font-weight:400;font-size:19px;letter-spacing:-.01em;color:var(--cds-forest);}
+  /* Cartões de cima no desenho do modelo: título em negrito (o que era a
+     etiqueta), subtítulo miúdo (o que era o rótulo), o número e a nota. */
+  .kpi .ic-tile{display:none;}
+  .kpi .k-top{gap:3px 6px;}
+  .kpi .k-top .tag{order:-1;flex-basis:100%;border:0;border-radius:0;padding:0;background:none;font-size:15px;font-weight:750;letter-spacing:-.01em;text-transform:none;color:var(--cds-forest);}
+  .kpi.ambar .k-top .tag{color:var(--cds-ochre);}
+  .kpi .k-lab{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--cds-muted);}
+  .kpi.ambar .k-lab{color:var(--cds-ochre);opacity:.85;}
+  .kpi .k-num{font-size:40px;font-weight:750;letter-spacing:-.045em;}
+  .kpi .k-chip{background:none;border:0;padding:0;font-size:13px;font-weight:600;color:var(--cds-muted);}
+  .kpi .k-linha{margin-top:6px;}
+  /* Capítulo 07: a cobertura vira cartão com título, e a fonte desce para a faixa do pé. */
+  .cov{flex-direction:column;align-items:stretch;gap:14px;padding:16px 20px;}
+  .cov-tt h3{font-size:15px;font-weight:750;color:var(--cds-forest);margin:0;}
+  .cov-tt p{font-size:12px;color:var(--cds-muted);margin:2px 0 0;}
+  .cov .r{align-self:flex-start;}
+  .fonte-pe{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;background:var(--cds-sub);border-left:3px solid var(--cds-gold);border-radius:6px;padding:9px 14px;font-size:11.5px;color:var(--cds-muted);}
+  .fonte-pe strong{color:var(--cds-forest);}
+  @media (max-width:999px){ .sec-head h2{font-size:23px;} }
+
+  /* ═══════════ SÓ DESTA PÁGINA: Forma Pará e Pós-Graduação (07/12/2026) ═══════════
+     Duas frentes que ficam fora das réguas da graduação regular. O Forma Pará
+     veio de Curricularização; a pós veio de Comunidade e Alcance. */
+  :root{--gold:var(--cds-gold);}
+  .topo .topo-in{padding-top:10px;}
+  /* ---------- CARTÃO DO FORMA PARÁ (seção 01) ---------- */
+  /* Fica no fim da seção dos 44 porque é ali que o leitor acaba de aprender
+     qual é o universo — e é ali que ele precisa saber o que ficou de fora. */
+  /* 2 por 2, e nao 4 em fila: em meia largura, "polos fora de sede"
+     quebrava em quatro linhas de uma palavra cada. */
+  .fp-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:2px;}
+  .fp-num.w2{grid-column:1 / -1;}
+  .fp-num{background:var(--green-50);border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;}
+  .fp-num b{display:block;font-size:26px;font-weight:700;color:var(--green-900);line-height:1;letter-spacing:-.6px;font-variant-numeric:tabular-nums;}
+  .fp-num span{display:block;font-size:12px;color:var(--slate);font-weight:600;margin-top:7px;}
+  .fp-grid{display:block;margin-top:2px;}
+  .fp-cap{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--green-800);margin-bottom:8px;}
+  .fp-row{display:grid;grid-template-columns:minmax(0,1fr) 1.05fr 26px;gap:9px;align-items:center;padding:2.5px 0;}
+  .fp-lab{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .fp-lab small{font-weight:500;color:var(--muted);margin-left:5px;}
+  .fp-track{height:7px;border-radius:4px;background:#EDF1EB;}
+  .fp-fill{height:100%;border-radius:4px;background:var(--green-600);min-width:3px;}
+  .fp-n{font-size:12px;font-weight:700;color:var(--green-800);text-align:right;font-variant-numeric:tabular-nums;}
+  /* São 6 campi contra 12 cursos: com o mesmo espaçamento, a coluna da
+     esquerda terminava na metade e deixava um buraco. Menos linhas, mais ar
+     — as duas colunas fecham juntas. */
+  .fp-nota{margin-top:12px;font-size:12px;color:var(--slate);line-height:1.6;font-weight:500;}
+  .fp-nota b{color:var(--green-800);}
+  .fp-nota + .fp-nota{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-2);}
+
+  /* ---------- O MAPA DO FORMA PARÁ ---------- */
+  /* A cor diz QUAL CAMPUS oferta o polo — identidade, não grandeza; por isso
+     seis matizes distintos e não um degradê de verdes. A paleta passou nas
+     seis checagens (banda de luminosidade, croma, separação para daltonismo,
+     piso de visão normal e contraste); o aviso de contraste dos tons claros
+     está coberto pelo rótulo visível ao lado de cada ponto e pela legenda. */
+  /* TRÊS cartões, não um (14/11/2026). Mapa, números e regra eram um bloco só,
+     e o conjunto ficou alto demais — com a nota de rodapé fechando embaixo,
+     virava uma parede de texto sob o desenho. Agora o mapa tem cartão próprio
+     à esquerda e os outros dois se empilham à direita; `stretch` na grade e
+     `flex:1` no de baixo fazem a soma dos dois dar exatamente a altura do
+     mapa, sem sobra nem corte. */
+  /* Quem manda na altura é a coluna da DIREITA (14/11/2026): ela vale o que o
+     conteúdo pede, e o mapa se ajusta ao espaço que sobra. O contrário — a
+     largura do mapa ditando a altura da fileira — obrigava os números a
+     esticar e deixava 100px de ar dentro do cartão.
+     METADE (15/11/2026): o mapa ocupava 55% da fileira porque a largura era
+     calculada para o desenho encostar nas quatro bordas -- e, com o cartao do
+     alcance, a fileira ficou alta demais para isso fazer sentido. Agora a
+     largura e fixa (33% da fileira, 20% acima da metade) e a ALTURA do
+     cartao e que segue a largura, pela propria proporcao do desenho. Por isso
+     o cartao nao estica mais com a fileira: `align-self:start`. */
+  .fp-wrap{display:grid;grid-template-columns:33% 1fr;gap:12px;margin-top:14px;align-items:stretch;}
+  .fp-wrap > .card.fp{align-self:start;}
+  /* A coluna da direita se divide ao meio (15/11/2026): os dois cartoes de
+     antes ficam empilhados na metade esquerda e o cartao do alcance ocupa a
+     outra metade inteira, as duas linhas. Nenhum dos dois de cima estica:
+     cada um vale o seu conteudo, e a soma deles e que da a altura da fileira
+     -- e, portanto, a altura do cartao do alcance. */
+  .fp-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;min-width:0;align-items:stretch;}
+  /* Cada metade e uma MOLDURA relativa com o cartao dentro em absoluto
+     (mesmo arranjo da secao 01): os dois preenchem a altura da fileira sem
+     manda-la. Quem manda e o mapa, cuja altura vem da propria largura. Com
+     isso as listas de dentro rolam em vez de esticar a fileira -- e, o que
+     interessa aqui, elas descem ate o pe do cartao em vez de parar no meio
+     com espaco ocioso embaixo. */
+  .fp-col > .fp-cel{position:relative;min-width:0;}
+  .fp-col > .fp-cel > .card{position:absolute;inset:0;display:flex;flex-direction:column;}
+  /* A moldura tem a proporção do desenho (1620x980) e o SVG fica dentro dela,
+     fora do fluxo. É a moldura que dá a altura do cartão: largura ÷ 1,653.
+     Antes era o contrário — a altura da fileira mandava, e a largura era
+     calculada a cada volta para o desenho preencher. */
+  .fp-mapa{margin-top:12px;flex:none;aspect-ratio:1620 / 980;position:relative;}
+  #fpMapa{position:absolute;inset:0;width:100%;height:100%;}
+  /* A linha-guia e fina de proposito: 38 delas num desenho so, e qualquer
+     peso a mais vira emaranhado. */
+  #fpMapa .guia{fill:none;stroke:#CFDDD5;stroke-width:1.8;stroke-linejoin:round;}
+  /* `paint-order:stroke` desenha o contorno branco ANTES da letra: o nome
+     continua legivel quando a linha-guia passa por tras dele. */
+  #fpMapa text.rot{font-size:22px;font-weight:600;fill:#20332D;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;}
+  #fpMapa path.ri{stroke:#fff;stroke-width:2.6;stroke-linejoin:round;}
+  /* Divisa de município é mais fina que divisa de região: são 144 contornos
+     em vez de 12, e o traço grosso fecharia o desenho. */
+  #fpMapa path.mun{stroke:#fff;stroke-width:1.2;stroke-linejoin:round;}
+  /* A marca do Forma Para redesenhada: capelo, livro aberto e a estrela, sem
+     o texto do logotipo e na paleta verde da pagina. Nao e o arquivo oficial
+     do programa -- e um icone nosso, que identifica o cartao sem fingir ser
+     a marca aplicada. */
+  .fp-id{display:flex;align-items:center;gap:11px;min-width:0;}
+  .fp-marca{width:31px;height:31px;flex:none;}
+  .fp-modo{display:inline-flex;background:var(--green-50);border:1px solid var(--line-2);border-radius:9px;padding:2px;gap:2px;}
+  .fp-modo button{border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:600;color:var(--slate);padding:5px 11px;border-radius:7px;cursor:pointer;line-height:1.2;}
+  .fp-modo button.on{background:#fff;color:var(--green-800);box-shadow:var(--shadow-sm);}
+  /* Contorno ESCURO, não branco: com a rampa verde, as bolinhas do topo claro
+     (Capitão Poço, Tomé-Açu) têm 1,2:1 contra o fundo do mapa e sumiriam dentro
+     de um anel branco. Contra o traço escuro elas têm de 8:1 a 10:1. */
+  #fpMapa circle.polo{fill:#103E32;stroke:#fff;stroke-width:2.4;}
+  /* 14/11/2026 — O POLO QUE JA RECEBEU ACAO DE EXTENSAO fica dourado.
+     Por que cor, e nao tamanho: tamanho num mapa se le como quantidade, e o
+     que se diz aqui e sim/nao. O dourado e a cor da estrela da marca do
+     programa, ja presente na pagina, e e o unico tom fora do verde — de
+     proposito, para nao se confundir com a rampa da area, que significa
+     quantos polos ela tem. O anel branco continua: sem ele o ponto
+     desaparece sobre o verde fechado. */
+  #fpMapa circle.polo.tem{fill:var(--gold);}
+  #fpMapa text.rot.tem{font-weight:700;}
+  .fp-marc{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:var(--slate);margin-top:9px;}
+  .fp-marc i{width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #fff;flex:none;}
+  .fp-marc b{color:var(--green-900);font-variant-numeric:tabular-nums;}
+  .fp-side{display:flex;flex-direction:column;min-width:0;}
+  .fp-dot{width:10px;height:10px;border-radius:50%;flex:none;}
+  .fp-leg-row{display:grid;grid-template-columns:10px minmax(0,1fr) 1.1fr 26px;gap:9px;align-items:center;padding:4.5px 0;}
+  /* A oferta por campus é DADO, não legenda: nenhuma cor do desenho
+     corresponde a um campus. Por isso mora no cartão de números, onde a
+     largura a resolve em uma linha — na coluna do mapa custava cinco. */
+  .fp-legenda{display:flex;flex-wrap:wrap;align-items:center;gap:7px 16px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line-2);}
+  .fp-chip{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink);}
+  .fp-chip b{font-variant-numeric:tabular-nums;color:var(--green-900);}
+  .fp-chip small{font-size:11px;color:var(--muted);font-weight:500;}
+  .fp-chip-cap{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--green-800);}
+  /* A régua é a legenda de verdade do mapa, e cabe em uma linha: ela avisa que
+     o verde mais fechado quer dizer MAIS polos naquela área. */
+  .fp-regua{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:11px;padding-top:11px;border-top:1px solid var(--line-2);}
+  .fp-regua i{display:block;flex:1;height:9px;border-radius:5px;background:linear-gradient(90deg,#E9EEE6,#CFDDD5,#A7C2B5,#7FA898,#4F8A72,#216B50);}
+  /* Os 12 cursos do programa, em colunas: dentro do cartão de números eles
+     têm a largura inteira da direita, então cabem em três linhas de quatro em
+     vez das cinco linhas de chips que custavam 146px na coluna estreita. */
+  .fp-cap{margin-top:14px;padding-top:11px;border-top:1px solid var(--line-2);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--green-800);}
+  /* Duas colunas de seis, com barra: a barra transforma doze contagens soltas
+     em uma comparação (Agronomia tem 16 dos 38 polos — quase metade). */
+  /* A lista vale toda a altura que sobra no cartao (nao mais 152px fixos) e
+     rola por dentro quando nao cabe. */
+  .fp-cursos{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:0 18px;margin-top:4px;flex:1;min-height:0;align-content:start;overflow:auto;padding-right:4px;}
+  .fp-acoes{margin-top:4px;flex:1;min-height:0;overflow:auto;padding-right:4px;}
+  .fa-row{display:grid;grid-template-columns:10px minmax(0,1fr);gap:9px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line-2);}
+  .fa-row:last-child{border-bottom:0;}
+  .fa-row .pin{width:9px;height:9px;border-radius:50%;background:var(--green-300);margin-top:4px;}
+  .fa-row.sis .pin{background:var(--gold);box-shadow:0 0 0 2px var(--amber-bg);}
+  .fa-tit{font-size:12px;font-weight:600;color:var(--ink);line-height:1.35;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .fa-meta{font-size:11px;color:var(--muted);font-weight:500;margin-top:3px;}
+  .fa-meta b{color:var(--green-800);font-weight:700;font-variant-numeric:tabular-nums;}
+
+.pos-campi-tit{margin:14px 0 4px;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);}
+.prog-g{display:flex;flex-direction:column;gap:10px;margin-top:2px;}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;}
+.pg .sig{font-size:13px;font-weight:800;color:var(--ink);}
+.pg .tot{grid-row:1 / span 2;align-self:center;font-size:19px;font-weight:800;color:var(--ink);}
+.pg .nm{grid-column:1;font-size:10.5px;color:var(--slate);line-height:1.3;}
+.pg .pista{grid-column:1 / -1;display:flex;height:9px;border-radius:5px;background:var(--green-50);overflow:hidden;margin-top:6px;}
+.pg .pista > span{display:block;height:100%;}
+.pg .m{background:#216B50;}
+.pg .d{background:#7FA898;}
+.pg .leg{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:3px 10px;font-size:10.5px;color:var(--slate);margin-top:4px;}
+.pg .leg i{font-style:normal;display:inline-flex;align-items:center;gap:5px;}
+.pg .leg i::before{content:"";width:8px;height:8px;border-radius:2px;background:currentColor;}
+.pg .leg .vm{color:#216B50;font-weight:700;}
+.pg .leg .vd{color:#4F8A72;font-weight:700;}
+.g-pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:stretch;}
+.campi{display:flex;flex-wrap:wrap;gap:6px;}
+.campi span{display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px;border-radius:999px;background:#F7F8F5;border:1px solid var(--line-2);font-size:11px;color:var(--slate);}
+.campi span b{font-size:12.5px;font-weight:800;color:var(--ink);}
+.pos-l{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 54px 52px;align-items:center;gap:12px;padding:5px 0;}
+.pos-l .rot{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pos-l.zero .rot{color:var(--slate);font-weight:500;}
+.pos-l .pista{height:10px;border-radius:5px;background:var(--green-50);overflow:hidden;}
+.pos-l .pista > span{display:block;height:100%;border-radius:5px;background:#216B50;}
+.pos-l > b{font-size:14px;font-weight:700;color:var(--ink);text-align:right;}
+.pos-l.zero > b{color:var(--slate);font-weight:600;}
+.pos-l > i{font-style:normal;font-size:11.5px;color:var(--slate);text-align:right;}
+@media (max-width: 700px){.pos-l{grid-template-columns:minmax(0,1fr) 46px 52px;gap:8px;}.pos-l .pista{display:none;}.pos-l > i{font-size:11px;}}
+.deg{display:flex;flex-direction:column;gap:2px;margin-top:4px;}
+.deg-n{display:grid;grid-template-columns:minmax(0,1fr) 68px;grid-template-areas:'cap val' 'sub val';align-items:center;padding:9px 12px;border-radius:11px;background:#F7F8F5;border:1px solid var(--line-2);}
+.deg-n.alerta{background:#F8E9E7;border-color:#EBC7C2;}
+.deg-cap{grid-area:cap;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);}
+.deg-val{grid-area:val;font-size:23px;font-weight:800;color:var(--green-900,#103E32);text-align:right;line-height:1;}
+.deg-n.alerta .deg-val{color:#A13232;}
+.deg-sub{grid-area:sub;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--slate);min-width:0;}
+.deg-sub > span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.deg-tag{font-size:9px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--green-700);background:var(--green-50,#F7F8F5);border:1px solid #E9EEE6;border-radius:5px;padding:1px 6px;flex:none;}
+.deg-n.alerta .deg-tag{color:#A13232;background:#fff;border-color:#EBC7C2;}
+@media (max-width: 1200px){.g-pos{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width: 820px){.g-pos{grid-template-columns:minmax(0,1fr);}}
+.deg{gap:8px;}   /* 17/11/2026: sem distribuir — os quatro degraus ficam juntos, como um bloco */
+
+  /* o mapa manda na altura; o cartão das ações pega a altura emprestada e rola por dentro */
+  .fp-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px;}
+  .fp-tile{background:#fff;border:1px solid var(--cds-line);border-radius:7px;padding:14px 16px;}
+  .fp-tile b{display:block;font-size:30px;font-weight:750;letter-spacing:-.04em;color:var(--cds-forest);line-height:1;font-variant-numeric:tabular-nums;}
+  .fp-tile span{display:block;font-size:12.5px;font-weight:600;color:var(--cds-muted);margin-top:8px;}
+  .fp-tile.ouro{background:#FBF8EE;border-color:var(--cds-sand);}
+  .fp-tile.ouro b{color:var(--cds-ochre);}
+  .fp-wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin-top:0;align-items:stretch;}
+  .fp-wrap .card{padding:16px 20px 14px;}
+  .fp-wrap > .card.fp{align-self:start;}
+  .fp-wrap .head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .fp-lado{position:relative;min-width:0;}
+  .fp-lado > .card{position:absolute;inset:0;}
+  .fp-nums{margin-top:12px;}
+  .fp-num{border-radius:6px;}
+  .fp-acoes{flex:1;min-height:0;overflow:auto;}
+  #fpMapa text.rot{font-family:Manrope,sans-serif;}
+  .g-pos-eq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:stretch;}
+  .g-pos-pub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:stretch;}
+  .g-pos-eq > .card,.g-pos-pub > .card,.g-met > .card{padding:16px 20px 14px;}
+  .sec-head .seg{margin-left:auto;}
+  .prog-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px;margin-top:10px;}
+  .pos-serie{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;margin-top:8px;}
+  .pos-serie th{font-size:11px;font-weight:700;color:var(--cds-muted);text-align:right;padding:6px 8px;border-bottom:1px solid var(--cds-line);white-space:nowrap;}
+  .pos-serie th:first-child,.pos-serie td:first-child{text-align:left;font-weight:600;}
+  .pos-serie td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--cds-sub);color:var(--cds-ink);}
+  .pos-serie td small{display:inline-block;min-width:38px;margin-left:6px;font-size:10.5px;font-weight:500;color:var(--cds-muted);}
+  /* conteúdo no topo, sobra no pé: a nota vem logo depois das linhas */
+  .g-pos-eq .base-nota{margin-top:12px;}
+  .g-pos-eq .pos-l{padding:8px 0;}
+  .pos-serie .on{background:var(--cds-sub);font-weight:750;}
+  .pos-serie td.vazio{color:var(--cds-control);}
+  .pos-serie-wrap{overflow-x:auto;}
+  .g-met{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;margin-bottom:14px;}
+  .met dt{font-size:13px;font-weight:750;color:var(--cds-forest);margin-top:12px;}
+  .met dt:first-child{margin-top:8px;}
+  .met dd{font-size:12.5px;line-height:1.6;color:var(--cds-muted);margin:3px 0 0;}
+  .met dd b{color:var(--cds-ink);}
+  .volta{font-size:12px;color:var(--cds-muted);margin-top:10px;}
+  .volta a{color:var(--cds-green);font-weight:650;}
+  @media (max-width:999px){
+    .fp-tiles{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .fp-wrap,.g-pos-eq,.g-pos-pub,.g-met{grid-template-columns:minmax(0,1fr);}
+    .fp-lado > .card{position:static;}
+    .fp-wrap .head{flex-wrap:wrap;}
+    .pos-serie td small{display:block;margin-left:0;min-width:0;}
+    .fp-acoes{max-height:420px;}
+    .prog-g{grid-template-columns:minmax(0,1fr);}
+    .sec-head .seg{margin-left:0;overflow-x:auto;max-width:100%;}
+  }
+</style>
+<!-- O desenho de celular e tablet mora num arquivo so: responsivo.css.
+     Entra DEPOIS do <style> da pagina de proposito: em empate de
+     especificidade, quem vem depois vence, e assim ele nao precisa de
+     !important em cada linha para corrigir o desenho de tela grande. -->
+<link rel="stylesheet" href="menu-lateral.css" />
+<link rel="stylesheet" href="responsivo.css" />
+</head>
+<body>
+<!-- SIDE NAV (drawer) -->
+<script src="menu-lateral.js"></script>
+
+<div class="page">
+
+  <!-- CAPA (rola junto com a página) -->
+  <div class="capa">
+    <div class="capa-in">
+      <div class="brand">
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#103E32" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+        <div class="brand-bar"></div>
+        <div>
+          <div class="title-row"><h1>Forma Pará e Pós-Graduação</h1><span class="pill-dev">EM DESENVOLVIMENTO</span></div>
+          <div class="sub">Duas frentes da UFRA que ficam fora das réguas da graduação regular: o que a extensão registra em cada uma</div>
+        </div>
+      </div>
+      <div class="topo-right">
+        <div class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><div><div class="k">Fonte</div><div class="v">SIGAA</div></div></div>
+        <div class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><div><div class="k">Atualizado</div><div class="v num" id="meta-atualizado">—</div></div></div>
+        <a class="btn-export cds-btn discovery" href="feed.html" title="Feed da Extensão — os cursos e eventos em cartaz" style="text-decoration:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg> Feed da Extensão ↗</a><button class="btn-export cds-btn" id="btn-export"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Imprimir</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ATALHOS (grudam no topo). Esta página não tem barra de recortes: o
+       único filtro é o ano, e ele só vale para a pós na equipe (capítulo 02). -->
+  <div class="topo">
+    <div class="topo-in">
+      <nav class="atalhos" id="atalhos" aria-label="Ir para a seção">
+        <a href="#s-fp">Forma Pará</a>
+        <a href="#s-pos-eq">Pós na equipe</a>
+        <a href="#s-pos-pub">Pós no público</a>
+        <a href="#s-cobertura">Método</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="aviso-carga" id="aviso-carga" style="margin:18px 26px 0"><span class="spin"></span>Carregando os dados do ciclo…</div>
+
+  <div class="erro-carga" id="erro-carga" style="margin:18px 26px 0">
+    <div class="t">Não foi possível carregar os dados</div>
+    <p>A página não está vazia — ela não conseguiu ler <code>dados.json</code>. Isso costuma ser falha de rede ou indisponibilidade momentânea do servidor. Nenhum número abaixo deve ser considerado.</p>
+    <p id="erro-detalhe" style="margin-top:6px;opacity:.75"></p>
+    <button onclick="location.reload()">Tentar de novo</button>
+  </div>
+
+  <div class="corpo">
+
+    <!-- 01 · FORMA PARÁ (veio de Curricularização em 07/12/2026) -->
+    <section id="s-fp">
+      <div class="sec-head">
+        <div class="tit"><span class="sec-num">01</span><h2>O Forma Pará no mapa e na extensão</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">O <strong>Programa Forma Pará</strong> leva cursos de graduação da UFRA a polos fora de sede. Esses cursos <strong>não entram na régua dos 10%</strong> da curricularização, que é dos PPCs dos cursos de sede — por isso o programa tem página própria.<br><br>O SIGAA <strong>não tem campo</strong> que marque o programa. Uma ação aparece aqui quando está amarrada a uma disciplina do programa ou quando o resumo diz que a turma é do programa. O número de ações é, por isso, um <strong>piso</strong>.<br><br>Nada nesta seção muda com o ano: o programa é o que é, e as ações somam todos os ciclos.</span></span></div>
+      </div>
+      <div class="fp-tiles" id="fpTiles"></div>
+      <div class="fp-wrap" id="fpWrap">
+        <div class="card fp">
+          <div class="head">
+            <div class="fp-id">
+              <svg class="fp-marca" viewBox="0 0 64 64" role="img" aria-label="Marca do Forma Pará">
+                <!-- capelo: a aba, a borla e o corpo arredondado -->
+                <rect x="13.5" y="9.5" width="37" height="5.2" rx="1.2" fill="var(--green-800)"/>
+                <rect x="45.8" y="3.4" width="1.9" height="6.6" rx=".9" fill="var(--green-800)"/>
+                <path d="M19.6 14.7 H44.4 V21.4 C44.4 28.3 38.8 32.9 32 32.9 S19.6 28.3 19.6 21.4 Z" fill="var(--green-800)"/>
+                <!-- a estrela do original, no ambar da pagina -->
+                <path d="M46.2 21.4 47.6 24.9 51.1 26.3 47.6 27.7 46.2 31.2 44.8 27.7 41.3 26.3 44.8 24.9 Z" fill="var(--amber,#C9A227)"/>
+                <!-- livro aberto: as paginas de fora em ambar, por baixo -->
+                <path d="M3 41.5 C13 47.5 22.5 52.6 32 56.4 L32 60.4 C22.5 56.6 13 51.5 3 45.5 Z" fill="var(--amber,#C9A227)"/>
+                <path d="M61 41.5 C51 47.5 41.5 52.6 32 56.4 L32 60.4 C41.5 56.6 51 51.5 61 45.5 Z" fill="var(--amber,#C9A227)"/>
+                <path d="M3 34.2 C13 40.2 22.5 45.3 32 49.1 C41.5 45.3 51 40.2 61 34.2 L61 40.6 C51 46.6 41.5 51.7 32 55.5 C22.5 51.7 13 46.6 3 40.6 Z" fill="var(--green-800)"/>
+              </svg>
+              <div class="card-tt">Os 38 polos no mapa do estado</div>
+            </div>
+            <div class="fp-modo" role="group" aria-label="Divisão do mapa">
+              <button type="button" id="fpModoRI" class="on">Regiões</button>
+              <button type="button" id="fpModoMun">Municípios</button>
+            </div>
+          </div>
+          <div class="fp-mapa">
+            <svg id="fpMapa" viewBox="0 0 1620 980" preserveAspectRatio="xMidYMid meet" role="img"
+                 aria-label="Mapa do Pará com os 38 polos do Programa Forma Pará; o tom da área indica quantos polos ela tem. O nome de cada polo está escrito na margem, ligado ao seu ponto por uma linha."></svg>
+          </div>
+          <div class="fp-regua" id="fpRegua"><span>Menos</span><i></i><span>Mais polos na área</span></div>
+          <div class="fp-marc" id="fpMarc"></div>
+          <div class="fp-legenda" id="fpCampus"></div>
+          <div class="fp-nota" id="fpNota"></div>
+        </div>
+        <div class="fp-lado">
+          <div class="card">
+            <div class="head"><div><div class="card-tt">As ações de extensão do programa</div><div class="card-sub" id="fpAcDesc">—</div></div></div>
+            <div class="fp-nums" id="fpNums"></div>
+            <div class="fp-legenda" id="fpAno"></div>
+            <div class="fp-cap" id="fpAcCap">As ações, da mais recente para a mais antiga</div>
+            <div class="fp-acoes" id="fpAcoes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · PÓS NA EQUIPE (veio de Comunidade e Alcance em 07/12/2026) -->
+    <section id="s-pos-eq" class="sec-quebra">
+      <div class="sec-head">
+        <div class="tit"><span class="sec-num">02</span><h2>A pós-graduação na equipe</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="nota-pos"></span></span></div>
+        <div class="seg" id="seg-anos" role="group" aria-label="Ano"></div>
+      </div>
+      <div class="g-pos-eq">
+        <div class="card">
+          <div class="head"><div><div class="card-tt">Quem organiza, por modalidade</div><div class="card-sub" id="pos-sub">—</div></div></div>
+          <div id="pos-rows"></div>
+          <div class="base-nota">Pessoas distintas dentro de cada modalidade: as linhas não se somam. A porcentagem é sobre os estudantes da equipe.</div>
+        </div>
+        <div class="card">
+          <div class="head"><div><div class="card-tt">Ano a ano</div><div class="card-sub">Estudantes de pós nas equipes, e quanto isso é da equipe de estudantes</div></div></div>
+          <div class="pos-serie-wrap" id="pos-serie"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · PÓS NO PÚBLICO -->
+    <section id="s-pos-pub" class="sec-quebra">
+      <div class="sec-head">
+        <div class="tit"><span class="sec-num">03</span><h2>A pós-graduação no público</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">Quem recebeu certificado de participante e, conferido um a um no módulo Stricto Sensu do SIGAA, é aluno da pós da UFRA. Até 03/12/2026 essas pessoas contavam como comunidade externa.<br><br>São <strong>pessoas</strong>, não participações, e <strong>não há recorte por ano</strong>: a varredura guarda quem é a pessoa, não em que lista ela apareceu. O ano escolhido no capítulo 02 não vale aqui.<br><br>A ficha completa do método está no ⓘ do capítulo 02.</span></span></div>
+      </div>
+      <div class="g-pos-pub">
+        <div class="card">
+          <div class="head"><div><div class="card-tt">Mestrado e doutorado</div><div class="card-sub">Estudantes de pós achados nas listas de participantes</div></div></div>
+          <div class="deg" id="pos-niveis"></div>
+          <div class="pos-campi-tit">De que campus vêm</div>
+          <div class="campi" id="pos-campi"></div>
+        </div>
+        <div class="card">
+          <div class="head"><div><div class="card-tt">De que programas vêm</div><div class="card-sub" id="pos-prog-sub">—</div></div></div>
+          <div id="pos-prog-rows"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · METODOLOGIA E QUALIDADE -->
+    <section id="s-cobertura" class="sec-quebra">
+      <div class="sec-head"><div class="tit"><span class="sec-num">04</span><h2>Metodologia e qualidade</h2></div></div>
+      <div class="g-met">
+        <div class="card">
+          <div class="head"><div><div class="card-tt">Como lemos o Forma Pará</div><div class="card-sub">O que é o programa e como uma ação é reconhecida</div></div></div>
+          <dl class="met">
+            <dt>Programa Forma Pará</dt>
+            <dd>38 polos de formação fora de sede. Cada polo é ofertado pelo campus que já mantém aquele curso na grade regular — a vinculação segue o <b>curso</b>, não a geografia, e por isso o polo de Parauapebas é ofertado por Belém. Estes polos <b>não entram na régua dos 10%</b>: o quadro da PROEX é dos PPCs dos cursos de sede. A vinculação não consta do SIGAA; está nos editais da PROEN (nº 11/2025 e Único nº 32/2021). Levantamento DEC/PROEX, 13/11/2026.</dd>
+            <dt>Ação de extensão do Forma Pará</dt>
+            <dd>O SIGAA <b>não tem campo</b> que marque o programa: a unidade proponente de uma ação do Forma Pará é o campus ofertante, igual à de qualquer outra. Então só há dois jeitos de reconhecê-la, e a lista de ações separa os dois: a ação está <b>amarrada a uma disciplina</b> do programa (ligação de sistema, e é rara) ou o <b>resumo diz</b> que a turma é do programa (declaração de quem cadastrou). O número é por isso um <b>piso</b>, nunca a contagem: quem não escreveu nem vinculou a turma não aparece. O polo, quando sai, sai do texto — o código do componente identifica o programa, não o polo.</dd>
+          </dl>
+          <div class="volta">A régua dos 10% dos cursos de sede está em <a href="curricularizacao.html">Curricularização</a>.</div>
+        </div>
+        <div class="card">
+          <div class="head"><div><div class="card-tt">Como contamos a pós</div><div class="card-sub">Duas portas, duas contagens que não se somam</div></div></div>
+          <dl class="met">
+            <dt>Na equipe</dt>
+            <dd>Cada nome de estudante da equipe é procurado nos dois módulos do SIGAA (Graduação e Stricto Sensu) e contado <b>uma vez por modalidade e por ano</b>. A pós <b>não entra</b> nos indicadores de estudantes de graduação, cujo denominador é a população de graduação.</dd>
+            <dt>No público</dt>
+            <dd>Cada participante que estava marcado como “Externo” é procurado no módulo Stricto e contado <b>uma vez no conjunto</b>, sem recorte por ano. O programa é agrupado pela <b>sigla</b>, e o campus é o do programa, não o lugar da ação.</dd>
+            <dt>Cobertura da varredura</dt>
+            <dd id="met-cob">—</dd>
+          </dl>
+          <div class="volta">Quem faz e quem recebe a extensão, no conjunto, está em <a href="publicos.html">Comunidade e Alcance</a>.</div>
+        </div>
+      </div>
+      <div class="fonte-pe"><span><strong>Fonte: SIGAA</strong> · equipes e listas de participantes conferidas nos módulos Graduação e Stricto Sensu · editais da PROEN para a vinculação dos polos</span><span>Observatório da Extensão · PROEX/UFRA</span></div>
+    </section>
+
+  </div>
+</div>
+
+<script src="escala-painel.js"></script>
+<script src="nivel-pos.js"></script>
+<script src="mapa-ri.js"></script>
+<script src="mapa-municipios.js"></script>
+<script>
+
+  // Atalhos das seções: rolagem suave até a seção e marca a que está na tela.
+  (function(){
+    const nav = document.getElementById('atalhos'); if (!nav) return;
+    const links = [...nav.querySelectorAll('a')];
+    const alvos = links.map((a) => document.querySelector(a.getAttribute('href')));
+    nav.addEventListener('click', (e) => {
+      const a = e.target.closest('a'); if (!a) return;
+      const el = document.querySelector(a.getAttribute('href')); if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', location.pathname + location.search + a.getAttribute('href'));
+    });
+    let pedido = 0;
+    const marcar = () => {
+      pedido = 0;
+      const topo = document.querySelector('.topo');
+      const linha = (topo ? topo.getBoundingClientRect().bottom : 0) + 40;
+      let i = 0;
+      alvos.forEach((el, k) => { if (el && el.getBoundingClientRect().top <= linha) i = k; });
+      // A cobertura fica no pé e nunca chega ao topo: inteira na tela, é ela.
+      const ult = alvos[alvos.length - 1];
+      if (ult && ult.getBoundingClientRect().bottom <= window.innerHeight + 2) i = alvos.length - 1;
+      links.forEach((a, k) => {
+        const era = a.classList.contains('on');
+        a.classList.toggle('on', k === i);
+        if (k === i) {
+          a.setAttribute('aria-current', 'true');
+          // No celular a fileira desliza para o lado: traz o marcado para a vista.
+          if (!era && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+        } else a.removeAttribute('aria-current');
+      });
+    };
+    const agenda = () => { if (!pedido) pedido = requestAnimationFrame(marcar); };
+    // No celular a barra gruda recuada: sobe a altura dos filtros e deixa só os atalhos.
+    const recuo = () => {
+      const estreita = window.innerWidth < 1000;
+      document.documentElement.style.setProperty('--topo-recuo', estreita ? -nav.offsetTop + 'px' : '0px');
+      agenda();
+    };
+    window.addEventListener('scroll', agenda, { passive: true });
+    window.addEventListener('resize', recuo);
+    recuo();
+    setTimeout(recuo, 800);   // os filtros ganham as opções depois que os dados chegam
+  })();
+
+  // Folga do ímã de rolagem: a altura real da barra de recortes que gruda no
+  // topo, mais um respiro. Medida (e não fixa) porque a barra quebra em duas
+  // linhas em telas mais estreitas, e no celular deixa de grudar.
+  (function(){
+    const medir = () => {
+      const topo = document.querySelector('.topo');
+      const gruda = topo && getComputedStyle(topo).position === 'sticky';
+      // No celular só a fileira de atalhos fica na tela (a barra gruda recuada).
+      const nav = document.getElementById('atalhos');
+      const visivel = window.innerWidth < 1000 && nav ? nav.offsetHeight : (topo ? topo.offsetHeight : 0);
+      const folga = (gruda ? visivel : 0) + 14;
+      document.documentElement.style.setProperty('--snap-topo', folga + 'px');
+    };
+    medir();
+    window.addEventListener('resize', medir);
+    window.addEventListener('load', medir);
+  })();
+
+
+  // ===== DADOS =====
+  // Três arquivos: dados.json (a pós na equipe, por ano), curricularizacao.json
+  // (o Forma Pará) e pos-na-extensao.json (a pós no público). Cada um falha
+  // sozinho: sem um deles, só os cartões daquele bloco avisam.
+  let DADOS = { anos: [], acoes: [] };
+  let CURR = {};
+  let POSX = null;
+  let anoSel = null;
+
+  const $ = id => document.getElementById(id);
+  const setText = (id,v) => { const el=$(id); if(el) el.textContent=v; };
+  const setHTML = (id,v) => { const el=$(id); if(el) el.innerHTML=v; };
+  const fmt = v => Number(v||0).toLocaleString('pt-BR');
+  const fmt1 = v => Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const pctBR = n => fmt1(n)+'%';
+  const intBR = v => Number(v||0).toLocaleString('pt-BR');
+  const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+  const IC = {
+    obj: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+    uni: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
+    form: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg>',
+    fonte: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>',
+  };
+  function fichaNota(id, c){
+    const b = $(id);
+    if (!b) return;
+    b.classList.add('ficha-nota');
+    b.innerHTML = `<div class="ficha">
+        <div><div class="ft">${IC.obj}Objetivo</div><div class="fv">${c.objetivo}</div></div>
+        <div><div class="ft">${IC.uni}Unidade</div><div class="fv"><b>${c.unidade}</b></div></div>
+        <div><div class="ft">${IC.form}Fórmula de cálculo</div><div class="fv">${c.formula}</div></div>
+        <div><div class="ft">${IC.fonte}Fonte dos dados</div><div class="fv">${c.fonte}</div></div>
+      </div>`
+      + (c.metodo ? `<div class="metodo"><h3>Como medimos, e com que limite</h3>${c.metodo}</div>` : '')
+      + (c.alerta ? `<div class="metodo alerta"><h3>Leia antes de citar</h3>${c.alerta}</div>` : '');
+  }
+
+
+  // ═════════════ FORMA PARÁ (veio de curricularizacao.html) ═════════════
+  function renderTilesFP(){
+    const f = CURR.formaPara;
+    if (!f) { setHTML('fpTiles', ''); return; }
+    const n = (v) => Array.isArray(v) ? v.length : (v && typeof v === 'object' ? Object.keys(v).length : Number(v) || 0);
+    const ac = f.acoes || {};
+    setHTML('fpTiles',
+        '<div class="fp-tile"><b>' + intBR(n(f.polos)) + '</b><span>polos fora de sede</span></div>'
+      + '<div class="fp-tile"><b>' + intBR(n(f.cursos)) + '</b><span>cursos ofertados</span></div>'
+      + '<div class="fp-tile"><b>' + intBR(n(f.campi)) + '</b><span>campi ofertantes</span></div>'
+      + '<div class="fp-tile ouro"><b>' + intBR(ac.total || 0) + '</b><span>ações de extensão identificadas (piso)</span></div>');
+  }
+
+  // ---------------------------------------------------------------------------
+  // SE\u00c7\u00c3O 01 \u2014 o Forma Par\u00e1, que fica fora do quadro dos 44
+  // ---------------------------------------------------------------------------
+  // N\u00e3o depende dos filtros: o programa \u00e9 o que \u00e9 em qualquer recorte. O \u00fanico
+  // n\u00famero que olha a nossa base \u00e9 o das a\u00e7\u00f5es ligadas a componente do
+  // programa \u2014 e esse soma todos os ciclos, porque s\u00e3o pouqu\u00edssimas.
+  // A RAMPA \u00c9 DE QUANTIDADE, E PINTA A \u00c1REA
+  // Antes a cor estava na bolinha e dizia QUAL CAMPUS oferta o polo \u2014 escala de
+  // identidade, que pede matizes distintos. Agora ela est\u00e1 na \u00e1rea e diz
+  // QUANTOS POLOS h\u00e1 ali: um tom s\u00f3, do claro ao escuro, que \u00e9 exatamente o que
+  // uma rampa sequencial deve significar. A identidade do campus saiu do
+  // desenho e vive na lista acima e nos nomes ao lado de cada ponto.
+  //
+  // Quebras explícitas, e n\u00e3o uma regra linear: o m\u00e1ximo \u00e9 9 (Rio Capim) mas a
+  // maioria das regi\u00f5es tem de 1 a 4, e uma escala linear jogaria quase todas
+  // nos dois primeiros tons, apagando a diferen\u00e7a onde ela existe.
+  const TONS_QTD = ['#E9EEE6', '#CFDDD5', '#A7C2B5', '#7FA898', '#4F8A72', '#216B50'];
+  // Zero polos n\u00e3o \u00e9 "o tom mais claro da rampa": \u00e9 fora da escala. Baixo
+  // Amazonas e Tapaj\u00f3s ficam no cinza do mapa, e isso \u00e9 a informa\u00e7\u00e3o.
+  const SEM_POLO = '#F7F8F5';
+  function tomPorQtd(n){
+    if (!n) return SEM_POLO;
+    if (n === 1) return TONS_QTD[0];
+    if (n === 2) return TONS_QTD[1];
+    if (n <= 4) return TONS_QTD[2];
+    if (n <= 6) return TONS_QTD[3];
+    if (n <= 8) return TONS_QTD[4];
+    return TONS_QTD[5];
+  }
+  const semAcento = (t) => String(t).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  // 'ri' = as 12 Regi\u00f5es de Integra\u00e7\u00e3o; 'mun' = os 144 munic\u00edpios.
+  let fpModo = 'ri';
+
+  // Nao ha mais ajuste de largura por medicao: a coluna do mapa e uma fracao
+  // fixa da fileira e o cartao vale a altura que essa largura pede. O ajuste
+  // media a altura da fileira e alargava o mapa ate ele preencher; com o
+  // cartao do alcance, a fileira passou dos 800px e o mapa ia junto, cobrindo
+  // metade da tela.
+
+  function renderFormaPara(){
+    const f = CURR.formaPara;
+    if (!f || !$('fpNums')) return;
+    const ac = f.acoes || {};
+
+    // ESTE CARTÃO É DAS AÇÕES (14/11/2026). Até aqui ele media o PROGRAMA —
+    // 38 polos, 12 cursos, quantos polos cada curso tem —, o que já se lê no
+    // mapa ao lado e não dizia nada sobre extensão. Agora ele responde a
+    // pergunta que a página faz: o que a extensão registrou no Forma Pará.
+    setHTML('fpNums',
+        '<div class="fp-num"><b>' + intBR(ac.total || 0) + '</b><span>ações de extensão</span></div>'
+      + '<div class="fp-num"><b>' + intBR(ac.polosComAcao || 0) + '</b><span>dos ' + intBR(f.polos)
+        + ' polos, com ação</span></div>');
+
+    // O subtítulo do cartão é a repartição por modalidade: cabe numa linha e
+    // evita um terceiro bloco só para dizer "29 eventos".
+    const SING = { PROGRAMA: ['programa', 'programas'], PROJETO: ['projeto', 'projetos'],
+      EVENTO: ['evento', 'eventos'], CURSO: ['curso', 'cursos'],
+      'PRESTAÇÃO DE SERVIÇOS': ['prestação de serviços', 'prestações de serviços'] };
+    // A ficha de uma ação pode vir sem a modalidade; o prefixo do código diz qual é (EV = evento).
+    const PREF = { EV: 'EVENTO', CR: 'CURSO', PJ: 'PROJETO', PG: 'PROGRAMA', PS: 'PRESTAÇÃO DE SERVIÇOS' };
+    const tipoDe = (x) => x.tipo || PREF[String(x.codigo || '').slice(0, 2)] || '';
+    const cont = {};
+    (ac.lista || []).forEach((x) => { const t = tipoDe(x) || '—'; cont[t] = (cont[t] || 0) + 1; });
+    const porTipo = (ac.lista || []).length ? Object.entries(cont).sort((a, b) => b[1] - a[1]) : (ac.porTipo || []);
+    setHTML('fpAcDesc', porTipo.length
+      ? porTipo.map((x) => intBR(x[1]) + ' '
+          + ((SING[x[0]] || [x[0].toLowerCase(), x[0].toLowerCase()])[x[1] === 1 ? 0 : 1])).join(' · ')
+      : 'Nenhuma ação identificada');
+
+    // Por ano, em fichas: a curva importa (1 em 2022, 17 em 2026) e cinco
+    // números numa linha dizem isso sem precisar de um gráfico.
+    setHTML('fpAno', '<span class="fp-chip-cap">Por ano</span>'
+      + (ac.porAno || []).map((x) =>
+        '<span class="fp-chip">' + esc(x[0]) + ' <b>' + intBR(x[1]) + '</b></span>').join(''));
+
+    // A legenda do ponto fica no título da lista, e não numa quarta faixa: é
+    // uma frase curta e só faz sentido coladinha nas linhas que ela explica.
+    setHTML('fpAcCap', 'As ações, da mais recente para a mais antiga'
+      + ((ac.comSistema || 0) ? ' · <span style="color:var(--amber-ink)">●</span> amarrada a uma disciplina no SIGAA' : ''));
+
+    setHTML('fpAcoes', (ac.lista || []).length
+      ? (ac.lista || []).map((x) => {
+          const onde = (x.polos || []).join(', ');
+          const tp = tipoDe(x), tipo = SING[tp] ? SING[tp][0] : tp.toLowerCase();
+          return '<div class="fa-row' + (x.sis ? ' sis' : '') + '" title="' + esc(x.titulo || '') + '">'
+            + '<i class="pin"></i>'
+            + '<div><div class="fa-tit">' + esc(x.titulo || '(sem título)') + '</div>'
+            + '<div class="fa-meta"><b>' + esc(x.codigo) + '</b>'
+            + (tipo ? ' · ' + esc(tipo) : '')
+            // O polo vem do texto; quando ninguém escreveu, dizer "não
+            // identificado" é mais honesto do que deixar a linha muda.
+            + ' · ' + (onde ? esc(onde) : 'polo não identificado')
+            + '</div></div></div>';
+        }).join('')
+      : '<div class="empty">Nenhuma ação do programa identificada.</div>');
+
+    // A NOTA DIZ DE ONDE VEM CADA LIGAÇÃO, e isso não é preciosismo: uma das
+    // 44 está amarrada a uma disciplina do programa no SIGAA (prova de
+    // sistema) e as outras se reconhecem pelo resumo escrito pelo coordenador
+    // (relato). Quem lê um número só supõe que o sistema sabe — e ele não sabe.
+    const sis = (ac.lista || []).filter((x) => x.sis);
+    const resto = (ac.total || 0) - sis.length;
+    setHTML('fpNota', !ac.total ? '' :
+      (sis.length
+        ? '<b>' + intBR(sis.length) + '</b> ' + (sis.length === 1 ? 'está' : 'estão')
+          + ' amarrada' + (sis.length === 1 ? '' : 's') + ' a uma disciplina do programa no SIGAA — '
+          + sis.map((x) => '<b>' + esc(x.codigo) + '</b> ('
+            + esc((x.comps || []).map((cp) => (cp.nome || '').toLowerCase()).join(', ') || 'componente')
+            + (x.polos && x.polos.length ? ', polo de ' + esc(x.polos.join(', ')) : '') + ')').join('; ')
+          + '. '
+        : '')
+      + 'Nas outras <b>' + intBR(resto) + '</b> quem diz é o resumo da própria ação: o SIGAA não tem '
+      + 'campo que marque o Forma Pará, então este número é <b>piso</b> — quem não escreveu e '
+      + 'não vinculou a turma fica de fora.');
+
+    // A oferta por campus mora embaixo do mapa desde 14/11/2026: ela fala dos
+    // polos, que é o que o mapa desenha. Sem bolinha de cor — a cor ali é da
+    // área e diz quantidade, não campus.
+    setHTML('fpCampus', '<span class="fp-chip-cap">Oferta por campus</span>'
+      + (f.porCampus || []).map((x) =>
+        '<span class="fp-chip">' + esc(x[0]) + ' <b>' + intBR(x[1]) + '</b></span>').join(''));
+
+    desenharMapaFP(f.lista || []);
+  }
+
+  // O mapa. O desenho do Par\u00e1 j\u00e1 existia (mapa-ri.js, gerado do IBGE); aqui ele
+  // serve de fundo e o que interessa s\u00e3o os 38 pontos.
+  function desenharMapaFP(lista){
+    const svg = $('fpMapa');
+    if (!svg || typeof MAPA_RI === 'undefined') return;
+    const cent = {};
+    Object.keys(MAPA_RI.centroides).forEach((k) => { cent[semAcento(k)] = MAPA_RI.centroides[k]; });
+
+    // 14/11/2026 — QUAIS POLOS JA APARECEM EM ACAO DE EXTENSAO. Vem do bloco
+    // formaPara.acoes.porPolo, montado no gerador: o polo nomeado no texto da
+    // acao (ou, no unico caso de ligacao de sistema, o do componente).
+    const acPolo = {};
+    (((CURR.formaPara || {}).acoes || {}).porPolo || []).forEach((x) => { acPolo[x[0]] = x[1]; });
+
+    // DUAS CALHAS DE NOMES, uma em cada margem (15/11/2026).
+    // O desenho do Para ocupa 1.000 unidades no meio do viewBox de 1.620; as
+    // 300 que sobram de cada lado sao as calhas onde os nomes ficam escritos,
+    // cada um ligado ao seu ponto por uma linha fina.
+    //
+    // Por que na margem, e nao ao lado do ponto: 23 dos 38 polos se apertam no
+    // nordeste do estado, num quadrado de 130 por 230 unidades. Nome ao lado
+    // de cada ponto ali empilharia rotulo sobre rotulo.
+    // Por que DUAS calhas, e nao uma: com uma so, esses 23 nomes formavam uma
+    // coluna que varria a altura inteira. Repartidos, cada lado leva metade e
+    // as linhas ficam curtas.
+    // O criterio do lado e a POSICAO do ponto, nao equilibrar as colunas: cada
+    // nome vai para a margem mais perto dele. Equilibrando (19 e 19), cidades
+    // do nordeste iam parar na margem esquerda e a linha cruzava o estado
+    // inteiro. Desigual, porem com as linhas curtas.
+    const DESLOC = 300, ALTURA = 980, ESQ = 282, DIR = 1318, VAO = 31;
+    const vistos = {};
+    const pts = lista.map((p) => {
+      const c = cent[semAcento(p.distrito || p.polo)];
+      if (!c) return null;
+      const chave = c[0] + ',' + c[1];
+      const n = (vistos[chave] = (vistos[chave] || 0) + 1);
+      // Icoaraci e Mosqueiro sao distritos de Belem e dividem o mesmo
+      // centroide: o segundo anda 12 unidades para nao sumir debaixo do
+      // primeiro.
+      const dx = n === 1 ? 0 : (n % 2 ? 12 : -12);
+      // `mun` e o municipio onde o polo fica, que nem sempre e o nome do polo.
+      // E por ele que o mapa por municipio pinta.
+      return { nome: p.polo, mun: p.distrito || p.polo, campus: p.campus,
+               acoes: acPolo[p.polo] || 0,
+               mx: c[0] + dx, x: c[0] + dx + DESLOC, y: c[1] };
+    }).filter(Boolean);
+
+    const CORTE = 760;
+    const dir = pts.filter((x) => x.mx >= CORTE).sort((a, b) => a.y - b.y);
+    const esq = pts.filter((x) => x.mx < CORTE).sort((a, b) => a.y - b.y);
+
+    // Os nomes formam uma LISTA COMPACTA, com entrelinha regular, e nao um
+    // rotulo flutuando na altura de cada ponto. E o que o mapa oficial da UFRA
+    // faz (Relatorio de Gestao 2025, "Polos de Atuacao"), e e o que o deixa
+    // organizado: a lista se le como lista, e quem faz a ligacao e a linha.
+    // O bloco fica centrado na vertical, para as duas margens se equilibrarem.
+    const empilhar = (arr) => {
+      const alturaBloco = (arr.length - 1) * VAO;
+      const topo = Math.max(18, (ALTURA - alturaBloco) / 2);
+      arr.forEach((x, i) => { x.ly = topo + i * VAO; });
+    };
+
+    // POR QUE A LINHA TEM UMA COTOVELA, E NAO E UM RISCO SO
+    // Risco reto do ponto ate o nome parece o obvio, e e o que estava aqui.
+    // So que ele cruza: duas linhas que chegam na mesma calha se cruzam sempre
+    // que o ponto de cima esta mais LONGE da margem que o de baixo -- e no
+    // nordeste, onde 23 polos se espremem, isso acontecia em 19 das 23 linhas.
+    // Tentar desembaracar trocando nomes de lugar melhorava pouco e baguncava
+    // a ordem norte-sul.
+    // A saida e a geometria que os atlas usam: cada linha sai do ponto na
+    // HORIZONTAL ate um trilho vertical junto da margem e so entao faz a
+    // diagonal curta ate o nome. Assim nada cruza, e nao por sorte:
+    //   - os trechos horizontais estao cada um na sua altura, e paralelos nao
+    //     se cruzam;
+    //   - as diagonais partem todas do mesmo trilho, na ordem do y do ponto, e
+    //     chegam na mesma ordem na lista de nomes;
+    //   - um trecho horizontal vive antes do trilho e uma diagonal depois, de
+    //     modo que so podem se encontrar em cima dele.
+    // De quebra, a cotovela deixa claro de qual ponto o nome fala: a linha sai
+    // na horizontal, que e a direcao em que o olho procura.
+    empilhar(dir);
+    empilhar(esq);
+
+    // O FUNDO, nos dois modos — e nos dois ele é pintado pela QUANTIDADE.
+    //   Regiões: 12 áreas, de Rio Capim (9 polos) a Baixo Amazonas e Tapajós
+    //   (nenhum). É a leitura de conjunto: onde o programa chega e onde não.
+    //   Municípios: 144 áreas, quase todas com 1 polo — só Belém tem 2, por
+    //   Icoaraci e Mosqueiro. Ali a cor varia pouco de propósito.
+    // Os dois saem da MESMA projeção (conferida no gerador pelo viewBox e pelos
+    // 144 centroides), então os pontos não se mexem ao trocar de modo.
+    const qtdPorMun = {};
+    pts.forEach((x) => { qtdPorMun[semAcento(x.mun)] = (qtdPorMun[semAcento(x.mun)] || 0) + 1; });
+    const qtdPorRI = {};
+    ((CURR.formaPara || {}).porRI || []).forEach((x) => { qtdPorRI[semAcento(x[0])] = x[1]; });
+    const plural = (n) => n === 1 ? '1 polo' : intBR(n) + ' polos';
+    let fundo;
+    if (fpModo === 'mun' && typeof MAPA_MUNICIPIOS !== 'undefined') {
+      fundo = Object.keys(MAPA_MUNICIPIOS.paths).map((nome) => {
+        const n = qtdPorMun[semAcento(nome)] || 0;
+        return '<path class="mun" d="' + MAPA_MUNICIPIOS.paths[nome] + '" fill="' + tomPorQtd(n) + '">'
+          + '<title>' + esc(nome) + ' — ' + (n ? plural(n) : 'sem polo') + '</title></path>';
+      }).join('');
+    } else {
+      fundo = Object.keys(MAPA_RI.paths).map((nome) => {
+        const n = qtdPorRI[semAcento(nome)] || 0;
+        return '<path class="ri" d="' + MAPA_RI.paths[nome] + '" fill="' + tomPorQtd(n) + '">'
+          + '<title>' + esc(nome) + ' — ' + (n ? plural(n) : 'sem polo') + '</title></path>';
+      }).join('');
+    }
+    const regioes = '<g transform="translate(' + DESLOC + ',0)">' + fundo + '</g>';
+    // A bolinha n\u00e3o carrega mais cor: quem fala \u00e9 a \u00e1rea. Ela \u00e9 escura com anel
+    // branco, que \u00e9 o \u00fanico par que se l\u00ea tanto sobre o tom mais claro quanto
+    // sobre o mais fechado da rampa. Menor tamb\u00e9m \u2014 marcador, n\u00e3o protagonista.
+    // O trilho fica a 64 unidades da margem: diagonal curta o bastante para a
+    // lista de nomes continuar lendo-se como lista, e longa o bastante para a
+    // ligacao ser visivel.
+    const TRILHO_DIR = DIR - 74, TRILHO_ESQ = ESQ + 73;
+    const guias = dir.map((x) => '<path class="guia" d="M' + (x.x + 12) + ' ' + x.y
+        + 'H' + TRILHO_DIR + 'L' + (DIR - 10) + ' ' + x.ly + '"/>').join('')
+      + esq.map((x) => '<path class="guia" d="M' + (x.x - 11) + ' ' + x.y
+        + 'H' + TRILHO_ESQ + 'L' + (ESQ + 9) + ' ' + x.ly + '"/>').join('');
+    const marca = (x) => x.acoes ? ' tem' : '';
+    const quantas = (x) => x.acoes
+      ? intBR(x.acoes) + (x.acoes === 1 ? ' ação' : ' ações') + ' de extensão'
+      : 'sem ação de extensão registrada';
+    const rotulos = dir.map((x) => '<text class="rot' + marca(x) + '" x="' + DIR + '" y="' + x.ly + '" dominant-baseline="middle">' + esc(x.nome) + '</text>').join('')
+      + esq.map((x) => '<text class="rot' + marca(x) + '" x="' + ESQ + '" y="' + x.ly + '" text-anchor="end" dominant-baseline="middle">' + esc(x.nome) + '</text>').join('');
+    const pontos = pts.map((x) => '<circle class="polo' + marca(x) + '" cx="' + x.x + '" cy="' + x.y + '" r="9">'
+      + '<title>' + esc(x.nome + ' — ofertado por ' + x.campus + ' · ' + quantas(x)) + '</title></circle>').join('');
+    svg.innerHTML = regioes + guias + pontos + rotulos;
+
+    // A legenda da marcacao fica FORA do mapa, embaixo da regua de tons: sao
+    // duas leituras diferentes no mesmo desenho (o tom diz quantos polos a
+    // area tem; o ponto dourado diz se aquele polo ja recebeu acao), e juntar
+    // as duas numa legenda so faria parecer que uma explica a outra.
+    const comAcao = pts.filter((x) => x.acoes).length;
+    setHTML('fpMarc', comAcao
+      ? '<i></i><span><b>' + intBR(comAcao) + '</b> dos ' + intBR(pts.length)
+        + ' polos já aparecem em ação de extensão — nos outros ' + intBR(pts.length - comAcao)
+        + ', nenhuma foi registrada ainda</span>'
+      : '');
+  }
+
+
+  (function(){
+    const bRI = $('fpModoRI'), bMun = $('fpModoMun');
+    if (!bRI || !bMun) return;
+    const trocar = (modo) => {
+      fpModo = modo;
+      bRI.classList.toggle('on', modo === 'ri');
+      bMun.classList.toggle('on', modo === 'mun');
+      const f = CURR.formaPara;
+      if (f) desenharMapaFP(f.lista || []);
+    };
+    bRI.addEventListener('click', () => trocar('ri'));
+    bMun.addEventListener('click', () => trocar('mun'));
+  })();
+
+  // ═════════════ PÓS-GRADUAÇÃO (veio de publicos.html) ═════════════
+  // ---- 04 · a pós-graduação na extensão ----
+  // De onde vem: posEmEquipes, publicado pelo gerador a partir do perfil
+  // discente cruzado com a lista de equipe. Conta PESSOAS DISTINTAS por ano e
+  // modalidade — não registros de participação. Por isso este cartão não divide
+  // as barras do cartão "Membros de equipe", que conta registros: seriam duas
+  // bases diferentes somadas, e o número sairia errado parecendo exato.
+  //
+  // A pós NÃO é somada aos indicadores de graduação: o denominador deles é a
+  // população de graduação. Aqui ela aparece com a sua própria base.
+  var POS_MODALIDADES = [
+    ['eventos', 'Eventos'], ['cursos', 'Cursos'], ['projetos', 'Projetos'],
+    ['projetosExec', 'Projetos em execução'], ['programas', 'Programas'],
+    ['programasExec', 'Programas em execução'], ['servicos', 'Prestação de serviços'],
+  ];
+
+  function renderPos(d) {
+    var ano = String(d.ano);
+    var raiz = DADOS.posEmEquipes;
+    var linhas = POS_MODALIDADES
+      .map(function (par) {
+        var v = typeof posDaModalidade === 'function' ? posDaModalidade(DADOS, par[0], ano) : null;
+        return v ? { nome: par[1], pos: v.pos, total: v.total } : null;
+      })
+      .filter(Boolean);
+
+    renderPosNivel();
+    renderPosProgramas();
+    fichaDaPos(raiz);
+
+    if (!raiz || raiz.aplicado !== true || !linhas.length) {
+      setText('pos-sub', '—');
+      $('pos-rows').innerHTML = '<div class="empty">Sem contagem de pós-graduação para este ano.</div>';
+      return;
+    }
+
+    // NÃO somar as modalidades: a contagem é de pessoas DISTINTAS dentro de
+    // cada uma, e quem está numa equipe de evento e numa de projeto seria
+    // contado duas vezes. O subtítulo fala da maior, e cada linha fala de si.
+    var maior = linhas.slice().sort(function (a2, b2) { return b2.pos - a2.pos; })[0];
+    setText('pos-sub', maior && maior.pos
+      ? 'Em ' + ano + ', o maior número está em ' + maior.nome.toLowerCase() + ': ' + fmt(maior.pos)
+        + ' de ' + fmt(maior.total) + ' estudantes na equipe (' + pctBR(maior.pos / maior.total * 100) + ')'
+      : 'Em ' + ano + ', nenhum estudante de pós-graduação nas equipes deste recorte');
+
+    // A barra mede a PÓS, não o tamanho da equipe: é disto que o cartão fala.
+    // Com a escala no total, eventos (25 de 3.426) apareceria como uma barra
+    // cheia ao lado de um número pequeno — bonito e sem sentido. O tamanho da
+    // equipe fica à direita, em texto, que é onde ele serve de base.
+    var maxPos = Math.max(1, ...linhas.map(function (l) { return l.pos; }));
+    $('pos-rows').innerHTML = linhas.map(function (l) {
+      var pc = l.total ? l.pos / l.total * 100 : 0;
+      return '<div class="pos-l' + (l.pos ? '' : ' zero') + '" title="' + esc(l.nome) + ': ' + fmt(l.pos)
+        + ' da pós em ' + fmt(l.total) + ' estudantes na equipe' + (l.total ? ' (' + pctBR(pc) + ')' : '') + '">'
+        + '<span class="rot">' + esc(l.nome) + '</span>'
+        + '<span class="pista"><span style="width:' + (l.pos ? Math.max(3, l.pos / maxPos * 100) : 0) + '%"></span></span>'
+        + '<b>' + fmt(l.pos) + '</b>'
+        + '<i>' + (l.total ? pctBR(pc) : '—') + '</i>'
+        + '</div>';
+    }).join('');
+
+    // A base do número fica aqui no pé: cada nome da equipe foi procurado nos
+    // dois módulos do SIGAA, e 99,1% foram achados. Sem isso, um 25 pequeno
+    // poderia ser lido como busca que falhou.
+    var pess = raiz.pessoas || {};
+    var procurados = (Number(pess.comPerfil) || 0) + (Number(pess.semPerfil) || 0);
+  }
+
+  // ---- a OUTRA porta: a pós que PARTICIPA ----
+  // Os cartões abaixo não falam da equipe. Falam de quem estava na lista de
+  // participantes marcado como "Externo" ATÉ a correção de 03/12/2026 — depois
+  // dela essas pessoas contam como discentes, e a taxa de externos de cada ano
+  // caiu. O número aqui é o tamanho do que estava errado, não um erro em pé.
+  // participantes marcado como "Externo" e, conferido um a um no módulo Stricto
+  // do SIGAA, é aluno da pós da UFRA. Vêm de pos-na-extensao.json, que só tem
+  // contagem — nenhum nome, nenhum CPF.
+  //
+  // DOIS AVISOS QUE A TELA PRECISA DAR, e dá:
+  // 1. A varredura NÃO terminou. Dizer "os programas que mais aparecem" sobre
+  //    um terço das listas seria apresentar um ranking provisório como final.
+  // 2. Não há recorte por ano: a varredura guarda a pessoa, não a lista em que
+  //    ela apareceu. Então estes cartões ignoram o ano escolhido no topo — e
+  //    dizem isso, em vez de parecerem filtrados.
+  function coberturaEmPalavras(c) {
+    if (!c) return '';
+    // "nova passada em curso" é diferente de "nunca terminou": a primeira volta
+    // já cobriu tudo, e a segunda existe para pegar quem foi classificado
+    // depois. Dizer só o número da passada atual faria parecer que falta
+    // conferir o que já foi conferido.
+    var revisao = c.passadaEmCurso
+      ? ' · uma nova passada está em curso (' + fmt(c.passadaEmCurso) + ' até agora), para alcançar quem foi classificado depois'
+      : '';
+    var oQue = c.escopo || 'listas de participantes';
+    if (c.completa) return 'já foram conferidas ' + oQue + ' (' + fmt(c.listasConferidas) + ')' + revisao;
+    if (!c.listasNoEscopo) return fmt(c.listasConferidas) + ' listas conferidas até agora' + revisao;
+    return fmt(c.listasConferidas) + ' de ' + fmt(c.listasNoEscopo) + ' (' + oQue + ') conferidas — '
+      + pctBR(c.listasConferidas / c.listasNoEscopo * 100) + ', a varredura continua' + revisao;
+  }
+
+  function semPosx(ids) {
+    ids.forEach(function (id) { if ($(id)) $(id).innerHTML = '<div class="empty">A varredura da pós-graduação ainda não foi publicada.</div>'; });
+  }
+
+  // A ficha do ícone "i" guarda o que antes estava solto em cima da seção e no
+  // pé de cada cartão. Os cartões mostram o número; aqui fica como ele foi
+  // feito e onde ele não vale. Quem só quer o número não tropeça no método, e
+  // quem vai citar tem tudo num lugar só.
+  function fichaDaPos(raiz) {
+    var pess = (raiz && raiz.pessoas) || {};
+    var procurados = (Number(pess.comPerfil) || 0) + (Number(pess.semPerfil) || 0);
+    var cob = POSX && POSX.cobertura;
+    var daPos = POSX && POSX.pessoas ? POSX.pessoas.daPos : null;
+    var semPrograma = POSX && POSX.pessoas ? POSX.pessoas.semPrograma : 0;
+    // Veio do cartão para cá em 02/12/2026: é explicação de leitura, lugar dela
+    // é no ícone de informação, não ao lado do número.
+    var especiais = POSX && POSX.pessoas ? (POSX.pessoas.especiais || 0) : 0;
+
+    fichaNota('nota-pos', {
+      objetivo: 'Mostrar a presença da pós-graduação na extensão pelas <b>duas portas</b> por onde ela entra: '
+        + 'quem <b>organiza</b>, dentro da equipe que executa a ação, e quem <b>participa</b>, na lista de quem recebeu certificado.',
+      unidade: 'pessoas distintas — nunca participações',
+      formula: 'Duas contagens separadas, que <b>não se somam</b>. Na equipe: cada nome da equipe procurado nos dois módulos do SIGAA, '
+        + 'contado uma vez por modalidade e por ano. Participando: cada participante que ESTAVA marcado "Externo" procurado no módulo Stricto, '
+        + 'contado uma vez no conjunto.',
+      fonte: 'SIGAA · perfil de cada estudante da equipe (módulos Graduação e Stricto Sensu)'
+        + '<br>SIGAA · listas de certificação, conferidas por CPF no módulo Stricto',
+      metodo: '<p><b>As duas portas não se somam.</b> São populações diferentes, medidas por caminhos diferentes: somar quem organiza '
+        + 'com quem participa contaria a mesma extensão duas vezes, por réguas que não combinam.</p>'
+        + '<p><b>Na equipe, as modalidades também não se somam.</b> A contagem é de pessoas distintas dentro de cada uma, '
+        + 'então quem está numa equipe de evento e numa de projeto aparece nas duas linhas. Por isso este cartão não divide as barras '
+        + 'do cartão de equipe das outras seções, que conta registros.</p>'
+        + (procurados ? '<p><b>Base da porta da equipe:</b> ' + fmt(procurados) + ' nomes de estudantes procurados, '
+            + fmt(pess.comPerfil || 0) + ' com nível identificado (' + pctBR((pess.comPerfil || 0) / procurados * 100) + ') e '
+            + fmt(pess.posGraduacao || 0) + ' da pós. A pós <b>não entra</b> nos indicadores de estudantes de graduação, '
+            + 'cujo denominador é a população de graduação — somá-la seria dividir uma coisa pela outra.</p>' : '')
+        + (daPos ? '<p><b>Base da porta de quem participa:</b> ' + fmt(daPos) + ' pessoas. '
+            + '<b>Já corrigido:</b> em 03/12/2026 essas pessoas deixaram de ser contadas como comunidade externa, e a taxa de externos de cada ano caiu junto (2025 foi de 20,4% para 18,7%). O classificador passou a consultar os dois módulos do SIGAA, então isto não volta a acontecer — o que se lê aqui é o tamanho do que estava errado, não um erro em pé. '
+            + 'O programa é agrupado pela <b>sigla</b>, nunca pelo nome: o SIGAA escreve o mesmo programa de jeitos diferentes conforme o nível '
+            + '(o PPGSPAA é "da Amazônia" no doutorado e "na Amazônia" no mestrado), e agrupar pelo nome partiria um programa em dois. '
+            + (semPrograma ? fmt(semPrograma) + ' pessoas ficaram fora da lista de programas porque a ficha veio sem o curso. ' : '')
+            + (especiais ? '<b>' + fmt(especiais) + '</b> ' + (especiais === 1 ? 'é aluno especial' : 'são alunos especiais')
+                + ': matriculados numa <b>disciplina</b> da pós, não no programa. Já estão contados no nível, '
+                + 'mas o programa deles vem da busca e por isso não traz campus. ' : '')
+            + 'O campus é o do <b>programa</b> de pós, não o lugar da ação: quem estuda em Belém pode ter participado de uma ação em Capanema.</p>' : ''),
+      alerta: '<p><b>' + (cob && cob.completa ? 'Cobertura da varredura:' : 'A varredura de participantes não terminou:') + '</b> '
+        + (cob ? coberturaEmPalavras(cob) : 'Cobertura ainda não publicada')
+        + '. ' + (cob && cob.completa ? 'Os números mudam quando a revisão alcança gente classificada depois.' : 'A ordem dos programas pode mudar até o fim.') + '</p>'
+        + '<p><b>Os cartões de quem participa ignoram o ano escolhido no topo</b>, e não é falha do filtro: a varredura guarda quem é a pessoa, '
+        + 'não em que lista ela apareceu. Só o cartão da equipe responde ao ano.</p>'
+        + '<p>O público das ações ainda não é separado por nível: isso depende da próxima classificação por CPF.</p>',
+    });
+  }
+
+  function renderPosNivel() {
+    if (!POSX || !POSX.porNivel) { semPosx(['pos-niveis', 'pos-campi']); return; }
+    var nv = POSX.porNivel, pes = POSX.pessoas || {}, campi = POSX.campi || [];
+
+    var total = (nv.Mestrado || 0) + (nv.Doutorado || 0) + (nv.semInformacao || 0);
+    var blocos = [
+      ['Mestrado', nv.Mestrado || 0, 'inclui mestrado profissional e integrado', false],
+      ['Doutorado', nv.Doutorado || 0, 'inclui doutorado integrado', false],
+    ];
+    // O bloco de lacuna só aparece quando há lacuna: mostrar "0" com cara de
+    // alerta apontaria um problema que já não existe.
+    if (nv.semInformacao) blocos.push(['Sem informação', nv.semInformacao, 'a ficha veio sem o campo do curso', true]);
+
+    $('pos-niveis').innerHTML = blocos.map(function (b) {
+      return '<div class="deg-n' + (b[3] ? ' alerta' : '') + '">'
+        + '<div class="deg-cap">' + esc(b[0]) + '</div>'
+        + '<div class="deg-val num">' + fmt(b[1]) + '</div>'
+        + '<div class="deg-sub"><span>' + esc(b[2]) + '</span><span class="deg-tag">'
+        + (total ? pctBR(b[1] / total * 100) : '—') + '</span></div>'
+        + '</div>';
+    }).join('');
+    // A explicação dos alunos especiais saiu daqui para o ícone de informação
+    // da seção (nota-pos). Ela responde "por que esse número é assim", que é a
+    // pergunta de quem vai citar — não a de quem está lendo os cartões. No meio
+    // dos blocos, competia com o número que o cartão existe para mostrar.
+
+    $('pos-campi').innerHTML = campi.length
+      ? campi.map(function (c) {
+          return '<span title="' + esc(c.campus) + ': ' + fmt(c.pessoas) + ' estudantes de pós'
+            + (total ? ' (' + pctBR(c.pessoas / total * 100) + ')' : '') + '">'
+            + esc(c.campus) + ' <b>' + fmt(c.pessoas) + '</b></span>';
+        }).join('')
+      : '<div class="empty">Nenhum campus identificado.</div>';
+
+
+  }
+
+  function renderPosProgramas() {
+    if (!POSX || !POSX.programas || !POSX.programas.length) {
+      setText('pos-prog-sub', '—'); semPosx(['pos-prog-rows']);
+      return;
+    }
+    // Só os TRÊS maiores: o cartão agora divide a linha com outros dois, e uma
+    // lista de 11 siglas ali vira parede de texto. Quantos ficaram de fora é
+    // dito no rodapé, para ninguém pensar que são só estes.
+    // Nesta página o cartão tem a largura para todos (em Comunidade e Alcance eram só os três maiores).
+    var MOSTRADOS = POSX.programas.length;
+    var progs = POSX.programas;
+    var max = Math.max(1, ...progs.map(function (p) { return p.pessoas; }));
+    var maior = progs[0];
+    setText('pos-prog-sub', progs.length + ' programas, o maior deles o ' + maior.sigla + ', com ' + fmt(maior.pessoas) + ' pessoas');
+
+    // A barra é bipartida: a parte escura é mestrado, a clara é doutorado, e as
+    // duas juntas medem o programa contra o MAIOR — assim a mesma barra compara
+    // programas e mostra a composição de cada um.
+    $('pos-prog-rows').innerHTML = '<div class="prog-g">' + progs.slice(0, MOSTRADOS).map(function (p) {
+      var m = Number(p.mestrado) || 0, d = Number(p.doutorado) || 0, sn = Number(p.semNivel) || 0;
+      var fatia = function (v) { return v / max * 100; };
+      var legenda = [];
+      if (m) legenda.push('<i class="vm">' + fmt(m) + ' mestrado</i>');
+      if (d) legenda.push('<i class="vd">' + fmt(d) + ' doutorado</i>');
+      if (sn) legenda.push('<i>' + fmt(sn) + ' sem nível</i>');
+      return '<div class="pg" title="' + esc(p.sigla) + (p.nome ? ' — ' + esc(p.nome) : '')
+        + (p.campus ? ' (' + esc(p.campus) + ')' : '') + ': ' + fmt(p.pessoas) + ' estudantes">'
+        + '<span class="sig">' + esc(p.sigla) + '</span>'
+        + '<span class="tot">' + fmt(p.pessoas) + '</span>'
+        + '<span class="nm">' + esc(p.nome || '') + (p.campus && p.campus !== 'BELÉM' ? ' · ' + esc(p.campus) : '') + '</span>'
+        + '<span class="pista">'
+          + (m ? '<span class="m" style="width:' + fatia(m) + '%"></span>' : '')
+          + (d ? '<span class="d" style="width:' + fatia(d) + '%"></span>' : '')
+          + (sn ? '<span style="width:' + fatia(sn) + '%;background:#CFDDD5"></span>' : '')
+        + '</span>'
+        + '<span class="leg">' + legenda.join('') + '</span>'
+        + '</div>';
+    }).join('') + '</div>';
+
+    var restantes = progs.length - MOSTRADOS;
+    var semPrograma = (POSX.pessoas || {}).semPrograma || 0;
+  }
+
+
+  // Ano a ano (cartão novo desta página): a mesma contagem do cartão ao lado,
+  // em todos os anos. Traço = sem contagem naquele ano, que é diferente de zero.
+  function renderPosSerie(){
+    const anos = DADOS.anos || [];
+    const linhas = POS_MODALIDADES.map((par) => ({ nome: par[1], cel: anos.map((a) => posDaModalidade(DADOS, par[0], a)) }))
+      .filter((l) => l.cel.some(Boolean));
+    if (!linhas.length) { setHTML('pos-serie', '<div class="empty">Sem contagem de pós-graduação nas equipes.</div>'); return; }
+    const on = (a) => (a === anoSel ? ' class="on"' : '');
+    setHTML('pos-serie', '<table class="pos-serie"><thead><tr><th>Modalidade</th>'
+      + anos.map((a) => '<th' + on(a) + '>' + a + (a === DADOS.anoParcial ? ' · parcial' : '') + '</th>').join('') + '</tr></thead><tbody>'
+      + linhas.map((l) => '<tr><td>' + esc(l.nome) + '</td>' + l.cel.map((v, i) => v
+          ? '<td' + on(anos[i]) + '>' + fmt(v.pos) + '<small>' + (v.total ? pctBR(v.pos / v.total * 100) : '—') + '</small></td>'
+          : '<td class="vazio' + (anos[i] === anoSel ? ' on' : '') + '">—</td>').join('') + '</tr>').join('')
+      + '</tbody></table>');
+  }
+
+  function renderAnos(){
+    const seg = $('seg-anos'); if (!seg) return;
+    seg.innerHTML = '';
+    (DADOS.anos || []).forEach((a) => {
+      const parcial = a === DADOS.anoParcial;
+      const b = document.createElement('button'); b.type = 'button';
+      b.textContent = parcial ? a + ' · parcial' : a;
+      b.className = (a === anoSel ? 'on' : '') + (parcial ? ' parcial' : '');
+      b.setAttribute('aria-pressed', a === anoSel);
+      b.addEventListener('click', () => { anoSel = a; render(); });
+      seg.appendChild(b);
+    });
+  }
+
+  function render(){
+    setText('meta-atualizado', DADOS.atualizado || '—');
+    renderAnos();
+    renderPos({ ano: anoSel });
+    renderPosSerie();
+    const cob = POSX && POSX.cobertura;
+    setText('met-cob', cob ? coberturaEmPalavras(cob).replace(/^./, (c) => c.toUpperCase()) + '.' : 'A varredura da pós-graduação ainda não foi publicada.');
+  }
+
+  $('btn-export').addEventListener('click', () => window.print());
+
+  (async () => {
+    document.body.classList.add('carregando');
+    const pega = (arq) => fetch(arq, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(arq + ': HTTP ' + r.status); return r.json(); });
+    try {
+      DADOS = await pega('dados.json');
+      anoSel = DADOS.anoPadrao || (DADOS.anos || []).slice(-1)[0] || null;
+    } catch (e) {
+      document.body.classList.remove('carregando');
+      document.body.classList.add('falhou');
+      setText('erro-detalhe', String(e && e.message || e));
+      return;
+    }
+    document.body.classList.remove('carregando');
+    try { POSX = await pega('pos-na-extensao.json'); } catch (e) { /* os cartões da pós no público avisam */ }
+    render();
+    try {
+      CURR = await pega('curricularizacao.json');
+      renderTilesFP(); renderFormaPara();
+    } catch (e) {
+      setHTML('fpAcoes', '<div class="empty">Não foi possível carregar os dados do Forma Pará.</div>');
+    }
+  })();
+
+  // RESSALVA EM ÍCONE — passar o mouse já abre (CSS). O clique PRENDE aberto,
+  // que é o que serve para ler com calma e o único caminho no celular.
+  (function(){
+    const notas = [...document.querySelectorAll('.nota')];
+    if (!notas.length) return;
+    const fechaTodas = (menos) => notas.forEach(n => {
+      if (n === menos) return;
+      n.classList.remove('aberta');
+      const b = n.querySelector('.nota-bt'); if (b) b.setAttribute('aria-expanded','false');
+    });
+    notas.forEach(n => {
+      const bt = n.querySelector('.nota-bt');
+      if (!bt) return;
+      bt.addEventListener('click', e => {
+        e.stopPropagation();
+        const abrindo = !n.classList.contains('aberta');
+        fechaTodas(n);
+        n.classList.toggle('aberta', abrindo);
+        bt.setAttribute('aria-expanded', abrindo ? 'true' : 'false');
+      });
+    });
+    document.addEventListener('click', () => fechaTodas(null));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fechaTodas(null); });
+
+    // O balão abre para a direita. No último cartão de uma linha isso o joga
+    // para fora da tela, então ali ele vira para a esquerda.
+    //
+    // Corrigido em 10/11/2026: o giro acontecia só ao passar o mouse, mas o
+    // balão FECHADO é `visibility:hidden`, e isso ainda ocupa espaço — um
+    // balão parado além da borda criava rolagem HORIZONTAL na página inteira.
+    // Por isso ele é medido também ao carregar e ao redimensionar.
+    // E a medida é `clientWidth`, não `innerWidth`: o segundo inclui a barra
+    // de rolagem e sobra sempre uns pixels.
+    const virar = (n) => {
+      const bal = n.querySelector('.nota-balao'); if (!bal) return;
+      bal.classList.remove('esq');
+      const limite = document.documentElement.clientWidth - 12;
+      if (bal.getBoundingClientRect().right > limite) bal.classList.add('esq');
+    };
+    const virarTodas = () => notas.forEach(virar);
+    // window.virarNotas AGENDA, não mede na hora. Quem chama é sempre logo
+    // depois de mexer no conteúdo, e aí a medida precisa esperar o layout: um
+    // requestAnimationFrame sozinho roda ANTES dele e devolve a geometria
+    // antiga. O segundo rAF roda depois — é a primeira medida confiável.
+    window.virarNotas = () => requestAnimationFrame(() => requestAnimationFrame(virarTodas));
+    notas.forEach(n => { n.addEventListener('mouseenter', () => virar(n)); n.addEventListener('focusin', () => virar(n)); });
+    virarTodas();
+    window.addEventListener('resize', virarTodas);
+    // A FONTE chega depois do primeiro desenho. Com a fonte de reserva o balao
+    // sai mais estreito, cabe, e nao e virado; quando a IBM Plex entra ele
+    // cresce e cruza a borda. Dai o segundo calculo, depois que as fontes
+    // carregam.
+    //
+    // RESSALVA, para nao enganar quem ler isto depois: um balao alem da borda
+    // NAO faz a pagina rolar de lado — o overflow-x:clip do body ja impede
+    // isso, e foi verificado (window.scrollX fica em 0). O que se perde sem o
+    // reposicionamento e o balao ABERTO perto da borda, que sairia cortado.
+    // O scrollWidth da raiz continua acusando o excesso porque clip nao
+    // encolhe esse numero — nao use ele como prova de defeito.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(virarTodas).catch(()=>{});
+
+    // O grafico mede o cartao para montar o viewBox, entao ele precisa ser
+    // refeito quando a janela muda de largura — senao fica desenhado para o
+    // tamanho anterior. 150ms de espera para nao redesenhar a cada pixel.
+    let tRedesenho;
+    window.addEventListener('resize', () => {
+      clearTimeout(tRedesenho);
+      tRedesenho = setTimeout(() => { if (typeof render === 'function') render(); }, 150);
+    });
+
+    // Rodapé vazio naquele recorte → sem ícone.
+    window.ajustarNotas = () => notas.forEach(n => {
+      const bal = n.querySelector('.nota-balao');
+      n.classList.toggle('vazia', !!bal && !bal.textContent.trim());
+    });
+    window.ajustarNotas();
+  })();
+
+
+</script>
+</body>
+</html>

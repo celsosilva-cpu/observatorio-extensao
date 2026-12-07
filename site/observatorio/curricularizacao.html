@@ -69,35 +69,6 @@
   .menu-btn{width:42px;height:42px;border-radius:11px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--green-800);flex:none;transition:background .15s,border-color .15s;padding:0;}
   .menu-btn:hover{background:var(--green-50);border-color:var(--green-300);}
   .menu-btn i{width:20px;height:20px;}
-  .nav-scrim{position:absolute;inset:0;background:rgba(8,30,20,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .28s ease;z-index:40;}
-  .nav-scrim.open{opacity:1;visibility:visible;}
-  .sidenav{position:absolute;top:0;left:0;bottom:0;width:286px;z-index:50;background:linear-gradient(176deg,#0E4A2E 0%,#0a3a24 60%,#072c1c 100%);color:#fff;transform:translateX(-101%);transition:transform .34s cubic-bezier(.4,0,.1,1);display:flex;flex-direction:column;box-shadow:26px 0 70px -30px rgba(0,0,0,.65);}
-  .sidenav.open{transform:translateX(0);}
-  .sidenav::after{content:"";position:absolute;right:-50px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(124,197,156,.18),transparent 65%);pointer-events:none;}
-  .nav-head{display:flex;align-items:center;justify-content:space-between;padding:20px 18px 16px;position:relative;}
-  .nav-brand{display:flex;align-items:center;gap:11px;}
-  .nav-logo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;letter-spacing:.5px;border:1px solid rgba(255,255,255,.16);}
-  .nav-title{font-size:15px;font-weight:700;line-height:1.05;}
-  .nav-sub{font-size:10.5px;color:rgba(255,255,255,.6);font-weight:500;margin-top:2px;letter-spacing:.2px;}
-  .nav-close{width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:transparent;color:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;padding:0;}
-  .nav-close:hover{background:rgba(255,255,255,.12);}
-  .nav-close i{width:17px;height:17px;}
-  .nav-list{flex:1;padding:4px 12px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;}
-  .nav-cap{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:700;padding:15px 10px 6px;}
-  .nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:rgba(255,255,255,.82);font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s,color .15s;position:relative;}
-  .nav-item i{width:18px;height:18px;flex:none;color:rgba(255,255,255,.66);transition:color .15s;}
-  .nav-item:hover{background:rgba(255,255,255,.09);color:#fff;}
-  .nav-item:hover i{color:#fff;}
-  .nav-item.active{background:rgba(255,255,255,.15);color:#fff;}
-  .nav-item.active i{color:#8FE3B4;}
-  .nav-item.active::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:#8FE3B4;}
-  .nav-item .soon{margin-left:auto;font-size:9px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.55);background:rgba(255,255,255,.1);padding:2px 7px;border-radius:20px;opacity:0;transition:opacity .15s;}
-  .nav-item:hover .soon{opacity:1;}
-  .nav-foot{padding:13px 16px;border-top:1px solid rgba(255,255,255,.1);}
-  .nav-user{display:flex;align-items:center;gap:11px;}
-  .nav-ava{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;flex:none;}
-  .nu-name{font-size:13px;font-weight:700;line-height:1.1;}
-  .nu-role{font-size:10.5px;color:rgba(255,255,255,.6);margin-top:1px;}
 
   /* ---------- FILTER BAR ---------- */
   .filters{display:grid;grid-template-columns:repeat(4,1fr);align-items:start;gap:12px;}
@@ -260,7 +231,7 @@
      esquerda e uma MOLDURA relativa, com o cartao dentro dela em absoluto:
      assim ele preenche a altura da linha sem MANDAR nela. Quem decide a
      altura e a tabela; a lista do cartao rola por dentro. E o mesmo arranjo
-     do mapa do Forma Para, mais abaixo nesta pagina.
+     que o mapa do Forma Para usava (hoje em forma-para-pos.html).
      A tabela vem primeiro (15/11/2026): e o dado, e a leitura fica ao lado
      dela, a direita, como quem comenta o que se acabou de ver.
      Terceira coluna (15/11/2026): o cumprimento por campus veio da seção 03.
@@ -340,135 +311,21 @@
   .mz-dot.on{border-color:#1B7A48;background:#1B7A48;}
   .mz-foot{font-size:11.5px;color:var(--muted);margin-top:9px;font-weight:500;line-height:1.5;}
 
-  /* ---------- CARTÃO DO FORMA PARÁ (seção 01) ---------- */
-  /* Fica no fim da seção dos 44 porque é ali que o leitor acaba de aprender
-     qual é o universo — e é ali que ele precisa saber o que ficou de fora. */
-  /* 2 por 2, e nao 4 em fila: em meia largura, "polos fora de sede"
-     quebrava em quatro linhas de uma palavra cada. */
-  .fp-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:2px;}
-  .fp-num.w2{grid-column:1 / -1;}
-  .fp-num{background:var(--green-50);border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;}
-  .fp-num b{display:block;font-size:26px;font-weight:700;color:var(--green-900);line-height:1;letter-spacing:-.6px;font-variant-numeric:tabular-nums;}
-  .fp-num span{display:block;font-size:12px;color:var(--slate);font-weight:600;margin-top:7px;}
-  .fp-grid{display:block;margin-top:2px;}
-  .fp-cap{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--green-800);margin-bottom:8px;}
-  .fp-row{display:grid;grid-template-columns:minmax(0,1fr) 1.05fr 26px;gap:9px;align-items:center;padding:2.5px 0;}
-  .fp-lab{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .fp-lab small{font-weight:500;color:var(--muted);margin-left:5px;}
-  .fp-track{height:7px;border-radius:4px;background:#EEF3F0;}
-  .fp-fill{height:100%;border-radius:4px;background:var(--green-600);min-width:3px;}
-  .fp-n{font-size:12px;font-weight:700;color:var(--green-800);text-align:right;font-variant-numeric:tabular-nums;}
-  /* São 6 campi contra 12 cursos: com o mesmo espaçamento, a coluna da
-     esquerda terminava na metade e deixava um buraco. Menos linhas, mais ar
-     — as duas colunas fecham juntas. */
-  .fp-nota{margin-top:12px;font-size:12px;color:var(--slate);line-height:1.6;font-weight:500;}
-  .fp-nota b{color:var(--green-800);}
-  .fp-nota + .fp-nota{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-2);}
-
-  /* ---------- O MAPA DO FORMA PARÁ ---------- */
-  /* A cor diz QUAL CAMPUS oferta o polo — identidade, não grandeza; por isso
-     seis matizes distintos e não um degradê de verdes. A paleta passou nas
-     seis checagens (banda de luminosidade, croma, separação para daltonismo,
-     piso de visão normal e contraste); o aviso de contraste dos tons claros
-     está coberto pelo rótulo visível ao lado de cada ponto e pela legenda. */
-  /* TRÊS cartões, não um (14/11/2026). Mapa, números e regra eram um bloco só,
-     e o conjunto ficou alto demais — com a nota de rodapé fechando embaixo,
-     virava uma parede de texto sob o desenho. Agora o mapa tem cartão próprio
-     à esquerda e os outros dois se empilham à direita; `stretch` na grade e
-     `flex:1` no de baixo fazem a soma dos dois dar exatamente a altura do
-     mapa, sem sobra nem corte. */
-  /* Quem manda na altura é a coluna da DIREITA (14/11/2026): ela vale o que o
-     conteúdo pede, e o mapa se ajusta ao espaço que sobra. O contrário — a
-     largura do mapa ditando a altura da fileira — obrigava os números a
-     esticar e deixava 100px de ar dentro do cartão.
-     METADE (15/11/2026): o mapa ocupava 55% da fileira porque a largura era
-     calculada para o desenho encostar nas quatro bordas -- e, com o cartao do
-     alcance, a fileira ficou alta demais para isso fazer sentido. Agora a
-     largura e fixa (33% da fileira, 20% acima da metade) e a ALTURA do
-     cartao e que segue a largura, pela propria proporcao do desenho. Por isso
-     o cartao nao estica mais com a fileira: `align-self:start`. */
-  .fp-wrap{display:grid;grid-template-columns:33% 1fr;gap:12px;margin-top:14px;align-items:stretch;}
-  .fp-wrap > .card.fp{align-self:start;}
-  /* A coluna da direita se divide ao meio (15/11/2026): os dois cartoes de
-     antes ficam empilhados na metade esquerda e o cartao do alcance ocupa a
-     outra metade inteira, as duas linhas. Nenhum dos dois de cima estica:
-     cada um vale o seu conteudo, e a soma deles e que da a altura da fileira
-     -- e, portanto, a altura do cartao do alcance. */
-  .fp-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;min-width:0;align-items:stretch;}
-  /* Cada metade e uma MOLDURA relativa com o cartao dentro em absoluto
-     (mesmo arranjo da secao 01): os dois preenchem a altura da fileira sem
-     manda-la. Quem manda e o mapa, cuja altura vem da propria largura. Com
-     isso as listas de dentro rolam em vez de esticar a fileira -- e, o que
-     interessa aqui, elas descem ate o pe do cartao em vez de parar no meio
-     com espaco ocioso embaixo. */
-  .fp-col > .fp-cel{position:relative;min-width:0;}
-  .fp-col > .fp-cel > .card{position:absolute;inset:0;display:flex;flex-direction:column;}
-  /* A moldura tem a proporção do desenho (1620x980) e o SVG fica dentro dela,
-     fora do fluxo. É a moldura que dá a altura do cartão: largura ÷ 1,653.
-     Antes era o contrário — a altura da fileira mandava, e a largura era
-     calculada a cada volta para o desenho preencher. */
-  .fp-mapa{margin-top:12px;flex:none;aspect-ratio:1620 / 980;position:relative;}
-  #fpMapa{position:absolute;inset:0;width:100%;height:100%;}
-  /* A linha-guia e fina de proposito: 38 delas num desenho so, e qualquer
-     peso a mais vira emaranhado. */
-  #fpMapa .guia{fill:none;stroke:#C2D3CA;stroke-width:1.8;stroke-linejoin:round;}
-  /* `paint-order:stroke` desenha o contorno branco ANTES da letra: o nome
-     continua legivel quando a linha-guia passa por tras dele. */
-  #fpMapa text.rot{font-size:22px;font-weight:600;fill:#16201C;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;}
-  #fpMapa path.ri{stroke:#fff;stroke-width:2.6;stroke-linejoin:round;}
-  /* Divisa de município é mais fina que divisa de região: são 144 contornos
-     em vez de 12, e o traço grosso fecharia o desenho. */
-  #fpMapa path.mun{stroke:#fff;stroke-width:1.2;stroke-linejoin:round;}
-  /* A marca do Forma Para redesenhada: capelo, livro aberto e a estrela, sem
-     o texto do logotipo e na paleta verde da pagina. Nao e o arquivo oficial
-     do programa -- e um icone nosso, que identifica o cartao sem fingir ser
-     a marca aplicada. */
-  .fp-id{display:flex;align-items:center;gap:11px;min-width:0;}
-  .fp-marca{width:31px;height:31px;flex:none;}
-  .fp-modo{display:inline-flex;background:var(--green-50);border:1px solid var(--line-2);border-radius:9px;padding:2px;gap:2px;}
-  .fp-modo button{border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:600;color:var(--slate);padding:5px 11px;border-radius:7px;cursor:pointer;line-height:1.2;}
-  .fp-modo button.on{background:#fff;color:var(--green-800);box-shadow:var(--shadow-sm);}
-  /* Contorno ESCURO, não branco: com a rampa verde, as bolinhas do topo claro
-     (Capitão Poço, Tomé-Açu) têm 1,2:1 contra o fundo do mapa e sumiriam dentro
-     de um anel branco. Contra o traço escuro elas têm de 8:1 a 10:1. */
-  #fpMapa circle.polo{fill:#0B3A23;stroke:#fff;stroke-width:2.4;}
-  /* 14/11/2026 — O POLO QUE JA RECEBEU ACAO DE EXTENSAO fica dourado.
-     Por que cor, e nao tamanho: tamanho num mapa se le como quantidade, e o
-     que se diz aqui e sim/nao. O dourado e a cor da estrela da marca do
-     programa, ja presente na pagina, e e o unico tom fora do verde — de
-     proposito, para nao se confundir com a rampa da area, que significa
-     quantos polos ela tem. O anel branco continua: sem ele o ponto
-     desaparece sobre o verde fechado. */
-  #fpMapa circle.polo.tem{fill:var(--gold);}
-  #fpMapa text.rot.tem{font-weight:700;}
-  .fp-marc{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:var(--slate);margin-top:9px;}
-  .fp-marc i{width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #fff;flex:none;}
-  .fp-marc b{color:var(--green-900);font-variant-numeric:tabular-nums;}
-  .fp-side{display:flex;flex-direction:column;min-width:0;}
-  .fp-dot{width:10px;height:10px;border-radius:50%;flex:none;}
-  .fp-leg-row{display:grid;grid-template-columns:10px minmax(0,1fr) 1.1fr 26px;gap:9px;align-items:center;padding:4.5px 0;}
-  /* A oferta por campus é DADO, não legenda: nenhuma cor do desenho
-     corresponde a um campus. Por isso mora no cartão de números, onde a
-     largura a resolve em uma linha — na coluna do mapa custava cinco. */
-  .fp-legenda{display:flex;flex-wrap:wrap;align-items:center;gap:7px 16px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line-2);}
-  .fp-chip{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink);}
-  .fp-chip b{font-variant-numeric:tabular-nums;color:var(--green-900);}
-  .fp-chip small{font-size:11px;color:var(--muted);font-weight:500;}
-  .fp-chip-cap{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--green-800);}
-  /* A régua é a legenda de verdade do mapa, e cabe em uma linha: ela avisa que
-     o verde mais fechado quer dizer MAIS polos naquela área. */
-  .fp-regua{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:11px;padding-top:11px;border-top:1px solid var(--line-2);}
-  .fp-regua i{display:block;flex:1;height:9px;border-radius:5px;background:linear-gradient(90deg,#D6EDE0,#AFDFC6,#83CCA4,#4FAE7B,#22965A,#0F4E2F);}
-  /* Os 12 cursos do programa, em colunas: dentro do cartão de números eles
-     têm a largura inteira da direita, então cabem em três linhas de quatro em
-     vez das cinco linhas de chips que custavam 146px na coluna estreita. */
-  .fp-cap{margin-top:14px;padding-top:11px;border-top:1px solid var(--line-2);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--green-800);}
-  /* Duas colunas de seis, com barra: a barra transforma doze contagens soltas
-     em uma comparação (Agronomia tem 16 dos 38 polos — quase metade). */
-  /* A lista vale toda a altura que sobra no cartao (nao mais 152px fixos) e
-     rola por dentro quando nao cabe. */
-  .fp-cursos{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:0 18px;margin-top:4px;flex:1;min-height:0;align-content:start;overflow:auto;padding-right:4px;}
-  /* ---------- CURSOS E AÇÕES VINCULADAS (cartão 2) ---------- */
+  /* O Forma Pará (cartão, mapa e lista de ações) saiu desta página em 07/12/2026:
+     está em forma-para-pos.html. Ficou o cartão dos cursos de sede. */
+  /* ---------- CURSOS E AÇÕES VINCULADAS ---------- */
+  /* Sozinho na largura inteira desde 07/12/2026 (antes dividia a fileira com o
+     mapa do Forma Pará e pegava a altura dele emprestada). Agora vale o próprio
+     conteúdo, com teto: a lista rola por dentro quando um curso é aberto. */
+  .cv-bloco{display:flex;flex-direction:column;gap:10px;}
+  .cv-bloco > .card{display:flex;flex-direction:column;}
+  .cv-bloco .cv-wrap{flex:none;max-height:264px;}
+  .cv-ponte{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--green-50);font-size:12.5px;font-weight:500;color:var(--slate);text-decoration:none;line-height:1.45;}
+  .cv-ponte b{color:var(--green-800);font-weight:700;}
+  .cv-ponte > i,.cv-ponte > svg{width:16px;height:16px;flex:none;color:var(--green-700);}
+  .cv-ponte span{flex:1;min-width:0;}
+  .cv-ponte:hover{border-color:var(--green-500);}
+  .defs-body dd a{color:var(--green-700);font-weight:600;}
   /* `flex:none` desfaz o `flex:1` que a caixa de busca traz da tabela de
      matrizes: aqui o pai é uma coluna flex, e o `1` a esticava para 140px de
      altura — um campo de uma linha ocupando o lugar de quatro cursos. */
@@ -552,24 +409,6 @@
   .det-foot{padding:12px 22px 16px;border-top:1px solid var(--line-2);}
   .det-voltar{width:100%;background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:11px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;}
   .det-voltar:hover{background:var(--green-50);}
-  /* A LISTA DAS ACOES DO PROGRAMA (14/11/2026). Rola por dentro do cartao,
-     como a lista de cursos que estava aqui antes: a altura do cartao e a da
-     fileira, e sao 44 linhas. O ponto na frente diz de onde vem a ligacao --
-     dourado, do componente curricular; verde claro, do resumo escrito. */
-  .fp-acoes{margin-top:4px;flex:1;min-height:0;overflow:auto;padding-right:4px;}
-  .fa-row{display:grid;grid-template-columns:10px minmax(0,1fr);gap:9px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line-2);}
-  .fa-row:last-child{border-bottom:0;}
-  .fa-row .pin{width:9px;height:9px;border-radius:50%;background:var(--green-300);margin-top:4px;}
-  .fa-row.sis .pin{background:var(--gold);box-shadow:0 0 0 2px var(--amber-bg);}
-  .fa-tit{font-size:12px;font-weight:600;color:var(--ink);line-height:1.35;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-  .fa-meta{font-size:11px;color:var(--muted);font-weight:500;margin-top:3px;}
-  .fa-meta b{color:var(--green-800);font-weight:700;font-variant-numeric:tabular-nums;}
-  .fp-curso{display:grid;grid-template-columns:minmax(0,1fr) 54px 20px;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--slate);padding:5px 0;border-bottom:1px solid var(--line-2);}
-  .fp-curso span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .fp-curso i{display:block;height:7px;border-radius:4px;background:var(--green-100);overflow:hidden;}
-  .fp-curso i em{display:block;height:100%;border-radius:4px;background:var(--green-700);}
-  .fp-curso b{color:var(--green-900);font-variant-numeric:tabular-nums;text-align:right;}
 
   /* ---------- SÉRIE POR CICLO (seção 02) ---------- */
   /* Era uma barra por ano, e só dos anos com registro — três barras soltas.
@@ -758,76 +597,28 @@
      símbolo, e a área livre mínima é a altura do "X". Por isso o logotipo
      vertical entra inteiro e centrado, com folga nas laterais, em vez de
      recortado em símbolo + palavra. */
-  .nav-head{display:block;position:relative;padding:18px 18px 14px;}
-  .nav-brand{display:flex;flex-direction:column;align-items:center;gap:0;}
-  .nav-marca{width:136px;height:auto;display:block;}
-  .nav-prod{margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);width:100%;text-align:center;}
-  .nav-prod .nav-title{font-size:14px;font-weight:700;letter-spacing:.2px;line-height:1.2;}
-  .nav-close{position:absolute;top:12px;right:12px;}
-  .nav-inst{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.3;}
-  .nav-inst span{display:block;font-size:10.5px;font-weight:500;color:rgba(255,255,255,.55);margin-top:3px;}
   /* contraste do menu alinhado ao da página (08/11/2026): as legendas de grupo
      estavam em 3,16:1 sobre o verde, abaixo do mínimo da norma. */
-  .nav-cap{color:rgba(255,255,255,.80);font-size:11px;}
-  .nav-inst span{color:rgba(255,255,255,.80);font-size:11px;}
   /* ---------- menu: produto em cima, assinatura embaixo (08/11/2026) ----------
      O topo do menu e onde a pessoa se orienta: ele diz ONDE ELA ESTA. A marca
      da PROEX e quem publica — assinatura institucional, que vai no rodape. De
      quebra, o logotipo vertical ocupava 208px dos 900 da tela la em cima.
      A regua dourada de 4px e o recurso de marca do design system ("a marca
      aparece pela cor e pela regua, nao por ornamento"). */
-  .nav-head{display:block;position:relative;padding:20px 18px 14px;}
-  .nav-brand{display:block;}
-  .nav-prod{display:block;}
-  .nav-prod span{display:block;font-size:21px;font-weight:800;letter-spacing:-.6px;line-height:1.08;color:#fff;}
-  .nav-prod .ac{color:#8FE3B4;}
-  .nav-prod .regua{width:34px;height:4px;border-radius:2px;background:#C8A038;margin-top:11px;}
-  .nav-close{position:absolute;top:16px;right:14px;}
 
-  .nav-foot{padding:11px 18px 13px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:7px;}
-  .nav-marca{width:78px;height:auto;display:block;}  /* 15/11/2026: era 180px, depois 130px — a assinatura pedia menos peso no rodapé do menu */
-  .nav-inst{font-size:11px;font-weight:500;color:rgba(255,255,255,.80);line-height:1.35;text-align:center;}
 </style>
 <!-- O desenho de celular e tablet mora num arquivo so: responsivo.css.
      Entra DEPOIS do <style> da pagina de proposito: em empate de
      especificidade, quem vem depois vence, e assim ele nao precisa de
      !important em cada linha para corrigir o desenho de tela grande. -->
+<link rel="stylesheet" href="menu-lateral.css" />
 <link rel="stylesheet" href="responsivo.css" />
 </head>
 <body>
 <div class="page">
 
     <!-- SIDE NAV (drawer) -->
-    <div class="nav-scrim" id="navScrim"></div>
-    <aside class="sidenav" id="sidenav">
-      <div class="nav-head">
-        <div class="nav-brand">
-      <div class="nav-prod"><span>Observatório</span><span class="ac">da Extensão</span><span class="regua" aria-hidden="true"></span></div>
-    </div>
-    <button class="nav-close" id="navClose" aria-label="Fechar menu"><i data-lucide="x"></i></button>
-      </div>
-      <nav class="nav-list">
-        <div class="nav-cap">Painéis</div>
-        <a class="nav-item" href="index.html"><i data-lucide="layout-dashboard"></i><span>Visão Geral</span></a>
-        <a class="nav-item" href="produtos.html"><i data-lucide="package"></i><span>Produtos</span></a>
-        <a class="nav-item" href="indicadores.html"><i data-lucide="gauge"></i><span>Indicadores Brasileiros</span></a>
-        <a class="nav-item active" href="curricularizacao.html"><i data-lucide="book-open-check"></i><span>Curricularização</span></a>
-        <a class="nav-item" href="publicos.html"><i data-lucide="users"></i><span>Quem Faz e Para Quem</span></a>
-        <a class="nav-item" href="ods.html"><i data-lucide="target"></i><span>ODS · Agenda 2030</span></a>
-        <div class="nav-cap">Agenda</div>
-                <a class="nav-item" href="feed.html"><i data-lucide="smartphone"></i><span>Feed da Extensão</span></a>
-                <div class="nav-cap">Modalidades</div>
-        <a class="nav-item" href="programas.html"><i data-lucide="layers"></i><span>Programas</span></a>
-        <a class="nav-item" href="projetos.html"><i data-lucide="folder-kanban"></i><span>Projetos</span></a>
-        <a class="nav-item" href="cursos.html"><i data-lucide="graduation-cap"></i><span>Cursos</span></a>
-        <a class="nav-item" href="eventos.html"><i data-lucide="mic"></i><span>Eventos</span></a>
-        <a class="nav-item" href="servicos.html"><i data-lucide="wrench"></i><span>Prestação de Serviços</span></a>
-        <div class="nav-cap">Gestão</div>
-        <a class="nav-item" href="relatorios.html"><i data-lucide="file-text"></i><span>Relatórios</span></a>
-        <a class="nav-item" href="https://observatorio-extensao-production.up.railway.app/area/"><i data-lucide="lock"></i><span>Área restrita</span></a>
-      </nav>
-      <div class="nav-foot"><img class="nav-marca" src="logo-proex-branco-horizontal.svg" width="773" height="259" alt="PROEX — Pró-Reitoria de Extensão da UFRA" /><div class="nav-inst">Universidade Federal Rural da Amazônia</div></div>
-    </aside>
+    <script src="menu-lateral.js"></script>
 
     <!-- HEADER -->
     <header class="topbar">
@@ -977,78 +768,22 @@
         </div>
         </div>
       </div>
-      <div class="fp-wrap" id="fpWrap">
-        <div class="card fp">
-          <div class="card-head">
-            <div class="fp-id">
-              <svg class="fp-marca" viewBox="0 0 64 64" role="img" aria-label="Marca do Forma Pará">
-                <!-- capelo: a aba, a borla e o corpo arredondado -->
-                <rect x="13.5" y="9.5" width="37" height="5.2" rx="1.2" fill="var(--green-800)"/>
-                <rect x="45.8" y="3.4" width="1.9" height="6.6" rx=".9" fill="var(--green-800)"/>
-                <path d="M19.6 14.7 H44.4 V21.4 C44.4 28.3 38.8 32.9 32 32.9 S19.6 28.3 19.6 21.4 Z" fill="var(--green-800)"/>
-                <!-- a estrela do original, no ambar da pagina -->
-                <path d="M46.2 21.4 47.6 24.9 51.1 26.3 47.6 27.7 46.2 31.2 44.8 27.7 41.3 26.3 44.8 24.9 Z" fill="var(--amber,#C9A227)"/>
-                <!-- livro aberto: as paginas de fora em ambar, por baixo -->
-                <path d="M3 41.5 C13 47.5 22.5 52.6 32 56.4 L32 60.4 C22.5 56.6 13 51.5 3 45.5 Z" fill="var(--amber,#C9A227)"/>
-                <path d="M61 41.5 C51 47.5 41.5 52.6 32 56.4 L32 60.4 C41.5 56.6 51 51.5 61 45.5 Z" fill="var(--amber,#C9A227)"/>
-                <path d="M3 34.2 C13 40.2 22.5 45.3 32 49.1 C41.5 45.3 51 40.2 61 34.2 L61 40.6 C51 46.6 41.5 51.7 32 55.5 C22.5 51.7 13 46.6 3 40.6 Z" fill="var(--green-800)"/>
-              </svg>
-              <div>
-                <div class="ttl">O Forma Pará no mapa do estado</div>
-              </div>
-            </div>
-            <div class="fp-modo" role="group" aria-label="Divisão do mapa">
-              <button type="button" id="fpModoRI" class="on">Regiões</button>
-              <button type="button" id="fpModoMun">Municípios</button>
-            </div>
+      <!-- O Forma Pará (mapa dos 38 polos e as ações do programa) saiu daqui em
+           07/12/2026 para a página própria, forma-para-pos.html. Ficou o cartão
+           dos cursos de sede, agora na largura inteira. -->
+      <div class="cv-bloco">
+        <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="ttl">Cursos e ações vinculadas</div>
+            <div class="desc" id="cvDesc">—</div>
           </div>
-          <div class="fp-mapa">
-            <svg id="fpMapa" viewBox="0 0 1620 980" preserveAspectRatio="xMidYMid meet" role="img"
-                 aria-label="Mapa do Pará com os 38 polos do Programa Forma Pará; o tom da área indica quantos polos ela tem. O nome de cada polo está escrito na margem, ligado ao seu ponto por uma linha."></svg>
-          </div>
-          <div class="fp-regua" id="fpRegua"><span>Menos</span><i></i><span>Mais polos na área</span></div>
-          <div class="fp-marc" id="fpMarc"></div>
-          <!-- A oferta por campus veio do cartao ao lado (14/11/2026), quando
-               aquele cartao passou a ser das acoes. Ela fala dos polos, que e
-               o que este mapa desenha: cada ponto e ofertado por um campus. -->
-          <div class="fp-legenda" id="fpCampus"></div>
-          <!-- A ressalva fica aqui, e nao no cartao dos numeros ao lado: aquele
-               cartao tem altura emprestada da fileira (o mapa e que manda), e
-               cinco linhas de texto dentro dele engoliam a lista de cursos.
-               Aqui embaixo do mapa ela tambem se le melhor, logo depois da
-               legenda do ponto dourado, que e o que ela explica. -->
-          <div class="fp-nota" id="fpNota"></div>
+          <i data-lucide="list-filter" class="hint"></i>
         </div>
-        <div class="fp-col">
-          <div class="fp-cel">
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <div class="ttl">As ações do Forma Pará</div>
-                <div class="desc" id="fpAcDesc">—</div>
-              </div>
-              <i data-lucide="sprout" class="hint"></i>
-            </div>
-            <div class="fp-nums" id="fpNums"></div>
-            <div class="fp-legenda" id="fpAno"></div>
-            <div class="fp-cap" id="fpAcCap">As ações, da mais recente para a mais antiga</div>
-            <div class="fp-acoes" id="fpAcoes"></div>
-          </div>
-          </div>
-          <div class="fp-cel">
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <div class="ttl">Cursos e ações vinculadas</div>
-                <div class="desc" id="cvDesc">—</div>
-              </div>
-              <i data-lucide="list-filter" class="hint"></i>
-            </div>
-            <label class="mz-busca cv-busca"><i data-lucide="search"></i><input id="cvBusca" type="search" placeholder="Buscar curso, campus, ação ou componente" autocomplete="off" /></label>
-            <div class="cv-wrap"><div id="cvLista"></div></div>
-          </div>
-          </div>
+        <label class="mz-busca cv-busca"><i data-lucide="search"></i><input id="cvBusca" type="search" placeholder="Buscar curso, campus, ação ou componente" autocomplete="off" /></label>
+        <div class="cv-wrap"><div id="cvLista"></div></div>
         </div>
+        <a class="cv-ponte" href="forma-para-pos.html"><i data-lucide="school"></i><span>O <b>Forma Pará</b> fica fora deste quadro e tem página própria: o mapa dos 38 polos e as ações de extensão do programa estão em <b>Forma Pará e Pós-Graduação</b>.</span><i data-lucide="arrow-right"></i></a>
       </div>
     </section>
 
@@ -1154,11 +889,7 @@
           <dt>Carga horária da ação</dt>
           <dd>Só <b>curso e evento</b> têm esse campo no SIGAA. Projeto, programa e prestação se definem por período de execução, e por isso não entram na cobrança de CH.</dd>
           <dt>Universo dos 44 cursos</dt>
-          <dd>Os PPCs de graduação aprovados no CONSEPE em 2023. Os cursos do <b>Projeto Forma Pará</b> e a pós-graduação ficam de fora — e, quando uma atividade se liga a componente deles, ela fica sem curso na régua dos 44 — mas desde 14/11/2026 aparece no cartão do programa, ao lado do mapa.</dd>
-          <dt>Programa Forma Pará</dt>
-          <dd>38 polos de formação fora de sede. Cada polo é ofertado pelo campus que já mantém aquele curso na grade regular — a vinculação segue o <b>curso</b>, não a geografia, e por isso o polo de Parauapebas é ofertado por Belém. Estes polos <b>não entram na régua dos 10%</b>: o quadro da PROEX é dos PPCs dos cursos de sede. A vinculação não consta do SIGAA; está nos editais da PROEN (nº 11/2025 e Único nº 32/2021). Levantamento DEC/PROEX, 13/11/2026.</dd>
-          <dt>Ação de extensão do Forma Pará</dt>
-          <dd>O SIGAA <b>não tem campo</b> que marque o programa: a unidade proponente de uma ação do Forma Pará é o campus ofertante, igual à de qualquer outra. Então só há dois jeitos de reconhecê-la, e o cartão do mapa separa os dois: a ação está <b>amarrada a uma disciplina</b> do programa (ligação de sistema, e é rara) ou o <b>resumo diz</b> que a turma é do programa (declaração de quem cadastrou). O número é por isso um <b>piso</b>, nunca a contagem: quem não escreveu nem vinculou a turma não aparece. O polo, quando sai, sai do texto — o código do componente identifica o programa, não o polo.</dd>
+          <dd>Os PPCs de graduação aprovados no CONSEPE em 2023. Os cursos do <b>Projeto Forma Pará</b> e a pós-graduação ficam de fora — e, quando uma atividade se liga a componente deles, ela fica sem curso na régua dos 44. As duas frentes têm página própria: <a href="forma-para-pos.html">Forma Pará e Pós-Graduação</a>.</dd>
           <dt>Como sabemos o curso de cada ação</dt>
           <dd>O robô entra em <b>cada turma</b> da ação no SIGAA, abre o Plano de Curso e lê o código do componente; do código se deriva o curso. Uma ação que toca componentes de dois cursos conta nos <b>dois</b>.</dd>
           <dt>O que esta página NÃO mede</dt>
@@ -1214,28 +945,11 @@
   <div class="det-foot"><button class="det-voltar" id="detVoltar" type="button">← Voltar à lista</button></div>
 </aside>
 
-<script src="mapa-ri.js"></script>
-<script src="mapa-municipios.js"></script>
 <script src="ibeu.js"></script>
 <script src="escala-painel.js"></script>
 <script>
   lucide.createIcons();
 
-  // menu lateral (gaveta) — abrir/fechar com persistência (mesma chave do index)
-  (function(){
-    const nav = document.getElementById('sidenav');
-    const scrim = document.getElementById('navScrim');
-    const open = v => {
-      nav.classList.toggle('open', v);
-      scrim.classList.toggle('open', v);
-      try{ localStorage.setItem('oe_nav_open', v ? '1' : '0'); }catch(e){}
-    };
-    document.getElementById('menuBtn').addEventListener('click', () => open(!nav.classList.contains('open')));
-    document.getElementById('navClose').addEventListener('click', () => open(false));
-    scrim.addEventListener('click', () => open(false));
-    document.addEventListener('keydown', e => { if(e.key === 'Escape') open(false); });
-    try{ if(localStorage.getItem('oe_nav_open') === '1') open(true); }catch(e){}
-  })();
 
   // ===== LÓGICA DE DADOS =====
   const CAMPI = ['Belém','Tomé-Açu','Capanema','Parauapebas','Capitão Poço','Paragominas'];
@@ -1419,7 +1133,6 @@
 
     renderCreditacao();
     renderMatrizes();
-    renderFormaPara();
     renderCursosVinculados();
     renderCiclos();
     if ($('cursoPanel').classList.contains('open')) renderCursos();
@@ -1502,269 +1215,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // SE\u00c7\u00c3O 01 \u2014 o Forma Par\u00e1, que fica fora do quadro dos 44
-  // ---------------------------------------------------------------------------
-  // N\u00e3o depende dos filtros: o programa \u00e9 o que \u00e9 em qualquer recorte. O \u00fanico
-  // n\u00famero que olha a nossa base \u00e9 o das a\u00e7\u00f5es ligadas a componente do
-  // programa \u2014 e esse soma todos os ciclos, porque s\u00e3o pouqu\u00edssimas.
-  // A RAMPA \u00c9 DE QUANTIDADE, E PINTA A \u00c1REA
-  // Antes a cor estava na bolinha e dizia QUAL CAMPUS oferta o polo \u2014 escala de
-  // identidade, que pede matizes distintos. Agora ela est\u00e1 na \u00e1rea e diz
-  // QUANTOS POLOS h\u00e1 ali: um tom s\u00f3, do claro ao escuro, que \u00e9 exatamente o que
-  // uma rampa sequencial deve significar. A identidade do campus saiu do
-  // desenho e vive na lista acima e nos nomes ao lado de cada ponto.
-  //
-  // Quebras explícitas, e n\u00e3o uma regra linear: o m\u00e1ximo \u00e9 9 (Rio Capim) mas a
-  // maioria das regi\u00f5es tem de 1 a 4, e uma escala linear jogaria quase todas
-  // nos dois primeiros tons, apagando a diferen\u00e7a onde ela existe.
-  const TONS_QTD = ['#D6EDE0', '#AFDFC6', '#83CCA4', '#4FAE7B', '#22965A', '#0F4E2F'];
-  // Zero polos n\u00e3o \u00e9 "o tom mais claro da rampa": \u00e9 fora da escala. Baixo
-  // Amazonas e Tapaj\u00f3s ficam no cinza do mapa, e isso \u00e9 a informa\u00e7\u00e3o.
-  const SEM_POLO = '#F1F6F3';
-  function tomPorQtd(n){
-    if (!n) return SEM_POLO;
-    if (n === 1) return TONS_QTD[0];
-    if (n === 2) return TONS_QTD[1];
-    if (n <= 4) return TONS_QTD[2];
-    if (n <= 6) return TONS_QTD[3];
-    if (n <= 8) return TONS_QTD[4];
-    return TONS_QTD[5];
-  }
-  const semAcento = (t) => String(t).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-  // 'ri' = as 12 Regi\u00f5es de Integra\u00e7\u00e3o; 'mun' = os 144 munic\u00edpios.
-  let fpModo = 'ri';
-
-  // Nao ha mais ajuste de largura por medicao: a coluna do mapa e uma fracao
-  // fixa da fileira e o cartao vale a altura que essa largura pede. O ajuste
-  // media a altura da fileira e alargava o mapa ate ele preencher; com o
-  // cartao do alcance, a fileira passou dos 800px e o mapa ia junto, cobrindo
-  // metade da tela.
-
-  function renderFormaPara(){
-    const f = DADOS.formaPara;
-    if (!f || !$('fpNums')) return;
-    const ac = f.acoes || {};
-
-    // ESTE CARTÃO É DAS AÇÕES (14/11/2026). Até aqui ele media o PROGRAMA —
-    // 38 polos, 12 cursos, quantos polos cada curso tem —, o que já se lê no
-    // mapa ao lado e não dizia nada sobre extensão. Agora ele responde a
-    // pergunta que a página faz: o que a extensão registrou no Forma Pará.
-    setText('fpNums',
-        '<div class="fp-num"><b>' + intBR(ac.total || 0) + '</b><span>ações de extensão</span></div>'
-      + '<div class="fp-num"><b>' + intBR(ac.polosComAcao || 0) + '</b><span>dos ' + intBR(f.polos)
-        + ' polos, com ação</span></div>');
-
-    // O subtítulo do cartão é a repartição por modalidade: cabe numa linha e
-    // evita um terceiro bloco só para dizer "29 eventos".
-    const SING = { PROGRAMA: ['programa', 'programas'], PROJETO: ['projeto', 'projetos'],
-      EVENTO: ['evento', 'eventos'], CURSO: ['curso', 'cursos'],
-      'PRESTAÇÃO DE SERVIÇOS': ['prestação de serviços', 'prestações de serviços'] };
-    setText('fpAcDesc', (ac.porTipo || []).length
-      ? (ac.porTipo || []).map((x) => intBR(x[1]) + ' '
-          + ((SING[x[0]] || [x[0].toLowerCase(), x[0].toLowerCase()])[x[1] === 1 ? 0 : 1])).join(' · ')
-      : 'Nenhuma ação identificada');
-
-    // Por ano, em fichas: a curva importa (1 em 2022, 17 em 2026) e cinco
-    // números numa linha dizem isso sem precisar de um gráfico.
-    setText('fpAno', '<span class="fp-chip-cap">Por ano</span>'
-      + (ac.porAno || []).map((x) =>
-        '<span class="fp-chip">' + esc(x[0]) + ' <b>' + intBR(x[1]) + '</b></span>').join(''));
-
-    // A legenda do ponto fica no título da lista, e não numa quarta faixa: é
-    // uma frase curta e só faz sentido coladinha nas linhas que ela explica.
-    setText('fpAcCap', 'As ações, da mais recente para a mais antiga'
-      + ((ac.comSistema || 0) ? ' · <span style="color:var(--amber-ink)">●</span> amarrada a uma disciplina no SIGAA' : ''));
-
-    setText('fpAcoes', (ac.lista || []).length
-      ? (ac.lista || []).map((x) => {
-          const onde = (x.polos || []).join(', ');
-          const tipo = SING[x.tipo] ? SING[x.tipo][0] : (x.tipo || '').toLowerCase();
-          return '<div class="fa-row' + (x.sis ? ' sis' : '') + '" title="' + esc(x.titulo || '') + '">'
-            + '<i class="pin"></i>'
-            + '<div><div class="fa-tit">' + esc(x.titulo || '(sem título)') + '</div>'
-            + '<div class="fa-meta"><b>' + esc(x.codigo) + '</b>'
-            + (tipo ? ' · ' + esc(tipo) : '')
-            // O polo vem do texto; quando ninguém escreveu, dizer "não
-            // identificado" é mais honesto do que deixar a linha muda.
-            + ' · ' + (onde ? esc(onde) : 'polo não identificado')
-            + '</div></div></div>';
-        }).join('')
-      : '<div class="cv-vazio">Nenhuma ação do programa identificada.</div>');
-
-    // A NOTA DIZ DE ONDE VEM CADA LIGAÇÃO, e isso não é preciosismo: uma das
-    // 44 está amarrada a uma disciplina do programa no SIGAA (prova de
-    // sistema) e as outras se reconhecem pelo resumo escrito pelo coordenador
-    // (relato). Quem lê um número só supõe que o sistema sabe — e ele não sabe.
-    const sis = (ac.lista || []).filter((x) => x.sis);
-    const resto = (ac.total || 0) - sis.length;
-    setText('fpNota', !ac.total ? '' :
-      (sis.length
-        ? '<b>' + intBR(sis.length) + '</b> ' + (sis.length === 1 ? 'está' : 'estão')
-          + ' amarrada' + (sis.length === 1 ? '' : 's') + ' a uma disciplina do programa no SIGAA — '
-          + sis.map((x) => '<b>' + esc(x.codigo) + '</b> ('
-            + esc((x.comps || []).map((cp) => (cp.nome || '').toLowerCase()).join(', ') || 'componente')
-            + (x.polos && x.polos.length ? ', polo de ' + esc(x.polos.join(', ')) : '') + ')').join('; ')
-          + '. '
-        : '')
-      + 'Nas outras <b>' + intBR(resto) + '</b> quem diz é o resumo da própria ação: o SIGAA não tem '
-      + 'campo que marque o Forma Pará, então este número é <b>piso</b> — quem não escreveu e '
-      + 'não vinculou a turma fica de fora.');
-
-    // A oferta por campus mora embaixo do mapa desde 14/11/2026: ela fala dos
-    // polos, que é o que o mapa desenha. Sem bolinha de cor — a cor ali é da
-    // área e diz quantidade, não campus.
-    setText('fpCampus', '<span class="fp-chip-cap">Oferta por campus</span>'
-      + (f.porCampus || []).map((x) =>
-        '<span class="fp-chip">' + esc(x[0]) + ' <b>' + intBR(x[1]) + '</b></span>').join(''));
-
-    desenharMapaFP(f.lista || []);
-  }
-
-  // O mapa. O desenho do Par\u00e1 j\u00e1 existia (mapa-ri.js, gerado do IBGE); aqui ele
-  // serve de fundo e o que interessa s\u00e3o os 38 pontos.
-  function desenharMapaFP(lista){
-    const svg = $('fpMapa');
-    if (!svg || typeof MAPA_RI === 'undefined') return;
-    const cent = {};
-    Object.keys(MAPA_RI.centroides).forEach((k) => { cent[semAcento(k)] = MAPA_RI.centroides[k]; });
-
-    // 14/11/2026 — QUAIS POLOS JA APARECEM EM ACAO DE EXTENSAO. Vem do bloco
-    // formaPara.acoes.porPolo, montado no gerador: o polo nomeado no texto da
-    // acao (ou, no unico caso de ligacao de sistema, o do componente).
-    const acPolo = {};
-    (((DADOS.formaPara || {}).acoes || {}).porPolo || []).forEach((x) => { acPolo[x[0]] = x[1]; });
-
-    // DUAS CALHAS DE NOMES, uma em cada margem (15/11/2026).
-    // O desenho do Para ocupa 1.000 unidades no meio do viewBox de 1.620; as
-    // 300 que sobram de cada lado sao as calhas onde os nomes ficam escritos,
-    // cada um ligado ao seu ponto por uma linha fina.
-    //
-    // Por que na margem, e nao ao lado do ponto: 23 dos 38 polos se apertam no
-    // nordeste do estado, num quadrado de 130 por 230 unidades. Nome ao lado
-    // de cada ponto ali empilharia rotulo sobre rotulo.
-    // Por que DUAS calhas, e nao uma: com uma so, esses 23 nomes formavam uma
-    // coluna que varria a altura inteira. Repartidos, cada lado leva metade e
-    // as linhas ficam curtas.
-    // O criterio do lado e a POSICAO do ponto, nao equilibrar as colunas: cada
-    // nome vai para a margem mais perto dele. Equilibrando (19 e 19), cidades
-    // do nordeste iam parar na margem esquerda e a linha cruzava o estado
-    // inteiro. Desigual, porem com as linhas curtas.
-    const DESLOC = 300, ALTURA = 980, ESQ = 282, DIR = 1318, VAO = 31;
-    const vistos = {};
-    const pts = lista.map((p) => {
-      const c = cent[semAcento(p.distrito || p.polo)];
-      if (!c) return null;
-      const chave = c[0] + ',' + c[1];
-      const n = (vistos[chave] = (vistos[chave] || 0) + 1);
-      // Icoaraci e Mosqueiro sao distritos de Belem e dividem o mesmo
-      // centroide: o segundo anda 12 unidades para nao sumir debaixo do
-      // primeiro.
-      const dx = n === 1 ? 0 : (n % 2 ? 12 : -12);
-      // `mun` e o municipio onde o polo fica, que nem sempre e o nome do polo.
-      // E por ele que o mapa por municipio pinta.
-      return { nome: p.polo, mun: p.distrito || p.polo, campus: p.campus,
-               acoes: acPolo[p.polo] || 0,
-               mx: c[0] + dx, x: c[0] + dx + DESLOC, y: c[1] };
-    }).filter(Boolean);
-
-    const CORTE = 760;
-    const dir = pts.filter((x) => x.mx >= CORTE).sort((a, b) => a.y - b.y);
-    const esq = pts.filter((x) => x.mx < CORTE).sort((a, b) => a.y - b.y);
-
-    // Os nomes formam uma LISTA COMPACTA, com entrelinha regular, e nao um
-    // rotulo flutuando na altura de cada ponto. E o que o mapa oficial da UFRA
-    // faz (Relatorio de Gestao 2025, "Polos de Atuacao"), e e o que o deixa
-    // organizado: a lista se le como lista, e quem faz a ligacao e a linha.
-    // O bloco fica centrado na vertical, para as duas margens se equilibrarem.
-    const empilhar = (arr) => {
-      const alturaBloco = (arr.length - 1) * VAO;
-      const topo = Math.max(18, (ALTURA - alturaBloco) / 2);
-      arr.forEach((x, i) => { x.ly = topo + i * VAO; });
-    };
-
-    // POR QUE A LINHA TEM UMA COTOVELA, E NAO E UM RISCO SO
-    // Risco reto do ponto ate o nome parece o obvio, e e o que estava aqui.
-    // So que ele cruza: duas linhas que chegam na mesma calha se cruzam sempre
-    // que o ponto de cima esta mais LONGE da margem que o de baixo -- e no
-    // nordeste, onde 23 polos se espremem, isso acontecia em 19 das 23 linhas.
-    // Tentar desembaracar trocando nomes de lugar melhorava pouco e baguncava
-    // a ordem norte-sul.
-    // A saida e a geometria que os atlas usam: cada linha sai do ponto na
-    // HORIZONTAL ate um trilho vertical junto da margem e so entao faz a
-    // diagonal curta ate o nome. Assim nada cruza, e nao por sorte:
-    //   - os trechos horizontais estao cada um na sua altura, e paralelos nao
-    //     se cruzam;
-    //   - as diagonais partem todas do mesmo trilho, na ordem do y do ponto, e
-    //     chegam na mesma ordem na lista de nomes;
-    //   - um trecho horizontal vive antes do trilho e uma diagonal depois, de
-    //     modo que so podem se encontrar em cima dele.
-    // De quebra, a cotovela deixa claro de qual ponto o nome fala: a linha sai
-    // na horizontal, que e a direcao em que o olho procura.
-    empilhar(dir);
-    empilhar(esq);
-
-    // O FUNDO, nos dois modos — e nos dois ele é pintado pela QUANTIDADE.
-    //   Regiões: 12 áreas, de Rio Capim (9 polos) a Baixo Amazonas e Tapajós
-    //   (nenhum). É a leitura de conjunto: onde o programa chega e onde não.
-    //   Municípios: 144 áreas, quase todas com 1 polo — só Belém tem 2, por
-    //   Icoaraci e Mosqueiro. Ali a cor varia pouco de propósito.
-    // Os dois saem da MESMA projeção (conferida no gerador pelo viewBox e pelos
-    // 144 centroides), então os pontos não se mexem ao trocar de modo.
-    const qtdPorMun = {};
-    pts.forEach((x) => { qtdPorMun[semAcento(x.mun)] = (qtdPorMun[semAcento(x.mun)] || 0) + 1; });
-    const qtdPorRI = {};
-    ((DADOS.formaPara || {}).porRI || []).forEach((x) => { qtdPorRI[semAcento(x[0])] = x[1]; });
-    const plural = (n) => n === 1 ? '1 polo' : intBR(n) + ' polos';
-    let fundo;
-    if (fpModo === 'mun' && typeof MAPA_MUNICIPIOS !== 'undefined') {
-      fundo = Object.keys(MAPA_MUNICIPIOS.paths).map((nome) => {
-        const n = qtdPorMun[semAcento(nome)] || 0;
-        return '<path class="mun" d="' + MAPA_MUNICIPIOS.paths[nome] + '" fill="' + tomPorQtd(n) + '">'
-          + '<title>' + esc(nome) + ' — ' + (n ? plural(n) : 'sem polo') + '</title></path>';
-      }).join('');
-    } else {
-      fundo = Object.keys(MAPA_RI.paths).map((nome) => {
-        const n = qtdPorRI[semAcento(nome)] || 0;
-        return '<path class="ri" d="' + MAPA_RI.paths[nome] + '" fill="' + tomPorQtd(n) + '">'
-          + '<title>' + esc(nome) + ' — ' + (n ? plural(n) : 'sem polo') + '</title></path>';
-      }).join('');
-    }
-    const regioes = '<g transform="translate(' + DESLOC + ',0)">' + fundo + '</g>';
-    // A bolinha n\u00e3o carrega mais cor: quem fala \u00e9 a \u00e1rea. Ela \u00e9 escura com anel
-    // branco, que \u00e9 o \u00fanico par que se l\u00ea tanto sobre o tom mais claro quanto
-    // sobre o mais fechado da rampa. Menor tamb\u00e9m \u2014 marcador, n\u00e3o protagonista.
-    // O trilho fica a 64 unidades da margem: diagonal curta o bastante para a
-    // lista de nomes continuar lendo-se como lista, e longa o bastante para a
-    // ligacao ser visivel.
-    const TRILHO_DIR = DIR - 74, TRILHO_ESQ = ESQ + 73;
-    const guias = dir.map((x) => '<path class="guia" d="M' + (x.x + 12) + ' ' + x.y
-        + 'H' + TRILHO_DIR + 'L' + (DIR - 10) + ' ' + x.ly + '"/>').join('')
-      + esq.map((x) => '<path class="guia" d="M' + (x.x - 11) + ' ' + x.y
-        + 'H' + TRILHO_ESQ + 'L' + (ESQ + 9) + ' ' + x.ly + '"/>').join('');
-    const marca = (x) => x.acoes ? ' tem' : '';
-    const quantas = (x) => x.acoes
-      ? intBR(x.acoes) + (x.acoes === 1 ? ' ação' : ' ações') + ' de extensão'
-      : 'sem ação de extensão registrada';
-    const rotulos = dir.map((x) => '<text class="rot' + marca(x) + '" x="' + DIR + '" y="' + x.ly + '" dominant-baseline="middle">' + esc(x.nome) + '</text>').join('')
-      + esq.map((x) => '<text class="rot' + marca(x) + '" x="' + ESQ + '" y="' + x.ly + '" text-anchor="end" dominant-baseline="middle">' + esc(x.nome) + '</text>').join('');
-    const pontos = pts.map((x) => '<circle class="polo' + marca(x) + '" cx="' + x.x + '" cy="' + x.y + '" r="9">'
-      + '<title>' + esc(x.nome + ' — ofertado por ' + x.campus + ' · ' + quantas(x)) + '</title></circle>').join('');
-    svg.innerHTML = regioes + guias + pontos + rotulos;
-
-    // A legenda da marcacao fica FORA do mapa, embaixo da regua de tons: sao
-    // duas leituras diferentes no mesmo desenho (o tom diz quantos polos a
-    // area tem; o ponto dourado diz se aquele polo ja recebeu acao), e juntar
-    // as duas numa legenda so faria parecer que uma explica a outra.
-    const comAcao = pts.filter((x) => x.acoes).length;
-    setText('fpMarc', comAcao
-      ? '<i></i><span><b>' + intBR(comAcao) + '</b> dos ' + intBR(pts.length)
-        + ' polos já aparecem em ação de extensão — nos outros ' + intBR(pts.length - comAcao)
-        + ', nenhuma foi registrada ainda</span>'
-      : '');
-  }
-
-  // ---------------------------------------------------------------------------
-  // CURSOS E A\u00c7\u00d5ES VINCULADAS \u2014 o cart\u00e3o ao lado do mapa
+  // CURSOS E A\u00c7\u00d5ES VINCULADAS
   // ---------------------------------------------------------------------------
   // A pergunta que a p\u00e1gina ainda n\u00e3o respondia: "o meu curso recebeu o qu\u00ea?".
   // A ponte, na se\u00e7\u00e3o 02, diz QUANTAS a\u00e7\u00f5es cada curso teve no ciclo; aqui d\u00e1
@@ -2448,21 +1899,6 @@
 
   // Busca e filtro da tabela dos cursos. S\u00f3 a tabela se redesenha \u2014 chamar
   // render() inteiro a cada tecla redesenharia a p\u00e1gina toda sem precisar.
-  // O bot\u00e3o do mapa. S\u00f3 o desenho se refaz \u2014 os n\u00fameros e a legenda n\u00e3o mudam.
-  (function(){
-    const bRI = $('fpModoRI'), bMun = $('fpModoMun');
-    if (!bRI || !bMun) return;
-    const trocar = (modo) => {
-      fpModo = modo;
-      bRI.classList.toggle('on', modo === 'ri');
-      bMun.classList.toggle('on', modo === 'mun');
-      const f = DADOS.formaPara;
-      if (f) desenharMapaFP(f.lista || []);
-    };
-    bRI.addEventListener('click', () => trocar('ri'));
-    bMun.addEventListener('click', () => trocar('mun'));
-  })();
-
   (function(){
     const b = $('mzBusca'), sel = $('mzSit');
     if (b) b.addEventListener('input', () => { mzBusca = b.value; renderMatrizes(); });

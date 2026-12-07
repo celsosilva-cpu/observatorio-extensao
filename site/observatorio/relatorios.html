@@ -41,36 +41,11 @@
   body{overflow-x:clip;}
 
   /* ---------- SIDE DRAWER (igual às outras páginas) ---------- */
-  .nav-scrim{position:fixed;inset:0;background:rgba(8,30,20,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .28s ease;z-index:40;}
-  .nav-scrim.open{opacity:1;visibility:visible;}
   /* --nav-s é a escala do painel, posta por escala-painel.js: sem ela o menu
      sairia 17% maior aqui do que nas páginas de painel, que encolhem a tela
      inteira para caber. O fallback 1 mantém o comportamento antigo se o
      script não carregar. A ordem scale() antes de translateX() importa: o
      -101% é da largura sem escala, e assim o menu fechado some por completo. */
-  .sidenav{position:fixed;top:0;left:0;bottom:0;width:286px;z-index:50;background:linear-gradient(176deg,#0E4A2E 0%,#0a3a24 60%,#072c1c 100%);color:#fff;transform:scale(var(--nav-s,1)) translateX(-101%);transform-origin:top left;transition:transform .34s cubic-bezier(.4,0,.1,1);display:flex;flex-direction:column;box-shadow:26px 0 70px -30px rgba(0,0,0,.65);}
-  .sidenav.open{transform:scale(var(--nav-s,1)) translateX(0);}
-  .nav-head{display:flex;align-items:center;justify-content:space-between;padding:20px 18px 16px;}
-  .nav-brand{display:flex;align-items:center;gap:11px;}
-  .nav-logo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;letter-spacing:.5px;border:1px solid rgba(255,255,255,.16);}
-  .nav-title{font-size:15px;font-weight:700;line-height:1.05;}
-  .nav-sub{font-size:10.5px;color:rgba(255,255,255,.6);font-weight:500;margin-top:2px;}
-  .nav-close{width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:transparent;color:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
-  .nav-close svg.ic{width:17px;height:17px;}
-  .nav-list{flex:1;padding:4px 12px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;}
-  .nav-cap{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:700;padding:15px 10px 6px;}
-  .nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:rgba(255,255,255,.82);font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;position:relative;}
-  .nav-item svg.ic{width:18px;height:18px;flex:none;color:rgba(255,255,255,.66);}
-  .nav-item:hover{background:rgba(255,255,255,.09);color:#fff;}
-  .nav-item.active{background:rgba(255,255,255,.15);color:#fff;}
-  .nav-item.active svg.ic{color:#8FE3B4;}
-  .nav-item .soon{margin-left:auto;font-size:9px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.55);background:rgba(255,255,255,.1);padding:2px 7px;border-radius:20px;opacity:0;}
-  .nav-item:hover .soon{opacity:1;}
-  .nav-foot{padding:13px 16px;border-top:1px solid rgba(255,255,255,.1);}
-  .nav-user{display:flex;align-items:center;gap:11px;}
-  .nav-ava{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;}
-  .nu-name{font-size:13px;font-weight:700;}
-  .nu-role{font-size:10.5px;color:rgba(255,255,255,.6);}
 
   /* ---------- CABEÇALHO ---------- */
   .topo{background:var(--bg);border-bottom:1px solid #E0E7E3;}
@@ -770,35 +745,15 @@
      símbolo, e a área livre mínima é a altura do "X". Por isso o logotipo
      vertical entra inteiro e centrado, com folga nas laterais, em vez de
      recortado em símbolo + palavra. */
-  .nav-head{display:block;position:relative;padding:18px 18px 14px;}
-  .nav-brand{display:flex;flex-direction:column;align-items:center;gap:0;}
-  .nav-marca{width:136px;height:auto;display:block;}
-  .nav-prod{margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);width:100%;text-align:center;}
-  .nav-prod .nav-title{font-size:14px;font-weight:700;letter-spacing:.2px;line-height:1.2;}
-  .nav-close{position:absolute;top:12px;right:12px;}
-  .nav-inst{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.3;}
-  .nav-inst span{display:block;font-size:10.5px;font-weight:500;color:rgba(255,255,255,.55);margin-top:3px;}
   /* contraste do menu alinhado ao da página (08/11/2026): as legendas de grupo
      estavam em 3,16:1 sobre o verde, abaixo do mínimo da norma. */
-  .nav-cap{color:rgba(255,255,255,.80);font-size:11px;}
-  .nav-inst span{color:rgba(255,255,255,.80);font-size:11px;}
   /* ---------- menu: produto em cima, assinatura embaixo (08/11/2026) ----------
      O topo do menu e onde a pessoa se orienta: ele diz ONDE ELA ESTA. A marca
      da PROEX e quem publica — assinatura institucional, que vai no rodape. De
      quebra, o logotipo vertical ocupava 208px dos 900 da tela la em cima.
      A regua dourada de 4px e o recurso de marca do design system ("a marca
      aparece pela cor e pela regua, nao por ornamento"). */
-  .nav-head{display:block;position:relative;padding:20px 18px 14px;}
-  .nav-brand{display:block;}
-  .nav-prod{display:block;}
-  .nav-prod span{display:block;font-size:21px;font-weight:800;letter-spacing:-.6px;line-height:1.08;color:#fff;}
-  .nav-prod .ac{color:#8FE3B4;}
-  .nav-prod .regua{width:34px;height:4px;border-radius:2px;background:#C8A038;margin-top:11px;}
-  .nav-close{position:absolute;top:16px;right:14px;}
 
-  .nav-foot{padding:11px 18px 13px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:7px;}
-  .nav-marca{width:78px;height:auto;display:block;}  /* 15/11/2026: era 180px, depois 130px — a assinatura pedia menos peso no rodapé do menu */
-  .nav-inst{font-size:11px;font-weight:500;color:rgba(255,255,255,.80);line-height:1.35;text-align:center;}
 
   @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth;} }
 
@@ -1209,41 +1164,13 @@
      Entra DEPOIS do <style> da pagina de proposito: em empate de
      especificidade, quem vem depois vence, e assim ele nao precisa de
      !important em cada linha para corrigir o desenho de tela grande. -->
+<link rel="stylesheet" href="menu-lateral.css" />
 <link rel="stylesheet" href="responsivo.css" />
 </head>
 <body>
 
 <!-- SIDE NAV (drawer) -->
-<div class="nav-scrim" id="navScrim"></div>
-<aside class="sidenav" id="sidenav">
-  <div class="nav-head">
-    <div class="nav-brand">
-      <div class="nav-prod"><span>Observatório</span><span class="ac">da Extensão</span><span class="regua" aria-hidden="true"></span></div>
-    </div>
-    <button class="nav-close" id="navClose" aria-label="Fechar menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-  </div>
-  <nav class="nav-list">
-    <div class="nav-cap">Painéis</div>
-    <a class="nav-item" href="index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Visão Geral</span></a>
-    <a class="nav-item" href="produtos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Produtos</span></a>
-    <a class="nav-item" href="indicadores.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span>Indicadores Brasileiros</span></a>
-    <a class="nav-item" href="curricularizacao.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"/><path d="m16 12 2 2 4-4"/><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344"/></svg><span>Curricularização</span></a>
-    <a class="nav-item" href="publicos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>Quem Faz e Para Quem</span></a>
-    <a class="nav-item" href="ods.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>ODS · Agenda 2030</span></a>
-    <div class="nav-cap">Agenda</div>
-                <a class="nav-item" href="feed.html"><i data-lucide="smartphone"></i><span>Feed da Extensão</span></a>
-                <div class="nav-cap">Modalidades</div>
-    <a class="nav-item" href="programas.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span>Programas</span></a>
-    <a class="nav-item" href="projetos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></svg><span>Projetos</span></a>
-    <a class="nav-item" href="cursos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>Cursos</span></a>
-    <a class="nav-item" href="eventos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span>Eventos</span></a>
-    <a class="nav-item" href="servicos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Prestação de Serviços</span></a>
-    <div class="nav-cap">Gestão</div>
-    <a class="nav-item active" href="relatorios.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Relatórios</span></a>
-    <a class="nav-item" href="https://observatorio-extensao-production.up.railway.app/area/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Área restrita</span></a>
-  </nav>
-  <div class="nav-foot"><img class="nav-marca" src="logo-proex-branco-horizontal.svg" width="773" height="259" alt="PROEX — Pró-Reitoria de Extensão da UFRA" /><div class="nav-inst">Universidade Federal Rural da Amazônia</div></div>
-</aside>
+<script src="menu-lateral.js"></script>
 
 <div class="page">
 
@@ -1375,17 +1302,6 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const chaveBusca = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-  // menu lateral (gaveta) — o mesmo comportamento das outras páginas
-  (function(){
-    const nav = $('sidenav'), scrim = $('navScrim');
-    if (!nav) return;
-    const abrir = (v) => { nav.classList.toggle('open', v); scrim.classList.toggle('open', v); try { localStorage.setItem('oe_nav_open', v ? '1' : '0'); } catch (e) {} };
-    const bt = $('menuBtn'), fechar = $('navClose');
-    if (bt) bt.addEventListener('click', () => abrir(!nav.classList.contains('open')));
-    if (fechar) fechar.addEventListener('click', () => abrir(false));
-    if (scrim) scrim.addEventListener('click', () => abrir(false));
-    try { if (localStorage.getItem('oe_nav_open') === '1') abrir(true); } catch (e) {}
-  })();
 
   // ═══════════════════════════════════════════════════════════════════════
   // PÁGINA RELATÓRIOS (16/11/2026 — docs/proposta-pagina-relatorios.md)

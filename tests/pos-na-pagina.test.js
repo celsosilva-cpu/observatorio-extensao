@@ -1,4 +1,5 @@
-// A página "Quem Faz e Para Quem" lista as modalidades da pós na constante
+// A página "Forma Pará e Pós-Graduação" (forma-para-pos.html) lista as modalidades
+// da pós na constante
 // POS_MODALIDADES, escrita à mão dentro do HTML. Quem é a dona da lista de
 // verdade é nivel-pos.js, que sabe quais chaves o gerador publica.
 //
@@ -7,6 +8,9 @@
 // linha. Nada quebra, nada avisa: o número some da tela e continua certo no
 // arquivo. É a mesma falha silenciosa que custou caro em 2026 (resultado vazio
 // aceito como resposta), e este teste existe para que ela faça barulho.
+//
+// Até 07/12/2026 o cartão morava em publicos.html ("Quem Faz e Para Quem");
+// foi para a página própria junto com o Forma Pará, e o teste veio atrás.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -16,7 +20,7 @@ const path = require('node:path');
 const { MODALIDADES } = require('../site/observatorio/nivel-pos.js');
 
 const html = fs.readFileSync(
-  path.join(__dirname, '..', 'site', 'observatorio', 'publicos.html'),
+  path.join(__dirname, '..', 'site', 'observatorio', 'forma-para-pos.html'),
   'utf8'
 );
 
@@ -25,7 +29,7 @@ const html = fs.readFileSync(
 function listaDaPagina() {
   const marca = 'var POS_MODALIDADES = [';
   const i = html.indexOf(marca);
-  assert.ok(i > 0, 'POS_MODALIDADES não foi encontrada em publicos.html');
+  assert.ok(i > 0, 'POS_MODALIDADES não foi encontrada em forma-para-pos.html');
   const fim = html.indexOf('];', i);
   assert.ok(fim > i, 'a lista POS_MODALIDADES não está fechada');
   const trecho = html.slice(i + marca.length, fim);

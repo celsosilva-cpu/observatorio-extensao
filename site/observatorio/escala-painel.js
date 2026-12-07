@@ -247,6 +247,18 @@
     // trocar de página.
     const escalaNav = (estreita || z !== 1) ? 1 : m.s;
     nav.style.setProperty('--nav-s', escalaNav);
+    // O MENU ÚNICO (menu-lateral.js, 07/12/2026) preso à janela: ele tem de
+    // sair na tela do MESMO tamanho do menu da Visão Geral, que encolhe junto
+    // com o slide (fator m.s). Aqui a raiz já está ampliada por z, então o
+    // menu leva o que falta: m.s ÷ z. O mesmo número desloca a página para
+    // depois do trilho (menu-lateral.css).
+    const navZ = estreita ? 1 : m.s / (z || 1);
+    const novo = nav.classList.contains('ml-fixo');
+    if (novo) {
+      document.documentElement.style.setProperty('--nav-z', navZ);
+      if (estreita) nav.style.removeProperty('height');
+      else nav.style.height = Math.round((document.documentElement.clientHeight || vh) / ((z || 1) * navZ)) + 'px';
+    }
 
     // A escala muda a largura de desenho e a classe `largo`, e isso REPOSICIONA
     // os cartões. Um balão de nota decide para que lado abrir pela posição dele,
@@ -273,6 +285,7 @@
     // o menu se vira sozinho com top:0/bottom:0.
     // Em tela estreita nao ha altura em linha: o responsivo.css poe 100dvh, que
     // acompanha sozinho a barra de endereco que some ao rolar no celular.
+    if (novo) return;
     if (modoJanela || estreita) nav.style.removeProperty('height');
     else if (escalaNav === 1) nav.style.height = Math.round((document.documentElement.clientHeight || vh) / (z || 1)) + 'px';
     else nav.style.height = ALTURA + 'px';

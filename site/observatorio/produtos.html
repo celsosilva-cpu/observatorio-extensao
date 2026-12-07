@@ -7,23 +7,24 @@
 <meta name="description" content="Produtos da Extensão — Observatório da Extensão da UFRA, Pró-Reitoria de Extensão. O que a extensão produz e deixa: cartilhas, livros, vídeos, jogos; quem produz e até onde circula." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<!-- Confluência Design System 1.2 (07/12/2026): tokens e componentes de base. -->
+<link rel="stylesheet" href="confluencia.css" />
 <style>
   /* ===== Redesenho v2 (Claude Design, 25/08/2026): documento corrido em seções numeradas ===== */
   :root{
-    --green-900:#0C3B24; --green-800:#0F4E2F; --green-700:#15683E; --green-600:#1B7A48; --green-500:#22965A;
-    --green-300:#7CC59C; --green-100:#E2F1E8; --green-50:#F0F8F3;
-    /* --muted era #8B9A93: 2,94:1 sobre branco, abaixo do mínimo de 4,5:1 da WCAG AA.
-       Como é a cor de TODA a camada de ressalva metodológica — rodapés de cartão, notas
-       de seção, legendas —, o painel escrevia as próprias limitações em tinta quase
-       invisível. #5F6E68 dá 4,74:1 e mantém o cinza esverdeado. */
-    --ink:#16201C; --slate:#566761; --muted:#5F6E68; --line:#E7ECEA; --line-2:#EEF2F0; --line-3:#DCE4E0;
-    --bg:#EEF2F0; --amber:#C9A227; --amber-ink:#8A6A1E; --amber-bg:#FBF6EC; --amber-line:#EBDFC4; --amber-soft:#FDFBF5;
-    --shadow-sm:0 1px 2px rgba(12,40,28,.05);
+    /* Confluência Design System 1.2 (07/12/2026). Os nomes antigos (--green-…,
+       --amber-…) continuam, agora apontando para os tokens do sistema: assim as
+       centenas de regras da página mudam de cor sem mudar uma por uma. */
+    --green-900:var(--cds-forest); --green-800:var(--cds-forest); --green-700:var(--cds-green); --green-600:var(--cds-green); --green-500:var(--cds-green);
+    --green-300:var(--cds-history); --green-100:var(--cds-sub); --green-50:#EDF1EB;
+    --ink:var(--cds-ink); --slate:var(--cds-muted); --muted:var(--cds-muted); --line:var(--cds-line); --line-2:var(--cds-sub); --line-3:var(--cds-line);
+    --bg:var(--cds-page); --amber:var(--cds-gold); --amber-ink:var(--cds-ochre); --amber-bg:#FBF8EE; --amber-line:var(--cds-sand); --amber-soft:#FBF8EE;
+    --shadow-sm:0 1px 1px #513e2810;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   html{background:var(--bg);}
-  body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;min-width:1100px;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--cds-font-ui);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;min-width:1100px;}
   a{color:var(--green-700);text-decoration:none;}
   button{font-family:inherit;}
   .num{font-variant-numeric:tabular-nums;}
@@ -41,45 +42,20 @@
   body{overflow-x:clip;}
 
   /* ---------- SIDE DRAWER (igual às outras páginas) ---------- */
-  .nav-scrim{position:fixed;inset:0;background:rgba(8,30,20,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .28s ease;z-index:40;}
-  .nav-scrim.open{opacity:1;visibility:visible;}
   /* --nav-s é a escala do painel, posta por escala-painel.js: sem ela o menu
      sairia 17% maior aqui do que nas páginas de painel, que encolhem a tela
      inteira para caber. O fallback 1 mantém o comportamento antigo se o
      script não carregar. A ordem scale() antes de translateX() importa: o
      -101% é da largura sem escala, e assim o menu fechado some por completo. */
-  .sidenav{position:fixed;top:0;left:0;bottom:0;width:286px;z-index:50;background:linear-gradient(176deg,#0E4A2E 0%,#0a3a24 60%,#072c1c 100%);color:#fff;transform:scale(var(--nav-s,1)) translateX(-101%);transform-origin:top left;transition:transform .34s cubic-bezier(.4,0,.1,1);display:flex;flex-direction:column;box-shadow:26px 0 70px -30px rgba(0,0,0,.65);}
-  .sidenav.open{transform:scale(var(--nav-s,1)) translateX(0);}
-  .nav-head{display:flex;align-items:center;justify-content:space-between;padding:20px 18px 16px;}
-  .nav-brand{display:flex;align-items:center;gap:11px;}
-  .nav-logo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;letter-spacing:.5px;border:1px solid rgba(255,255,255,.16);}
-  .nav-title{font-size:15px;font-weight:700;line-height:1.05;}
-  .nav-sub{font-size:10.5px;color:rgba(255,255,255,.6);font-weight:500;margin-top:2px;}
-  .nav-close{width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:transparent;color:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
-  .nav-close svg.ic{width:17px;height:17px;}
-  .nav-list{flex:1;padding:4px 12px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;}
-  .nav-cap{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:700;padding:15px 10px 6px;}
-  .nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:rgba(255,255,255,.82);font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;position:relative;}
-  .nav-item svg.ic{width:18px;height:18px;flex:none;color:rgba(255,255,255,.66);}
-  .nav-item:hover{background:rgba(255,255,255,.09);color:#fff;}
-  .nav-item.active{background:rgba(255,255,255,.15);color:#fff;}
-  .nav-item.active svg.ic{color:#8FE3B4;}
-  .nav-item .soon{margin-left:auto;font-size:9px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.55);background:rgba(255,255,255,.1);padding:2px 7px;border-radius:20px;opacity:0;}
-  .nav-item:hover .soon{opacity:1;}
-  .nav-foot{padding:13px 16px;border-top:1px solid rgba(255,255,255,.1);}
-  .nav-user{display:flex;align-items:center;gap:11px;}
-  .nav-ava{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;}
-  .nu-name{font-size:13px;font-weight:700;}
-  .nu-role{font-size:10.5px;color:rgba(255,255,255,.6);}
 
   /* ---------- CABEÇALHO ---------- */
-  .topo{background:var(--bg);border-bottom:1px solid #E0E7E3;}
+  .topo{background:var(--bg);border-bottom:1px solid #DDD5C8;}
   .topo-in{padding:12px 26px 0;display:flex;flex-direction:column;gap:14px;}
   .topo-row{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;}
   .brand{display:flex;align-items:center;gap:14px;}
-  .menu-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;}
+  .menu-btn{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;}
   .menu-btn:hover{background:var(--green-50);}
-  .brand-bar{width:5px;height:40px;border-radius:4px;background:linear-gradient(180deg,var(--green-600),var(--green-800));flex:none;}
+  .brand-bar{width:5px;height:46px;border-radius:2px;background:var(--cds-forest);flex:none;}
   .title-row{display:flex;align-items:center;gap:10px;}
   h1{font-size:20px;font-weight:700;letter-spacing:-.3px;color:var(--green-900);line-height:1.1;}
   .pill-dev{font-size:10.5px;font-weight:700;letter-spacing:.3px;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);padding:3px 9px;border-radius:20px;}
@@ -87,37 +63,37 @@
   .topo-right{display:flex;align-items:center;gap:10px;flex:none;}
   .sync{font-size:12px;color:var(--slate);font-weight:500;text-align:right;line-height:1.4;}
   .sync strong{color:var(--ink);font-weight:600;}
-  .btn-export{display:flex;align-items:center;gap:8px;background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:10px;padding:9px 15px;font-size:12.5px;font-weight:600;cursor:pointer;}
+  .btn-export{display:flex;align-items:center;gap:8px;background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:6px;padding:9px 15px;font-size:12.5px;font-weight:600;cursor:pointer;}
   .btn-export:hover{background:var(--green-50);}
 
   .ctl-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;position:relative;}
-  .seg{display:flex;align-items:center;gap:2px;background:#E4EBE7;border-radius:10px;padding:3px;}
-  .seg button{font-size:12.5px;font-weight:600;color:var(--slate);background:transparent;border:none;padding:7px 13px;border-radius:8px;cursor:pointer;white-space:nowrap;}
+  .seg{display:flex;align-items:center;gap:2px;background:#E9EEE6;border-radius:6px;padding:3px;}
+  .seg button{font-size:12.5px;font-weight:600;color:var(--slate);background:transparent;border:none;padding:7px 11px;border-radius:5px;cursor:pointer;white-space:nowrap;}
   .seg button.parcial{color:var(--slate);}
-  .seg button.on{font-size:13px;font-weight:700;color:#fff;background:var(--green-800);padding:7px 15px;box-shadow:0 1px 3px rgba(12,40,28,.25);}
+  .seg button.on{font-size:13px;font-weight:700;color:#fff;background:var(--cds-forest);padding:7px 13px;}
   .vsep{width:1px;height:24px;background:var(--line-3);}
   .recorte{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;}
-  .btn-recorte{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--green-700);background:#fff;border:1px dashed #B7CDBF;border-radius:9px;padding:7px 13px;cursor:pointer;}
+  .btn-recorte{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--green-700);background:#fff;border:1px dashed #A7C2B5;border-radius:6px;padding:7px 13px;cursor:pointer;}
   .btn-recorte:hover,.btn-recorte.on{border-color:var(--green-500);background:var(--green-50);}
   .recorte-hint{font-size:12px;color:var(--muted);font-weight:500;}
-  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--green-800);background:#fff;border:1px solid #C9E3D3;border-radius:20px;padding:5px 6px 5px 11px;}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--green-800);background:#fff;border:1px solid #CFDDD5;border-radius:20px;padding:5px 6px 5px 11px;}
   .chip b{font-weight:500;color:var(--muted);}
   .chip button{border:none;background:var(--green-50);color:var(--green-800);width:18px;height:18px;border-radius:50%;cursor:pointer;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;}
   .chip button:hover{background:var(--green-100);}
-  .painel{position:absolute;top:calc(100% + 8px);left:0;z-index:30;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(12,40,28,.35);padding:16px 18px;display:none;grid-template-columns:repeat(5,minmax(170px,1fr));gap:12px;min-width:920px;}
+  .painel{position:absolute;top:calc(100% + 8px);left:0;z-index:30;background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:0 18px 40px -18px rgba(12,40,28,.35);padding:16px 18px;display:none;grid-template-columns:repeat(5,minmax(170px,1fr));gap:12px;min-width:920px;}
   .painel.open{display:grid;}
   .painel label{display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);}
-  .painel select{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#F8FAF9;max-width:100%;}
+  .painel select{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:#F7F8F5;max-width:100%;}
   .painel .acts{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:6px;border-top:1px solid var(--line-2);font-size:12px;color:var(--muted);}
   .painel .acts button{border:none;background:transparent;color:var(--green-700);font-weight:600;cursor:pointer;font-size:12.5px;}
   .cover{margin-left:auto;display:flex;align-items:center;gap:9px;}
-  .pill-base{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid #C9E3D3;border-radius:20px;padding:4px 10px;}
+  .pill-base{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid #CFDDD5;border-radius:20px;padding:4px 10px;}
   .pill-base.parcial{color:var(--amber-ink);background:var(--amber-bg);border-color:var(--amber-line);}
   /* Bloco de confiança: a cobertura tem DOIS níveis e exibir só o primeiro ("100% das
      ações detalhadas") dá selo de completude a um painel cujo indicador principal cobre
      ~53% dos eventos. O segundo nível reage ao recorte; o primeiro não pode reagir
      (dados.json só traz cobertura por ciclo), e por isso é rotulado "no ciclo". */
-  .cov2{display:flex;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;}
+  .cov2{display:flex;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden;}
   .cv{display:flex;flex-direction:column;gap:1px;padding:5px 12px;}
   .cv + .cv{border-left:1px solid var(--line-2);}
   .cv b{font-size:13px;font-weight:700;color:var(--green-800);letter-spacing:-.2px;}
@@ -130,19 +106,20 @@
   section{display:flex;flex-direction:column;gap:16px;break-inside:avoid;}
   .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line-3);padding-bottom:10px;}
   .sec-head .tit{display:flex;align-items:baseline;gap:12px;}
-  /* era --green-300 (#7CC59C): 2,03:1 sobre o fundo claro. O número da seção é rótulo
+  /* era --green-300 (#7FA898): 2,03:1 sobre o fundo claro. O número da seção é rótulo
      de navegação, não enfeite — passa a --green-600 (4,56:1). */
-  .sec-num{font-family:'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif;font-size:13px;font-weight:700;color:var(--green-600);letter-spacing:1px;}
-  .sec-num.ambar{color:#775A19;}
+  .sec-num{font-family:var(--cds-font-ui);font-size:13px;font-weight:700;color:var(--green-600);letter-spacing:1px;}
+  .sec-num.ambar{color:#805B24;}
   h2{font-size:19px;font-weight:700;color:var(--green-900);letter-spacing:-.3px;}
   .sec-note{font-size:12.5px;color:var(--muted);font-weight:500;max-width:64ch;text-align:right;}
-  .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;}
   .card-tt{font-size:15.5px;font-weight:700;color:var(--green-900);}
   .card-sub{font-size:12px;color:var(--slate);margin-top:2px;}
-  .tag{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--green-700);border:1px solid #C9E3D3;border-radius:5px;padding:2px 6px;}
-  .tag.ambar{color:var(--amber-ink);border-color:#E3D3AE;}
+  .card-sub .pd-total{font-weight:750;color:var(--cds-forest,#103E32);font-variant-numeric:tabular-nums;}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--green-700);border:1px solid #CFDDD5;border-radius:5px;padding:2px 6px;}
+  .tag.ambar{color:var(--amber-ink);border-color:#E6D3AE;}
   .pill{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid var(--green-100);border-radius:20px;padding:4px 9px;white-space:nowrap;}
-  .pill.cinza{color:var(--slate);background:#F4F6F5;border-color:var(--line);}
+  .pill.cinza{color:var(--slate);background:#F7F8F5;border-color:var(--line);}
   .empty{font-size:13px;color:var(--muted);font-weight:500;padding:14px 0;}
 
   /* headline do ciclo */
@@ -155,12 +132,12 @@
 
   /* KPIs */
   .kpis{display:grid;grid-template-columns:1.5fr minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;}
-  .kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:7px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);}
   .kpi .k-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .kpi .k-lab{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);}
   .kpi .k-num{font-size:36px;font-weight:700;letter-spacing:-1.4px;line-height:1;color:var(--green-900);}
   .kpi .k-delta{font-size:12px;font-weight:600;color:var(--green-700);}
-  .kpi .k-delta.neg{color:#9C3B2E;}
+  .kpi .k-delta.neg{color:#A13232;}
   .kpi .k-delta.mudo{color:var(--muted);font-weight:500;}
   .kpi .k-foot{margin-top:auto;font-size:12.5px;color:var(--muted);font-weight:500;padding-top:8px;border-top:1px solid var(--line-2);}
   /* O número e a sua unidade na mesma linha de base. A contagem passou a ser
@@ -168,20 +145,23 @@
      de baixo: percentual é o que a comunidade ainda está aprendendo a ler,
      contagem é o que ela já entende. O conceito do indicador não mudou. */
   .kpi .k-linha{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
-  .kpi .k-chip{font-size:13px;font-weight:700;color:var(--slate);background:#F4F6F5;border:1px solid var(--line);border-radius:7px;padding:3px 8px;white-space:nowrap;}
+  .kpi .k-chip{font-size:13px;font-weight:700;color:var(--slate);background:#F7F8F5;border:1px solid var(--line);border-radius:7px;padding:3px 8px;white-space:nowrap;}
   .kpi.ambar{background:var(--amber-soft);border-color:var(--amber-line);box-shadow:none;}
   .kpi.ambar .k-lab,.kpi.ambar .k-num,.kpi.ambar .k-delta{color:var(--amber-ink);}
-  .kpi.ambar .k-foot{color:#7A6534;border-top-color:#EFE7D3;}
-  .hero{background:linear-gradient(150deg,var(--green-700) 0%,var(--green-800) 58%,var(--green-900) 100%);border-radius:16px;padding:18px 22px;color:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 34px -20px rgba(12,59,36,.55);}
-  .hero .h-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}
-  .hero .h-lab{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:rgba(255,255,255,.68);}
-  .hero .tag{color:rgba(189,235,208,.85);border-color:rgba(189,235,208,.32);}
+  .kpi.ambar .k-foot{color:#805B24;border-top-color:#F4EBDA;}
+  /* O indicador principal é o .cds-hero do sistema: verde-floresta liso, filete
+     dourado no pé e a trama dourada só na metade direita — a única trama da página. */
+  .hero{position:relative;isolation:isolate;overflow:hidden;background:var(--cds-forest);border-bottom:3px solid var(--cds-gold);border-radius:7px;padding:18px 22px;color:#fff;display:flex;flex-direction:column;gap:10px;}
+  .hero::after{content:'';position:absolute;z-index:-1;inset:0 0 0 auto;width:var(--cds-trama-width);background:var(--cds-trama) repeat;background-size:126px 134px;background-position:right -13px top -10px;opacity:var(--cds-trama-opacity);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 45%,#20332D 100%);pointer-events:none;}
+  .hero .h-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;}
+  .hero .h-lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cds-gold);}
+  .hero .tag{color:var(--cds-gold);border-color:#cfb17a77;}
   .hero .h-chip{font-size:11px;font-weight:600;color:rgba(255,255,255,.9);background:rgba(255,255,255,.13);padding:4px 10px;border-radius:20px;white-space:nowrap;}
   .hero .h-numwrap{display:flex;align-items:baseline;gap:12px;}
-  .hero .h-num{font-size:52px;font-weight:700;letter-spacing:-2px;line-height:.9;}
-  .hero .h-delta{font-size:14px;font-weight:700;color:#BDEBD0;background:rgba(146,222,178,.18);padding:4px 10px;border-radius:9px;}
-  .hero .h-delta.neg{color:#F1C7C2;background:rgba(255,255,255,.13);}
-  .hero .h-foot{margin-top:auto;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.66);padding-top:8px;border-top:1px solid rgba(255,255,255,.14);}
+  .hero .h-num{font-size:56px;font-weight:750;letter-spacing:-.045em;line-height:.9;}
+  .hero .h-delta{font-size:14px;font-weight:700;color:var(--cds-gold);background:rgba(207,177,122,.16);padding:4px 10px;border-radius:5px;}
+  .hero .h-delta.neg{color:#EBC7C2;background:rgba(255,255,255,.13);}
+  .hero .h-foot{margin-top:auto;font-size:12.5px;font-weight:500;color:#E9EEE6;padding-top:9px;border-top:1px solid #cfb17a55;}
   /* Três, não quatro: "Eventos com público declarado" saiu em 09/11/2026 — a
      seção 04 já diz o mesmo com mais contexto ("419 de 437 eventos com público
      reconhecido", mais as categorias em si). O número repetido no topo só
@@ -242,9 +222,9 @@
   .evo-legend .sq{width:13px;height:9px;border-radius:2px;background:var(--green-700);}
   .evo-legend .ln{width:16px;height:2px;background:var(--amber);display:inline-block;}
   .evo-legend .dot{width:8px;height:8px;border-radius:50%;border:2px solid var(--amber);background:#fff;margin-left:-12px;}
-  .evo-legend .hat{width:13px;height:9px;border-radius:2px;background:repeating-linear-gradient(45deg,#DDE8E2,#DDE8E2 3px,#F4F8F6 3px,#F4F8F6 7px);}
+  .evo-legend .hat{width:13px;height:9px;border-radius:2px;background:repeating-linear-gradient(45deg,#E9EEE6,#E9EEE6 3px,#F7F8F5 3px,#F7F8F5 7px);}
   .evo-legend .mudo{color:var(--muted);}
-  #evo{width:100%;height:auto;display:block;font-family:'IBM Plex Sans',sans-serif;}
+  #evo{width:100%;height:auto;display:block;font-family:var(--cds-font-ui);}
 
   /* 02 quem chega e quem leva */
   /* Três cartões desde 13/11/2026: quem chega, quem leva e quem conduz. O de
@@ -278,16 +258,16 @@
      cartão de cima e custava à seção a altura que faltava para ela caber na
      mesma tela da seção 01. */
   .quem .sub-bloco{border-top:1px solid var(--line);padding-top:11px;display:flex;flex-direction:column;gap:8px;}
-  .gen-barra{display:flex;height:32px;border-radius:8px;overflow:hidden;background:#F4F6F5;}
+  .gen-barra{display:flex;height:32px;border-radius:8px;overflow:hidden;background:#F7F8F5;}
   .gen-barra > div{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;padding:0 11px;min-width:0;letter-spacing:0;text-transform:none;}
-  .gen-barra .gen-f{background:#15683E;color:#fff;}
-  .gen-barra .gen-m{background:#7CC59C;color:#0C3B24;}
+  .gen-barra .gen-f{background:#216B50;color:#fff;}
+  .gen-barra .gen-m{background:#7FA898;color:#103E32;}
   .gen-barra span{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   /* O símbolo fica DENTRO da faixa, do lado do número, e herda a cor dela. */
   .gen-barra svg.sx{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.92;}
   /* Faixa de duas cores do cartão de coordenação: mesma altura e mesmo lugar
      da faixa de sexo do cartão ao lado. */
-  .conc-barra{display:flex;height:26px;border-radius:8px;overflow:hidden;background:#F4F6F5;}
+  .conc-barra{display:flex;height:26px;border-radius:8px;overflow:hidden;background:#F7F8F5;}
   .conc-barra > div{display:flex;align-items:center;padding:0 11px;min-width:0;}
   .conc-barra span{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .faixa-leg{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--ink);}
@@ -301,7 +281,7 @@
      não precisa mais de tratamento próprio. */
   .quem{padding:20px 24px;gap:16px;}
   .quem .head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
-  .duo{display:flex;height:44px;border-radius:10px;overflow:hidden;gap:2px;flex:none;margin-top:16px;}
+  .duo{display:flex;height:44px;border-radius:6px;overflow:hidden;gap:2px;flex:none;margin-top:16px;}
   /* Quatro faixas, não duas. O verde se abre nos mesmos três tons do cartão de
      equipe ao lado, para que os dois leiam pela MESMA régua; o âmbar continua
      separado porque "externo" não é uma categoria como as outras — define-se
@@ -312,7 +292,7 @@
   .duo .seg.ext{justify-content:center;min-width:36px;}
   .duo span{font-size:13px;font-weight:700;white-space:nowrap;}
   .duo .seg span{color:#fff;}
-  .duo .seg.ext span{color:#4A3708;}
+  .duo .seg.ext span{color:#5E4219;}
   /* A legenda em DUAS colunas (até 12/11/2026) fazia o olho pular — discentes,
      docentes, técnicos, externo em zigue-zague — e deixava 80px vazios embaixo,
      porque quatro itens em duas linhas não ocupam a altura que o cartão vizinho
@@ -358,7 +338,7 @@
   #pd-blocos{flex:1;display:flex;flex-direction:column;}
   .pd-corpo{display:flex;flex-direction:column;gap:16px;flex:1;}
   .pd-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}  /* 3 colunas desde 15/11/2026: seis quadros em duas linhas, sem crescer o cartão */
-  .pd-tile{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:10px;background:#F4F8F6;border:1px solid var(--line-2);}
+  .pd-tile{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:6px;background:#F7F8F5;border:1px solid var(--line-2);}
   .pd-tile b{font-size:22px;font-weight:700;color:var(--green-800);letter-spacing:-.4px;font-variant-numeric:tabular-nums;line-height:1.1;}
   .pd-tile span{font-size:12px;font-weight:700;color:var(--ink);}
   .pd-tile i{font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.3;}
@@ -368,11 +348,11 @@
   .pd-classe .lin{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;}
   .pd-classe .lin span{font-weight:600;color:var(--ink);}
   .pd-classe .lin b{font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;white-space:nowrap;}
-  .pd-classe .pista{display:flex;height:11px;border-radius:4px;background:#F0F4F2;overflow:hidden;}
+  .pd-classe .pista{display:flex;height:11px;border-radius:4px;background:#F7F8F5;overflow:hidden;}
   .pd-classe .pista i{display:block;height:100%;}
   /* A parte DEDUZIDA da ampla concorrência é listrada: é dedução, não leitura,
      e a tela precisa mostrar a diferença sem texto. */
-  .pd-classe .pista i.ded{background:repeating-linear-gradient(135deg,#9ED3B5 0 4px,#E4F2EA 4px 7px);}
+  .pd-classe .pista i.ded{background:repeating-linear-gradient(135deg,#A7C2B5 0 4px,#E9EEE6 4px 7px);}
   .pf-aviso{font-size:11.5px;color:var(--muted);line-height:1.4;padding:6px 0;}
   /* Seção 02 mais baixa (15/11/2026): menos respiro dentro dos quatro cartões,
      a rosca e os quadros do perfil menores. "Por onde entraram" mantém o
@@ -387,12 +367,51 @@
   .pd-tiles{gap:8px;}
   .pd-tile{padding:7px 10px;gap:1px;}
   .pd-tile b{font-size:20px;}
+  /* Os quadros viram botões de escolha, no desenho do modelo Confluência
+     (07/12/2026): cartão branco de borda fina; o escolhido ganha a borda verde.
+     O detalhe do grupo vem num quadro só, logo abaixo. */
+  .pd-fam{grid-column:1/-1;font-size:11.5px;font-weight:750;letter-spacing:0;color:var(--cds-muted);margin:0 0 -3px;}
+  .pd-fam ~ .pd-fam{margin-top:4px;}
+  .pd-tile{font:inherit;text-align:left;cursor:pointer;background:var(--cds-card);border:1px solid var(--cds-line);transition:border-color var(--cds-motion),box-shadow var(--cds-motion);}
+  .pd-tile:hover{border-color:var(--cds-green);}
+  .pd-tile:focus-visible{outline:2px solid var(--cds-green);outline-offset:2px;}
+  .pd-tile.on{border-color:var(--cds-forest);box-shadow:inset 0 0 0 1px var(--cds-forest);background:#F7F8F5;}
+  .pd-painel{flex:1;justify-content:flex-start;gap:9px;background:#F7F8F5;border:1px solid var(--cds-line);border-radius:6px;padding:12px 14px;}
+  .pd-painel .pd-tt{font-size:13px;color:var(--cds-forest);margin-bottom:2px;}
+  .pd-painel .pd-classe .pista{background:var(--cds-card);height:9px;}
+  /* "Por onde entraram" mais justo dentro do quadro: com ele, o cartão não pode
+     passar da altura dos vizinhos da fileira. */
+  .pd-painel:has(.pd-classe){gap:3px;padding:9px 14px;}
+  .pd-painel .pd-classe{gap:2px;}
+  .pd-pilha{flex:1;display:grid;}
+  .pd-pilha > .pd-painel{grid-area:1 / 1;}
+  .pd-pilha > .pd-oculto{visibility:hidden;}
+  .pd-serie{display:flex;flex-direction:column;flex:1;min-height:96px;max-height:220px;padding-top:4px;}
+  /* Linha com um ponto por ano (07/12/2026, a pedido; antes eram barras). As
+     colunas não têm vão entre si, então o centro de cada ano cai em (i+½)/n
+     da largura, e a linha (SVG esticado) e os pontos (HTML) se encontram. */
+  .pd-plot{position:relative;flex:1;min-height:70px;border-bottom:1px solid var(--cds-line);margin:0 6px;}
+  .pd-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+  .pd-plot polyline{fill:none;stroke:var(--cds-green);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+  .pd-plot polyline.tr{stroke-dasharray:4 4;}
+  .pd-plot polyline.salto{stroke:var(--cds-history,#A7C2B5);stroke-width:2;stroke-dasharray:1 5;}
+  .pd-pt{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:var(--cds-green);box-shadow:0 0 0 2px var(--cds-card);}
+  .pd-pt.on{width:14px;height:14px;margin:0 0 -7px -7px;background:var(--cds-forest);}
+  .pd-pt.parcial{background:var(--cds-card);border:2px solid var(--cds-green);box-shadow:none;}
+  .pd-lb{position:absolute;transform:translateX(-50%);margin-bottom:10px;font-size:11.5px;font-weight:700;color:var(--cds-muted);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;}
+  .pd-lb.on{color:var(--cds-forest);font-size:13px;margin-bottom:12px;}
+  .pd-lb.prot{font-weight:600;}
+  .pd-anos{display:flex;margin:5px 6px 0;}
+  .pd-anos span{flex:1;min-width:0;font-size:11px;font-weight:600;color:var(--cds-muted);display:flex;flex-direction:column;align-items:center;line-height:1.15;min-height:26px;}
+  .pd-anos span em{font-style:normal;font-size:9.5px;font-weight:500;}
+  .pd-anos span.on{color:var(--cds-ink);font-weight:700;}
+  .pd-ex{font-size:11.5px;line-height:1.45;color:var(--cds-muted);margin:2px 0 0;}
 
   /* ── ROSCA (participantes) ───────────────────────────────────────────── */
   .perfil{display:flex;align-items:center;gap:20px;}
   .rosca{position:relative;width:138px;height:138px;flex:none;}
   .rosca svg{display:block;width:100%;height:100%;}
-  .rosca .meio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:var(--slate);}
+  .rosca .meio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.02em;color:var(--slate);}
   .rosca-leg{display:flex;flex-direction:column;gap:13px;min-width:0;flex:1;}
   .rosca-leg .it{display:flex;align-items:center;gap:9px;font-size:12.5px;white-space:nowrap;}
   .rosca-leg .sq{width:11px;height:11px;border-radius:3px;flex:none;}
@@ -436,14 +455,14 @@
   /* 03 alcance */
   /* EM PÉ desde 12/11/2026: ao lado do gráfico o cartão tem 620px, não os
      1.500 de antes, então o número vai para cima e a série para baixo. */
-  .alc{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:16px;padding:18px 24px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;}
+  .alc{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:7px;padding:18px 24px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;}
   /* O número gigante saiu em 12/11/2026. Com o cartão ao lado do gráfico, ele
      ficava na MESMA tela que o KPI "Índice de externalização" do topo — mesmo
      17,6%, mesmo selo "+7,4 p.p." — e era o primeiro par que o olho encontrava.
      O KPI é o dono do número; aqui ficam os seis ciclos, que ele não tem. */
   .alc .alc-tt{display:flex;align-items:baseline;gap:10px;font-size:13.5px;font-weight:700;color:var(--amber-ink);letter-spacing:.2px;}
-  .alc .alc-escala{margin-left:auto;font-size:11px;font-weight:600;color:#A89066;letter-spacing:0;}
-  .alc .txt{font-size:13px;color:#6A5B3A;font-weight:500;line-height:1.45;}
+  .alc .alc-escala{margin-left:auto;font-size:11px;font-weight:600;color:#CFB17A;letter-spacing:0;}
+  .alc .txt{font-size:13px;color:#5E4219;font-weight:500;line-height:1.45;}
 
   /* gap 5, nao 8: com 8 o cartao âmbar passava a ser o MAIS ALTO da fileira e
      voltava a mandar na altura da secao, desfazendo o encolhimento do grafico. */
@@ -454,7 +473,7 @@
      precisa dela, então não há régua mentirosa), mostra o caminho e marca o
      ciclo escolhido como um ponto sobre ele. Trocada em 12/11/2026. */
   .alc .serie-wrap{border-top:1px solid var(--amber-line);padding-top:7px;margin-top:2px;}
-  .alc #alc-serie{width:100%;height:auto;display:block;font-family:'IBM Plex Sans',sans-serif;}
+  .alc #alc-serie{width:100%;height:auto;display:block;font-family:var(--cds-font-ui);}
 
   /* 04 para quem e sobre o quê */
   /* Duas colunas, não três com a rosca atravessando por cima (até 12/11/2026).
@@ -478,7 +497,7 @@
   .decl .head{display:flex;flex-direction:column;gap:2px;min-height:22px;}
   .th{display:grid;gap:0 10px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px;}
   .th .r,.tr .r{text-align:right;}
-  .tr{display:grid;gap:0 10px;align-items:center;min-height:38px;padding:4px 0;border-bottom:1px solid #F4F7F5;}
+  .tr{display:grid;gap:0 10px;align-items:center;min-height:38px;padding:4px 0;border-bottom:1px solid #F7F8F5;}
   /* A altura da linha dos cartões é ditada pelas CINCO linhas das tabelas,
      não pela rosca — que é o cartão mais baixo e só parece alto por ser
      esticado até a altura dos vizinhos. 32px continua acima do alvo de
@@ -486,7 +505,7 @@
   .decl .tr{min-height:28px;}
   .tr .nm{font-size:12.5px;line-height:1.25;text-wrap:pretty;font-weight:600;color:var(--ink);}
   .tr .bar{height:7px;border-radius:4px;background:var(--green-50);overflow:hidden;}
-  .tr .bar span{display:block;height:100%;border-radius:4px;background:#0A5F38;}
+  .tr .bar span{display:block;height:100%;border-radius:4px;background:#216B50;}
   .tr .bar span.social{background:var(--amber);}
   .tr .n{text-align:right;font-weight:700;color:var(--green-800);font-size:12.5px;}
   .tr .n.ambar{color:var(--amber-ink);}
@@ -505,13 +524,13 @@
      piso de 200 cabia só quatro blocos e o quinto descia para uma segunda
      fila, devolvendo ao cartão a altura que a mudança tinha tirado. */
   .temas-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 14px;}
-  .temas-grade .bloco{display:flex;flex-direction:column;gap:6px;padding:10px 14px;border:1px solid var(--line-2);border-radius:12px;background:#FCFDFC;}
+  .temas-grade .bloco{display:flex;flex-direction:column;gap:6px;padding:10px 14px;border:1px solid var(--line-2);border-radius:7px;background:#FFFFFF;}
   .temas-grade .nome{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .temas-grade .valor{display:flex;align-items:baseline;gap:6px;}
   .temas-grade .valor b{font-size:21px;font-weight:700;color:var(--green-800);letter-spacing:-.6px;line-height:1;}
   .temas-grade .valor span{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
   .temas-grade .bar{height:6px;border-radius:3px;background:var(--green-50);overflow:hidden;}
-  .temas-grade .bar span{display:block;height:100%;border-radius:3px;background:#0A5F38;}
+  .temas-grade .bar span{display:block;height:100%;border-radius:3px;background:#216B50;}
   .temas-grade .pe{font-size:11.5px;font-weight:600;color:var(--muted);}
   .temas-grade .pe b{color:var(--amber-ink);font-weight:700;}
   .cols-ods{grid-template-columns:22px minmax(0,1fr) 58px 34px;}
@@ -532,23 +551,23 @@
   /* A faixa que abre a seção: uma barra só, com a proporção entre sede e o
      resto. Os três cartões-número que estavam aqui diziam o mesmo em mais
      espaço — e a pergunta da seção cabe numa linha. */
-  .terr-faixa{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 16px;margin-bottom:16px;}
+  .terr-faixa{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:11px 16px;margin-bottom:16px;}
   .terr-faixa .tf-tt{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;}
   .terr-faixa .tf-rot{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;}
   .terr-faixa .tf-rot b{color:var(--green-800);font-weight:700;margin-left:4px;}
   .terr-faixa .tf-rot.r b{color:var(--amber-ink);}
-  .terr-faixa .tf-barra{flex:1;display:flex;height:12px;border-radius:6px;overflow:hidden;background:#F0F4F2;gap:2px;min-width:120px;}
+  .terr-faixa .tf-barra{flex:1;display:flex;height:12px;border-radius:6px;overflow:hidden;background:#F7F8F5;gap:2px;min-width:120px;}
   .terr-faixa .tf-s{background:var(--green-700);}
-  .terr-faixa .tf-a{background:#9ED3B5;}
+  .terr-faixa .tf-a{background:#A7C2B5;}
   /* No pé do card de municípios a faixa deixa de ser um cartão e vira o
      fechamento da tabela — ela resume em uma linha as duas colunas que vêm
      acima (nas sedes × além das sedes). Cartão dentro de cartão duplicaria
      moldura; o fio em cima basta para separar. */
   .card.onde .terr-faixa{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:13px 0 0;margin:4px 0 0;}
-  .seg-terr{display:flex;gap:2px;background:#F0F4F2;border-radius:9px;padding:3px;flex:none;}
+  .seg-terr{display:flex;gap:2px;background:#F7F8F5;border-radius:6px;padding:3px;flex:none;}
   .seg-terr button{font-size:11.5px;font-weight:600;color:var(--slate);background:transparent;border:none;border-radius:7px;padding:5px 11px;cursor:pointer;white-space:nowrap;}
   .seg-terr button.on{background:#fff;color:var(--green-800);font-weight:700;box-shadow:var(--shadow-sm);}
-  .busca-mun{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:#FBFDFC;flex:none;}
+  .busca-mun{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:#FFFFFF;flex:none;}
   .busca-mun svg{width:14px;height:14px;color:var(--muted);flex:none;}
   .busca-mun input{border:none;background:transparent;font:inherit;font-size:12px;font-weight:600;color:var(--ink);width:128px;outline:none;}
   /* Os dois grupos lado a lado (13/11/2026). Um embaixo do outro, "além das
@@ -600,7 +619,7 @@
   .onde .head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
   .geo-leg{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted);flex:none;}
   .geo-leg span{display:flex;align-items:center;gap:6px;}
-  .geo-leg .dot{width:11px;height:11px;border-radius:50%;background:#0F4E2F;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--line);}
+  .geo-leg .dot{width:11px;height:11px;border-radius:50%;background:#103E32;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--line);}
   .geo-leg .ring{width:11px;height:11px;border-radius:50%;border:2.2px solid var(--green-800);background:#fff;}
   .geo-leg .geo-marcas{flex-wrap:wrap;gap:4px 16px;}
   /* Altura fixa, metade do que o mapa ocupava quando esticava até a coluna
@@ -615,18 +634,18 @@
   #paramap{width:100%;height:322px;flex:none;display:block;}
   /* A região deixou de ser só contorno em 13/11/2026: o tom diz quantos
      eventos aconteceram nela. Cinco degraus, do vazio ao mais intenso. */
-  #paramap path.ri{fill:#F2F6F4;stroke:#fff;stroke-width:2.4;stroke-linejoin:round;}
+  #paramap path.ri{fill:#F7F8F5;stroke:#fff;stroke-width:2.4;stroke-linejoin:round;}
   /* 144 areas no lugar de 12: com a borda de 2,4 do mapa de regioes o branco
      entre os municipios comia o desenho. Mesma rampa de tons (.i1 a .i4), que
      continua depois desta regra justamente para sobrepor o cinza de base. */
-  #paramap path.munarea{fill:#EFF2F0;stroke:#fff;stroke-width:0.8;stroke-linejoin:round;}
+  #paramap path.munarea{fill:#EDF1EB;stroke:#fff;stroke-width:0.8;stroke-linejoin:round;}
   /* Rampa própria, mais forte que a das regiões: Belém tem 144 eventos e a
      mediana tem 1, então 31 dos 37 municípios caem no degrau mais claro — com
      o tom das regiões ali, "1 evento" ficava igual a "nenhum evento". */
-  #paramap path.munarea.i1{fill:#C7E2D3;}
-  #paramap path.munarea.i2{fill:#9BCFB2;}
-  #paramap path.munarea.i3{fill:#6DB78F;}
-  #paramap path.munarea.i4{fill:#3F9A6A;}
+  #paramap path.munarea.i1{fill:#CFDDD5;}
+  #paramap path.munarea.i2{fill:#A7C2B5;}
+  #paramap path.munarea.i3{fill:#7FA898;}
+  #paramap path.munarea.i4{fill:#4F8A72;}
   #paramap path.munarea:hover{fill:var(--amber);}
   /* A faixa de tons da legenda nunca teve regra: os <i> nasciam com 0x0 e a
      legenda aparecia como "menos    mais", sem cor nenhuma no meio. Vale para
@@ -634,13 +653,13 @@
   .geo-leg .ri-escala{flex-wrap:wrap;gap:4px;}
   .geo-leg .ri-escala i{width:17px;height:9px;border-radius:2px;display:block;flex:none;}
   .geo-leg .ri-escala b{font-weight:700;color:var(--slate);}
-  #paramap path.i1{fill:#DCEBE2;}
-  #paramap path.i2{fill:#B9DAC6;}
-  #paramap path.i3{fill:#8FC4A6;}
-  #paramap path.i4{fill:#56A47C;}
+  #paramap path.i1{fill:#E9EEE6;}
+  #paramap path.i2{fill:#A7C2B5;}
+  #paramap path.i3{fill:#7FA898;}
+  #paramap path.i4{fill:#4F8A72;}
   /* Escuro com anel branco: \u00e9 o \u00fanico par leg\u00edvel tanto sobre o tom mais
      claro da rampa quanto sobre o mais fechado. O ponto n\u00e3o carrega volume. */
-  #paramap circle.mun{fill:#0F4E2F;stroke:#fff;stroke-width:1.6;}
+  #paramap circle.mun{fill:#103E32;stroke:#fff;stroke-width:1.6;}
   #paramap circle.sede{fill:rgba(255,255,255,.6);stroke:var(--green-800);stroke-width:2.6;}
   #paramap circle:hover{fill:var(--amber);stroke:var(--amber-ink);}
   .mun-th,.mun-tr{display:grid;grid-template-columns:1fr 62px 84px 74px;gap:10px;}
@@ -652,7 +671,7 @@
   .mun-tr .ev{font-size:13.5px;font-weight:700;color:var(--green-800);}
   .mun-tr .pt{font-size:13px;font-weight:600;color:var(--slate);}
   .mun-tr .ex{font-size:13.5px;font-weight:700;color:var(--amber-ink);}
-  .alem{display:flex;flex-direction:column;gap:8px;background:#F6F9F7;border-radius:12px;padding:14px 16px;}
+  .alem{display:flex;flex-direction:column;gap:8px;background:#F7F8F5;border-radius:7px;padding:14px 16px;}
   .alem .cap{font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);}
   .alem .chips{display:flex;flex-wrap:wrap;gap:8px;}
   .alem .chips span{font-size:12px;font-weight:600;color:var(--green-800);background:#fff;border:1px solid var(--green-100);border-radius:20px;padding:5px 11px;}
@@ -661,10 +680,10 @@
   .g-dest{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
   .dest{padding:20px 22px;gap:12px;}
   .dest .lista{display:flex;flex-direction:column;gap:6px;}
-  .ev-row{display:grid;grid-template-columns:44px minmax(0,1fr) 86px 88px;gap:12px;align-items:center;padding:11px 12px;border-radius:11px;border:1px solid transparent;}
-  .ev-row.top{background:#F7FBF9;border-color:var(--green-100);}
-  .ev-row.top.ambar{background:var(--amber-soft);border-color:#EFE7D3;}
-  .ev-row .rk{width:24px;height:24px;border-radius:8px;justify-self:center;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);background:#F0F3F1;}
+  .ev-row{display:grid;grid-template-columns:44px minmax(0,1fr) 86px 88px;gap:12px;align-items:center;padding:11px 12px;border-radius:6px;border:1px solid transparent;}
+  .ev-row.top{background:#F7F8F5;border-color:var(--green-100);}
+  .ev-row.top.ambar{background:var(--amber-soft);border-color:#F4EBDA;}
+  .ev-row .rk{width:24px;height:24px;border-radius:8px;justify-self:center;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);background:#F7F8F5;}
   .ev-row.top .rk{color:#fff;background:var(--green-700);}
   .ev-row.top.ambar .rk{background:var(--amber);}
   /* No pódio o rosto ocupa a coluna da numeração e o número vira uma marca
@@ -673,10 +692,10 @@
      que as cinco linhas continuem alinhadas. */
   .rk-foto{position:relative;width:44px;height:44px;justify-self:center;}
   .rk-foto .cav{width:44px;height:44px;}
-  .rk-mini{position:absolute;left:-4px;bottom:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--green-800);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(12,40,28,.2);}
+  .rk-mini{position:absolute;left:-4px;bottom:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:6px;background:var(--green-800);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(12,40,28,.2);}
   .ev-row.ambar .rk-mini{background:var(--amber-ink);}
   .ev-row .info{display:flex;flex-direction:column;gap:2px;min-width:0;}
-  .ev-row .nm{line-height:1.25;text-wrap:pretty;font-size:12.5px;font-weight:600;color:#54635D;}
+  .ev-row .nm{line-height:1.25;text-wrap:pretty;font-size:12.5px;font-weight:600;color:#536B5F;}
   .ev-row.top .nm{font-size:14.5px;font-weight:700;color:var(--green-900);}
   /* Título em UMA linha; o que não cabe vira "…" e o título inteiro aparece
      ao passar o mouse (atributo title do próprio texto). Pedido de 15/11/2026:
@@ -694,10 +713,10 @@
      já é anunciado — um leitor de tela diria a mesma pessoa duas vezes. */
   .ev-row .coord{font-size:12px;color:var(--slate);font-weight:500;display:flex;align-items:center;gap:10px;margin-top:3px;}
   .ev-row.top .coord{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:6px;}
-  .cav{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#EAF1ED;border:1.5px solid #fff;box-shadow:0 0 0 1.5px var(--green-100),0 2px 5px rgba(12,40,28,.14);}
+  .cav{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#EDF1EB;border:1.5px solid #fff;box-shadow:0 0 0 1.5px var(--green-100),0 2px 5px rgba(12,40,28,.14);}
   .cav img{width:100%;height:100%;object-fit:cover;display:block;}
   .cav.ini{font-size:14.5px;font-weight:700;color:var(--green-700);letter-spacing:.3px;}
-  .ev-row.ambar .cav{background:#F6EFDF;box-shadow:0 0 0 1.5px #EBDFC4,0 2px 5px rgba(60,45,10,.14);}
+  .ev-row.ambar .cav{background:#F4EBDA;box-shadow:0 0 0 1.5px #DFD6C6,0 2px 5px rgba(60,45,10,.14);}
   .ev-row.ambar .cav.ini{color:var(--amber-ink);}
   .ev-row .c{text-align:right;}
   .ev-row .c .big{font-weight:700;color:var(--green-800);letter-spacing:-.5px;line-height:1;font-size:15px;}
@@ -708,13 +727,13 @@
   .ev-row .c .cap{font-size:11.5px;color:var(--muted);font-weight:600;}
 
   /* rodapé de cobertura */
-  .cov{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 22px;flex-wrap:wrap;}
+  .cov{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:14px 22px;flex-wrap:wrap;}
   .cov .l{display:flex;flex-direction:column;gap:9px;}
   .cov-row{display:grid;grid-template-columns:190px 170px 52px auto;align-items:center;gap:14px;}
   .cov-row .bar span{background:linear-gradient(90deg,var(--green-500),var(--green-700));}
   .cov-row.amb .pct{color:var(--amber-ink);}
-  .cov-row.amb .bar{background:#F3EEE1;}
-  .cov-row.amb .bar span{background:linear-gradient(90deg,#E0BC4C,var(--amber));}
+  .cov-row.amb .bar{background:#F4EBDA;}
+  .cov-row.amb .bar span{background:linear-gradient(90deg,#CFB17A,var(--amber));}
   .cov .lab{font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);}
   .cov .pct{font-size:15px;font-weight:700;color:var(--green-800);}
   .cov .bar{width:170px;height:8px;background:var(--green-50);border-radius:5px;overflow:hidden;display:block;}
@@ -730,26 +749,26 @@
 
   /* tarja de amostra pequena: variação percentual sobre poucos eventos com lista não
      é informação, é ruído com aparência de indicador. */
-  .tarja{display:flex;align-items:center;gap:10px;background:#FBF6EC;border:1px solid var(--amber-line);border-radius:11px;padding:9px 14px;font-size:12.5px;font-weight:500;color:#7A5E1B;line-height:1.45;}
+  .tarja{display:flex;align-items:center;gap:10px;background:#FBF8EE;border:1px solid var(--amber-line);border-radius:6px;padding:9px 14px;font-size:12.5px;font-weight:500;color:#805B24;line-height:1.45;}
   .tarja b{font-weight:700;}
   .tarja .ic{flex:none;width:17px;height:17px;border-radius:50%;background:var(--amber-ink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
 
-  .evo-legend .sq.reg{background:#A8B8B1;}
+  .evo-legend .sq.reg{background:#A7C2B5;}
 
   /* carregamento e falha: antes, a página ficava ~1,9 s cheia de "—" e, se o dados.json
      não viesse, exibia "Sem eventos para os recortes selecionados" — como se a base
      estivesse vazia, e não inacessível. */
-  .aviso-carga{display:none;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 16px;font-size:12.5px;font-weight:600;color:var(--slate);}
+  .aviso-carga{display:none;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 16px;font-size:12.5px;font-weight:600;color:var(--slate);}
   body.carregando .aviso-carga{display:flex;}
   body.carregando .corpo{opacity:.35;pointer-events:none;}
   .spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--green-100);border-top-color:var(--green-600);animation:gira .8s linear infinite;flex:none;}
   @keyframes gira{to{transform:rotate(360deg)}}
-  .erro-carga{display:none;background:#FDF4F2;border:1px solid #F0CFC8;border-radius:14px;padding:18px 22px;color:#7E3326;}
+  .erro-carga{display:none;background:#F8E9E7;border:1px solid #EBC7C2;border-radius:7px;padding:18px 22px;color:#A13232;}
   body.falhou .erro-carga{display:block;}
   body.falhou .corpo,body.falhou .ctl-row{display:none;}
   .erro-carga .t{font-size:16px;font-weight:700;margin-bottom:6px;}
   .erro-carga p{font-size:13px;line-height:1.55;font-weight:500;}
-  .erro-carga button{margin-top:12px;font-family:inherit;font-size:12.5px;font-weight:600;color:#fff;background:#9C3B2E;border:none;border-radius:9px;padding:9px 16px;cursor:pointer;}
+  .erro-carga button{margin-top:12px;font-family:inherit;font-size:12.5px;font-weight:600;color:#fff;background:#A13232;border:none;border-radius:6px;padding:9px 16px;cursor:pointer;}
 
   @media print{
     @page{size:A4 landscape;margin:8mm;}
@@ -770,35 +789,15 @@
      símbolo, e a área livre mínima é a altura do "X". Por isso o logotipo
      vertical entra inteiro e centrado, com folga nas laterais, em vez de
      recortado em símbolo + palavra. */
-  .nav-head{display:block;position:relative;padding:18px 18px 14px;}
-  .nav-brand{display:flex;flex-direction:column;align-items:center;gap:0;}
-  .nav-marca{width:136px;height:auto;display:block;}
-  .nav-prod{margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);width:100%;text-align:center;}
-  .nav-prod .nav-title{font-size:14px;font-weight:700;letter-spacing:.2px;line-height:1.2;}
-  .nav-close{position:absolute;top:12px;right:12px;}
-  .nav-inst{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.3;}
-  .nav-inst span{display:block;font-size:10.5px;font-weight:500;color:rgba(255,255,255,.55);margin-top:3px;}
   /* contraste do menu alinhado ao da página (08/11/2026): as legendas de grupo
      estavam em 3,16:1 sobre o verde, abaixo do mínimo da norma. */
-  .nav-cap{color:rgba(255,255,255,.80);font-size:11px;}
-  .nav-inst span{color:rgba(255,255,255,.80);font-size:11px;}
   /* ---------- menu: produto em cima, assinatura embaixo (08/11/2026) ----------
      O topo do menu e onde a pessoa se orienta: ele diz ONDE ELA ESTA. A marca
      da PROEX e quem publica — assinatura institucional, que vai no rodape. De
      quebra, o logotipo vertical ocupava 208px dos 900 da tela la em cima.
      A regua dourada de 4px e o recurso de marca do design system ("a marca
      aparece pela cor e pela regua, nao por ornamento"). */
-  .nav-head{display:block;position:relative;padding:20px 18px 14px;}
-  .nav-brand{display:block;}
-  .nav-prod{display:block;}
-  .nav-prod span{display:block;font-size:21px;font-weight:800;letter-spacing:-.6px;line-height:1.08;color:#fff;}
-  .nav-prod .ac{color:#8FE3B4;}
-  .nav-prod .regua{width:34px;height:4px;border-radius:2px;background:#C8A038;margin-top:11px;}
-  .nav-close{position:absolute;top:16px;right:14px;}
 
-  .nav-foot{padding:11px 18px 13px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:7px;}
-  .nav-marca{width:78px;height:auto;display:block;}  /* 15/11/2026: era 180px, depois 130px — a assinatura pedia menos peso no rodapé do menu */
-  .nav-inst{font-size:11px;font-weight:500;color:rgba(255,255,255,.80);line-height:1.35;text-align:center;}
 
   @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth;} }
 
@@ -809,43 +808,44 @@
      estava. Não há número novo aqui, só o que a base já tem sobre a ação. */
   .ev-row{font:inherit;text-align:left;width:100%;background:transparent;cursor:pointer;}
   .ev-row:hover{background:var(--green-50);border-color:var(--green-100);}
-  .ev-row.top:hover{background:#EDF7F1;}
-  .ev-row.ambar:hover{background:#FBF4E6;}
+  .ev-row.top:hover{background:#EDF1EB;}
+  .ev-row.ambar:hover{background:#FBF8EE;}
   .ev-row:focus-visible{outline:2px solid var(--green-500);outline-offset:2px;}
   .det-scrim{position:fixed;inset:0;background:rgba(8,30,20,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .24s ease;z-index:60;}
   .det-scrim.open{opacity:1;visibility:visible;}
-  .det{position:fixed;top:0;right:0;bottom:0;width:430px;max-width:94vw;z-index:70;background:#fff;box-shadow:-26px 0 70px -30px rgba(0,0,0,.5);transform:translateX(102%);transition:transform .3s cubic-bezier(.4,0,.1,1);display:flex;flex-direction:column;}
-  .det.open{transform:none;}
+  .det{position:fixed;top:0;right:0;bottom:0;width:430px;max-width:94vw;z-index:70;background:#fff;box-shadow:none;transform:translateX(102%);transition:transform .3s cubic-bezier(.4,0,.1,1),box-shadow .3s;display:flex;flex-direction:column;}
+  /* A sombra só com o painel aberto: fechado, ela vazava na borda direita da tela. */
+  .det.open{transform:none;box-shadow:-26px 0 70px -30px rgba(0,0,0,.5);}
   .det-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 12px;border-bottom:1px solid var(--line-2);}
-  .det-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid #DCEAE1;border-radius:20px;padding:5px 12px;}
-  .det-x{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--slate);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  .det-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid #E9EEE6;border-radius:20px;padding:5px 12px;}
+  .det-x{width:32px;height:32px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--slate);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
   .det-x:hover{background:var(--green-50);color:var(--green-800);}
   .det-x svg{width:16px;height:16px;}
   .det-body{flex:1;overflow-y:auto;padding:18px 22px 10px;display:flex;flex-direction:column;gap:16px;}
   .det-tit{font-size:19px;font-weight:700;color:var(--green-900);line-height:1.22;letter-spacing:-.3px;}
-  .det-cod{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--green-800);background:var(--green-50);border:1px solid #CFE6D9;border-radius:20px;padding:4px 11px;}
+  .det-cod{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--green-800);background:var(--green-50);border:1px solid #CFDDD5;border-radius:20px;padding:4px 11px;}
   .det-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   /* Quem coordena, com a foto (15/11/2026): o mesmo avatar dos rankings,
      maior, porque aqui o detalhe é de UMA ação só. */
-  .det-coord{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line-2);border-radius:14px;background:#FAFCFB;}
+  .det-coord{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line-2);border-radius:7px;background:#FFFFFF;}
   .det-coord .cav{width:56px;height:56px;}
   .det-coord .cav.ini{font-size:18px;}
   .det-coord .tx{display:flex;flex-direction:column;gap:2px;min-width:0;}
   .det-coord .k{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);}
   .det-coord .nm{font-size:15px;font-weight:700;color:var(--green-900);line-height:1.25;}
   .det-coord .vc{font-size:12.5px;font-weight:600;color:var(--slate);}
-  .det-num{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#FBFDFC;}
+  .det-num{border:1px solid var(--line);border-radius:7px;padding:12px 14px;background:#FFFFFF;}
   .det-num.amb{background:var(--amber-soft);border-color:var(--amber-line);}
   .det-num .lab{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);line-height:1.3;}
   .det-num .n{font-size:26px;font-weight:700;color:var(--green-900);letter-spacing:-.8px;line-height:1.1;margin-top:6px;display:block;}
   .det-num.amb .lab,.det-num.amb .n{color:var(--amber-ink);}
   .det-num .n.vazio{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0;}
-  .det-barra{border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+  .det-barra{border:1px solid var(--line);border-radius:7px;padding:12px 14px;}
   .det-barra .topo-l{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
   .det-barra .lab{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);}
   .det-barra .v{font-size:17px;font-weight:700;color:var(--amber-ink);}
-  .det-barra .tr{height:8px;border-radius:5px;background:#F1EEE4;overflow:hidden;margin-top:9px;}
-  .det-barra .tr span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#E0BC4C,var(--amber));}
+  .det-barra .tr{height:8px;border-radius:5px;background:#F5F3EB;overflow:hidden;margin-top:9px;}
+  .det-barra .tr span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#CFB17A,var(--amber));}
   .det-sec{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding-bottom:7px;border-bottom:1px solid var(--line-2);}
   .det-campos{display:flex;flex-direction:column;gap:0;}
   .det-campo{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:13px;}
@@ -854,12 +854,12 @@
   .det-campo .v{font-weight:600;color:var(--ink);}
   .det-campo .v.mudo{font-weight:500;color:var(--muted);}
   .det-tags{display:flex;flex-wrap:wrap;gap:6px;}
-  .det-tags span{font-size:11.5px;font-weight:600;color:var(--green-800);background:var(--green-50);border:1px solid #CFE6D9;border-radius:20px;padding:4px 10px;}
+  .det-tags span{font-size:11.5px;font-weight:600;color:var(--green-800);background:var(--green-50);border:1px solid #CFDDD5;border-radius:20px;padding:4px 10px;}
   /* Resumo da ação, no lugar do antigo "Como ler" (15/11/2026). */
-  .det-resumo-tx{padding-top:10px;font-size:13px;color:#33463E;font-weight:500;line-height:1.6;white-space:pre-line;text-wrap:pretty;}
+  .det-resumo-tx{padding-top:10px;font-size:13px;color:#20332D;font-weight:500;line-height:1.6;white-space:pre-line;text-wrap:pretty;}
   .det-resumo-tx.mudo{color:var(--muted);font-style:italic;}
   .det-foot{padding:12px 22px 16px;border-top:1px solid var(--line-2);}
-  .det-voltar{width:100%;background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:11px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;}
+  .det-voltar{width:100%;background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:6px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;}
   .det-voltar:hover{background:var(--green-50);}
 
   /* ---------- RESSALVA EM ÍCONE (09/11/2026) ----------
@@ -876,7 +876,7 @@
   .nota-bt svg{width:12px;height:12px;}
   .nota-bt:hover,.nota:focus-within .nota-bt,.nota.aberta .nota-bt{border-color:var(--green-500);background:var(--green-50);color:var(--green-700);}
   .nota-bt:focus-visible{outline:2px solid var(--green-500);outline-offset:2px;}
-  .nota-balao{position:absolute;top:calc(100% + 9px);left:-8px;z-index:45;width:min(380px,76vw);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 44px -18px rgba(12,40,28,.42);padding:12px 15px;font-size:12.5px;font-weight:500;line-height:1.52;color:var(--slate);text-align:left;opacity:0;visibility:hidden;transition:opacity .16s ease;pointer-events:none;}
+  .nota-balao{position:absolute;top:calc(100% + 9px);left:-8px;z-index:45;width:min(380px,76vw);background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:0 18px 44px -18px rgba(12,40,28,.42);padding:12px 15px;font-size:12.5px;font-weight:500;line-height:1.52;color:var(--slate);text-align:left;opacity:0;visibility:hidden;transition:opacity .16s ease;pointer-events:none;}
   .nota-balao.esq{left:auto;right:-8px;}
   .nota-balao strong{color:var(--ink);font-weight:600;}
   .nota:hover .nota-balao,.nota:focus-within .nota-balao,.nota.aberta .nota-balao{opacity:1;visibility:visible;pointer-events:auto;}
@@ -884,7 +884,7 @@
      para que o leitor encontre objetivo, unidade, fórmula e fonte sempre no
      mesmo lugar, em vez de um parágrafo corrido diferente a cada cartão. */
   .nota-balao.ficha-nota{width:min(620px,88vw);padding:13px;display:flex;flex-direction:column;gap:10px;}
-  .ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:7px;overflow:hidden;}
   .ficha > div{padding:9px 12px 11px;}
   .ficha > div:nth-child(n+3){border-top:1px solid var(--line-2);}
   .ficha > div:nth-child(even){border-left:1px solid var(--line-2);}
@@ -892,11 +892,11 @@
   .ficha .ft svg.ic{width:13px;height:13px;flex:none;}
   .ficha .fv{font-size:12.5px;color:var(--slate);font-weight:500;line-height:1.42;}
   .ficha .fv b{color:var(--ink);font-weight:600;}
-  .metodo{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:11px;padding:9px 13px;font-size:12.5px;line-height:1.48;color:var(--slate);font-weight:500;}
+  .metodo{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:6px;padding:9px 13px;font-size:12.5px;line-height:1.48;color:var(--slate);font-weight:500;}
   .metodo h3{font-size:12.5px;font-weight:700;color:var(--amber-ink);margin-bottom:3px;letter-spacing:.2px;}
   .metodo b{color:var(--ink);font-weight:600;}
-  .metodo.alerta{background:#FDF4F2;border-color:#F0CFC8;}
-  .metodo.alerta h3{color:#8A3327;}
+  .metodo.alerta{background:#F8E9E7;border-color:#EBC7C2;}
+  .metodo.alerta h3{color:#A13232;}
   .metodo ul{margin:5px 0 0 16px;}
   .metodo li{margin-top:4px;}
   .cov .r{display:inline-flex;align-items:center;}
@@ -912,7 +912,7 @@
      Decoração com função: num bloco de oito números parecidos, o ícone é o que
      deixa o olho reencontrar o cartão certo sem reler os rótulos. Ficam
      aria-hidden porque não acrescentam informação — o rótulo ao lado já diz. */
-  .ic-tile{width:30px;height:30px;border-radius:9px;background:var(--green-50);border:1px solid #DCEAE1;display:flex;align-items:center;justify-content:center;flex:none;}
+  .ic-tile{width:30px;height:30px;border-radius:6px;background:var(--green-50);border:1px solid #E9EEE6;display:flex;align-items:center;justify-content:center;flex:none;}
   .ic-tile svg{width:16px;height:16px;fill:none;stroke:var(--green-700);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
   .kpi.ambar .ic-tile{background:rgba(201,162,39,.13);border-color:var(--amber-line);}
   .kpi.ambar .ic-tile svg{stroke:var(--amber-ink);}
@@ -924,30 +924,63 @@
      porque valem para a página inteira e o leitor pode querer mudar de ano
      estando na seção 05. Antes, para trocar o ano lá embaixo, era preciso
      voltar ao começo. */
-  .capa{background:linear-gradient(118deg,#0E4A2E 0%,#0C3B24 58%,#07301D 100%);color:#fff;position:relative;overflow:hidden;}
-  .capa::after{content:'';position:absolute;right:-90px;top:-150px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(143,227,180,.16),rgba(143,227,180,0) 68%);pointer-events:none;}
-  .capa-in{padding:18px 26px 18px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;z-index:1;}
-  .capa h1{font-size:27px;color:#fff;letter-spacing:-.5px;}
-  .capa .pill-dev{color:#F3DFA6;background:rgba(201,162,39,.18);border-color:rgba(201,162,39,.42);}
-  .capa .sync{color:rgba(255,255,255,.68);}
-  .capa .sync strong{color:#fff;}
-  .capa .btn-export{background:transparent;color:#fff;border-color:rgba(255,255,255,.42);}
-  .capa .btn-export:hover{background:rgba(255,255,255,.12);}
-  .capa .brand{align-items:flex-start;}
+  /* Cabeçalho claro, o mesmo da Visão Geral (Confluência, 07/12/2026): título
+     em verde-floresta sobre o marfim, selos de Fonte e Atualizado, Feed dourado
+     (a ação de descoberta do sistema) e Exportar como botão secundário. */
+  .capa{background:var(--cds-page);color:var(--cds-ink);position:relative;}
+  .capa-in{padding:16px 26px 8px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;z-index:1;}
+  .capa h1{font-size:27px;font-weight:800;color:var(--cds-forest);letter-spacing:-.04em;line-height:1.05;}
+  .capa .brand{align-items:center;}
+  .capa .sub{font-size:13px;color:var(--cds-muted);font-weight:500;margin-top:4px;}
+  .capa .pill-dev{color:var(--cds-warning);background:#FBF8EE;border:1px solid var(--cds-sand);border-radius:5px;letter-spacing:.06em;}
+  .meta-chip{display:flex;align-items:center;gap:8px;background:var(--cds-card);border:1px solid var(--cds-line);border-radius:var(--cds-radius-control);padding:2px 11px;min-height:33px;}
+  .meta-chip svg{width:16px;height:16px;color:var(--cds-green);flex:none;}
+  .meta-chip .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--cds-muted);font-weight:700;line-height:1.15;}
+  .meta-chip .v{font:500 12px/1.2 var(--cds-font-mono);color:var(--cds-ink);}
+  .capa .btn-export{min-height:33px;font-size:12.5px;padding:4px 12px;gap:7px;border-width:1px;}
+  .capa .btn-export svg{width:15px;height:15px;flex:none;}
 
   /* Os quatro recortes mais usados ficam à vista, fora do menu suspenso: o
      leitor vê QUE existe o corte antes de precisar descobrir o botão. Campus
      vem primeiro porque é por onde quem trabalha na UFRA entra no dado. */
-  .f{display:flex;flex-direction:column;gap:3px;font-size:9.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);}
-  .f select{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);border:1px solid var(--line-3);border-radius:9px;padding:6px 9px;background:#fff;max-width:186px;cursor:pointer;}
-  .f select:hover{border-color:var(--green-500);}
+  .f{display:flex;flex-direction:column;gap:3px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  /* appearance:none + seta desenhada: a seta nativa do Windows pesava mais que o filtro inteiro. */
+  .f select{appearance:none;-webkit-appearance:none;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);border:1px solid color-mix(in srgb, var(--cds-control) 35%, transparent);border-radius:5px;padding:6px 30px 6px 10px;min-height:34px;background:color-mix(in srgb, var(--cds-card) 45%, transparent) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23536B5F%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m6 9 6 6 6-6%22/%3E%3C/svg%3E") no-repeat right 9px center / 15px;max-width:176px;min-width:150px;cursor:pointer;transition:border-color var(--cds-motion),background-color var(--cds-motion);}
+  /* Os quatro filtros dividem a sobra da linha (07/12/2026): encolhem juntos até
+     118px em vez de um deles cair para a linha de baixo. */
+  @media (min-width:1000px){
+    .ctl-row{gap:12px;}
+    .ctl-row > .f{flex:1 1 128px;min-width:118px;max-width:200px;}
+    .ctl-row > .f select{width:100%;min-width:0;max-width:none;}
+  }
+  @media (min-width:1000px) and (max-width:1700px){ .recorte-hint{display:none;} }
+  .f select:hover{border-color:var(--cds-green);background-color:var(--cds-card);}
   .painel{grid-template-columns:minmax(220px,1fr);min-width:310px;}
 
   /* O topo gruda: os recortes e os anos valem para a página toda, então sumir
      com eles depois da primeira seção é esconder o próprio controle — antes,
      para trocar o ano estando na seção 05, era preciso voltar ao começo. */
-  .topo{position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:0 10px 18px -16px rgba(12,40,28,.5);}
-  section[id]{scroll-margin-top:var(--snap-topo,172px);}
+  .topo{position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:0 1px 0 var(--cds-line);}
+  section[id],#s-cobertura{scroll-margin-top:var(--snap-topo,172px);}
+  /* Atalhos das seções, no desenho do modelo Confluência: botões brancos de
+     borda fina; o da seção que está na tela ganha o verde. */
+  .atalhos{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 10px;}
+  .atalhos a{display:inline-flex;align-items:center;min-height:30px;padding:3px 13px;font-size:13px;font-weight:500;color:var(--cds-green);text-decoration:none;background:var(--cds-card);border:1px solid var(--cds-line);border-radius:5px;transition:border-color var(--cds-motion),background-color var(--cds-motion);}
+  .atalhos a:hover{border-color:var(--cds-green);}
+  .atalhos a:focus-visible{outline:2px solid var(--cds-green);outline-offset:2px;}
+  .atalhos a.on{background:var(--cds-forest);border-color:var(--cds-forest);color:#fff;font-weight:600;}
+  .ctl-row{padding-bottom:10px;}
+  @media print{.atalhos{display:none;}}
+  /* No celular a barra volta a grudar, mas recuada para cima: os filtros
+     (altos demais para ficar na tela) saem de vista e só a fileira de atalhos
+     fica presa no topo, numa linha que desliza para o lado.
+     --topo-recuo = altura dos filtros, medida no script. */
+  @media (max-width:999px){
+    html[data-pagina="produtos"] .topo{position:sticky !important;top:var(--topo-recuo,0px) !important;box-shadow:0 1px 0 var(--cds-line) !important;}
+    .atalhos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:8px;margin:0 -16px;padding-left:16px;padding-right:16px;}
+    .atalhos::-webkit-scrollbar{display:none;}
+    .atalhos a{flex:none;}
+  }
 
   /* ÍMÃ DE ROLAGEM (15/11/2026). Quando a rolagem para PERTO do começo de uma
      seção, a página desliza e encaixa a seção logo abaixo da barra de
@@ -958,6 +991,12 @@
      a barra não gruda e a folga cai para quase nada). */
   html{scroll-snap-type:y proximity;}
   section[id]{scroll-snap-align:start;}
+  /* O cabeçalho também é ponto de encaixe (07/12/2026): sem ele, ao abrir a
+     página o ímã puxava para a primeira seção e o título nunca aparecia. */
+  .capa{scroll-snap-align:start;}
+  /* A cobertura fica no pé da página e é alvo do atalho: precisa ser ponto de
+     encaixe, senão o ímã devolve a rolagem para a seção 05. */
+  #s-cobertura{scroll-snap-align:end;}
   @media print{html{scroll-snap-type:none;}}
 
 /* ═══════════════ SÓ DA PÁGINA DE PROGRAMAS (15/11/2026) ═══════════════
@@ -966,7 +1005,7 @@
    tempo (vigência), o que reúne (ações vinculadas) e a carteira (fichas). */
 
 /* seletor do ano corrente: cadastrados no ano × em execução */
-.modo-ano{display:none;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;}
+.modo-ano{display:none;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px 12px;}
 .modo-ano.on{display:flex;}
 .modo-ano .tx{font-size:12.5px;font-weight:600;color:var(--slate);}
 .modo-ano .tx b{color:var(--green-900);}
@@ -981,12 +1020,12 @@
 .serie-leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:var(--slate);}
 .serie-leg span{display:inline-flex;align-items:center;gap:7px;}
 .serie-leg .sq{width:12px;height:12px;border-radius:3px;display:inline-block;}
-#prog-serie{width:100%;height:auto;display:block;font-family:'IBM Plex Sans',sans-serif;}
+#prog-serie{width:100%;height:auto;display:block;font-family:var(--cds-font-ui);}
 .vinc-topo{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
 .vinc-topo b{font-size:34px;font-weight:700;color:var(--green-900);letter-spacing:-1.2px;line-height:1;}
 .vinc-topo span{font-size:13px;font-weight:600;color:var(--slate);}
 .vinc-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px;}
-.vinc-nums div{background:#F4F8F6;border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;}
+.vinc-nums div{background:#F7F8F5;border:1px solid var(--line-2);border-radius:6px;padding:8px 10px;}
 .vinc-nums b{display:block;font-size:19px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;}
 .vinc-nums span{font-size:11.5px;font-weight:600;color:var(--muted);}
 .vinc-avulsa{margin-top:auto;padding-top:10px;border-top:1px solid var(--line-2);font-size:12.5px;font-weight:600;color:var(--slate);line-height:1.45;}
@@ -999,10 +1038,10 @@
 .lt .rot{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}
 .lt .rot:hover{color:var(--green-700);text-decoration:underline;}
 .lt .rot i{font-style:normal;color:var(--muted);font-weight:500;margin-right:6px;font-variant-numeric:tabular-nums;}
-.lt .trilho{position:relative;height:16px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--passo) - 1px),#EEF2F0 calc(var(--passo) - 1px),#EEF2F0 var(--passo));border-radius:4px;}
+.lt .trilho{position:relative;height:16px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--passo) - 1px),#EDF1EB calc(var(--passo) - 1px),#EDF1EB var(--passo));border-radius:4px;}
 .lt .barra{position:absolute;top:3px;height:10px;border-radius:5px;background:var(--green-700);}
-.lt .barra.concl{background:#9ED3B5;}
-.lt .barra.futuro{background:repeating-linear-gradient(45deg,var(--green-700) 0 4px,#7CC59C 4px 7px);}
+.lt .barra.concl{background:#A7C2B5;}
+.lt .barra.futuro{background:repeating-linear-gradient(45deg,var(--green-700) 0 4px,#7FA898 4px 7px);}
 .lt .marca{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--amber);border-radius:1px;}
 .lt-leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--slate);}
 .lt-leg span{display:inline-flex;align-items:center;gap:7px;}
@@ -1024,7 +1063,7 @@
 .ch-linha .pista span{display:block;height:100%;border-radius:6px;background:var(--green-700);}
 .ch-linha .vl{text-align:right;font-size:14px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;}
 .ch-linha .vl i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);margin-left:3px;}
-.fmt-barra{display:flex;height:30px;border-radius:9px;overflow:hidden;background:#F4F6F5;gap:2px;}
+.fmt-barra{display:flex;height:30px;border-radius:6px;overflow:hidden;background:#F7F8F5;gap:2px;}
 .fmt-barra > div{display:flex;align-items:center;justify-content:center;min-width:0;}
 .fmt-barra span{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;}
 .fmt-lista{display:flex;flex-direction:column;gap:2px;margin-top:4px;}
@@ -1045,10 +1084,10 @@
 /* 05 · os programas, um a um */
 .fichas-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 .fichas-ctl label{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;}
-.fichas-ctl select{font:inherit;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:#fff;text-transform:none;letter-spacing:0;}
+.fichas-ctl select{font:inherit;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:#fff;text-transform:none;letter-spacing:0;}
 .fichas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
-.pficha{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow-sm);min-width:0;}
-.pficha:hover{border-color:var(--green-100);background:#FAFCFB;}
+.pficha{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:7px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow-sm);min-width:0;}
+.pficha:hover{border-color:var(--green-100);background:#FFFFFF;}
 .pficha:focus-visible{outline:2px solid var(--green-500);outline-offset:2px;}
 .pficha .cab{display:flex;align-items:center;gap:10px;min-width:0;}
 .pficha .cab .cav{width:40px;height:40px;}
@@ -1056,14 +1095,14 @@
 .pficha .resp b{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pficha .resp span{font-size:11.5px;font-weight:600;color:var(--muted);}
 .pficha .st{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border-radius:20px;padding:3px 9px;white-space:nowrap;}
-.pficha .st.exec{background:#E3F2E9;color:var(--green-800);}
-.pficha .st.concl{background:#F0F3F1;color:var(--slate);}
+.pficha .st.exec{background:#E9EEE6;color:var(--green-800);}
+.pficha .st.concl{background:#F7F8F5;color:var(--slate);}
 .pficha .tit{font-size:14px;font-weight:700;color:var(--green-900);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;}
 .pficha .meta{font-size:12px;font-weight:500;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pficha .vig{display:flex;flex-direction:column;gap:4px;}
-.pficha .vig .trilho{position:relative;height:8px;background:#EEF2F0;border-radius:4px;}
+.pficha .vig .trilho{position:relative;height:8px;background:#EDF1EB;border-radius:4px;}
 .pficha .vig .barra{position:absolute;top:0;height:8px;border-radius:4px;background:var(--green-700);}
-.pficha .vig .barra.concl{background:#9ED3B5;}
+.pficha .vig .barra.concl{background:#A7C2B5;}
 .pficha .vig .marca{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--amber);}
 .pficha .vig .datas{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--muted);}
 .pficha .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border-top:1px solid var(--line-2);padding-top:9px;}
@@ -1080,20 +1119,20 @@
 .def-lado .card{padding:16px 20px 14px;gap:10px;flex:1;}
 .def-linha{display:grid;grid-template-columns:34px minmax(0,1.25fr) minmax(0,1fr) 78px;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-2);}
 .def-linha:last-child{border-bottom:0;}
-.def-linha .st{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;}
+.def-linha .st{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;}
 .def-linha .st svg{width:17px;height:17px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
-.def-linha .st.ok{background:#E3F2E9;}
+.def-linha .st.ok{background:#E9EEE6;}
 .def-linha .st.ok svg{stroke:var(--green-700);}
 .def-linha .st.parte{background:var(--amber-soft);}
 .def-linha .st.parte svg{stroke:var(--amber-ink);}
-.def-linha .st.nm{background:#F0F3F1;}
+.def-linha .st.nm{background:#F7F8F5;}
 .def-linha .st.nm svg{stroke:var(--muted);}
 .def-linha .tx b{display:block;font-size:13.5px;font-weight:700;color:var(--green-900);}
 .def-linha .tx span{display:block;font-size:12px;font-weight:500;color:var(--slate);margin-top:2px;line-height:1.35;}
 .def-linha .pista{height:10px;border-radius:5px;background:var(--green-50);overflow:hidden;}
 .def-linha .pista span{display:block;height:100%;border-radius:5px;background:var(--green-700);}
 .def-linha .pista.parte span{background:var(--amber);}
-.def-linha .pista.vazia{background:repeating-linear-gradient(45deg,#EEF2F0,#EEF2F0 4px,#F8FAF9 4px,#F8FAF9 8px);}
+.def-linha .pista.vazia{background:repeating-linear-gradient(45deg,#EDF1EB,#EDF1EB 4px,#F7F8F5 4px,#F7F8F5 8px);}
 .def-linha .vl{text-align:right;font-size:17px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;letter-spacing:-.3px;}
 .def-linha .vl.parte{color:var(--amber-ink);}
 .def-linha .vl.nm{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0;}
@@ -1109,7 +1148,7 @@
 .det-vinc button[disabled]{cursor:default;background:transparent;}
 .det-vinc .t{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.3;}
 .det-vinc .t i{font-style:normal;color:var(--muted);font-weight:500;margin-right:6px;font-variant-numeric:tabular-nums;}
-.det-vinc .k{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green-800);background:var(--green-50);border-radius:12px;padding:2px 8px;white-space:nowrap;}
+.det-vinc .k{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green-800);background:var(--green-50);border-radius:7px;padding:2px 8px;white-space:nowrap;}
 
 /* ═══ SÓ DA PÁGINA DE PROJETOS ═══ */
 /* 05 · três rankings, como em Cursos */
@@ -1126,7 +1165,7 @@
 .pl-tr .t{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pl-tr .t i{font-style:normal;color:var(--muted);font-weight:500;margin-right:8px;font-variant-numeric:tabular-nums;}
 .pl-th .r,.pl-tr .r{text-align:right;}
-.bt-mais{align-self:center;font:inherit;font-size:12.5px;font-weight:700;color:var(--green-700);background:#fff;border:1.5px solid var(--green-500);border-radius:10px;padding:7px 16px;cursor:pointer;}
+.bt-mais{align-self:center;font:inherit;font-size:12.5px;font-weight:700;color:var(--green-700);background:#fff;border:1.5px solid var(--green-500);border-radius:6px;padding:7px 16px;cursor:pointer;}
 .bt-mais:hover{background:var(--green-50);}
 .vinc-nums span{display:block;overflow:hidden;text-overflow:ellipsis;}
 
@@ -1140,28 +1179,28 @@
 .ts-tipo .ts-tx b{font-size:13px;color:var(--ink);}
 .ts-tipo .ts-tx b i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.3px;text-transform:uppercase;margin-left:6px;}
 .ts-tipo .ts-tx > span{font-size:11.5px;color:var(--muted);line-height:1.35;}
-.ts-tipo .ts-n{font-size:20px;font-weight:800;color:var(--green-900,#0C3B24);text-align:right;}
-.ts-tipo.vazio .ts-tx b,.ts-tipo.vazio .ts-n{color:#9AA8A2;}
+.ts-tipo .ts-n{font-size:20px;font-weight:800;color:var(--green-900,#103E32);text-align:right;}
+.ts-tipo.vazio .ts-tx b,.ts-tipo.vazio .ts-n{color:#87998D;}
 .ts-tipo.vazio .sq{opacity:.35;}
 .ts-exs{display:flex;flex-direction:column;gap:2px;margin-top:3px;}
 .ts-ex{font:inherit;font-size:11.5px;font-weight:600;color:var(--green-700);background:none;border:0;padding:0;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 .ts-ex:hover{text-decoration:underline;}
 /* 05 · catálogo por tipo */
 .cat-grupos{display:flex;flex-direction:column;gap:16px;}
-.cat-grupo{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px 16px;}
+.cat-grupo{background:#fff;border:1px solid var(--line);border-radius:7px;padding:14px 18px 16px;}
 .cat-cab{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
 .cat-cab .sq{width:12px;height:12px;border-radius:3px;}
 .cat-cab b{font-size:15px;color:var(--ink);}
 .cat-cab span.num{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted);}
 .cat-itens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
-.cat-it{font:inherit;text-align:left;display:flex;flex-direction:column;gap:3px;background:var(--green-50,#F2F8F4);border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;cursor:pointer;min-width:0;}
+.cat-it{font:inherit;text-align:left;display:flex;flex-direction:column;gap:3px;background:var(--green-50,#F7F8F5);border:1px solid var(--line-2);border-radius:7px;padding:10px 12px;cursor:pointer;min-width:0;}
 .cat-it:hover{border-color:var(--green-500);background:#fff;}
 .cat-it .t{font-size:13px;font-weight:700;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .cat-it .meta{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .cat-it .coord{font-size:11.5px;font-weight:600;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .cat-it .nums{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-top:2px;}
 .cat-it .nums b{font-size:14px;color:var(--ink);}
-.cat-it .nums .amb b{color:#8A6A00;}
+.cat-it .nums .amb b{color:#805B24;}
 .cat-fora{margin-top:12px;font-size:12.5px;color:var(--slate);}
 .cat-fora b{font-size:15px;color:var(--ink);}
 /* 06 · o que o registro não mostra */
@@ -1183,9 +1222,9 @@
 .ts-lin .ts-nm .sq{width:10px;height:10px;border-radius:3px;flex:none;}
 .ts-lin .ts-nm i{font-style:normal;color:var(--muted);margin-left:2px;}
 .ts-lin.nosso .ts-nm{color:var(--slate);}
-.ts-pista{height:10px;background:#F0F4F2;border-radius:5px;overflow:hidden;}
+.ts-pista{height:10px;background:#F7F8F5;border-radius:5px;overflow:hidden;}
 .ts-pista > span{display:block;height:100%;border-radius:5px;}
-.ts-v{font-size:17px;font-weight:800;color:var(--green-900,#0C3B24);text-align:right;}
+.ts-v{font-size:17px;font-weight:800;color:var(--green-900,#103E32);text-align:right;}
 .ts-rodape{display:flex;flex-direction:column;gap:4px;margin-top:12px;font-size:11.5px;line-height:1.4;color:var(--muted);}
 .ts-rodape b{color:var(--slate);font-weight:700;}
 @media (max-width: 700px){ .ts-lin{grid-template-columns:minmax(0,1fr) 70px 30px;} }
@@ -1193,9 +1232,9 @@
 /* ═══ SÓ DA PÁGINA DE PRODUTOS ═══ */
 /* 01 · vitrine dos formatos: a capa desenhada representa o formato */
 .vitrine{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;}
-.vt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 8px;border:1px solid var(--line-2);border-radius:14px;background:#fff;text-align:center;}
+.vt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 8px;border:1px solid var(--line-2);border-radius:7px;background:#fff;text-align:center;}
 .vt svg.capa-prod{width:40px;height:auto;margin-bottom:4px;filter:drop-shadow(0 2px 3px rgba(12,59,36,.10));}
-.vt b{font-size:18px;font-weight:800;color:var(--green-900,#0C3B24);line-height:1;}
+.vt b{font-size:18px;font-weight:800;color:var(--green-900,#103E32);line-height:1;}
 .vt span{font-size:11.5px;font-weight:600;color:var(--slate);line-height:1.25;}
 /* 05 · a capa do formato no lugar da foto */
 .pd-row .pd-capa{position:relative;display:flex;align-items:center;justify-content:center;width:40px;}
@@ -1214,63 +1253,68 @@
 
 /* vitrine no desenho de 16/11/2026: uma cor só, selo com o número no canto */
 .vt-cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--line);position:relative;}
-.vt-cab::after{content:'';position:absolute;left:0;bottom:-1px;width:64px;height:3px;border-radius:2px;background:#C8A038;}
+.vt-cab::after{content:'';position:absolute;left:0;bottom:-1px;width:64px;height:3px;border-radius:2px;background:#CFB17A;}
 .vt-resumo{font-size:12.5px;font-weight:600;color:var(--slate);white-space:nowrap;}
 .vitrine{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;}
-.vt{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 6px 12px;border:1px solid var(--line);border-radius:16px;background:#FBFDFC;text-align:center;}
-.vt .vt-n{position:absolute;top:8px;right:8px;min-width:30px;padding:3px 8px;border-radius:10px;background:#E6F2EB;color:#0C3B24;font-size:14px;font-weight:800;line-height:1.1;}
+.vt{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 6px 12px;border:1px solid var(--line);border-radius:7px;background:#FFFFFF;text-align:center;}
+.vt .vt-n{position:absolute;top:8px;right:8px;min-width:30px;padding:3px 8px;border-radius:6px;background:#E9EEE6;color:#103E32;font-size:14px;font-weight:800;line-height:1.1;}
 .vt svg.capa-prod{width:56px;height:auto;margin:0;filter:none;}
-.vt span{font-size:12.5px;font-weight:700;color:#0C3B24;line-height:1.2;}
+.vt span{font-size:12.5px;font-weight:700;color:#103E32;line-height:1.2;}
 .vt-rodape{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--slate);}
 .vt-rodape b{color:var(--ink);font-weight:800;}
 /* lado a lado com o gráfico (pedido de 16/11/2026): vitrine compacta, 7 por linha */
 #s-01 .vitrine{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;}
 @media (max-width: 1300px){ #s-01 .vitrine{grid-template-columns:repeat(5,minmax(0,1fr));} }
 @media (max-width: 999px){ #s-01 .vitrine{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));} }
-#s-01 .vt{padding:24px 4px 10px;gap:6px;border-radius:14px;}
+#s-01 .vt{padding:24px 4px 10px;gap:6px;border-radius:7px;}
 #s-01 .vt svg.capa-prod{width:44px;}
 #s-01 .vt .vt-n{top:6px;right:6px;font-size:12.5px;min-width:26px;padding:2px 7px;}
 #s-01 .vt span{font-size:11px;}
+
+  /* ── CONCEITO DO PROTÓTIPO "TRAMA · TIPOGRAFIA" (07/12/2026, a pedido) ──
+     A página vira uma leitura em capítulos: trilha + título serifado no topo,
+     capítulos numerados com título serifado, cartões com título e subtítulo
+     (sem ícone nem etiqueta), a cobertura como capítulo de método e a faixa
+     de fonte no pé. Nenhum número nem função mudou. */
+  /* O título do topo voltou ao antigo (07/12/2026, a pedido): "Eventos de
+     Extensão" em Manrope, com o filete verde. O resto do conceito fica. */
+  .sec-head{border-bottom:0;padding-bottom:0;}
+  .sec-head .tit{gap:10px;}
+  .sec-num{font-size:12px;font-weight:700;color:var(--cds-green);letter-spacing:.04em;}
+  .sec-head h2{font-family:var(--cds-font-editorial);font-weight:400;font-size:26px;letter-spacing:-.02em;line-height:1.15;color:var(--cds-forest);}
+  #s-visao .sec-head{margin-bottom:-4px;}
+  .headline .frase{font-family:var(--cds-font-editorial);font-weight:400;font-size:19px;letter-spacing:-.01em;color:var(--cds-forest);}
+  /* Cartões de cima no desenho do modelo: título em negrito (o que era a
+     etiqueta), subtítulo miúdo (o que era o rótulo), o número e a nota. */
+  .kpi .ic-tile{display:none;}
+  .kpi .k-top{gap:3px 6px;}
+  .kpi .k-top .tag{order:-1;flex-basis:100%;border:0;border-radius:0;padding:0;background:none;font-size:15px;font-weight:750;letter-spacing:-.01em;text-transform:none;color:var(--cds-forest);}
+  .kpi.ambar .k-top .tag{color:var(--cds-ochre);}
+  .kpi .k-lab{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--cds-muted);}
+  .kpi.ambar .k-lab{color:var(--cds-ochre);opacity:.85;}
+  .kpi .k-num{font-size:40px;font-weight:750;letter-spacing:-.045em;}
+  .kpi .k-chip{background:none;border:0;padding:0;font-size:13px;font-weight:600;color:var(--cds-muted);}
+  .kpi .k-linha{margin-top:6px;}
+  /* Capítulo 07: a cobertura vira cartão com título, e a fonte desce para a faixa do pé. */
+  .cov{flex-direction:column;align-items:stretch;gap:14px;padding:16px 20px;}
+  .cov-tt h3{font-size:15px;font-weight:750;color:var(--cds-forest);margin:0;}
+  .cov-tt p{font-size:12px;color:var(--cds-muted);margin:2px 0 0;}
+  .cov .r{align-self:flex-start;}
+  .fonte-pe{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;background:var(--cds-sub);border-left:3px solid var(--cds-gold);border-radius:6px;padding:9px 14px;font-size:11.5px;color:var(--cds-muted);}
+  .fonte-pe strong{color:var(--cds-forest);}
+  @media (max-width:999px){ .sec-head h2{font-size:23px;} }
 </style>
 <!-- O desenho de celular e tablet mora num arquivo so: responsivo.css.
      Entra DEPOIS do <style> da pagina de proposito: em empate de
      especificidade, quem vem depois vence, e assim ele nao precisa de
      !important em cada linha para corrigir o desenho de tela grande. -->
+<link rel="stylesheet" href="menu-lateral.css" />
 <link rel="stylesheet" href="responsivo.css" />
 </head>
 <body>
 
 <!-- SIDE NAV (drawer) -->
-<div class="nav-scrim" id="navScrim"></div>
-<aside class="sidenav" id="sidenav">
-  <div class="nav-head">
-    <div class="nav-brand">
-      <div class="nav-prod"><span>Observatório</span><span class="ac">da Extensão</span><span class="regua" aria-hidden="true"></span></div>
-    </div>
-    <button class="nav-close" id="navClose" aria-label="Fechar menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-  </div>
-  <nav class="nav-list">
-    <div class="nav-cap">Painéis</div>
-    <a class="nav-item" href="index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Visão Geral</span></a>
-    <a class="nav-item active" href="produtos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Produtos</span></a>
-    <a class="nav-item" href="indicadores.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span>Indicadores Brasileiros</span></a>
-    <a class="nav-item" href="curricularizacao.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"/><path d="m16 12 2 2 4-4"/><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344"/></svg><span>Curricularização</span></a>
-    <a class="nav-item" href="publicos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>Quem Faz e Para Quem</span></a>
-    <a class="nav-item" href="ods.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>ODS · Agenda 2030</span></a>
-    <div class="nav-cap">Agenda</div>
-                <a class="nav-item" href="feed.html"><i data-lucide="smartphone"></i><span>Feed da Extensão</span></a>
-                <div class="nav-cap">Modalidades</div>
-    <a class="nav-item" href="programas.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span>Programas</span></a>
-    <a class="nav-item" href="projetos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></svg><span>Projetos</span></a>
-    <a class="nav-item" href="cursos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>Cursos</span></a>
-    <a class="nav-item" href="eventos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span>Eventos</span></a>
-    <a class="nav-item" href="servicos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Prestação de Serviços</span></a>
-    <div class="nav-cap">Gestão</div>
-    <a class="nav-item" href="relatorios.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Relatórios</span></a>
-    <a class="nav-item" href="https://observatorio-extensao-production.up.railway.app/area/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Área restrita</span></a>
-  </nav>
-  <div class="nav-foot"><img class="nav-marca" src="logo-proex-branco-horizontal.svg" width="773" height="259" alt="PROEX — Pró-Reitoria de Extensão da UFRA" /><div class="nav-inst">Universidade Federal Rural da Amazônia</div></div>
-</aside>
+<script src="menu-lateral.js"></script>
 
 <div class="page">
 
@@ -1278,14 +1322,17 @@
   <div class="capa">
     <div class="capa-in">
       <div class="brand">
-        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4E2F" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#103E32" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+        <div class="brand-bar"></div>
         <div>
           <div class="title-row"><h1>Produtos da Extensão</h1><span class="pill-dev">EM DESENVOLVIMENTO</span></div>
+          <div class="sub">O que a extensão produz, em que formato, quem faz e onde</div>
         </div>
       </div>
       <div class="topo-right">
-        <div class="sync">SIGAA · sincronizado<br /><strong id="meta-atualizado">—</strong></div>
-        <a class="btn-export" href="feed.html" title="Feed da Extensão — os cursos e eventos em cartaz" style="text-decoration:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg> Feed</a><button class="btn-export" id="btn-export"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Exportar</button>
+        <div class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><div><div class="k">Fonte</div><div class="v">SIGAA</div></div></div>
+        <div class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><div><div class="k">Atualizado</div><div class="v num" id="meta-atualizado">—</div></div></div>
+        <a class="btn-export cds-btn discovery" href="feed.html" title="Feed da Extensão — os cursos e eventos em cartaz" style="text-decoration:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg> Feed da Extensão ↗</a><button class="btn-export cds-btn" id="btn-export"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Exportar</button>
       </div>
     </div>
   </div>
@@ -1311,6 +1358,19 @@
           </div>
         </div>
       </div>
+      <!-- Atalhos para as seções (Confluência, 07/12/2026, a pedido): ficam na
+           barra que gruda, então valem de qualquer ponto da página. O da seção
+           que está na tela fica marcado. -->
+      <nav class="atalhos" id="atalhos" aria-label="Ir para a seção">
+        <a href="#s-visao">Síntese</a>
+        <a href="#s-01">O que produz</a>
+        <a href="#s-02">Pessoas</a>
+        <a href="#s-03">Características</a>
+        <a href="#s-04">Territórios</a>
+        <a href="#s-05">Quem produz</a>
+        <a href="#s-06">Definição</a>
+        <a href="#s-cobertura">Método</a>
+      </nav>
     </div>
   </div>
 
@@ -1327,6 +1387,7 @@
 
     <!-- KPIs -->
     <section id="s-visao">
+      <div class="sec-head"><div class="tit"><span class="sec-num">01</span><h2>Síntese dos produtos</h2></div></div>
       <div class="modo-ano" id="modo-ano"><span class="tx" id="modo-tx"></span><div class="seg-terr" id="seg-modo"><button type="button" data-modo="exec">Em execução</button><button type="button" data-modo="cad">Cadastrados no ano</button></div></div>
       <div class="headline">
         <div class="l"><span class="eyebrow" id="hl-eyebrow">Ciclo —</span><span class="frase" id="hl-frase">—</span></div>
@@ -1344,17 +1405,17 @@
           <div class="h-foot" id="hero-foot">—</div>
         </div>
         <div class="kpi ambar">
-          <div class="k-top"><span class="ic-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="k-lab">Alcance declarado por produto</span><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler o alcance declarado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="nota-pub"></span></span></div>
+          <div class="k-top"><span class="ic-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="k-lab">Alcance declarado por produto</span><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler o alcance declarado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="nota-pub"></span></span><span class="tag ambar">Inserção social</span></div>
           <div class="k-linha"><span class="k-num num" id="kpi-pub">—</span><span class="k-chip num" id="kpi-pub-un">pessoas por produto</span></div>
           <div class="k-delta num" id="kpi-pub-delta"></div>
         </div>
         <div class="kpi">
-          <div class="k-top"><span class="ic-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span class="k-lab">Produtos por 100 ações</span><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler produtos por 100 ações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="nota-fora"></span></span></div>
+          <div class="k-top"><span class="ic-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span class="k-lab">Produtos por 100 ações</span><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler produtos por 100 ações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="nota-fora"></span></span><span class="tag">Produção acadêmica</span></div>
           <div class="k-linha"><span class="k-num num" id="kpi-fora">—</span><span class="k-chip num" id="kpi-fora-un">por 100 ações</span></div>
           <div class="k-delta num" id="kpi-fora-delta"></div>
         </div>
         <div class="kpi">
-          <div class="k-top"><span class="ic-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><span class="k-lab">Estudantes na equipe</span><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler estudantes na equipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="nota-est"></span></span></div>
+          <div class="k-top"><span class="ic-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><span class="k-lab">Estudantes na equipe</span><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler estudantes na equipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="nota-est"></span></span><span class="tag">Formação discente</span></div>
           <div class="k-linha"><span class="k-num num" id="kpi-est">—</span><span class="k-chip num" id="kpi-est-un">da equipe</span></div>
           <div class="k-delta num" id="kpi-est-delta"></div>
         </div>
@@ -1364,7 +1425,7 @@
     <!-- 01 -->
     <section id="s-01">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">01</span><h2>O que a extensão produz</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler esta seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">Produto é o que a ação de extensão deixa para difundir o conhecimento — cartilha, livro, vídeo, jogo (FORPROEX, 2007). <strong>Não é ação</strong>: fica fora de todas as contas de ações do painel.<br><br>O SIGAA registra o tipo do produto com a lista do FORPROEX. A página agrupa esses tipos em quatro <strong>famílias</strong> — materiais educativos, publicações, audiovisual e mídia, outros — e mostra cada formato com uma capa desenhada, porque o SIGAA não guarda imagem do produto.<br><br><strong>Contagem:</strong> ano do cadastro, o do código (PD071-2025 é de 2025).</span></span></div>
+        <div class="tit"><span class="sec-num">02</span><h2>O que a extensão produz</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler esta seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">Produto é o que a ação de extensão deixa para difundir o conhecimento — cartilha, livro, vídeo, jogo (FORPROEX, 2007). <strong>Não é ação</strong>: fica fora de todas as contas de ações do painel.<br><br>O SIGAA registra o tipo do produto com a lista do FORPROEX. A página agrupa esses tipos em quatro <strong>famílias</strong> — materiais educativos, publicações, audiovisual e mídia, outros — e mostra cada formato com uma capa desenhada, porque o SIGAA não guarda imagem do produto.<br><br><strong>Contagem:</strong> ano do cadastro, o do código (PD071-2025 é de 2025).</span></span></div>
       </div>
       <div class="g-carteira">
         <div class="card serie-card">
@@ -1382,7 +1443,7 @@
     <!-- 02 -->
     <section id="s-02">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">02</span><h2>Quem chega e quem leva</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler esta seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="note-02">Participantes vêm da “Lista de Participantes”; membros de equipe vêm da tela “Selecionar Membros da Ação”.</span></span></div>
+        <div class="tit"><span class="sec-num">03</span><h2>Quem chega e quem leva</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler esta seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="note-02">Participantes vêm da “Lista de Participantes”; membros de equipe vêm da tela “Selecionar Membros da Ação”.</span></span></div>
       </div>
       <div class="g-quem">
         <div class="card quem">
@@ -1407,9 +1468,8 @@
           </div>
         </div>
         <div class="card quem pd-card" id="pd-card">
-          <div class="head"><div><div class="card-tt">Perfil discente<span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler este cartão"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao esq" role="tooltip" id="pf-metodo"></span></span></div><div class="card-sub">Discentes de graduação das equipes de produtos</div></div></div>
+          <div class="head"><div><div class="card-tt">Perfil discente<span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler este cartão"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao esq" role="tooltip" id="pf-metodo"></span></span></div><div class="card-sub" id="pd-sub">Discentes de graduação das equipes de produtos</div></div></div>
           <div class="pd-blocos" id="pd-blocos"></div>
-          <div class="base-nota" id="pd-base">—</div>
         </div>
       </div>
     </section>
@@ -1417,7 +1477,7 @@
     <!-- 03 -->
     <section id="s-03" class="sec-quebra">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">03</span><h2>Quanto duram, para quem e sobre o quê</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler esta seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="note-03">Duração e situação vêm do SIGAA. Público-alvo, ODS e área temática são declarados na proposta, não verificados: um produto pode declarar vários, então os totais somam mais que o número de produtos.</span></span></div>
+        <div class="tit"><span class="sec-num">04</span><h2>Quanto duram, para quem e sobre o quê</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler esta seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="note-03">Duração e situação vêm do SIGAA. Público-alvo, ODS e área temática são declarados na proposta, não verificados: um produto pode declarar vários, então os totais somam mais que o número de produtos.</span></span></div>
       </div>
       <div class="g-forma">
         <div class="card forma">
@@ -1456,7 +1516,7 @@
     <!-- 04 -->
     <section id="s-04" class="sec-quebra">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">04</span><h2>Onde os produtos acontecem</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler esta seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="note-04"></span></span></div>
+        <div class="tit"><span class="sec-num">05</span><h2>Onde os produtos acontecem</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler esta seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="note-04"></span></span></div>
       </div>
       <div class="g-onde">
         <div class="card onde">
@@ -1490,7 +1550,7 @@
     <!-- 05 -->
     <section id="s-05" class="sec-quebra">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">05</span><h2>Quem mais produz</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler esta seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="note-05">Três rankings. O primeiro é de <strong>coordenações</strong>, com as capas dos formatos que cada uma produziu; clique numa coordenação para ver só os produtos dela nos outros dois. Clique num produto para abrir o detalhe.<br><br>As visitas registradas como produto ficam na conta da página, mas não entram nos rankings.</span></span></div>
+        <div class="tit"><span class="sec-num">06</span><h2>Quem mais produz</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler esta seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="note-05">Três rankings. O primeiro é de <strong>coordenações</strong>, com as capas dos formatos que cada uma produziu; clique numa coordenação para ver só os produtos dela nos outros dois. Clique num produto para abrir o detalhe.<br><br>As visitas registradas como produto ficam na conta da página, mas não entram nos rankings.</span></span></div>
         <label class="busca-mun busca-coord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="busca-coord" placeholder="Buscar coordenador ou título" autocomplete="off"></label>
       </div>
       <div class="coord-aviso" id="coord-aviso"></div>
@@ -1514,7 +1574,7 @@
     <!-- 06 -->
     <section id="s-06" class="sec-quebra">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">06</span><h2>O produto diante da definição</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler esta seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip"><strong>A definição adotada pelo Observatório (15/11/2026):</strong> produto de extensão é a publicação ou o produto acadêmico que nasce de uma ação de extensão para difundir o conhecimento — cartilha, livro, vídeo, jogo, programa de rádio. Não é ação: é o que a ação deixa. Ao contrário do serviço, resulta num bem que permanece e circula.<br><br>FORPROEX, <em>Extensão Universitária: Organização e Sistematização</em> (2007, cap. 6).<br><br>Esta seção não reclassifica nenhum produto: mostra, elemento por elemento, o que o registro do SIGAA permite conferir.</span></span></div>
+        <div class="tit"><span class="sec-num">07</span><h2>O produto diante da definição</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler esta seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip"><strong>A definição adotada pelo Observatório (15/11/2026):</strong> produto de extensão é a publicação ou o produto acadêmico que nasce de uma ação de extensão para difundir o conhecimento — cartilha, livro, vídeo, jogo, programa de rádio. Não é ação: é o que a ação deixa. Ao contrário do serviço, resulta num bem que permanece e circula.<br><br>FORPROEX, <em>Extensão Universitária: Organização e Sistematização</em> (2007, cap. 6).<br><br>Esta seção não reclassifica nenhum produto: mostra, elemento por elemento, o que o registro do SIGAA permite conferir.</span></span></div>
       </div>
       <div class="g-def">
         <div class="card def-card">
@@ -1535,8 +1595,11 @@
       </div>
     </section>
 
-    <!-- COBERTURA -->
+    <!-- 07 · METODOLOGIA E QUALIDADE (cobertura da base) -->
+    <section id="s-cobertura">
+    <div class="sec-head"><div class="tit"><span class="sec-num">08</span><h2>Metodologia e qualidade</h2></div></div>
     <div class="cov">
+      <div class="cov-tt"><h3>Cobertura da base</h3><p>Quanto do SIGAA já foi lido e de quantos produtos a tela completa foi lida</p></div>
       <div class="l">
         <div class="cov-row">
           <span class="lab">Ações detalhadas no SIGAA</span>
@@ -1553,6 +1616,8 @@
       </div>
       <span class="r"><span id="cov-periodo">—</span><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler as barras de cobertura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao esq" role="tooltip">A primeira barra mede quanto do que está no SIGAA já foi lido. A segunda mede de quantos produtos o robô já leu a tela no SIGAA — é dela que vêm o alcance declarado e a tiragem.</span></span></span>
     </div>
+    <div class="fonte-pe"><span><strong>Fonte: SIGAA</strong> · ficha das ações, listas de participantes e equipes · cruzamento com as bases de docentes, técnicos e discentes</span><span>Observatório da Extensão · PROEX/UFRA</span></div>
+    </section>
 
   </div>
 </div>
@@ -1585,15 +1650,50 @@
   // cálculo usa programas.js com o tipo PROJETO, com teste. Comentários
   // herdados que citam números de eventos falam de Eventos.
 
-  // menu lateral (gaveta) — abrir/fechar com persistência
+
+  // Atalhos das seções: rolagem suave até a seção e marca a que está na tela.
   (function(){
-    const nav = document.getElementById('sidenav'), scrim = document.getElementById('navScrim');
-    const open = v => { nav.classList.toggle('open', v); scrim.classList.toggle('open', v); try{ localStorage.setItem('oe_nav_open', v ? '1' : '0'); }catch(e){} };
-    document.getElementById('menuBtn').addEventListener('click', () => open(!nav.classList.contains('open')));
-    document.getElementById('navClose').addEventListener('click', () => open(false));
-    scrim.addEventListener('click', () => open(false));
-    document.addEventListener('keydown', e => { if(e.key === 'Escape') open(false); });
-    try{ if(localStorage.getItem('oe_nav_open') === '1') open(true); }catch(e){}
+    const nav = document.getElementById('atalhos'); if (!nav) return;
+    const links = [...nav.querySelectorAll('a')];
+    const alvos = links.map((a) => document.querySelector(a.getAttribute('href')));
+    nav.addEventListener('click', (e) => {
+      const a = e.target.closest('a'); if (!a) return;
+      const el = document.querySelector(a.getAttribute('href')); if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', location.pathname + location.search + a.getAttribute('href'));
+    });
+    let pedido = 0;
+    const marcar = () => {
+      pedido = 0;
+      const topo = document.querySelector('.topo');
+      const linha = (topo ? topo.getBoundingClientRect().bottom : 0) + 40;
+      let i = 0;
+      alvos.forEach((el, k) => { if (el && el.getBoundingClientRect().top <= linha) i = k; });
+      // A cobertura fica no pé e nunca chega ao topo: inteira na tela, é ela.
+      const ult = alvos[alvos.length - 1];
+      if (ult && ult.getBoundingClientRect().bottom <= window.innerHeight + 2) i = alvos.length - 1;
+      links.forEach((a, k) => {
+        const era = a.classList.contains('on');
+        a.classList.toggle('on', k === i);
+        if (k === i) {
+          a.setAttribute('aria-current', 'true');
+          // No celular a fileira desliza para o lado: traz o marcado para a vista.
+          if (!era && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+        } else a.removeAttribute('aria-current');
+      });
+    };
+    const agenda = () => { if (!pedido) pedido = requestAnimationFrame(marcar); };
+    // No celular a barra gruda recuada: sobe a altura dos filtros e deixa só os atalhos.
+    const recuo = () => {
+      const estreita = window.innerWidth < 1000;
+      document.documentElement.style.setProperty('--topo-recuo', estreita ? -nav.offsetTop + 'px' : '0px');
+      agenda();
+    };
+    window.addEventListener('scroll', agenda, { passive: true });
+    window.addEventListener('resize', recuo);
+    recuo();
+    setTimeout(recuo, 800);   // os filtros ganham as opções depois que os dados chegam
   })();
 
   // Folga do ímã de rolagem: a altura real da barra de recortes que gruda no
@@ -1603,7 +1703,10 @@
     const medir = () => {
       const topo = document.querySelector('.topo');
       const gruda = topo && getComputedStyle(topo).position === 'sticky';
-      const folga = (gruda ? topo.offsetHeight : 0) + 14;
+      // No celular só a fileira de atalhos fica na tela (a barra gruda recuada).
+      const nav = document.getElementById('atalhos');
+      const visivel = window.innerWidth < 1000 && nav ? nav.offsetHeight : (topo ? topo.offsetHeight : 0);
+      const folga = (gruda ? visivel : 0) + 14;
       document.documentElement.style.setProperty('--snap-topo', folga + 'px');
     };
     medir();
@@ -1640,7 +1743,7 @@
   const tipoEspTxt = t => t ? titulo(t) : '';
   const taxaDe = ev => null;  // produto não tem lista de participantes
   const NOME_TIPO = { 'EVENTO':'eventos', 'CURSO':'cursos', 'PROJETO':'produtos', 'PRESTAÇÃO DE SERVIÇOS':'prestações de serviço', 'PRODUTO':'produtos', 'PROGRAMA':'programas', 'OUTRO':'outras' };
-  const COR_TIPO = { 'PROJETO':'#15683E', 'EVENTO':'#22965A', 'CURSO':'#7CC59C', 'PRESTAÇÃO DE SERVIÇOS':'#4E7D96', 'PRODUTO':'#C9A227', 'PROGRAMA':'#0C3B24', 'OUTRO':'#C7D3CD' };
+  const COR_TIPO = { 'PROJETO':'#216B50', 'EVENTO':'#4F8A72', 'CURSO':'#7FA898', 'PRESTAÇÃO DE SERVIÇOS':'#315D65', 'PRODUTO':'#CFB17A', 'PROGRAMA':'#103E32', 'OUTRO':'#CFDDD5' };
   const ORDEM_TIPO = ['PROJETO','EVENTO','CURSO','PRESTAÇÃO DE SERVIÇOS','PRODUTO','PROGRAMA','OUTRO'];
   let TIPOS_DE = {};          // código → tipo, de todas as ações do painel
   let ACAO_DE = {};           // código → ação (para abrir o detalhe)
@@ -1942,7 +2045,7 @@
     const ALT_BARRA=76;                // altura máxima de uma barra
     const LINHA_BAIXO=140, LINHA_TOPO=46;
     const Y_ANO=218;
-    if (!serie.length || !serie.some(p=>p.eventos)){ svg.innerHTML=`<text x="${W/2}" y="178" text-anchor="middle" font-size="18" fill="#5F6E68">Sem produtos para os recortes selecionados.</text>`; return; }
+    if (!serie.length || !serie.some(p=>p.eventos)){ svg.innerHTML=`<text x="${W/2}" y="178" text-anchor="middle" font-size="18" fill="#536B5F">Sem produtos para os recortes selecionados.</text>`; return; }
     // A largura maxima da barra era 92 unidades fixas, calibrada quando o viewBox
     // tinha 1000 de largura. Agora que W acompanha o cartao, ela vira uma fracao
     // de W — 9,2%, que e o mesmo 92 de antes — senao a barra encolhe em relacao
@@ -1956,41 +2059,41 @@
     // As duas legendas moram no canto superior direito, empilhadas: é a única
     // faixa vertical livre em qualquer recorte.
     const cap=(y,txt,cor)=>`<text x="${W-padR}" y="${y}" text-anchor="end" font-size="15" font-weight="700" letter-spacing="1" fill="${cor}">${txt}</text>`;
-    let s=`<defs><pattern id="hachura" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#F4F8F6"/><rect width="3.4" height="8" fill="#DDE8E2"/></pattern></defs>`;
-    s+=cap(16,'PARTICIPAÇÕES REGISTRADAS','#A0885F');
-    s+=cap(33,'EVENTOS REALIZADOS','#7D8F87');
+    let s=`<defs><pattern id="hachura" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#F7F8F5"/><rect width="3.4" height="8" fill="#E9EEE6"/></pattern></defs>`;
+    s+=cap(16,'PARTICIPAÇÕES REGISTRADAS','#CFB17A');
+    s+=cap(33,'EVENTOS REALIZADOS','#87998D');
 
     // chão
-    s+=`<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#DCE4E0" stroke-width="2"/>`;
+    s+=`<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#DDD5C8" stroke-width="2"/>`;
 
     // as barras entram ANTES da linha para ficarem por baixo dela
     serie.forEach((p,i)=>{
       const sel=p.ano===anoSel, parcial=p.ano===DADOS.anoParcial;
       const h=hEv(p.eventos), yt=BASE-h;
-      const fill = parcial ? 'url(#hachura)' : (sel ? '#15683E' : '#CFE5D8');
-      s+=`<rect x="${(x(i)-bw/2).toFixed(1)}" y="${yt.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="8" fill="${fill}"${parcial?' stroke="#DDE8E2" stroke-width="1.5"':''}><title>${p.ano}: ${fmt(p.eventos)} produtos</title></rect>`;
+      const fill = parcial ? 'url(#hachura)' : (sel ? '#216B50' : '#CFDDD5');
+      s+=`<rect x="${(x(i)-bw/2).toFixed(1)}" y="${yt.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="8" fill="${fill}"${parcial?' stroke="#E9EEE6" stroke-width="1.5"':''}><title>${p.ano}: ${fmt(p.eventos)} produtos</title></rect>`;
       const dentro = h>32;
-      s+=`<text x="${x(i).toFixed(1)}" y="${(dentro? yt+24 : yt-9).toFixed(1)}" text-anchor="middle" font-size="${sel?25:21}" font-weight="700" fill="${parcial?'#5F6E68':(sel&&dentro?'#fff':'#0F4E2F')}">${fmt(p.eventos)}</text>`;
+      s+=`<text x="${x(i).toFixed(1)}" y="${(dentro? yt+24 : yt-9).toFixed(1)}" text-anchor="middle" font-size="${sel?25:21}" font-weight="700" fill="${parcial?'#536B5F':(sel&&dentro?'#fff':'#103E32')}">${fmt(p.eventos)}</text>`;
     });
 
     // a linha por cima
     let pts='';
     serie.forEach((p,i)=>{ if(p.classificado) pts+=`${x(i).toFixed(1)},${yPt(p.part).toFixed(1)} `; });
-    if (pts.trim()) s+=`<polyline points="${pts.trim()}" fill="none" stroke="#8A6A1E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (pts.trim()) s+=`<polyline points="${pts.trim()}" fill="none" stroke="#805B24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
     serie.forEach((p,i)=>{
       const sel=p.ano===anoSel;
-      if (!p.classificado){ s+=`<text x="${x(i).toFixed(1)}" y="${LINHA_BAIXO-14}" text-anchor="middle" font-size="15" font-weight="600" fill="#8A6A1E">sem classificação</text>`; return; }
+      if (!p.classificado){ s+=`<text x="${x(i).toFixed(1)}" y="${LINHA_BAIXO-14}" text-anchor="middle" font-size="15" font-weight="600" fill="#805B24">sem classificação</text>`; return; }
       const cy=yPt(p.part);
-      s+= sel ? `<circle cx="${x(i).toFixed(1)}" cy="${cy.toFixed(1)}" r="9" fill="#C9A227" stroke="#8A6A1E" stroke-width="2.4"><title>${p.ano}: ${fmt(p.part)} participações</title></circle>`
-              : `<circle cx="${x(i).toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="#fff" stroke="#8A6A1E" stroke-width="2.6"><title>${p.ano}: ${fmt(p.part)} participações</title></circle>`;
-      s+=`<text x="${x(i).toFixed(1)}" y="${(cy-16).toFixed(1)}" text-anchor="middle" font-size="${sel?22:19}" font-weight="700" fill="#8A6A1E">${fmt(p.part)}</text>`;
+      s+= sel ? `<circle cx="${x(i).toFixed(1)}" cy="${cy.toFixed(1)}" r="9" fill="#CFB17A" stroke="#805B24" stroke-width="2.4"><title>${p.ano}: ${fmt(p.part)} participações</title></circle>`
+              : `<circle cx="${x(i).toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="#fff" stroke="#805B24" stroke-width="2.6"><title>${p.ano}: ${fmt(p.part)} participações</title></circle>`;
+      s+=`<text x="${x(i).toFixed(1)}" y="${(cy-16).toFixed(1)}" text-anchor="middle" font-size="${sel?22:19}" font-weight="700" fill="#805B24">${fmt(p.part)}</text>`;
     });
 
     // eixo de anos
     serie.forEach((p,i)=>{
       const sel=p.ano===anoSel, parcial=p.ano===DADOS.anoParcial;
-      s+=`<text x="${x(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${sel?18:17}" font-weight="${sel?700:600}" fill="${sel?'#0C3B24':'#5F6E68'}">${p.ano}</text>`;
-      if (parcial) s+=`<text x="${x(i).toFixed(1)}" y="${Y_ANO+16}" text-anchor="middle" font-size="14" font-weight="600" fill="#7D8F87">parcial</text>`;
+      s+=`<text x="${x(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${sel?18:17}" font-weight="${sel?700:600}" fill="${sel?'#103E32':'#536B5F'}">${p.ano}</text>`;
+      if (parcial) s+=`<text x="${x(i).toFixed(1)}" y="${Y_ANO+16}" text-anchor="middle" font-size="14" font-weight="600" fill="#87998D">parcial</text>`;
     });
     svg.innerHTML=s;
   }
@@ -2022,27 +2125,27 @@
     const n = serie.length, faixa = (W - padL - padR) / n, cx = i => padL + faixa * (i + 0.5);
     const y = v => (v / max) * (BASE - TOPO);
     $('serie-leg').innerHTML = `<span><span class="sq" style="background:var(--green-700)"></span>cadastrados no ano</span>`
-      + (DADOS.anoParcial ? `<span><span class="sq" style="background:#9ED3B5"></span>em execução no ano</span>` : '');
+      + (DADOS.anoParcial ? `<span><span class="sq" style="background:#A7C2B5"></span>em execução no ano</span>` : '');
     setText('serie-metodo', 'Em cada ano, duas barras: a escura conta os produtos pelo ano do CADASTRO, o do código; a clara, os produtos EM EXECUÇÃO naquele ano — vigência cruzando o ano, cadastrados em qualquer ano. A clara é o estoque de produtos vivos. Os recortes de campus, área, público e ODS valem para a série toda.');
-    let s = `<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#DCE4E0" stroke-width="2"/>`;
+    let s = `<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#DDD5C8" stroke-width="2"/>`;
     serie.forEach((p, i) => {
       const on = p.ano === d.ano, dupla = p.exec != null;
       const bw = Math.min(64, faixa * (dupla ? 0.3 : 0.46));
       const barra = (x, v, cor, rot, destaque) => {
         const h = y(v);
         let t = `<rect x="${(x - bw/2).toFixed(1)}" y="${(BASE-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h, v ? 2 : 0).toFixed(1)}" rx="5" fill="${cor}"><title>${p.ano}: ${plural(v,'produto','produtos')} ${rot}</title></rect>`;
-        t += `<text x="${x.toFixed(1)}" y="${(BASE-h-8).toFixed(1)}" text-anchor="middle" font-size="${destaque?20:16}" font-weight="700" fill="${destaque?'#0C3B24':'#5F6E68'}">${fmt(v)}</text>`;
+        t += `<text x="${x.toFixed(1)}" y="${(BASE-h-8).toFixed(1)}" text-anchor="middle" font-size="${destaque?20:16}" font-weight="700" fill="${destaque?'#103E32':'#536B5F'}">${fmt(v)}</text>`;
         return t;
       };
       if (dupla){
         const gap = bw * 0.6;
-        s += barra(cx(i) - gap, p.cadastrados, on && d.modo==='cad' ? '#15683E' : '#5E9C7B', 'cadastrados', on && d.modo==='cad');
-        s += barra(cx(i) + gap, p.exec, on && d.modo==='exec' ? '#7CC59C' : '#C7E2D3', 'em execução', on && d.modo==='exec');
+        s += barra(cx(i) - gap, p.cadastrados, on && d.modo==='cad' ? '#216B50' : '#4F8A72', 'cadastrados', on && d.modo==='cad');
+        s += barra(cx(i) + gap, p.exec, on && d.modo==='exec' ? '#7FA898' : '#CFDDD5', 'em execução', on && d.modo==='exec');
       } else {
-        s += barra(cx(i), p.cadastrados, on ? '#15683E' : '#CFE5D8', 'cadastrados', on);
+        s += barra(cx(i), p.cadastrados, on ? '#216B50' : '#CFDDD5', 'cadastrados', on);
       }
-      s += `<text x="${cx(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${on?17:16}" font-weight="${on?700:600}" fill="${on?'#0C3B24':'#5F6E68'}">${p.ano}</text>`;
-      if (p.ano === DADOS.anoParcial) s += `<text x="${cx(i).toFixed(1)}" y="${Y_SUB}" text-anchor="middle" font-size="13" font-weight="600" fill="#7D8F87">em andamento</text>`;
+      s += `<text x="${cx(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${on?17:16}" font-weight="${on?700:600}" fill="${on?'#103E32':'#536B5F'}">${p.ano}</text>`;
+      if (p.ano === DADOS.anoParcial) s += `<text x="${cx(i).toFixed(1)}" y="${Y_SUB}" text-anchor="middle" font-size="13" font-weight="600" fill="#87998D">em andamento</text>`;
     });
     svg.innerHTML = s;
   }
@@ -2052,7 +2155,7 @@
     const body = $('qp-body');
     setText('note-02', 'O produto não tem lista de participantes no SIGAA: quem aparece aqui é quem o conduz. Membros de equipe vêm da tela “Selecionar Membros da Ação”.<br><br>“Técnicos” é a categoria que o SIGAA chama de <strong>Servidor/TAE</strong>.');
     if (!ev.total){ body.innerHTML = '<div class="empty">Sem produtos no recorte.</div>'; setText('qp-base',''); setText('qp-metodo',''); return; }
-    const e = ev.equipe, CORES = ['#7CC59C', '#22965A', '#15683E', '#0C3B24'];
+    const e = ev.equipe, CORES = ['#7FA898', '#4F8A72', '#216B50', '#103E32'];
     body.innerHTML = `<div class="eq-topo"><b class="num">${fmt(e.mediana)}</b><span>pessoas por produto (mediana) · a maior equipe tem ${fmt(e.maior)}</span></div>`
       + '<div class="pirulito">'
       + e.faixas.map((f, i) => { const pc = ev.total ? f.n / ev.total * 100 : 0;
@@ -2074,7 +2177,7 @@
   function renderSituacao(ev){
     const el = $('sit-body');
     if (!ev.total){ el.innerHTML = '<div class="empty">Sem produtos no recorte.</div>'; return; }
-    const s = ev.situacao, cats = [['execucao','Em execução','#15683E','#fff'],['concluida','Concluído','#9ED3B5','#0C3B24']];
+    const s = ev.situacao, cats = [['execucao','Em execução','#216B50','#fff'],['concluida','Concluído','#A7C2B5','#103E32']];
     el.innerHTML = `<div class="fmt-barra">${cats.filter(c=>s[c[0]]).map(c=>{ const pc=s[c[0]]/ev.total*100; return `<div style="width:${pc.toFixed(1)}%;background:${c[2]};color:${c[3]}">${pc>=12?'<span>'+pctBR(pc)+'</span>':''}</div>`; }).join('')}</div>`
       + `<div class="fmt-lista">${cats.map(c=>`<div class="fmt-linha"><span class="sq" style="background:${c[2]}"></span><span class="nm">${c[1]}<i>${pctBR(s[c[0]]/ev.total*100)} dos produtos</i></span><span class="qt num">${plural(s[c[0]],'produto','produtos')}</span></div>`).join('')}</div>`;
     cortarRotulosQueNaoCabem(el);
@@ -2107,7 +2210,7 @@
     const progs = {}; d.dentro.forEach(a => (PROGRAMA_DE[a.cod] || []).forEach(p => { progs[p] = (progs[p] || 0) + 1; }));
     const lista = Object.entries(progs).sort((x, y) => y[1] - x[1]).slice(0, 4);
     el.innerHTML = `<div class="vinc-topo"><b class="num">${pctBR(pc)}</b><span>${fmt(n)} de ${plural(ev.total, 'produto faz', 'produtos fazem')} parte de algum programa</span></div>`
-      + `<div class="fmt-barra"><div style="width:${pc.toFixed(1)}%;background:#0C3B24;color:#fff">${pc >= 12 ? '<span>' + pctBR(pc) + '</span>' : ''}</div><div style="width:${(100 - pc).toFixed(1)}%;background:#DCE4E0;color:#3F4F49">${100 - pc >= 12 ? '<span>isolados ' + pctBR(100 - pc) + '</span>' : ''}</div></div>`
+      + `<div class="fmt-barra"><div style="width:${pc.toFixed(1)}%;background:#103E32;color:#fff">${pc >= 12 ? '<span>' + pctBR(pc) + '</span>' : ''}</div><div style="width:${(100 - pc).toFixed(1)}%;background:#DDD5C8;color:#536B5F">${100 - pc >= 12 ? '<span>isolados ' + pctBR(100 - pc) + '</span>' : ''}</div></div>`
       + (lista.length ? `<div class="vinc-nums">${lista.slice(0, 3).map(([p, k]) => { const a = ACAO_DE[p]; return `<div title="${esc(a ? a.tit : p)}"><b class="num">${fmt(k)}</b><span>${esc(p)} · ${esc(a ? a.tit.slice(0, 40) + (a.tit.length > 40 ? '…' : '') : '')}</span></div>`; }).join('')}</div>` : '')
       + `<div class="vinc-avulsa">O resto é <b>produto isolado</b>, como a definição permite. A lista vem da tela de cada programa no SIGAA ("Ações Vinculadas ao PROGRAMA").</div>`;
     cortarRotulosQueNaoCabem(el);
@@ -2178,7 +2281,7 @@
     setText('def-base', `Total: ${plural(ev.total,'produto','produtos')} ${d.modo==='exec'?'em execução em':'cadastrados em'} ${d.ano}${temRecorte()?' no recorte':''}. Verde = presente em 95% ou mais; âmbar = presente, mas não em todos. Tela do SIGAA lida para ${fmt(pu.lidos)} deles.`);
 
     const F = ev.fin, nF = ev.total, B = ev.bolsas;
-    const cats = [['E','Recurso externo','#15683E','#fff'],['IE','Interno e externo','#2E9F64','#fff'],['I','Recurso interno','#7CC59C','#0C3B24'],['A','Autofinanciado','#DCE4E0','#3F4F49'],['ni','Não informado','#F0F3F1','#566761']];
+    const cats = [['E','Recurso externo','#216B50','#fff'],['IE','Interno e externo','#4F8A72','#fff'],['I','Recurso interno','#7FA898','#103E32'],['A','Autofinanciado','#DDD5C8','#536B5F'],['ni','Não informado','#F7F8F5','#536B5F']];
     $('fin-body').innerHTML = `<div class="def-big"><b class="num">${pctBR(F.A/nF*100)}</b><span>autofinanciados · ${fmt(F.A)} de ${plural(nF,'produto','produtos')}</span></div>`
       + `<div class="fmt-barra">${cats.filter(c=>F[c[0]]>0).map(c=>{ const pc=F[c[0]]/nF*100; return `<div style="width:${pc.toFixed(1)}%;background:${c[2]};color:${c[3]}">${pc>=12?'<span>'+pctBR(pc)+'</span>':''}</div>`; }).join('')}</div>`
       + `<div class="faixa-leg">${cats.filter(c=>F[c[0]]>0).map(c=>`<span><span class="sq" style="background:${c[2]}"></span>${c[1]} ${fmt(F[c[0]])}</span>`).join('')}</div>`
@@ -2202,6 +2305,7 @@
      buraco. O título de cada régua dá a fatia ENTRE QUEM TEM a informação, que
      é o número que responde à pergunta — dividir pelo total mediria o vazio. */
   let pfAno = null;
+  let pdDim = 'vulnerabilidade';   // grupo escolhido no Perfil discente; fica ao trocar de ano
   // TODOS OS QUATRO QUADROS SÃO SOBRE O TOTAL (15/11/2026). Indígenas e PcD têm
   // quase 100% de resposta, então tanto faz. Quilombolas não: o campo
   // "comunidade" é OPCIONAL — só 9 a 12% respondem, mesmo entre quem entrou em
@@ -2218,21 +2322,25 @@
     ['pcd', 'PcD', 'pessoas com deficiência'],
   ];
   const PD_INGRESSO = [
-    ['renda', 'Cota de renda', '#15683E'],
-    ['ep', 'Cota de escola pública', '#9ED3B5'],
-    ['ampla', 'Ampla concorrência', '#9ED3B5'],
-    ['forma_para', 'Forma Pará', '#9ED3B5'],
-    ['pse', 'Processo Seletivo Especial', '#9ED3B5'],
+    ['renda', 'Cota de renda', '#216B50'],
+    ['ep', 'Cota de escola pública', '#A7C2B5'],
+    ['ampla', 'Ampla concorrência', '#A7C2B5'],
+    ['forma_para', 'Forma Pará', '#A7C2B5'],
+    ['pse', 'Processo Seletivo Especial', '#A7C2B5'],
     // "Outros" junta seleção específica (e programas especiais, Promover) com
     // "sem registro" — pedido de 15/11/2026, para o cartão ficar mais baixo.
     // As duas classes seguem separadas no perfil-equipes.json.
-    ['outros', 'Outros', '#C7D3CD'],
+    ['outros', 'Outros', '#CFDDD5'],
   ];
   const PD_OUTROS = ['especifico', 'sem_registro'];
   // Mulheres e pretos e pardos (15/11/2026): com indígenas, quilombolas e PcD,
   // fecham os cinco grupos do Programa Federal de Ações Afirmativas (Decreto
   // 11.785/2023), que o documento de referência MEC/SNPS de Extensão em
   // Participação Social (2025) usa no indicador de diversidade da participação.
+  const PD_FAMILIAS = [
+    ['Cor, raça e povos', ['negro', 'indigena', 'quilombola']],
+    ['Gênero, PcD e renda', ['mulher', 'pcd', 'vulnerabilidade']],
+  ];
   const PD_FRENTE = [
     ['mulher', 'Mulheres', ''],
     ['negro', 'Pretos e pardos', ''],
@@ -2274,60 +2382,124 @@
       metodo: 'Como cada quadro é contado:<ul>'
         + '<li><b>Mulheres</b>: sexo registrado na ficha. O gênero é campo opcional e não entra.</li>'
         + '<li><b>Pretos e pardos</b>: cor/raça Preta ou Parda, como no IBGE.</li>'
-        + '<li><b>Vulnerabilidade</b>: entrou pela cota de renda (L1, L2, L9, L10 e LB).</li>'
+        + '<li><b>Vulnerabilidade</b>: entrou pela cota de renda (L1, L2, L9, L10 e LB), a reserva de vagas da Lei de Cotas para família de renda baixa: até 1,5 salário mínimo por pessoa e, desde a Lei 14.723/2023, até 1. A cota só de escola pública (L5, L6, L13 e L14) não exige renda e não entra.</li>'
         + '<li><b>Indígenas</b>: cor/raça ou comunidade indígena. A cota PPI não decide.</li>'
         + '<li><b>Quilombolas</b>: comunidade quilombola ou cota de quilombola.</li>'
         + '<li><b>PcD</b>: deficiência declarada na ficha ou cota de pessoa com deficiência.</li>'
-        + '<li><b>Por onde entraram</b>: forma de ingresso. <b>Cota de renda</b> é a reserva de vagas com corte de renda familiar (L1, L2, L9, L10 e LB); a <b>cota de escola pública</b> é a reserva para quem cursou o ensino médio em escola pública e não exige renda nenhuma (L5, L6, L13 e L14). A parte listrada da ampla concorrência é deduzida (2019 a 2022, quando o SIGAA só gravou o grupo de quem entrou por cota); "Outros" junta seleção específica e sem registro.</li>'
         + '</ul>É o indicador de diversidade do documento de referência MEC/SNPS de Extensão em Participação Social (2025), aplicado a quem faz a extensão.',
-      alerta: '<b>Quilombolas é um piso</b>: o campo comunidade é opcional e quem pertence responde mais. Dividir só por quem respondeu inflava o número (13,9% em vez de 1,3% em 2025); o Censo 2022 dá 1,7% no Pará.<br>Grupo com 1 a 4 pessoas no ano não é publicado (aparece "&lt; x%"). A pós-graduação fica fora. O perfil é da UFRA inteira: não acompanha os recortes.',
+      alerta: pdAlertaRenda(pe) + '<b>Quilombolas é um piso</b>: o campo comunidade é opcional e quem pertence responde mais. Dividir só por quem respondeu inflava o número (13,9% em vez de 1,3% em 2025); o Censo 2022 dá 1,7% no Pará.<br>Grupo com 1 a 4 pessoas no ano não é publicado (aparece "&lt; x%"). A pós-graduação fica fora. O perfil é da UFRA inteira: não acompanha os recortes.',
     });
-    const aviso = (t) => { alvo.innerHTML = '<div class="pf-aviso">' + t + '</div>'; setText('pd-base', ''); };
+    const sub = $('pd-sub');
+    const aviso = (t) => { alvo.innerHTML = '<div class="pf-aviso">' + t + '</div>'; if (sub) sub.textContent = 'Discentes de graduação das equipes de produtos'; };
     if (comRecorte) return aviso('O perfil discente é anual e vale para a UFRA inteira: ele não acompanha os recortes de campus, área, público ou ODS. Desligue os recortes para vê-lo.');
     if (!x || !x.ingresso) return aviso('Perfil discente ainda não disponível para ' + pfAno + '.');
 
     const ing = pdIngresso(x.ingresso);
     const fmtP = (p) => (p === null ? 'menos de 5' : ing.inteiro ? p + '%' : pctBR(p));
     const vul = ing.pct.renda;
-    const tileVul = '<div class="pd-tile"><b>' + (vul === null ? '< ' + pctBR(Math.ceil(500 / x.base * 10) / 10) : fmtP(vul)) + '</b><span>Vulnerabilidade</span><i>cota de renda</i></div>';
+    // Os seis quadros viraram botões (Confluência, 07/12/2026, a pedido): o
+    // número de cada grupo continua à vista sem clique, e o quadro de baixo
+    // mostra o detalhe do grupo escolhido.
+    const botao = (k, valor, nome, notas) => '<button type="button" class="pd-tile' + (k === pdDim ? ' on' : '') + '" data-dim="' + k + '" aria-pressed="' + (k === pdDim) + '"><b>' + valor + '</b><span>' + nome + '</span>' + (notas ? '<i>' + notas + '</i>' : '') + '</button>';
+    const tileVul = botao('vulnerabilidade', vul === null ? '< ' + pctBR(Math.ceil(500 / x.base * 10) / 10) : fmtP(vul), 'Vulnerabilidade', 'cota de renda');
     const tileDe = ([k, nome, sub]) => {
       // arquivo antigo, sem a régua: o quadro não aparece (não vira 0%)
       if (!x[k]) return '';
       const t = pdTile(x[k], x.base);
-      const notas = [sub, t.nota].filter(Boolean).join(' · ');
-      return '<div class="pd-tile"><b>' + t.valor + '</b><span>' + nome + '</span>' + (notas ? '<i>' + notas + '</i>' : '') + '</div>';
+      return botao(k, t.valor, nome, [sub, t.nota].filter(Boolean).join(' · '));
     };
-    const tiles = PD_FRENTE.map(tileDe).join('') + tileVul + PD_GRUPOS.map(tileDe).join('');
-
-    const detalhe = '<div class="pd-detalhe"><div class="pd-tt">Por onde entraram</div>'
-      + PD_INGRESSO.map(([k, nome, cor]) => {
-          if (k === 'ampla') {
-            const a = ing.pct.ampla, d = ing.pct.ampla_deduzida;
-            const soma = (a || 0) + (d || 0);
-            const txt = a === null && d === null ? 'menos de 5' : fmtP(soma);
-            return '<div class="pd-classe"><div class="lin"><span>' + nome + '</span><b>' + txt + '</b></div>'
-              + '<div class="pista"><i style="width:' + (a || 0) + '%;background:' + cor + '"></i><i class="ded" style="width:' + (d || 0) + '%"></i></div></div>';
-          }
-          if (k === 'outros') {
-            // Com proteção, uma das duas pode vir null (1 a 4 pessoas): aí o
-            // número mostrado é o piso, e diz isso com "≥".
-            const v = PD_OUTROS.map((c) => ing.pct[c]);
-            const soma = v.reduce((t, n) => t + (n || 0), 0);
-            const txt = v.every((n) => n === null) ? 'menos de 5' : (v.some((n) => n === null) ? '≥ ' : '') + fmtP(soma);
-            return '<div class="pd-classe"><div class="lin"><span>' + nome + '</span><b>' + txt + '</b></div>'
-              + '<div class="pista"><i style="width:' + soma + '%;background:' + cor + '"></i></div></div>';
-          }
-          const p = ing.pct[k];
-          return '<div class="pd-classe"><div class="lin"><span>' + nome + '</span><b>' + fmtP(p) + '</b></div>'
-            + '<div class="pista"><i style="width:' + (p || 0) + '%;background:' + cor + '"></i></div></div>';
-        }).join('')
-      // A nota de rodapé ("Sobre o total. A parte listrada…") saiu do cartão em
-      // 15/11/2026, a pedido: a explicação da ampla deduzida segue no ⓘ, na
-      // régua de ingresso (reguas.ingresso).
-      + '</div>';
-    alvo.innerHTML = '<div class="pd-corpo"><div class="pd-tiles">' + tiles + '</div>' + detalhe + '</div>';
-    setText('pd-base', 'Total: ' + fmt(x.base) + ' discentes de graduação distintos.');
+    if (pdDim !== 'vulnerabilidade' && !x[pdDim]) pdDim = 'vulnerabilidade';
+    // Duas fileiras por família (07/12/2026, a pedido): cor, raça e povos numa;
+    // gênero, deficiência e renda na outra. Agrupar é só na tela: os grupos se
+    // sobrepõem (uma aluna pode estar em vários), então nada aqui se soma.
+    const PD_TODOS = PD_FRENTE.concat(PD_GRUPOS);
+    const umTile = (k) => (k === 'vulnerabilidade' ? tileVul : tileDe(PD_TODOS.find((g) => g[0] === k)));
+    const tiles = PD_FAMILIAS.map(([rot, ks]) => '<div class="pd-fam">' + rot + '</div>' + ks.map(umTile).join('')).join('');
+    // "Por onde entraram" saiu do cartão em 07/12/2026, a pedido (vai para outro
+    // lugar da página). Todos os botões, Vulnerabilidade inclusive, mostram a
+    // série ano a ano. PD_INGRESSO e as classes .pd-classe ficam para o novo lugar.
+    alvo.innerHTML = '<div class="pd-corpo"><div class="pd-tiles" role="group" aria-label="Escolha o grupo">' + tiles + '</div>'
+      + '<div class="pd-pilha">' + pdSerie(pe, pdDim) + '</div></div>';
+    // O total subiu do rodapé para o subtítulo (07/12/2026, a pedido): é a base
+    // de todos os percentuais do cartão, e precisa ser lido antes deles.
+    if (sub) sub.innerHTML = '<b class="pd-total">' + fmt(x.base) + '</b> discentes de graduação nas equipes de produtos em ' + pfAno;
   }
+  // Vulnerabilidade nos primeiros anos é um PISO (07/12/2026, a pedido): quem
+  // está sem forma de entrada registrada no SIGAA não conta na cota de renda.
+  // A série fica inteira no gráfico; a ficha diz em quais anos ler como mínimo.
+  // Entra todo ano com 10% ou mais sem registro.
+  function pdAlertaRenda(pe) {
+    if (!pe || !pe.anos) return '';
+    const fracos = Object.keys(pe.anos).filter((a) => +a >= 2021 && pe.anos[a] && pe.anos[a].ingresso).sort().map((a) => {
+      const g = pdIngresso(pe.anos[a].ingresso), s = g.pct.sem_registro;
+      return { a, s, txt: s === null ? 'menos de 5 pessoas' : (g.inteiro ? s + '%' : pctBR(s)) };
+    }).filter((f) => f.s !== null && f.s >= 10);
+    if (!fracos.length) return '';
+    const lista = fracos.map((f) => f.a + ' (' + f.txt + ')');
+    const anos = lista.length > 1 ? lista.slice(0, -1).join(', ') + ' e ' + lista[lista.length - 1] : lista[0];
+    return '<b>Vulnerabilidade é um piso nos primeiros anos</b>: parte dos discentes está sem forma de entrada registrada no SIGAA, e quem não tem registro não conta na cota de renda. Discentes sem registro: ' + anos + '. Nesses anos o número real pode ser maior, e a subida da linha mistura melhora do cadastro com mudança real.<br>';
+  }
+  const PD_EXPLICA = {
+    mulher: 'Sexo registrado na ficha do discente. O gênero é campo opcional e não entra.',
+    negro: 'Cor/raça Preta ou Parda declarada na ficha, como no IBGE.',
+    indigena: 'Cor/raça ou comunidade indígena declarada na ficha.',
+    quilombola: 'É um piso: o campo comunidade é opcional, e quem não respondeu não entra na conta. O Censo 2022 dá 1,7% no Pará.',
+    pcd: 'Deficiência declarada na ficha ou entrada pela cota de pessoa com deficiência.',
+    vulnerabilidade: 'Entrou pela cota de renda da Lei de Cotas: família com até 1,5 salário mínimo por pessoa (1 salário mínimo desde a Lei 14.723/2023).',
+  };
+  // O mesmo grupo, ano a ano (só a fatia do grupo; grupo de 1 a 4 pessoas não sai).
+  function pdSerie(pe, k) {
+    const vul = k === 'vulnerabilidade';
+    const nome = vul ? 'Vulnerabilidade' : (PD_FRENTE.concat(PD_GRUPOS).find((g) => g[0] === k) || [k, k])[1];
+    const anos = Object.keys(pe.anos).filter((a) => +a >= 2021 && pe.anos[a] && (vul ? pe.anos[a].ingresso : pe.anos[a][k])).sort();
+    const pontos = anos.map((a) => {
+      const base = pe.anos[a].base;
+      const teto = base ? Math.ceil(500 / base * 10) / 10 : 0;
+      if (vul) {
+        // Mesma conta do botão (pdIngresso): ano protegido já vem em % inteiro,
+        // e null quando são 1 a 4 pessoas.
+        const g = pdIngresso(pe.anos[a].ingresso), v = g.pct.renda;
+        return { a, prot: v === null, p: v || 0, inteiro: g.inteiro, teto };
+      }
+      const r = pe.anos[a][k];
+      return { a, prot: !!r.protegido, p: r.protegido ? 0 : (base ? r.sim / base * 100 : 0), teto };
+    });
+    // Folga em cima para o rótulo do ponto mais alto não sair do quadro.
+    const max = Math.max(1, ...pontos.map((q) => q.p)) * 1.3;
+    const n = pontos.length;
+    const xy = pontos.map((q, i) => ({ q, x: (i + 0.5) / n * 100, y: q.prot ? null : q.p / max * 100 }));
+    // A linha passa só pelos anos com número; ano protegido (1 a 4 pessoas)
+    // interrompe a linha em vez de inventar um valor. O trecho que chega ao
+    // ano parcial é tracejado.
+    // Ano protegido no meio da série: a linha atravessa com pontilhado claro,
+    // ligando os vizinhos conhecidos, sem marcar valor nenhum naquele ano.
+    let linhas = '';
+    const conhecidos = xy.filter((p) => p.y !== null);
+    for (let i = 1; i < conhecidos.length; i++) {
+      const a = conhecidos[i - 1], b = conhecidos[i];
+      const salto = xy.indexOf(b) - xy.indexOf(a) > 1;
+      const tr = b.q.a === DADOS.anoParcial || a.q.a === DADOS.anoParcial;
+      linhas += '<polyline' + (salto ? ' class="salto"' : tr ? ' class="tr"' : '') + ' points="' + a.x.toFixed(2) + ',' + (100 - a.y).toFixed(2) + ' ' + b.x.toFixed(2) + ',' + (100 - b.y).toFixed(2) + '"/>';
+    }
+    const marcas = xy.map(({ q, x, y }) => {
+      const on = q.a === pfAno ? ' on' : '';
+      const parcial = q.a === DADOS.anoParcial ? ' parcial' : '';
+      if (y === null) return '<b class="pd-lb prot' + on + '" style="left:' + x.toFixed(2) + '%;bottom:0">&lt; ' + pctBR(q.teto) + '</b>';
+      return '<i class="pd-pt' + on + parcial + '" style="left:' + x.toFixed(2) + '%;bottom:' + y.toFixed(2) + '%"></i>'
+        + '<b class="pd-lb' + on + '" style="left:' + x.toFixed(2) + '%;bottom:' + y.toFixed(2) + '%">' + (q.inteiro ? q.p + '%' : pctBR(q.p)) + '</b>';
+    }).join('');
+    const anosTxt = xy.map(({ q }) => '<span' + (q.a === pfAno ? ' class="on"' : '') + '>' + q.a + (q.a === DADOS.anoParcial ? '<em>parcial</em>' : '') + '</span>').join('');
+    return '<div class="pd-detalhe pd-painel"><div class="pd-tt">' + nome + ', ano a ano</div>'
+      + '<div class="pd-serie"><div class="pd-plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + linhas + '</svg>' + marcas + '</div>'
+      + '<div class="pd-anos">' + anosTxt + '</div></div>'
+      + '<p class="pd-ex">' + (PD_EXPLICA[k] || '') + '</p></div>';
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('#pd-blocos .pd-tile[data-dim]');
+    if (!b) return;
+    pdDim = b.dataset.dim;
+    renderPerfilDiscente();
+  });
 
   /* Rótulo que não cabe na faixa some, em vez de sair cortado pela metade.
      Um corte por percentual seria chute: 7% de uma barra larga cabe "118",
@@ -2370,7 +2542,7 @@
     // A barra mede FATIA DO TOTAL, como as do cartão ao lado: a contagem fica
     // na coluna "Coord." e o percentual na coluna "%", nessa ordem — primeiro
     // quantos, depois quanto é isso do todo.
-    const CORES = ['#7CC59C', '#22965A', '#15683E'];
+    const CORES = ['#7FA898', '#4F8A72', '#216B50'];
     const TICKS = [0, 20, 40, 60, 80, 100];
     corpo.innerHTML = '<div class="pirulito">'
       + c.faixas.map((f, i) => {
@@ -2407,13 +2579,13 @@
     const faixa = (largura, cor, tinta, texto) => largura <= 0.0001 ? ''
       : `<div style="width:${largura.toFixed(1)}%;background:${cor};color:${tinta}${largura >= 7 ? '' : ';padding:0'}">${largura >= 7 ? '<span>'+texto+'</span>' : ''}</div>`;
     $('qc-conc').innerHTML = `<div class="conc-barra">`
-      + faixa(pD, '#15683E', '#fff', pctBR(pD))
-      + faixa(pT, '#7CC59C', '#0C3B24', pctBR(pT))
-      + faixa(pN, '#E4EBE7', '#566761', pctBR(pN))
+      + faixa(pD, '#216B50', '#fff', pctBR(pD))
+      + faixa(pT, '#7FA898', '#103E32', pctBR(pT))
+      + faixa(pN, '#E9EEE6', '#536B5F', pctBR(pN))
       + `</div>`
-      + `<div class="faixa-leg"><span><span class="sq" style="background:#15683E"></span>Docentes ${fmt(v.docente)} <i>(${pctBR(pD)})</i></span>`
-      + `<span><span class="sq" style="background:#7CC59C"></span>Técnicos ${fmt(v.tecnico)} <i>(${pctBR(pT)})</i></span>`
-      + (v.naoIdent ? `<span><span class="sq" style="background:#E4EBE7"></span>Não identificados ${fmt(v.naoIdent)} <i>(${pctBR(pN)})</i></span>` : '')
+      + `<div class="faixa-leg"><span><span class="sq" style="background:#216B50"></span>Docentes ${fmt(v.docente)} <i>(${pctBR(pD)})</i></span>`
+      + `<span><span class="sq" style="background:#7FA898"></span>Técnicos ${fmt(v.tecnico)} <i>(${pctBR(pT)})</i></span>`
+      + (v.naoIdent ? `<span><span class="sq" style="background:#E9EEE6"></span>Não identificados ${fmt(v.naoIdent)} <i>(${pctBR(pN)})</i></span>` : '')
       + `</div>`;
     cortarRotulosQueNaoCabem($('qc-conc'));
     setText('qc-conc-metodo', `Vínculo de quem coordena, conferido NOME a NOME contra as duas bases do RH da UFRA — docentes e técnicos (TAE). Conta PESSOAS: ${plural(v.docente,'docente','docentes')}, ${plural(v.tecnico,'técnico','técnicos')}`
@@ -2453,8 +2625,8 @@
         <div class="gen-m" style="width:${pm.toFixed(1)}%"><span>${pctBR(pm)}</span></div>
       </div>
       <div class="gen-leg">
-        <span><span class="sq" style="background:#15683E"></span>${SX_F}Mulheres ${fmt(g.f)} <i>(${pctBR(pf)})</i></span>
-        <span><span class="sq" style="background:#7CC59C"></span>${SX_M}Homens ${fmt(g.m)} <i>(${pctBR(pm)})</i></span>
+        <span><span class="sq" style="background:#216B50"></span>${SX_F}Mulheres ${fmt(g.f)} <i>(${pctBR(pf)})</i></span>
+        <span><span class="sq" style="background:#7FA898"></span>${SX_M}Homens ${fmt(g.m)} <i>(${pctBR(pm)})</i></span>
       </div>`;
     cortarRotulosQueNaoCabem(b);
     setText('qg-base', `· Total: ${plural(g.classificados,'registro','registros')}`);
@@ -2471,7 +2643,7 @@
     setText('qm-metodo', ev.mem.total ? `${fmt(ev.mem.total)} registros em “Membro de Equipe Organizadora” nos ${plural(ev.total,'produto','produtos')}` : '—');
     if (!ev.mem.total){ setText('qm-total','—'); qm.innerHTML='<div class="empty">Sem equipe cadastrada para os recortes selecionados.</div>'; return; }
     setText('qm-total', `Distribuição de ${fmt(ev.mem.total)} registros de equipe`);
-    const cats=[['Discentes',ev.mem.dis,'#15683E'],['Docentes',ev.mem.doc,'#22965A'],['Técnicos',ev.mem.serv,'#7CC59C'],['Externos',ev.mem.ext,'#C9A227']];
+    const cats=[['Discentes',ev.mem.dis,'#216B50'],['Docentes',ev.mem.doc,'#4F8A72'],['Técnicos',ev.mem.serv,'#7FA898'],['Externos',ev.mem.ext,'#CFB17A']];
     // COLUNAS com eixo de 0 a 100%: a altura da coluna e a propria fatia, e o
     // eixo diz de quanto. Sem o eixo, "76,1%" seria so um texto ao lado de um
     // retangulo de tamanho arbitrario.
@@ -2533,7 +2705,7 @@
     const pts=serie.map((p,i)=>Object.assign({}, p, { i, ok:!!(p.classificado&&p.part) }));
     const comPonto=pts.filter(p=>p.ok);
     if (!comPonto.length){
-      svg.innerHTML=`<text x="${W/2}" y="${BASE-8}" text-anchor="middle" font-size="15" fill="#A89066">Participações ainda não classificadas por CPF.</text>`;
+      svg.innerHTML=`<text x="${W/2}" y="${BASE-8}" text-anchor="middle" font-size="15" fill="#CFB17A">Participações ainda não classificadas por CPF.</text>`;
       return;
     }
     // A régua é a taxa do PERÍODO INTEIRO (externos ÷ participações de todos os
@@ -2541,35 +2713,35 @@
     // dele, e é o número que responde "e no conjunto, quanto foi?".
     const somaExt=comPonto.reduce((s,p)=>s+p.ext,0), somaPart=comPonto.reduce((s,p)=>s+p.part,0);
     const periodo=somaPart?somaExt/somaPart:0;
-    let d=`<defs><pattern id="hachura" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FCF3E2"/><line x1="0" y1="0" x2="0" y2="7" stroke="#E7D3A8" stroke-width="3"/></pattern></defs>`;
-    d+=`<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#E0CFA8" stroke-width="1.5"/>`;
-    d+=`<line x1="${padL}" y1="${TOPO}" x2="${W-padR}" y2="${TOPO}" stroke="#EDE0C4" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+    let d=`<defs><pattern id="hachura" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#F4EBDA"/><line x1="0" y1="0" x2="0" y2="7" stroke="#E6D3AE" stroke-width="3"/></pattern></defs>`;
+    d+=`<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#E6D3AE" stroke-width="1.5"/>`;
+    d+=`<line x1="${padL}" y1="${TOPO}" x2="${W-padR}" y2="${TOPO}" stroke="#E6D3AE" stroke-width="1.5" stroke-dasharray="4 4"/>`;
     pts.forEach(p=>{
       const on=p.ano===anoSel, parcial=p.ano===DADOS.anoParcial, x0=cx(p.i)-lc/2;
       if (p.ok){
         const topo=y(p.taxa), alt=BASE-topo;
         // Hachura para o ciclo em andamento: é convenção de "ainda não fechado",
         // mais clara que só pintar de tom mais fraco.
-        const fill=parcial?'url(#hachura)':(on?'#BA7517':'#F0D6A4');
-        const traco=parcial?` stroke="${on?'#BA7517':'#E7D3A8'}" stroke-width="${on?2:1}"`:'';
+        const fill=parcial?'url(#hachura)':(on?'#805B24':'#E6D3AE');
+        const traco=parcial?` stroke="${on?'#805B24':'#E6D3AE'}" stroke-width="${on?2:1}"`:'';
         d+=`<rect x="${x0.toFixed(1)}" y="${topo.toFixed(1)}" width="${lc.toFixed(1)}" height="${alt.toFixed(1)}" rx="4" fill="${fill}"${traco}/>`;
-        d+=`<text x="${cx(p.i).toFixed(1)}" y="${(topo-(on?13:8)).toFixed(1)}" text-anchor="middle" font-size="${on?26:14}" font-weight="700" fill="${on?'#412402':'#8A6A1E'}">${pctBR(p.taxa*100)}</text>`;
-        if (alt>=28) d+=`<text x="${cx(p.i).toFixed(1)}" y="${(BASE-10).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${(on&&!parcial)?'#FBF6EC':'#8A6A1E'}">${fmt(p.ext)}</text>`;
+        d+=`<text x="${cx(p.i).toFixed(1)}" y="${(topo-(on?13:8)).toFixed(1)}" text-anchor="middle" font-size="${on?26:14}" font-weight="700" fill="${on?'#5E4219':'#805B24'}">${pctBR(p.taxa*100)}</text>`;
+        if (alt>=28) d+=`<text x="${cx(p.i).toFixed(1)}" y="${(BASE-10).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${(on&&!parcial)?'#FBF8EE':'#805B24'}">${fmt(p.ext)}</text>`;
       } else {
-        d+=`<text x="${cx(p.i).toFixed(1)}" y="${(BASE-10).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="#C2AE86">—</text>`;
+        d+=`<text x="${cx(p.i).toFixed(1)}" y="${(BASE-10).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="#CFB17A">—</text>`;
       }
-      d+=`<text x="${cx(p.i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${on?15:14}" font-weight="${on?700:600}" fill="${on?'#412402':'#A89066'}">${p.ano}</text>`;
-      if (parcial) d+=`<text x="${cx(p.i).toFixed(1)}" y="${Y_SUB}" text-anchor="middle" font-size="12" font-weight="600" fill="#B9A47A">parcial</text>`;
+      d+=`<text x="${cx(p.i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${on?15:14}" font-weight="${on?700:600}" fill="${on?'#5E4219':'#CFB17A'}">${p.ano}</text>`;
+      if (parcial) d+=`<text x="${cx(p.i).toFixed(1)}" y="${Y_SUB}" text-anchor="middle" font-size="12" font-weight="600" fill="#CFB17A">parcial</text>`;
     });
     if (periodo>0){
       const yp=y(periodo);
-      d+=`<line x1="${padL}" y1="${yp.toFixed(1)}" x2="${W-padR}" y2="${yp.toFixed(1)}" stroke="#A8762A" stroke-width="1.6" stroke-dasharray="7 5"/>`;
+      d+=`<line x1="${padL}" y1="${yp.toFixed(1)}" x2="${W-padR}" y2="${yp.toFixed(1)}" stroke="#805B24" stroke-width="1.6" stroke-dasharray="7 5"/>`;
       // O rótulo procura o ciclo mais BAIXO da série: é onde sobra céu acima da
       // régua. Encostado à esquerda ele caia dentro da primeira coluna sempre
       // que o primeiro ciclo era alto — e 2021 é o mais alto da série.
       const baixo=comPonto.reduce((a,b)=> b.taxa<a.taxa ? b : a);
       const cabe=y(baixo.taxa)-yp >= 18;
-      d+=`<text x="${cabe?cx(baixo.i).toFixed(1):(padL+2)}" y="${(yp-7).toFixed(1)}" text-anchor="${cabe?'middle':'start'}" font-size="12" font-weight="700" fill="#A8762A">período · ${pctBR(periodo*100)}</text>`;
+      d+=`<text x="${cabe?cx(baixo.i).toFixed(1):(padL+2)}" y="${(yp-7).toFixed(1)}" text-anchor="${cabe?'middle':'start'}" font-size="12" font-weight="700" fill="#805B24">período · ${pctBR(periodo*100)}</text>`;
     }
     // Alvos do tooltip por último: transparentes, e por cima de tudo.
     pts.forEach(p=>{
@@ -2585,8 +2757,8 @@
   // gráfico, seria um confete: cortamos nos 6 maiores e somamos o resto em
   // "Outros", dizendo no rodapé quantos tipos foram somados — senão o corte
   // vira apagamento.
-  const CORES_TIPO = ['#0C3B24','#0E492C','#125B37','#176D41','#1B7A48','#208F56','#2E9F64','#41AB74','#56B886','#6CC397','#83CFA9','#9BDABA','#B4E4CB'];
-  const COR_OUTROS = '#C7D3CD'; // cinza: "Outros" não é um tipo, é o resto.
+  const CORES_TIPO = ['#103E32','#103E32','#216B50','#216B50','#216B50','#216B50','#4F8A72','#4F8A72','#4F8A72','#7FA898','#7FA898','#A7C2B5','#A7C2B5'];
+  const COR_OUTROS = '#CFDDD5'; // cinza: "Outros" não é um tipo, é o resto.
   // Corte em 13. O teste é um só: "Outros" não pode ser a maior fatia, senão o
   // gráfico diz que o evento mais comum da UFRA é "outro". Em 2025 (437
   // eventos, 27 tipos) o corte em 6 deixava Outros em 38%; em 10, em 21,5% —
@@ -2901,9 +3073,9 @@
       + '<span><span class="dot"></span>Demais munic\u00edpios com produto</span>'
       + '</span>';
     $('geo-leg').innerHTML = terrModo==='mun'
-      ? '<span class="ri-escala"><b>menos</b><i style="background:#EFF2F0;box-shadow:inset 0 0 0 1px var(--line)"></i><i style="background:#C7E2D3"></i><i style="background:#9BCFB2"></i><i style="background:#6DB78F"></i><i style="background:#3F9A6A"></i><b>mais produtos por munic\u00edpio</b></span>'
+      ? '<span class="ri-escala"><b>menos</b><i style="background:#EDF1EB;box-shadow:inset 0 0 0 1px var(--line)"></i><i style="background:#CFDDD5"></i><i style="background:#A7C2B5"></i><i style="background:#7FA898"></i><i style="background:#4F8A72"></i><b>mais produtos por munic\u00edpio</b></span>'
         + MARCAS
-      : '<span class="ri-escala"><b>menos</b><i style="background:#F2F6F4;box-shadow:inset 0 0 0 1px var(--line)"></i><i style="background:#DCEBE2"></i><i style="background:#B9DAC6"></i><i style="background:#8FC4A6"></i><i style="background:#56A47C"></i><b>mais produtos por regi\u00e3o</b></span>'
+      : '<span class="ri-escala"><b>menos</b><i style="background:#F7F8F5;box-shadow:inset 0 0 0 1px var(--line)"></i><i style="background:#E9EEE6"></i><i style="background:#A7C2B5"></i><i style="background:#7FA898"></i><i style="background:#4F8A72"></i><b>mais produtos por regi\u00e3o</b></span>'
         + MARCAS;
     if (typeof MAPA_RI !== 'undefined'){
       const svg=$('paramap'); svg.setAttribute('viewBox', MAPA_RI.viewBox);
@@ -2977,7 +3149,7 @@
     const corpo = (sedes.length || alem.length)
       ? coluna('Nas sedes', sedes.length, sedes.length ? sedes.map(linha).join('') : '<div class="empty">Nenhuma sede no recorte.</div>', 'var(--green-700)')
         + '<div class="mun-divisor" aria-hidden="true"></div>'
-        + coluna('Além das sedes', alem.length, alem.length ? alemVis.map(linha).join('') : '<div class="empty">Nenhum município além das sedes.</div>', '#9ED3B5')
+        + coluna('Além das sedes', alem.length, alem.length ? alemVis.map(linha).join('') : '<div class="empty">Nenhum município além das sedes.</div>', '#A7C2B5')
       : '';
     $('mun-rows').innerHTML = corpo || '<div class="empty">Nenhum munic\u00edpio encontrado.</div>';
     setText('mun-resto', resto > 0 ? `${plural(resto,'outro munic\u00edpio','outros munic\u00edpios')} \u00b7 ${plural(alem.slice(LIMITE).reduce((a,m)=>a+m.eventos,0),'produto','produtos')}` : '');
@@ -3173,15 +3345,15 @@
   // Famílias de formato (src/historico/formato-produto.js, campo `fp`).
   // Cor fixa por família — a mesma das capas (capas-produto.js).
   const FP_INFO = {
-    material:         { rot: 'Materiais educativos', curto: 'materiais educativos', cor: '#15683E',
+    material:         { rot: 'Materiais educativos', curto: 'materiais educativos', cor: '#216B50',
       def: 'Cartilha, manual, fascículo e jogo educativo: material de apoio para quem aprende com a extensão.' },
-    publicacao:       { rot: 'Publicações', curto: 'publicações', cor: '#3F6F86',
+    publicacao:       { rot: 'Publicações', curto: 'publicações', cor: '#315D65',
       def: 'Livro, eBook, artigo, revista, jornal, relatório técnico e comunicação.' },
-    midia:            { rot: 'Audiovisual e mídia', curto: 'audiovisuais', cor: '#C9A227',
+    midia:            { rot: 'Audiovisual e mídia', curto: 'audiovisuais', cor: '#CFB17A',
       def: 'Vídeo, programa de rádio, de TV e outros audiovisuais.' },
-    outros:           { rot: 'Outros produtos', curto: 'outros', cor: '#8A9892',
+    outros:           { rot: 'Outros produtos', curto: 'outros', cor: '#87998D',
       def: 'O que o SIGAA registra como "outros": maquetes, caixas entomológicas, mapas táteis, infográficos.' },
-    outra_modalidade: { rot: 'Parece outra modalidade', curto: 'parecem outra modalidade', cor: '#C7D3CD',
+    outra_modalidade: { rot: 'Parece outra modalidade', curto: 'parecem outra modalidade', cor: '#CFDDD5',
       def: 'Visita de escola registrada como produto. Fica na conta, mas não é listada.' },
   };
   const FP_ORDEM = ['material', 'publicacao', 'midia', 'outros', 'outra_modalidade'];
@@ -3332,7 +3504,7 @@
     const nA = serie.length, faixa = (W - padL - padR) / nA, cx = i => padL + faixa * (i + 0.5);
     const alt = v => (v / max) * (BASE - TOPO);
     const bw = Math.min(56, faixa * 0.5);
-    let s = `<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#DCE4E0" stroke-width="2"/>`;
+    let s = `<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#DDD5C8" stroke-width="2"/>`;
     serie.forEach((p, i) => {
       const on = p.ano === d.ano;
       let y = BASE;
@@ -3342,9 +3514,9 @@
         s += `<rect x="${(cx(i) - bw/2).toFixed(1)}" y="${(y - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h, 2).toFixed(1)}" rx="3" fill="${FP_INFO[k].cor}" stroke="#fff" stroke-width="2" opacity="${on ? 1 : .55}"><title>${p.ano} · ${FP_INFO[k].rot}: ${fmt(v)}</title></rect>`;
         y -= h;
       });
-      s += `<text x="${cx(i).toFixed(1)}" y="${(y - 8).toFixed(1)}" text-anchor="middle" font-size="${on?20:16}" font-weight="700" fill="${on?'#0C3B24':'#5F6E68'}">${fmt(p.total)}</text>`;
-      s += `<text x="${cx(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${on?17:16}" font-weight="${on?700:600}" fill="${on?'#0C3B24':'#5F6E68'}">${p.ano}</text>`;
-      if (p.ano === DADOS.anoParcial) s += `<text x="${cx(i).toFixed(1)}" y="${Y_SUB}" text-anchor="middle" font-size="13" font-weight="600" fill="#7D8F87">em andamento</text>`;
+      s += `<text x="${cx(i).toFixed(1)}" y="${(y - 8).toFixed(1)}" text-anchor="middle" font-size="${on?20:16}" font-weight="700" fill="${on?'#103E32':'#536B5F'}">${fmt(p.total)}</text>`;
+      s += `<text x="${cx(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${on?17:16}" font-weight="${on?700:600}" fill="${on?'#103E32':'#536B5F'}">${p.ano}</text>`;
+      if (p.ano === DADOS.anoParcial) s += `<text x="${cx(i).toFixed(1)}" y="${Y_SUB}" text-anchor="middle" font-size="13" font-weight="600" fill="#87998D">em andamento</text>`;
     });
     svg.innerHTML = s;
     $('serie-leg').innerHTML = usados.map(k => `<span><span class="sq" style="background:${FP_INFO[k].cor}"></span>${FP_INFO[k].rot}</span>`).join('');
@@ -3447,7 +3619,7 @@
     setText('def-base', `Total: ${plural(ev.total, 'produto', 'produtos')} cadastrados em ${d.ano}${temRecorte() ? ' no recorte' : ''}. Verde = presente em 95% ou mais; âmbar = presente, mas não em todos; traço = o registro não permite medir.`);
 
     const F = ev.fin, nF = ev.total;
-    const cats = [['E','Recurso externo','#15683E','#fff'],['IE','Interno e externo','#2E9F64','#fff'],['I','Recurso interno','#7CC59C','#0C3B24'],['A','Autofinanciado','#DCE4E0','#3F4F49'],['ni','Não informado','#F0F3F1','#566761']];
+    const cats = [['E','Recurso externo','#216B50','#fff'],['IE','Interno e externo','#4F8A72','#fff'],['I','Recurso interno','#7FA898','#103E32'],['A','Autofinanciado','#DDD5C8','#536B5F'],['ni','Não informado','#F7F8F5','#536B5F']];
     $('fin-body').innerHTML = `<div class="def-big"><b class="num">${fmt(F.A)}</b><span>de ${plural(nF, 'produto autofinanciado', 'produtos autofinanciados')}</span></div>`
       + `<div class="fmt-barra">${cats.filter(c=>F[c[0]]>0).map(c=>{ const pc=F[c[0]]/nF*100; return `<div style="width:${pc.toFixed(1)}%;background:${c[2]};color:${c[3]}">${pc>=12?'<span>'+pctBR(pc)+'</span>':''}</div>`; }).join('')}</div>`
       + `<div class="faixa-leg">${cats.filter(c=>F[c[0]]>0).map(c=>`<span><span class="sq" style="background:${c[2]}"></span>${c[1]} ${fmt(F[c[0]])}</span>`).join('')}</div>`;

@@ -10,13 +10,13 @@
 // O desenho é decorativo (aria-hidden): o nome do formato vai sempre ao lado.
 (function (raiz) {
   const COR = {
-    material:   { f: '#15683E', c: '#E6F2EB', m: '#9ED3B5' },
-    publicacao: { f: '#3F6F86', c: '#E7EFF3', m: '#A9C3D0' },
-    midia:      { f: '#A9831A', c: '#FBF3DD', m: '#E8CF86' },
-    outros:     { f: '#5F6E68', c: '#EEF2F0', m: '#C2CCC7' },
-    outra_modalidade: { f: '#8A9892', c: '#F3F5F4', m: '#D3DAD6' },
+    material:   { f: '#216B50', c: '#E9EEE6', m: '#A7C2B5' },
+    publicacao: { f: '#315D65', c: '#DDE7E8', m: '#9FB9BE' },
+    midia:      { f: '#805B24', c: '#F4EBDA', m: '#CFB17A' },
+    outros:     { f: '#536B5F', c: '#EDF1EB', m: '#CFDDD5' },
+    outra_modalidade: { f: '#87998D', c: '#F7F8F5', m: '#CFDDD5' },
     // Uma cor só, com o âmbar de destaque (vitrine de 16/11/2026, desenho do Celso).
-    mono:       { f: '#1E5E3E', c: '#E6F2EB', m: '#A8D5BA', a: '#C9A227' },
+    mono:       { f: '#216B50', c: '#E9EEE6', m: '#A7C2B5', a: '#CFB17A' },
   };
   Object.keys(COR).forEach((k) => { if (!COR[k].a) COR[k].a = COR[k].f; });
   const sem = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();

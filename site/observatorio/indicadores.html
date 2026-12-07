@@ -7,7 +7,9 @@
 <meta name="description" content="Referencial IBEU/FORPROEX aplicado aos dados da UFRA: explore os 52 indicadores, o que medimos e o que não temos como medir." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<!-- Confluência Design System 1.2 (07/12/2026): tokens e componentes de base. -->
+<link rel="stylesheet" href="confluencia.css" />
 <style>
   /* ===== Página dos Indicadores Brasileiros de Extensão Universitária (IBEU)
      — catálogo navegável (08/11/2026) =====
@@ -16,11 +18,14 @@
      eventos.html: --muted a 5,36:1, piso tipográfico de 12px na camada de
      ressalva. Nenhum número desta página é estimado. */
   :root{
-    --green-900:#0C3B24; --green-800:#0F4E2F; --green-700:#135F39; --green-600:#1B7A48; --green-500:#22965A;
-    --green-300:#7CC59C; --green-100:#E2F1E8; --green-50:#F0F8F3;
-    --ink:#16201C; --slate:#3C4843; --muted:#48544F; --line:#E7ECEA; --line-2:#EEF2F0; --line-3:#DCE4E0;
-    --bg:#EEF2F0; --amber:#C9A227; --amber-ink:#624B15; --amber-bg:#FBF6EC; --amber-line:#EBDFC4; --amber-soft:#FDFBF5;
-    --shadow-sm:0 1px 2px rgba(12,40,28,.05);
+    /* Confluência Design System 1.2 (07/12/2026). Os nomes antigos (--green-…,
+       --amber-…) continuam, agora apontando para os tokens do sistema: assim as
+       centenas de regras da página mudam de cor sem mudar uma por uma. */
+    --green-900:var(--cds-forest); --green-800:var(--cds-forest); --green-700:var(--cds-green); --green-600:var(--cds-green); --green-500:var(--cds-green);
+    --green-300:var(--cds-history); --green-100:var(--cds-sub); --green-50:#EDF1EB;
+    --ink:var(--cds-ink); --slate:var(--cds-muted); --muted:var(--cds-muted); --line:var(--cds-line); --line-2:var(--cds-sub); --line-3:var(--cds-line);
+    --bg:var(--cds-page); --amber:var(--cds-gold); --amber-ink:var(--cds-ochre); --amber-bg:#FBF8EE; --amber-line:var(--cds-sand); --amber-soft:#FBF8EE;
+    --shadow-sm:0 1px 1px #513e2810;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html,body{height:100%;}
@@ -53,14 +58,14 @@
 
      No modo janela o menu lateral recebe --nav-s:1, porque a página já está
      escalada pela raiz: escalar o menu de novo seria duas vezes. */
-  body{background:#0a1310;color:var(--ink);font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  body{background:#20332D;color:var(--ink);font-family:var(--cds-font-ui);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;overflow:hidden;}
   button,input,select{font-family:inherit;}
   .num{font-variant-numeric:tabular-nums;}
   #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:auto;}
   /* O mínimo existe para a grade de três colunas não se esmagar: abaixo
      disso a janela rola em vez de quebrar o desenho. */
   #report{width:100%;height:100%;min-width:1120px;min-height:560px;flex:none;position:relative;overflow:hidden;
-    background:radial-gradient(1200px 520px at 78% -8%, rgba(34,150,90,.07), transparent 60%), var(--bg);}
+    background:var(--bg);}
   .page{position:absolute;inset:0;padding:18px 26px 16px;display:flex;flex-direction:column;gap:12px;}
   @media print{
     /* O zoom da raiz é inline, posto pelo escala-painel.js; sem o !important
@@ -70,129 +75,106 @@
     body{overflow:visible;display:block;background:#fff;}
     #stage{position:static;overflow:visible;display:block;}
     #report{width:1600px;height:900px;min-width:0;min-height:0;}
-    .sidenav,.nav-scrim{display:none !important;}
   }
 
   /* ---------- menu lateral (igual às demais páginas) ---------- */
-  .nav-scrim{position:fixed;inset:0;background:rgba(8,30,20,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .28s ease;z-index:40;}
-  .nav-scrim.open{opacity:1;visibility:visible;}
-  .sidenav{position:fixed;top:0;left:0;bottom:0;width:286px;z-index:50;background:linear-gradient(176deg,#0E4A2E 0%,#0a3a24 60%,#072c1c 100%);color:#fff;transform:scale(var(--nav-s,1)) translateX(-101%);transform-origin:top left;transition:transform .34s cubic-bezier(.4,0,.1,1);display:flex;flex-direction:column;box-shadow:26px 0 70px -30px rgba(0,0,0,.65);}
-  .sidenav.open{transform:scale(var(--nav-s,1)) translateX(0);}
-  .nav-head{display:flex;align-items:center;justify-content:space-between;padding:20px 18px 16px;}
-  .nav-brand{display:flex;align-items:center;gap:11px;}
-  .nav-logo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;border:1px solid rgba(255,255,255,.16);}
-  .nav-title{font-size:15px;font-weight:700;line-height:1.05;}
-  .nav-sub{font-size:10.5px;color:rgba(255,255,255,.62);font-weight:500;margin-top:2px;}
-  .nav-close{width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:transparent;color:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
-  .nav-close svg.ic{width:17px;height:17px;}
-  .nav-list{flex:1;padding:4px 12px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;}
-  .nav-cap{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(255,255,255,.42);font-weight:700;padding:15px 10px 6px;}
-  .nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:rgba(255,255,255,.84);font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;}
-  .nav-item svg.ic{width:18px;height:18px;flex:none;color:rgba(255,255,255,.68);}
-  .nav-item:hover{background:rgba(255,255,255,.09);color:#fff;}
-  .nav-item.active{background:rgba(255,255,255,.15);color:#fff;}
-  .nav-item.active svg.ic{color:#8FE3B4;}
-  .nav-item .soon{margin-left:auto;font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.58);background:rgba(255,255,255,.1);padding:2px 7px;border-radius:20px;opacity:0;}
-  .nav-item:hover .soon{opacity:1;}
-  .nav-foot{padding:13px 16px;border-top:1px solid rgba(255,255,255,.1);}
-  .nav-user{display:flex;align-items:center;gap:11px;}
-  .nav-ava{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;}
-  .nu-name{font-size:13px;font-weight:700;}
-  .nu-role{font-size:10.5px;color:rgba(255,255,255,.62);}
 
   /* ---------- cabeçalho ---------- */
   .topo{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex:none;}
   .topo .esq{display:flex;align-items:flex-start;gap:14px;min-width:0;}
-  .menu-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;margin-top:2px;}
+  .menu-btn{width:36px;height:36px;border-radius:6px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;margin-top:2px;}
   .menu-btn:hover{background:var(--green-50);}
   h1{font-size:26px;font-weight:700;letter-spacing:-.8px;color:var(--green-900);line-height:1.05;}
   .sub{font-size:13.5px;color:var(--slate);font-weight:500;margin-top:4px;}
   .sub b{color:var(--green-800);font-weight:600;}
-  .selo{display:flex;align-items:stretch;gap:0;background:var(--green-50);border:1px solid #CFE5D8;border-radius:14px;overflow:hidden;flex:none;}
+  .selo{display:flex;align-items:stretch;gap:0;background:var(--green-50);border:1px solid #CFDDD5;border-radius:7px;overflow:hidden;flex:none;}
   .selo .s{display:flex;align-items:center;gap:9px;padding:8px 15px;}
-  .selo .s + .s{border-left:1px solid #CFE5D8;}
+  .selo .s + .s{border-left:1px solid #CFDDD5;}
   .selo svg.ic{width:19px;height:19px;color:var(--green-600);flex:none;}
   .selo .n{font-size:19px;font-weight:700;color:var(--green-900);line-height:1;letter-spacing:-.5px;}
   .selo .l{font-size:12.5px;font-weight:500;color:var(--slate);margin-top:3px;}
   /* o primeiro selo abre o painel de cobertura e lacunas: ele é justamente o
      número que o painel detalha, então não precisa de botão na barra. */
   .selo .abre{cursor:pointer;}
-  .selo .abre:hover{background:#E4F1EA;}
+  .selo .abre:hover{background:#E9EEE6;}
   .selo .abre .l{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;}
 
   /* ---------- barra de controles ---------- */
   /* Dois trabalhos distintos, e a barra mostra isso: a ESQUERDA acha um
      indicador (busca + situação); depois do traço, a DIREITA escolhe o ano dos
      números. O ano nunca muda a lista — por isso não se parece com um filtro. */
-  .ctl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.05fr) 1px minmax(0,.85fr) auto auto auto;gap:10px;align-items:end;flex:none;}
+  .ctl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.05fr) 1px minmax(0,.85fr) auto auto auto auto;gap:10px;align-items:end;flex:none;}
   .ctl .sep{width:1px;height:32px;background:var(--line-3);align-self:center;}
-  .campo.ref{background:var(--green-50);border-color:#CFE5D8;}
+  .campo.ref{background:var(--green-50);border-color:#CFDDD5;}
   .campo.ref label{color:var(--green-800);}
   .campo.ref .seta{color:var(--green-700);}
-  .campo{position:relative;background:#fff;border:1px solid var(--line);border-radius:11px;padding:6px 13px 5px;height:50px;display:flex;flex-direction:column;justify-content:center;}
+  .campo{position:relative;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 13px 5px;height:50px;display:flex;flex-direction:column;justify-content:center;}
   .campo:focus-within{border-color:var(--green-500);box-shadow:0 0 0 3px rgba(34,150,90,.13);}
   .campo label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:1px;}
   .campo select,.campo input{width:100%;border:none;outline:none;background:transparent;font-size:14.5px;font-weight:600;color:var(--ink);padding:0;}
   .campo select{cursor:pointer;appearance:none;padding-right:18px;}
   .campo .seta{position:absolute;right:13px;bottom:16px;width:15px;height:15px;color:var(--slate);pointer-events:none;}
-  .busca{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:0 14px;height:50px;}
+  .busca{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 14px;height:50px;}
   .busca:focus-within{border-color:var(--green-500);box-shadow:0 0 0 3px rgba(34,150,90,.13);}
   .busca svg.ic{width:17px;height:17px;color:var(--muted);flex:none;}
   .busca input{flex:1;border:none;outline:none;font-size:14.5px;font-weight:500;color:var(--ink);background:transparent;}
   .busca input::placeholder{color:var(--muted);font-weight:500;}
-  .btn-txt{display:flex;align-items:center;gap:7px;height:50px;padding:0 14px;background:transparent;border:none;color:var(--slate);font-size:14px;font-weight:600;cursor:pointer;border-radius:10px;}
+  .btn-txt{display:flex;align-items:center;gap:7px;height:50px;padding:0 14px;background:transparent;border:none;color:var(--slate);font-size:14px;font-weight:600;cursor:pointer;border-radius:6px;}
   .btn-txt:hover{background:#fff;color:var(--green-700);}
   .btn-txt svg.ic{width:15px;height:15px;}
-  .btn-exp{display:flex;align-items:center;gap:8px;height:50px;padding:0 18px;background:#fff;border:1.5px solid var(--green-500);border-radius:11px;color:var(--green-700);font-size:14px;font-weight:600;cursor:pointer;}
+  .btn-exp{display:flex;align-items:center;gap:8px;height:50px;padding:0 18px;background:#fff;border:1.5px solid var(--green-500);border-radius:6px;color:var(--green-700);font-size:14px;font-weight:600;cursor:pointer;}
   .btn-exp:hover{background:var(--green-50);}
   .btn-exp svg.ic{width:15px;height:15px;}
+  /* Feed no dourado de descoberta do Confluência, como nas outras páginas (07/12/2026). */
+  .btn-exp.feed{background:var(--cds-gold);border-color:var(--cds-gold);color:var(--cds-forest);white-space:nowrap;}
+  .btn-exp.feed:hover{background:#E6D3AE;}
 
   /* ---------- grade de três colunas ---------- */
   .grade{display:grid;grid-template-columns:272px 330px minmax(0,1fr);gap:14px;flex:1;min-height:0;}
-  .col{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+  .col{background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-height:0;overflow:hidden;}
   .col-head{display:flex;align-items:center;gap:11px;padding:13px 16px 11px;border-bottom:1px solid var(--line-2);flex:none;}
   .col-head svg.ic{width:18px;height:18px;color:var(--green-600);flex:none;}
   .col-head .t{font-size:12.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--green-800);}
   .col-head .d{font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px;}
   .col-body{padding:9px;display:flex;flex-direction:column;gap:5px;flex:1;min-height:0;overflow-y:auto;}
 
-  .dim{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;cursor:pointer;border:1px solid transparent;}
+  .dim{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:6px;cursor:pointer;border:1px solid transparent;}
   .dim:hover{background:var(--green-50);}
-  .dim .box{width:17px;height:17px;border-radius:5px;border:1.6px solid #8CA69A;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;}
+  .dim .box{width:17px;height:17px;border-radius:5px;border:1.6px solid #87998D;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;}
   .dim .box svg{width:11px;height:11px;color:#fff;opacity:0;}
   .dim .nm{flex:1;font-size:14px;font-weight:600;color:var(--ink);line-height:1.25;}
-  .dim .qt{font-size:13px;font-weight:700;color:var(--muted);background:#F2F5F3;border-radius:7px;padding:2px 8px;}
+  .dim .qt{font-size:13px;font-weight:700;color:var(--muted);background:#F7F8F5;border-radius:7px;padding:2px 8px;}
   .dim.on{background:var(--green-800);border-color:var(--green-800);}
   .dim.on .nm{color:#fff;}
   .dim.on .qt{color:#fff;background:rgba(0,0,0,.20);}
   .dim.on .box{background:var(--green-500);border-color:var(--green-300);}
   .dim.on .box svg{opacity:1;}
 
-  .ind{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:12px;border:1px solid var(--line);cursor:pointer;background:#fff;}
+  .ind{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:7px;border:1px solid var(--line);cursor:pointer;background:#fff;}
   .ind:hover{border-color:var(--green-300);background:var(--green-50);}
   .ind.on{border-color:var(--green-600);background:var(--green-50);box-shadow:inset 3px 0 0 var(--green-600);}
   .ind .cod{font-size:12.5px;font-weight:700;letter-spacing:.4px;color:var(--green-800);background:var(--green-100);border-radius:7px;padding:4px 8px;flex:none;}
   .ind.on .cod{color:#fff;background:var(--green-700);}
   .ind .nm{flex:1;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.3;min-width:0;}
   .ind .nm .est{display:inline-block;margin-top:6px;}
-  .ind .ch{width:15px;height:15px;color:#6E807A;flex:none;}
-  .ind.vago{cursor:default;border-style:dashed;border-color:#DCE4E0;background:#FBFCFB;}
-  .ind.vago:hover{background:#FBFCFB;}
+  .ind .ch{width:15px;height:15px;color:#87998D;flex:none;}
+  .ind.vago{cursor:default;border-style:dashed;border-color:#DDD5C8;background:#FFFFFF;}
+  .ind.vago:hover{background:#FFFFFF;}
   .ind.vago .nm{color:var(--muted);font-weight:500;}
 
   /* estados de medição */
   .est{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:4px 9px;white-space:nowrap;flex:none;}
-  .est.medido{color:var(--green-800);background:var(--green-50);border:1px solid #C9E3D3;}
-  .est.sem{color:var(--muted);background:#F4F6F5;border:1px solid var(--line);}
+  .est.medido{color:var(--green-800);background:var(--green-50);border:1px solid #CFDDD5;}
+  .est.sem{color:var(--muted);background:#F7F8F5;border:1px solid var(--line);}
   .est.nao{color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);}
-  .est.semdados{color:var(--muted);background:#F4F6F5;border:1px solid var(--line-3);}
+  .est.semdados{color:var(--muted);background:#F7F8F5;border:1px solid var(--line-3);}
   /* botão da régua: é uma LENTE, não um filtro — por isso tem estado ligado
      visível e fica separado dos demais controles. */
-  .btn-regua{display:flex;align-items:center;gap:8px;height:50px;padding:0 15px;background:#fff;border:1.5px solid var(--line-3);border-radius:11px;color:var(--slate);font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;}
+  .btn-regua{display:flex;align-items:center;gap:8px;height:50px;padding:0 15px;background:#fff;border:1.5px solid var(--line-3);border-radius:6px;color:var(--slate);font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;}
   .btn-regua:hover{border-color:var(--green-300);color:var(--green-700);}
   .btn-regua svg.ic{width:15px;height:15px;}
   .btn-regua.on{background:var(--green-800);border-color:var(--green-800);color:#fff;}
-  .btn-regua.on svg.ic{color:#8FE3B4;}
+  .btn-regua.on svg.ic{color:#A7C2B5;}
 
   /* ---------- palco ---------- */
   /* O gap e o respiro de baixo foram de 8/16 para 6/10: são os oito pixels
@@ -201,18 +183,18 @@
   .palco{padding:14px 18px 10px;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;overflow-y:auto;}
   .pa-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;}
   .pa-tit{display:flex;align-items:center;gap:13px;flex-wrap:wrap;}
-  .pa-cod{font-size:14.5px;font-weight:700;letter-spacing:.5px;color:#fff;background:var(--green-700);border-radius:9px;padding:7px 12px;}
+  .pa-cod{font-size:14.5px;font-weight:700;letter-spacing:.5px;color:#fff;background:var(--green-700);border-radius:6px;padding:7px 12px;}
   .pa-tit h2{font-size:20px;font-weight:700;color:var(--green-900);letter-spacing:-.5px;line-height:1.15;}
   /* O selo de dimensão saiu do cabeçalho em 09/11/2026: a dimensão do
      indicador aberto já está dita DUAS vezes à esquerda — marcada na coluna
      de dimensões e escrita no cabeçalho da coluna de indicadores. A terceira
      vez custava a altura que fazia a coluna do resultado rolar. */
-  .abas{display:flex;background:#F2F5F3;border-radius:10px;padding:3px;flex:none;}
+  .abas{display:flex;background:#F7F8F5;border-radius:6px;padding:3px;flex:none;}
   .abas button{font-size:13.5px;font-weight:600;color:var(--slate);background:transparent;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap;}
   .abas button.on{color:#fff;background:var(--green-700);font-weight:700;}
 
   .res{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;}
-  .bloco{background:var(--green-50);border:1px solid #CFE5D8;border-radius:14px;padding:13px 17px;}
+  .bloco{background:var(--green-50);border:1px solid #CFDDD5;border-radius:7px;padding:13px 17px;}
   .bloco .bt{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--green-800);}
   .bloco .bt svg.ic{width:16px;height:16px;}
   .bignum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:9px;}
@@ -221,10 +203,10 @@
   .bloco .cap{font-size:13px;color:var(--muted);font-weight:500;margin-top:8px;}
   .bloco.evo{background:#fff;border-color:var(--line);}
   .bloco.evo .v{font-size:31px;color:var(--green-700);}
-  .bloco.evo .v.neg{color:#9C3B2E;}
+  .bloco.evo .v.neg{color:#A13232;}
   .bloco.evo .v.mudo{color:var(--muted);}
   .mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-  .mini > div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 15px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+  .mini > div{background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 15px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
   .mini .n{font-size:19px;font-weight:700;color:var(--green-900);letter-spacing:-.5px;}
   .mini .l{font-size:13.5px;color:var(--slate);font-weight:500;}
   /* o denominador do RUS8 escrito como conta: 182 cursos + 390 eventos = 572 */
@@ -246,13 +228,13 @@
      e baixa o preserveAspectRatio encolhia a figura pelos DOIS lados, e o
      gráfico aparecia pequeno no meio de um quadro vazio. Altura elástica
      não serve a um desenho que tem proporção fixa. */
-  .graf{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px 8px;flex:none;}
+  .graf{background:#fff;border:1px solid var(--line);border-radius:7px;padding:12px 18px 8px;flex:none;}
   .graf .gt{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--green-800);}
   .graf .gt span{font-weight:500;color:var(--muted);}
   .graf .gt svg.ic{width:16px;height:16px;}
   #serie{width:100%;height:auto;display:block;margin-top:6px;}
 
-  .ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;flex:none;}
+  .ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex:none;}
   .ficha > div{padding:10px 14px 13px;}
   .ficha.so-fonte{grid-template-columns:1fr;}
   .ficha.so-fonte > div{display:flex;align-items:baseline;gap:10px;padding:9px 14px;}
@@ -263,22 +245,22 @@
   .ficha .fv{font-size:13px;color:var(--slate);font-weight:500;line-height:1.45;}
   .ficha .fv b{color:var(--ink);font-weight:600;}
 
-  .metodo{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:12px;padding:10px 15px;font-size:13.5px;line-height:1.5;color:var(--slate);font-weight:500;}
+  .metodo{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:7px;padding:10px 15px;font-size:13.5px;line-height:1.5;color:var(--slate);font-weight:500;}
   .metodo h3{font-size:13.5px;font-weight:700;color:var(--amber-ink);margin-bottom:4px;letter-spacing:.2px;}
   .metodo + .metodo{margin-top:0;}
   .metodo b{color:var(--ink);font-weight:600;}
-  .metodo.alerta{background:#FDF4F2;border-color:#F0CFC8;}
-  .metodo.alerta h3{color:#8A3327;}
+  .metodo.alerta{background:#F8E9E7;border-color:#EBC7C2;}
+  .metodo.alerta h3{color:#A13232;}
 
   /* ---------- abertura por categoria (RUS12) ---------- */
-  .cats{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 14px 10px;}
+  .cats{background:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 14px 10px;}
   .cats .ct{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--green-800);margin-bottom:7px;}
   .cats .ct svg.ic{width:15px;height:15px;}
   .cats .ct span{font-weight:500;color:var(--muted);}
   .cats .lista{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;}
   .cb{display:grid;grid-template-columns:minmax(0,1fr) 66px 30px;align-items:center;gap:8px;}
   .cb .nm{font-size:12px;font-weight:500;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .cb .bar{height:6px;border-radius:3px;background:#EDF3EF;overflow:hidden;}
+  .cb .bar{height:6px;border-radius:3px;background:#EDF1EB;overflow:hidden;}
   .cb .bar i{display:block;height:100%;border-radius:3px;background:var(--green-600);}
   .cb .n{font-size:12.5px;font-weight:700;color:var(--green-900);text-align:right;}
   .cats .rod{font-size:11.5px;color:var(--muted);font-weight:500;margin-top:8px;line-height:1.4;}
@@ -286,24 +268,24 @@
   /* ---------- painel de procedência (nível da página) ---------- */
   .sobre{display:flex;flex-direction:column;gap:11px;}
   .cober{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
-  .cv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 13px 10px;}
+  .cv{background:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 13px 10px;}
   .cv .n{font-size:21px;font-weight:700;letter-spacing:-.6px;color:var(--green-900);line-height:1;}
   .cv .l{font-size:12px;font-weight:500;color:var(--slate);margin-top:3px;line-height:1.3;}
-  .cv .bar{height:5px;border-radius:3px;background:#EDF3EF;margin-top:7px;overflow:hidden;}
+  .cv .bar{height:5px;border-radius:3px;background:#EDF1EB;margin-top:7px;overflow:hidden;}
   .cv .bar i{display:block;height:100%;border-radius:3px;}
-  .falta{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .falta{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:7px;overflow:hidden;}
   .falta th{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--green-800);background:var(--green-50);text-align:left;padding:7px 11px;border-bottom:1px solid var(--line);}
   .falta td{font-size:12.5px;font-weight:500;color:var(--slate);padding:8px 11px;border-top:1px solid var(--line-2);line-height:1.45;vertical-align:top;}
   .falta td.cod{font-weight:700;color:var(--green-800);white-space:nowrap;}
   .falta td b{color:var(--ink);font-weight:600;}
   .tag-f{font-size:11px;font-weight:700;letter-spacing:.4px;border-radius:20px;padding:3px 8px;white-space:nowrap;display:inline-block;}
   .tag-f.quase{color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);}
-  .tag-f.doc{color:var(--green-800);background:var(--green-50);border:1px solid #C9E3D3;}
-  .tag-f.fora{color:#8A3327;background:#FDF4F2;border:1px solid #F0CFC8;}
+  .tag-f.doc{color:var(--green-800);background:var(--green-50);border:1px solid #CFDDD5;}
+  .tag-f.fora{color:#A13232;background:#F8E9E7;border:1px solid #EBC7C2;}
   .metodo ul{margin:7px 0 0 17px;}
   .metodo li{margin-top:5px;}
 
-  .vazio{background:#fff;border:1px dashed var(--line-3);border-radius:14px;padding:28px 24px;text-align:center;}
+  .vazio{background:#fff;border:1px dashed var(--line-3);border-radius:7px;padding:28px 24px;text-align:center;}
   .vazio .t{font-size:16px;font-weight:700;color:var(--green-900);}
   .vazio p{font-size:13.5px;color:var(--slate);font-weight:500;line-height:1.55;margin-top:8px;max-width:62ch;margin-left:auto;margin-right:auto;}
 
@@ -312,7 +294,7 @@
      palavra, a coluna do meio. Sobrou o que só a faixa diz: a ordem do Delphi,
      o estado de cada um e o PA07, que é de outra dimensão. A altura que isso
      devolveu foi para o tamanho do texto da página. */
-  .rank{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 16px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-sm);flex:none;}
+  .rank{background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px 16px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-sm);flex:none;}
   .rank svg.ic{width:21px;height:21px;color:var(--amber);flex:none;}
   .rank .rt{flex:none;}
   .rank .rt .t{font-size:13.5px;font-weight:700;color:var(--green-900);letter-spacing:-.2px;line-height:1.1;}
@@ -323,19 +305,19 @@
      saída no fim, quem clicou num deles só volta ao conjunto desfazendo
      filtro por filtro. O botão limpa tudo de uma vez — dimensão, situação,
      busca e a régua do Norte — e apaga quando já não há o que limpar. */
-  .rank-todos{display:flex;align-items:center;gap:7px;flex:none;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--green-700);background:#fff;border:1.5px solid var(--green-500);border-radius:9px;padding:7px 13px;cursor:pointer;white-space:nowrap;}
+  .rank-todos{display:flex;align-items:center;gap:7px;flex:none;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--green-700);background:#fff;border:1.5px solid var(--green-500);border-radius:6px;padding:7px 13px;cursor:pointer;white-space:nowrap;}
   .rank-todos:hover{background:var(--green-50);}
   .rank-todos svg{width:14px;height:14px;}
   .rank-todos.off{color:var(--muted);border-color:var(--line-3);border-style:dashed;cursor:default;}
   .rank-todos.off:hover{background:#fff;}
-  .rc{background:#F4F7F5;border:1px solid var(--line);border-radius:9px;padding:5px 10px;display:flex;align-items:baseline;gap:7px;cursor:pointer;white-space:nowrap;}
+  .rc{background:#F7F8F5;border:1px solid var(--line);border-radius:6px;padding:5px 10px;display:flex;align-items:baseline;gap:7px;cursor:pointer;white-space:nowrap;}
   .rc:hover{border-color:var(--green-300);background:var(--green-50);}
   .rc .pos{font-size:12px;font-weight:700;color:var(--green-800);flex:none;}
   .rc .cod{font-size:13px;font-weight:700;color:var(--green-800);}
   .rc .sit{font-size:12px;font-weight:500;color:var(--slate);}
   /* o que não medimos recua — em peso e cor, nunca abaixo do piso de contraste */
-  .rc.fraco{background:#FAFBFA;}
-  .rc.fraco:hover{background:#F4F7F5;border-color:var(--line-3);}
+  .rc.fraco{background:#F7F8F5;}
+  .rc.fraco:hover{background:#F7F8F5;border-color:var(--line-3);}
   .rc.fraco .pos,.rc.fraco .cod,.rc.fraco .sit{color:var(--muted);}
   .rc.fraco .cod{font-weight:600;}
 
@@ -344,7 +326,7 @@
   body.carregando .grade,body.carregando .rank{display:none;}
   .spin{width:15px;height:15px;border-radius:50%;border:2px solid var(--green-100);border-top-color:var(--green-600);animation:gira .8s linear infinite;}
   @keyframes gira{to{transform:rotate(360deg)}}
-  .erro{display:none;background:#FDF4F2;border:1px solid #F0CFC8;border-radius:14px;padding:20px 24px;color:#6E2C21;}
+  .erro{display:none;background:#F8E9E7;border:1px solid #EBC7C2;border-radius:7px;padding:20px 24px;color:#8D553C;}
   body.falhou .erro{display:block;}
   body.falhou .grade,body.falhou .rank,body.falhou .ctl{display:none;}
   .erro .t{font-size:16px;font-weight:700;margin-bottom:6px;}
@@ -355,82 +337,34 @@
      símbolo, e a área livre mínima é a altura do "X". Por isso o logotipo
      vertical entra inteiro e centrado, com folga nas laterais, em vez de
      recortado em símbolo + palavra. */
-  .nav-head{display:block;position:relative;padding:18px 18px 14px;}
-  .nav-brand{display:flex;flex-direction:column;align-items:center;gap:0;}
-  .nav-marca{width:136px;height:auto;display:block;}
-  .nav-prod{margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);width:100%;text-align:center;}
-  .nav-prod .nav-title{font-size:14px;font-weight:700;letter-spacing:.2px;line-height:1.2;}
-  .nav-close{position:absolute;top:12px;right:12px;}
-  .nav-inst{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.3;}
-  .nav-inst span{display:block;font-size:10.5px;font-weight:500;color:rgba(255,255,255,.55);margin-top:3px;}
   /* contraste do menu alinhado ao da página (08/11/2026): as legendas de grupo
      estavam em 3,16:1 sobre o verde, abaixo do mínimo da norma. */
-  .nav-cap{color:rgba(255,255,255,.80);font-size:11px;}
-  .nav-inst span{color:rgba(255,255,255,.80);font-size:11px;}
   /* ---------- menu: produto em cima, assinatura embaixo (08/11/2026) ----------
      O topo do menu e onde a pessoa se orienta: ele diz ONDE ELA ESTA. A marca
      da PROEX e quem publica — assinatura institucional, que vai no rodape. De
      quebra, o logotipo vertical ocupava 208px dos 900 da tela la em cima.
      A regua dourada de 4px e o recurso de marca do design system ("a marca
      aparece pela cor e pela regua, nao por ornamento"). */
-  .nav-head{display:block;position:relative;padding:20px 18px 14px;}
-  .nav-brand{display:block;}
-  .nav-prod{display:block;}
-  .nav-prod span{display:block;font-size:21px;font-weight:800;letter-spacing:-.6px;line-height:1.08;color:#fff;}
-  .nav-prod .ac{color:#8FE3B4;}
-  .nav-prod .regua{width:34px;height:4px;border-radius:2px;background:#C8A038;margin-top:11px;}
-  .nav-close{position:absolute;top:16px;right:14px;}
 
-  .nav-foot{padding:11px 18px 13px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:7px;}
-  .nav-marca{width:78px;height:auto;display:block;}  /* 15/11/2026: era 180px, depois 130px — a assinatura pedia menos peso no rodapé do menu */
-  .nav-inst{font-size:11px;font-weight:500;color:rgba(255,255,255,.80);line-height:1.35;text-align:center;}
 </style>
 <!-- O desenho de celular e tablet mora num arquivo so: responsivo.css.
      Entra DEPOIS do <style> da pagina de proposito: em empate de
      especificidade, quem vem depois vence, e assim ele nao precisa de
      !important em cada linha para corrigir o desenho de tela grande. -->
+<link rel="stylesheet" href="menu-lateral.css" />
 <link rel="stylesheet" href="responsivo.css" />
 </head>
 <body>
 <div id="stage">
 <div id="report">
 
-<div class="nav-scrim" id="navScrim"></div>
-<aside class="sidenav" id="sidenav">
-  <div class="nav-head">
-    <div class="nav-brand">
-      <div class="nav-prod"><span>Observatório</span><span class="ac">da Extensão</span><span class="regua" aria-hidden="true"></span></div>
-    </div>
-    <button class="nav-close" id="navClose" aria-label="Fechar menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-  </div>
-  <nav class="nav-list">
-    <div class="nav-cap">Painéis</div>
-    <a class="nav-item" href="index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Visão Geral</span></a>
-    <a class="nav-item" href="produtos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Produtos</span></a>
-    <a class="nav-item active" href="indicadores.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span>Indicadores Brasileiros</span></a>
-    <a class="nav-item" href="curricularizacao.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"/><path d="m16 12 2 2 4-4"/><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344"/></svg><span>Curricularização</span></a>
-    <a class="nav-item" href="publicos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>Quem Faz e Para Quem</span></a>
-    <a class="nav-item" href="ods.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>ODS · Agenda 2030</span></a>
-    <div class="nav-cap">Agenda</div>
-                <a class="nav-item" href="feed.html"><i data-lucide="smartphone"></i><span>Feed da Extensão</span></a>
-                <div class="nav-cap">Modalidades</div>
-    <a class="nav-item" href="programas.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span>Programas</span></a>
-    <a class="nav-item" href="projetos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></svg><span>Projetos</span></a>
-    <a class="nav-item" href="cursos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>Cursos</span></a>
-    <a class="nav-item" href="eventos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span>Eventos</span></a>
-    <a class="nav-item" href="servicos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Prestação de Serviços</span></a>
-    <div class="nav-cap">Gestão</div>
-    <a class="nav-item" href="relatorios.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Relatórios</span></a>
-    <a class="nav-item" href="https://observatorio-extensao-production.up.railway.app/area/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Área restrita</span></a>
-  </nav>
-  <div class="nav-foot"><img class="nav-marca" src="logo-proex-branco-horizontal.svg" width="773" height="259" alt="PROEX — Pró-Reitoria de Extensão da UFRA" /><div class="nav-inst">Universidade Federal Rural da Amazônia</div></div>
-</aside>
+<script src="menu-lateral.js"></script>
 
 <div class="page">
 
   <div class="topo">
     <div class="esq">
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4E2F" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#103E32" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
       <div>
         <h1>Indicadores Brasileiros de Extensão Universitária</h1>
         <div class="sub">A régua do FORPROEX, de 2017 — os 52 indicadores do <b>IBEU</b> aplicados aos dados da UFRA: o que eles sustentam, e o que não sustentam.</div>
@@ -453,7 +387,7 @@
     <div class="campo ref"><label for="f-ano">Ano de referência</label><select id="f-ano"></select><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
     <button class="btn-regua" id="btn-norte" title="Os 17 indicadores que o Forproex Norte pactuou em 2019, dos 52 do IBEU — a régua que vale para a nossa região."><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m6.08 14.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/></svg><span id="rot-norte">R\u00e9gua do Norte</span></button>
     <button class="btn-txt" id="btn-limpar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Limpar</button>
-    <a class="btn-exp" href="feed.html" title="Feed da Extensão — os cursos e eventos em cartaz" style="text-decoration:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg> Feed</a><button class="btn-exp" id="btn-export"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Imprimir / PDF</button>
+    <a class="btn-exp feed" href="feed.html" title="Feed da Extensão — os cursos e eventos em cartaz" style="text-decoration:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg> Feed da Extensão ↗</a><button class="btn-exp" id="btn-export"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Imprimir / PDF</button>
   </div>
 
   <div class="carga"><span class="spin"></span>Carregando os indicadores…</div>
@@ -1262,22 +1196,22 @@
     const ticks=4;
     for(let t=0;t<=ticks;t++){
       const yy=y(lo+(hi-lo)*t/ticks);
-      s+=`<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W-padR}" y2="${yy.toFixed(1)}" stroke="${t?'#F0F4F2':'#DCE4E0'}" stroke-width="${t?1:1.6}"/>`;
+      s+=`<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W-padR}" y2="${yy.toFixed(1)}" stroke="${t?'#F7F8F5':'#DDD5C8'}" stroke-width="${t?1:1.6}"/>`;
     }
     const pontos = pts.map((p,i)=>p.v==null?null:[x(i),y(p.v)]).filter(Boolean);
     const linha = pontos.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
     s+=`<polygon points="${linha} ${pontos[pontos.length-1][0].toFixed(1)},${base} ${pontos[0][0].toFixed(1)},${base}" fill="rgba(27,122,72,.10)"/>`;
-    s+=`<polyline points="${linha}" fill="none" stroke="#15683E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s+=`<polyline points="${linha}" fill="none" stroke="#216B50" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
     pts.forEach((p,i)=>{
       // "parcial" vai em linha própria: na mesma linha do ano ele estourava a
       // borda direita do quadro, porque o último ponto encosta em W-padR.
-      s+=`<text x="${x(i).toFixed(1)}" y="${base+28}" text-anchor="middle" font-size="16" font-weight="${p.ano===estado.ano?700:600}" fill="${p.ano===estado.ano?'#0C3B24':'#48544F'}">${p.ano}</text>`;
+      s+=`<text x="${x(i).toFixed(1)}" y="${base+28}" text-anchor="middle" font-size="16" font-weight="${p.ano===estado.ano?700:600}" fill="${p.ano===estado.ano?'#103E32':'#536B5F'}">${p.ano}</text>`;
       if(p.ano===DADOS.anoParcial)
-        s+=`<text x="${x(i).toFixed(1)}" y="${base+44}" text-anchor="middle" font-size="12" font-weight="600" fill="#624B15">parcial</text>`;
+        s+=`<text x="${x(i).toFixed(1)}" y="${base+44}" text-anchor="middle" font-size="12" font-weight="600" fill="#5E4219">parcial</text>`;
       if(p.v==null) return;
       const atual=p.ano===estado.ano;
-      s+=`<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${atual?7.5:5.5}" fill="${atual?'#15683E':'#fff'}" stroke="#15683E" stroke-width="2.6"><title>${p.ano}: ${fmt(p.v,casas)} ${esc(unidade)}</title></circle>`;
-      s+=`<text x="${x(i).toFixed(1)}" y="${(y(p.v)-16).toFixed(1)}" text-anchor="middle" font-size="${atual?18:16}" font-weight="700" fill="#0F4E2F">${fmt(p.v,casas)}</text>`;
+      s+=`<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${atual?7.5:5.5}" fill="${atual?'#216B50':'#fff'}" stroke="#216B50" stroke-width="2.6"><title>${p.ano}: ${fmt(p.v,casas)} ${esc(unidade)}</title></circle>`;
+      s+=`<text x="${x(i).toFixed(1)}" y="${(y(p.v)-16).toFixed(1)}" text-anchor="middle" font-size="${atual?18:16}" font-weight="700" fill="#103E32">${fmt(p.v,casas)}</text>`;
     });
     return `<svg id="serie" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
   }
@@ -1338,10 +1272,10 @@
     const docs = TODOS.filter(c=>c.estado==='semdados' && c.documental).length;
     const pedemDado = TODOS.filter(c=>c.estado==='semdados' && !c.documental).length;
     const FAT = [
-      {n:medidos,   l:'medidos — têm resposta',           cor:'#135F39'},
-      {n:docs,      l:'resposta institucional (sim/não)', cor:'#7CC59C'},
-      {n:pedemDado, l:'pedem dado que não reunimos',      cor:'#C9A227'},
-      {n:naoMens,   l:'não mensuráveis na fonte',         cor:'#8A3327'},
+      {n:medidos,   l:'medidos — têm resposta',           cor:'#216B50'},
+      {n:docs,      l:'resposta institucional (sim/não)', cor:'#7FA898'},
+      {n:pedemDado, l:'pedem dado que não reunimos',      cor:'#CFB17A'},
+      {n:naoMens,   l:'não mensuráveis na fonte',         cor:'#A13232'},
     ];
     return `<div class="sobre">
       <div class="pa-head">
@@ -1396,7 +1330,7 @@
           <div class="pa-tit"><span class="pa-cod" style="background:var(--slate)">${esc(c.cod.toUpperCase())}</span><h2>${esc(c.nome)}</h2></div>
         </div>
       </div>
-      <div class="bloco" style="background:#F7F9F8;border-color:var(--line-3)">
+      <div class="bloco" style="background:#F7F8F5;border-color:var(--line-3)">
         <div class="bt" style="color:var(--slate)">Ainda sem número</div>
         <div class="bignum"><span class="v" style="color:var(--muted)">—</span>
           <span class="u">${esc(c.unidade)}</span>
@@ -1437,7 +1371,7 @@
   // conferir. Sem resposta registrada mostra traço, nunca "NÃO".
   function palcoBinario(c, ind){
     const d = dimDe(c.dim);
-    const cor = ind.valor == null ? 'var(--muted)' : (ind.valor === 'SIM' ? 'var(--green-700)' : '#8A3327');
+    const cor = ind.valor == null ? 'var(--muted)' : (ind.valor === 'SIM' ? 'var(--green-700)' : '#A13232');
     const cabeca = `<div class="pa-head">
         <div>
           <div class="pa-tit"><span class="pa-cod">${esc(c.cod.toUpperCase())}</span><h2>${esc(c.nome)}</h2></div>
@@ -1716,14 +1650,6 @@
     $('btn-export').addEventListener('click',()=>window.print());
   }
 
-  (function(){
-    const nav=$('sidenav'), scrim=$('navScrim');
-    const abrir=v=>{ nav.classList.toggle('open',v); scrim.classList.toggle('open',v); };
-    $('menuBtn').addEventListener('click',()=>abrir(!nav.classList.contains('open')));
-    $('navClose').addEventListener('click',()=>abrir(false));
-    scrim.addEventListener('click',()=>abrir(false));
-    document.addEventListener('keydown',e=>{ if(e.key==='Escape') abrir(false); });
-  })();
 
   // Esta página não escala: o quadro tem o tamanho da janela (ver o comentário
   // de #report, no topo). As outras páginas de painel seguem com
