@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-pagina="curricularizacao" data-leitura="painel">
+<html lang="pt-BR" data-pagina="curricularizacao">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,18 +7,24 @@
 <meta name="description" content="Curricularização da Extensão — UFRA, Pró-Reitoria de Extensão. Painel institucional de acompanhamento das Atividades Curriculares de Extensão (ACE)." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<!-- Confluência Design System 1.2 (07/12/2026): tokens e componentes de base.
+     Entra ANTES do <style> da página. -->
+<link rel="stylesheet" href="confluencia.css" />
 <style>
   :root{
-    --green-900:#0C3B24; --green-800:#0F4E2F; --green-700:#15683E; --green-600:#1B7A48;
-    --green-500:#22965A; --green-300:#7CC59C; --green-100:#E2F1E8; --green-50:#F0F8F3;
-    --ink:#16201C; --slate:#566761; --muted:#8B9A93; --line:#E7ECEA; --line-2:#EEF2F0;
-    --bg:#EEF2F0; --card:#FFFFFF; --amber-bg:#FBF6EC; --amber-line:#EBDFC4; --amber-ink:#8A6A1E;
-    --gold:#C9A227;
-    --shadow-sm:0 1px 2px rgba(12,40,28,.05);
-    --shadow-md:0 2px 4px rgba(12,40,28,.05), 0 18px 36px -22px rgba(12,40,28,.18);
-    --radius:16px; --radius-sm:11px;
+    /* Confluência Design System 1.2 (07/12/2026). Os nomes antigos (--green-…,
+       --amber-…) continuam, agora apontando para os tokens do sistema: assim as
+       centenas de regras da página mudam de cor sem mudar uma por uma. */
+    --green-900:var(--cds-forest); --green-800:var(--cds-forest); --green-700:var(--cds-green); --green-600:var(--cds-green);
+    --green-500:var(--cds-green); --green-300:var(--cds-history); --green-200:#CFDDD5; --green-100:var(--cds-sub); --green-50:#EDF1EB;
+    --ink:var(--cds-ink); --slate:var(--cds-muted); --muted:var(--cds-muted); --line:var(--cds-line); --line-2:var(--cds-sub); --line-3:var(--cds-line);
+    --bg:var(--cds-page); --card:var(--cds-card); --amber:var(--cds-gold); --amber-bg:#FBF8EE; --amber-line:var(--cds-sand); --amber-ink:var(--cds-ochre);
+    --gold:var(--cds-gold);
+    --shadow-sm:0 1px 1px #513e2810;
+    --shadow-md:0 1px 1px #513e2810;
+    --radius:var(--cds-radius); --radius-sm:var(--cds-radius-control);
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html,body{height:100%;}
@@ -28,66 +34,69 @@
      lista de 9, a ponte ficou com três linhas visíveis e a quarta barra de
      modalidade escrevia por cima da nota. O assunto cresceu — matriz, oferta,
      crédito e pendências — e não cabe mais num slide.
-     Agora a página rola em seções numeradas, como Eventos. A escala continua
-     vindo de escala-painel.js: sem #report, ele entra pelo caminho da "página
-     que rola" e o texto sai do mesmo tamanho das páginas de painel. */
+     Agora a página rola em seções numeradas, como Eventos. A escala vem de
+     escala-painel.js: sem #report, ele entra pelo caminho da "página que rola".
+     07/12/2026 — no Confluência a página deixou de pedir o tamanho do painel
+     (data-leitura="painel") e usa o mesmo tamanho de letra das outras páginas
+     de capítulos (Eventos, Cursos, ODS…): é para ler, não para olhar de relance. */
   body{
     background:var(--bg);
-    font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-family:var(--cds-font-ui);
     color:var(--ink);
     -webkit-font-smoothing:antialiased;
-    min-width:1000px;
+    min-width:1100px;
     overflow-x:clip;
+    font-variant-numeric:tabular-nums;
   }
   .page{
     max-width:2100px;margin:0 auto;
-    padding:24px 30px 44px;
-    display:flex;flex-direction:column;gap:20px;
+    padding:16px 26px 30px;
+    display:flex;flex-direction:column;gap:18px;
   }
   .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;}
 
   /* ---------- HEADER ---------- */
-  header.topbar{display:flex;align-items:center;justify-content:space-between;}
-  .brand{display:flex;align-items:center;gap:16px;}
-  .bar{width:6px;height:44px;border-radius:4px;flex:none;background:linear-gradient(180deg,var(--green-600),var(--green-800));}
+  header.topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+  .brand{display:flex;align-items:center;gap:14px;}
+  .bar{width:5px;height:46px;border-radius:2px;flex:none;background:var(--cds-forest);}
   .title-row{display:flex;align-items:center;gap:12px;}
-  .brand-txt h1{font-size:21px;font-weight:700;letter-spacing:-.3px;color:var(--green-900);line-height:1.1;}
-  .dev-badge{display:inline-flex;align-items:center;gap:6px;background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber-ink);padding:4px 11px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.2px;}
-  .dev-badge i{width:13px;height:13px;}
+  .brand-txt h1{font-size:27px;font-weight:800;letter-spacing:-.04em;color:var(--cds-forest);line-height:1.05;}
+  .dev-badge{display:inline-flex;align-items:center;color:var(--cds-warning);background:#FBF8EE;border:1px solid var(--cds-sand);padding:3px 9px;border-radius:5px;font-size:10.5px;font-weight:700;letter-spacing:.06em;}
+  .dev-badge :is(i,svg){display:none;}
   .brand-txt .sub{display:flex;align-items:center;gap:8px;margin-top:4px;}
-  .brand-txt .sub span{font-size:12.5px;color:var(--slate);font-weight:500;}
+  .brand-txt .sub span{font-size:13px;color:var(--cds-muted);font-weight:500;}
   .head-meta{display:flex;align-items:center;gap:10px;}
-  .meta-chip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 13px;box-shadow:var(--shadow-sm);}
-  .meta-chip i{width:15px;height:15px;color:var(--green-600);}
-  .meta-chip .k{font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);font-weight:600;}
-  .meta-chip .v{font-size:12.5px;color:var(--ink);font-weight:600;}
-  .btn-export{display:flex;align-items:center;gap:8px;background:transparent;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:10px;padding:8px 15px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .15s;}
-  .btn-export:hover{background:var(--green-50);}
-  .btn-export i{width:15px;height:15px;}
+  .meta-chip{display:flex;align-items:center;gap:8px;background:var(--cds-card);border:1px solid var(--cds-line);border-radius:var(--cds-radius-control);padding:2px 11px;min-height:33px;}
+  .meta-chip :is(i,svg){width:16px;height:16px;color:var(--cds-green);flex:none;}
+  .meta-chip .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--cds-muted);font-weight:700;line-height:1.15;}
+  .meta-chip .v{font:500 12px/1.2 var(--cds-font-mono);color:var(--cds-ink);}
+  .btn-export,.btn-curso{min-height:33px;font-size:12.5px;padding:4px 12px;gap:7px;border-radius:var(--cds-radius-control);font-family:inherit;}
+  /* (o realce ao passar o mouse vem do .cds-btn) */
+  .btn-export :is(i,svg),.btn-curso :is(i,svg){width:15px;height:15px;flex:none;}
 
   /* ---------- MENU BUTTON + SIDE DRAWER ---------- */
-  .menu-btn{width:42px;height:42px;border-radius:11px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--green-800);flex:none;transition:background .15s,border-color .15s;padding:0;}
-  .menu-btn:hover{background:var(--green-50);border-color:var(--green-300);}
+  .menu-btn{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--cds-forest);flex:none;padding:0;}
+  .menu-btn:hover{background:var(--green-50);}
   .menu-btn i{width:20px;height:20px;}
 
   /* ---------- FILTER BAR ---------- */
   .filters{display:grid;grid-template-columns:repeat(4,1fr);align-items:start;gap:12px;}
-  .slicer{position:relative;display:flex;align-items:center;gap:10px;background:#F4F8F6;border:1px solid #D7E1DC;border-radius:11px;padding:9px 14px;cursor:pointer;transition:border-color .15s, box-shadow .15s, background .15s;box-shadow:var(--shadow-sm);user-select:none;}
-  .slicer:hover{border-color:var(--green-300);background:#fff;box-shadow:0 2px 8px rgba(12,40,28,.09);}
-  .slicer.active{background:#fff;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(34,150,90,.12);}
-  .slicer .s-k{font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);font-weight:600;line-height:1;}
+  .slicer{position:relative;display:flex;align-items:center;gap:10px;background:color-mix(in srgb, var(--cds-card) 45%, transparent);border:1px solid color-mix(in srgb, var(--cds-control) 35%, transparent);border-radius:5px;padding:5px 12px;min-height:42px;cursor:pointer;transition:border-color .15s, background .15s;user-select:none;}
+  .slicer:hover{border-color:var(--cds-green);background:var(--cds-card);}
+  .slicer.active{background:var(--cds-card);border-color:var(--cds-green);}
+  .slicer .s-k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--cds-muted);font-weight:700;line-height:1;}
   .slicer .s-v{font-size:13px;color:var(--ink);font-weight:600;line-height:1.1;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .slicer .s-txt{flex:1;min-width:0;}
-  .slicer i.chev{width:16px;height:16px;color:var(--slate);flex:none;transition:transform .15s;}
-  .slicer.active i.chev{color:var(--green-600);}
-  .slicer.open i.chev{transform:rotate(180deg);}
-  .slicer-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow-md);z-index:60;max-height:260px;overflow:auto;padding:6px;display:none;}
+  .slicer :is(i,svg).chev{width:16px;height:16px;color:var(--cds-muted);flex:none;transition:transform .15s;}
+  .slicer.active :is(i,svg).chev{color:var(--cds-green);}
+  .slicer.open :is(i,svg).chev{transform:rotate(180deg);}
+  .slicer-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--cds-line);border-radius:6px;box-shadow:0 10px 28px -14px rgba(32,51,45,.38);z-index:60;max-height:260px;overflow:auto;padding:6px;display:none;}
   .slicer-menu.open{display:block;}
-  .slicer-opt{padding:8px 10px;border-radius:8px;font-size:13px;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.2;}
+  .slicer-opt{padding:8px 10px;border-radius:5px;font-size:13px;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.2;}
   .slicer-opt:hover{background:var(--green-50);}
   .slicer-opt.sel{background:var(--green-50);color:var(--green-800);font-weight:600;}
-  .slicer-opt i{width:14px;height:14px;color:var(--green-600);opacity:0;flex:none;}
-  .slicer-opt.sel i{opacity:1;}
+  .slicer-opt :is(i,svg){width:14px;height:14px;color:var(--cds-green);opacity:0;flex:none;}
+  .slicer-opt.sel :is(i,svg){opacity:1;}
   .slicer-opt .tag{font-size:10px;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:5px;padding:1px 5px;font-weight:600;}
 
   /* ---------- KPI BAND ---------- */
@@ -97,25 +106,25 @@
   /* UMA linha (14/11/2026). O herói tinha grid-row:1/3, herança de quando a
      faixa tinha duas fileiras de cartões. Com três minis só, a segunda
      fileira ficou vazia — e era aquele vão branco enorme à direita. */
-  .band{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:12px;align-items:stretch;}
-  .kpi-hero{background:linear-gradient(150deg,var(--green-700) 0%,var(--green-800) 58%,var(--green-900) 100%);border-radius:var(--radius);padding:16px 20px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px -20px rgba(12,59,36,.6);}
-  .kpi-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(124,197,156,.22),transparent 65%);pointer-events:none;}
-  .kpi-hero .h-top{display:flex;align-items:center;justify-content:space-between;position:relative;}
-  .kpi-hero .h-eyebrow{font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:rgba(255,255,255,.7);}
-  .kpi-hero .h-trust{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:rgba(255,255,255,.92);background:rgba(255,255,255,.13);padding:5px 11px;border-radius:20px;}
-  .kpi-hero .h-trust i{width:13px;height:13px;}
+  .band{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;}
+  .kpi-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--cds-forest);border-bottom:3px solid var(--cds-gold);border-radius:7px;padding:14px 20px 15px;color:#fff;display:flex;flex-direction:column;gap:10px;}
+  .kpi-hero::after{content:'';position:absolute;z-index:-1;inset:0 0 0 auto;width:var(--cds-trama-width);background:var(--cds-trama) repeat;background-size:126px 134px;background-position:right -13px top -10px;opacity:var(--cds-trama-opacity);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 45%,#000 100%);pointer-events:none;}
+  .kpi-hero .h-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;position:relative;}
+  .kpi-hero .h-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cds-gold);}
+  .kpi-hero .h-trust{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:rgba(255,255,255,.9);background:rgba(255,255,255,.13);padding:4px 10px;border-radius:20px;white-space:nowrap;}
+  .kpi-hero .h-trust :is(i,svg){width:13px;height:13px;}
   .kpi-hero .h-mid{position:relative;}
   .kpi-hero .h-numwrap{display:flex;align-items:baseline;gap:12px;}
-  .kpi-hero .h-num{font-size:58px;font-weight:700;letter-spacing:-2px;line-height:.9;}
-  .kpi-hero .h-level{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:9px;font-size:15px;font-weight:700;margin-top:10px;}
-  .kpi-hero .h-sub{font-weight:500;font-size:12.5px;color:rgba(255,255,255,.7);margin-top:9px;}
-  .kpi-hero .h-unit{font-size:14px;font-weight:600;color:rgba(255,255,255,.62);}
+  .kpi-hero .h-num{font-size:46px;font-weight:750;letter-spacing:-.045em;line-height:.9;}
+  .kpi-hero .h-level{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:6px;font-size:15px;font-weight:700;margin-top:10px;}
+  .kpi-hero .h-sub{font-weight:500;font-size:12.5px;color:#dbe8df;margin-top:7px;line-height:1.35;}
+  .kpi-hero .h-unit{font-size:14px;font-weight:600;color:#dbe8df;}
   /* A faixa das quatro situações, dentro do herói. O herói mostrava a REGRA
      ("10%") onde devia mostrar o RESULTADO — corrigido em 13/11/2026, quando a
      planilha da PROEX com os 44 PPCs entrou no painel. */
-  .cred-barra{display:flex;height:13px;border-radius:7px;overflow:hidden;gap:2px;margin-top:12px;}
+  .cred-barra{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin-top:10px;}
   .cred-barra div{min-width:3px;}
-  .cred-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:9px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.88);}
+  .cred-leg{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:8px;font-size:11.5px;font-weight:600;color:#fff;}
   .cred-leg span{display:flex;align-items:center;gap:6px;}
   .cred-leg i{width:9px;height:9px;border-radius:3px;display:block;flex:none;}
   .regua-cursos{display:flex;flex-direction:column;gap:3px;}
@@ -129,24 +138,24 @@
      atividade curricular no SIGAA; vazio = ainda não. A régua media só a
      matriz; o ponto traz a prática para a mesma linha, e as duas coisas
      andam bem menos juntas do que se imagina. */
-  .rc-nome .rc-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;box-sizing:border-box;border:1.5px solid #AFC2B8;background:#fff;}
-  .rc-nome .rc-dot.on{border-color:#1B7A48;background:#1B7A48;}
+  .rc-nome .rc-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;box-sizing:border-box;border:1.5px solid #87998D;background:#fff;}
+  .rc-nome .rc-dot.on{border-color:#216B50;background:#216B50;}
   .rc-campus{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .rc-track{position:relative;height:9px;border-radius:5px;background:#EEF3F0;overflow:visible;}
+  .rc-track{position:relative;height:9px;border-radius:5px;background:#EDF1EB;overflow:visible;}
   .rc-fill{height:100%;border-radius:5px;}
-  .rc-fill.ok{background:#1B7A48;}
-  .rc-fill.no{background:var(--amber,#C9A227);}
-  .rc-fill.warn{background:#9C6B2E;}
-  .rc-mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:#0F4E2F;opacity:.55;}
-  .rc-pct{font-size:12px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;color:var(--green-800,#0F4E2F);}
-  .rc-pct.no{color:#8A6A1E;}
+  .rc-fill.ok{background:#216B50;}
+  .rc-fill.no{background:var(--amber,#CFB17A);}
+  .rc-fill.warn{background:#805B24;}
+  .rc-mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:#103E32;opacity:.55;}
+  .rc-pct{font-size:12px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;color:var(--green-800,#103E32);}
+  .rc-pct.no{color:#805B24;}
   .rc-pct.wait{color:var(--muted);font-weight:600;}
-  .regua-nota{margin-top:12px;padding-top:11px;border-top:1px solid var(--line,#E7ECEA);font-size:12px;font-weight:500;color:var(--muted);line-height:1.5;}
+  .regua-nota{margin-top:12px;padding-top:11px;border-top:1px solid var(--line,#EDF1EB);font-size:12px;font-weight:500;color:var(--muted);line-height:1.5;}
   .hero-pilot{display:flex;flex-direction:column;gap:6px;margin-top:14px;}
   .hero-pilot .hp-row{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;}
   .hero-pilot .hp-dot{width:8px;height:8px;border-radius:50%;flex:none;}
-  .hero-pilot .hp-dot.ok{background:#8FE3B4;}
-  .hero-pilot .hp-dot.no{background:#F2C14E;}
+  .hero-pilot .hp-dot.ok{background:#A7C2B5;}
+  .hero-pilot .hp-dot.no{background:#CFB17A;}
   .hero-pilot .hp-dot.wait{background:rgba(255,255,255,.32);}
   .hero-pilot .hp-curso{color:rgba(255,255,255,.9);}
   .hero-pilot .hp-val{margin-left:auto;color:#fff;font-variant-numeric:tabular-nums;}
@@ -154,31 +163,31 @@
   .hero-pilot .hp-cap{font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:700;margin-bottom:1px;}
   /* era display:flex: cada pedaço de texto e o <b> viravam um item da
      flexbox, e a frase saía repartida em três colunas desalinhadas. */
-  .kpi-hero .h-foot{position:relative;display:block;line-height:1.45;font-size:11px;font-weight:600;color:rgba(255,255,255,.68);padding-top:10px;border-top:1px solid rgba(255,255,255,.14);}
-  .kpi-hero .h-foot i{float:left;margin:1px 7px 0 0;width:14px;height:14px;flex:none;}
+  /* O rodapé "PPCs de 2023 — não muda com o ano do filtro" saiu em 07/12/2026 (a pedido): a fonte agora vem na própria frase, numa linha só. */
+  .kpi-hero .h-fonte{color:#A7C2B5;font-weight:500;}
 
   /* space-between, não center: agora que os minis têm a altura do herói, o
      conteúdo centralizado deixaria uma tarja de ar em cima e outra embaixo.
      Distribuído, o ícone ancora no topo e o rótulo no pé. */
-  .mini{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 17px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:center;gap:3px;position:relative;}
-  .mini .m-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
-  .mini .m-ic{width:31px;height:31px;border-radius:9px;background:var(--green-50);display:flex;align-items:center;justify-content:center;flex:none;}
-  .mini .m-ic i{width:16px;height:16px;color:var(--green-600);}
-  .mini .m-share{font-size:12px;font-weight:700;color:var(--green-600);background:var(--green-50);padding:3px 9px;border-radius:7px;}
-  .mini .m-num{font-size:36px;font-weight:700;letter-spacing:-1px;line-height:1;color:var(--green-900);}
-  .mini .m-lab{font-size:12px;color:var(--slate);font-weight:600;line-height:1.2;margin-top:6px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
-  .mini .m-meta{font-size:10.5px;color:var(--muted);font-weight:500;}
-  .mini.mod{background:linear-gradient(180deg,#FBFDFB,#fff);}
-  .mini.mod::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--green-500);}
-  .mini.mod .m-bar{height:4px;border-radius:3px;background:var(--green-50);overflow:hidden;margin-top:9px;}
-  .mini.mod .m-bar span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green-500),var(--green-700));transition:width .35s ease;}
+  .mini{min-width:0;background:var(--cds-card);border:1px solid var(--cds-line);border-radius:7px;padding:14px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;position:relative;}
+  .mini .m-tit{font-size:15px;font-weight:750;letter-spacing:-.01em;color:var(--cds-forest);line-height:1.25;}
+  .mini .m-sub{font-size:12px;font-weight:500;color:var(--cds-muted);margin-top:3px;line-height:1.4;}
+  /* — */
+  .mini .m-nota{font-size:13px;font-weight:600;color:var(--cds-muted);margin-top:8px;line-height:1.4;}
+  .mini .m-num{font-size:33px;font-weight:750;letter-spacing:-.045em;line-height:1;color:var(--cds-forest);margin-top:10px;}
+  /* — */
+  /* — */
+  /* O cartão do que FALTA usa o ocre, a cor de "abaixo do piso" da página. */
+  .mini.mod .m-num{color:var(--cds-ochre);}
+  /* — */
+  /* — */
 
   /* ---------- CARDS ---------- */
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-md);padding:15px 18px;display:flex;flex-direction:column;min-height:0;}
-  .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;}
-  .card-head .ttl{font-size:15px;font-weight:700;color:var(--green-900);letter-spacing:-.2px;}
-  .card-head .desc{font-size:11.5px;color:var(--slate);margin-top:2px;font-weight:500;}
-  .card-head i.hint{width:16px;height:16px;color:var(--muted);}
+  .card{min-width:0;background:var(--cds-card);border:1px solid var(--cds-line);border-radius:7px;box-shadow:var(--shadow-sm);padding:16px 20px;display:flex;flex-direction:column;min-height:0;}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:2px;}
+  .card-head .ttl{font-size:15px;font-weight:750;color:var(--cds-forest);letter-spacing:-.01em;line-height:1.25;}
+  .card-head .desc{font-size:12px;color:var(--cds-muted);margin-top:2px;font-weight:500;}
+  /* (os ícones de canto saíram em 07/12/2026: cartão é título e subtítulo) */
   .empty{font-size:13px;color:var(--muted);font-weight:500;padding:16px 0;}
 
   /* barras horizontais (campus / área / modalidade / ODS) */
@@ -187,45 +196,45 @@
      modalidades em uma caixa dimensionada para 3, e a última barra caminhava
      por cima da nota de rodapé do cartão. Dentro da caixa ela rola; quando
      cabe, nada muda. */
-  .campus-bars{display:flex;flex-direction:column;gap:0;margin-top:10px;flex:1;justify-content:space-between;min-height:0;overflow:auto;}
+  .campus-bars{display:flex;flex-direction:column;gap:7px;margin-top:10px;flex:1;justify-content:flex-start;min-height:0;overflow:auto;}
   /* A barra de rolagem fica visível e fina: sem ela, o leitor não tem como
      saber que existe mais uma linha embaixo. */
-  .campus-bars{scrollbar-width:thin;scrollbar-color:#C7D6CE transparent;}
+  .campus-bars{scrollbar-width:thin;scrollbar-color:#CFDDD5 transparent;}
   .campus-bars::-webkit-scrollbar{width:5px;}
-  .campus-bars::-webkit-scrollbar-thumb{background:#C7D6CE;border-radius:3px;}
+  .campus-bars::-webkit-scrollbar-thumb{background:#CFDDD5;border-radius:3px;}
   .campus-bars::-webkit-scrollbar-track{background:transparent;}
-  .cp-row{display:grid;grid-template-columns:132px 1fr auto;align-items:center;gap:12px;}
+  .cp-row{display:grid;grid-template-columns:minmax(0,172px) 1fr auto;align-items:center;gap:12px;}
   .cp-name{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .cp-track{height:15px;background:var(--green-50);border-radius:8px;overflow:hidden;}
-  .cp-fill{height:100%;border-radius:8px;background:#1B7A48;min-width:4px;transition:width .4s ease;}
-  .cp-val{font-size:12.5px;font-weight:700;color:#111;font-variant-numeric:tabular-nums;text-align:right;min-width:26px;}
+  .cp-track{height:14px;background:#EDF1EB;border-radius:5px;overflow:hidden;}
+  .cp-fill{height:100%;border-radius:5px;background:var(--cds-green);min-width:4px;transition:width .4s ease;}
+  .cp-val{font-size:12.5px;font-weight:700;color:var(--cds-ink);font-variant-numeric:tabular-nums;text-align:right;min-width:26px;}
   /* Só o cartão de cumprimento. Ao mudar para a linha 01 ele ganhou a altura
      da tabela e perdeu largura: as sete linhas passaram a ter onde respirar,
      mas o nome ao lado da barra deixava a barra com 56px — um toco. Nome e
      número sobem para uma linha própria e a barra fica com o cartão inteiro,
      que é o que dá a ela a proporção do cartão de campus do painel inicial.
      O cartão de modalidades divide estas mesmas classes e continua miúdo. */
-  #campusCred{gap:0;}
+  #campusCred{gap:20px;}
   /* stretch explicito: o .cp-row de origem centraliza, e em coluna isso
      encolhia a barra ate a largura do seu proprio conteudo (4px). */
-  #campusCred .cp-row{display:flex;flex-direction:column;align-items:stretch;gap:7px;}
-  #campusCred .cp-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
-  #campusCred .cp-name{font-size:13.5px;}
-  #campusCred .cp-track{height:17px;border-radius:9px;}
-  #campusCred .cp-fill{border-radius:9px;}
-  #campusCred .cp-val{font-size:13.5px;min-width:0;}
+  #campusCred .cp-row{display:grid;grid-template-columns:minmax(0,108px) 1fr auto;align-items:center;gap:10px;}
+  /* o nome e o número deixaram de ter caixa própria: são irmãos da barra */
+  #campusCred .cp-name{font-size:13px;}
+  #campusCred .cp-track{height:14px;border-radius:5px;}
+  #campusCred .cp-fill{border-radius:5px;}
+  #campusCred .cp-val{font-size:13px;min-width:0;}
 
   /* ---------- SEÇÕES NUMERADAS (mesmo desenho de Eventos) ---------- */
-  .sec{display:flex;flex-direction:column;gap:12px;}
+  .sec{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
   /* A nota vivia à direita do título, alinhada pela base. Com duas e três
      linhas de texto ela subia acima do h2 e parecia solta no alto da
      página, sem dono. Embaixo do título, à esquerda, ela é lida como o
      subtítulo que de fato é. */
-  .sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:5px;border-bottom:1px solid var(--line-3);padding-bottom:10px;}
-  .sec-head .tit{display:flex;align-items:baseline;gap:12px;}
-  .sec-num{font-family:'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif;font-size:13px;font-weight:700;color:var(--green-600);letter-spacing:1px;}
-  .sec h2{font-size:19px;font-weight:700;color:var(--green-900);letter-spacing:-.3px;}
-  .sec-note{font-size:12.5px;color:var(--muted);font-weight:500;max-width:104ch;text-align:left;line-height:1.5;}
+  .sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:5px;}
+  .sec-head .tit{display:flex;align-items:baseline;gap:10px;}
+  .sec-num{font-family:var(--cds-font-ui);font-size:12px;font-weight:700;color:var(--cds-green);letter-spacing:.04em;}
+  .sec h2{font-family:var(--cds-font-editorial);font-weight:400;font-size:26px;letter-spacing:-.02em;line-height:1.15;color:var(--cds-forest);}
+  .sec-note{font-size:12.5px;color:var(--cds-muted);font-weight:500;max-width:104ch;text-align:left;line-height:1.5;}
   /* stretch, e nao start (15/11/2026): o cartao da leitura tinha ~190px a
      menos que a tabela ao lado, e a dupla terminava em degrau. A coluna da
      esquerda e uma MOLDURA relativa, com o cartao dentro dela em absoluto:
@@ -238,9 +247,9 @@
      Ele responde “quem chegou lá”, que é a pergunta seguinte à tabela, e a
      tabela abriu mão de largura para isso. Entra na mesma moldura relativa:
      sete campi não podem esticar a linha. */
-  .g-01{display:grid;grid-template-columns:1.32fr .82fr .54fr;gap:12px;align-items:stretch;}
-  .g-01 > .nar-col, .g-01 > .cmp-col{position:relative;min-width:0;}
-  .g-01 > .nar-col > .card, .g-01 > .cmp-col > .card{position:absolute;inset:0;}
+  .g-01{display:grid;grid-template-columns:.77fr 1.5fr .73fr;gap:12px;align-items:stretch;}
+  .g-01 > .cmp-col{position:relative;min-width:0;}
+  .g-01 > .cmp-col > .card{position:absolute;inset:0;}
   /* stretch, nao start: três cartões de alturas diferentes lado a lado ficam
      com a base serrilhada. O conteúdo de cada um é que manda na altura da
      linha, e os vizinhos acompanham. */
@@ -263,24 +272,24 @@
   /* ---------- TABELA DOS CURSOS (seção 01) ---------- */
   /* Os 44 cursos cabem aqui porque a página rola. No painel antigo só davam
      nove, e os outros 35 ficavam escondidos atrás de um botão. */
-  .mz-tools{display:flex;gap:10px;align-items:center;margin-top:12px;}
-  .mz-busca{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 11px;background:#fff;}
-  .mz-busca i{width:15px;height:15px;color:var(--muted);flex:none;}
+  .mz-tools{display:flex;gap:10px;align-items:center;margin-top:10px;}
+  .mz-busca{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:6px;padding:7px 11px;background:#fff;}
+  .mz-busca :is(i,svg){width:15px;height:15px;color:var(--muted);flex:none;}
   .mz-busca input{border:0;outline:0;font:inherit;font-size:13px;width:100%;color:var(--ink);background:transparent;}
-  .mz-sel{border:1px solid var(--line);border-radius:10px;padding:7px 11px;font:inherit;font-size:12.5px;background:#fff;color:var(--ink);cursor:pointer;}
+  .mz-sel{border:1px solid var(--line);border-radius:6px;padding:7px 11px;font:inherit;font-size:12.5px;background:#fff;color:var(--ink);cursor:pointer;}
   /* min-height, e nao so max-height (15/11/2026): a caixa da tabela e que
      sustenta a altura da linha. Sem piso, um filtro que deixasse duas linhas
      encolhia a linha inteira e o cartao da leitura, ao lado, virava uma
      tira de 24px. Com piso, a caixa guarda o seu tamanho enquanto se filtra
      -- e a pagina para de pular a cada letra digitada na busca. */
-  .mz-wrap{margin-top:10px;min-height:225px;max-height:300px;overflow:auto;border:1px solid var(--line-2);border-radius:10px;}
+  .mz-wrap{margin-top:10px;min-height:150px;max-height:220px;overflow:auto;border:1px solid var(--line-2);border-radius:6px;}
   table.mz{width:100%;border-collapse:collapse;font-size:12.5px;}
   /* Padding apertado de 10 para 7 (15/11/2026): com a terceira coluna na
      linha, sete colunas x 20px de respiro custavam uma linha a mais em cada
      nome de curso comprido. O ar saiu das bordas, nao do nome. */
   table.mz thead th{position:sticky;top:0;background:var(--green-50);color:var(--green-800);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.2px;padding:9px 7px;text-align:left;border-bottom:1px solid var(--line-3);z-index:2;}
   table.mz thead th.r{text-align:right;}
-  table.mz td{padding:7px;border-bottom:1px solid var(--line-2);vertical-align:middle;}
+  table.mz td{padding:6px 7px;border-bottom:1px solid var(--line-2);vertical-align:middle;}
   table.mz tbody tr:last-child td{border-bottom:0;}
   table.mz tbody tr:hover{background:var(--green-50);}
   .mz-curso{font-weight:600;color:var(--ink);}
@@ -290,26 +299,23 @@
      (LICENCIATURA)" quebrava em tres linhas. Embaixo do nome ele nao disputa
      largura, as linhas ficam todas da mesma altura e cabem mais a vista.
      A margem alinha o campus com o nome, nao com a bolinha. */
-  .mz-campus{display:block;margin-left:14px;margin-top:1px;font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;}
+  .mz-campus{display:block;margin-top:1px;font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;}
   .mz-n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
-  .mz-bar{position:relative;height:7px;border-radius:4px;background:#EEF3F0;min-width:38px;}
-  .mz-bar span{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#1B7A48;}
+  .mz-bar{position:relative;height:7px;border-radius:4px;background:#EDF1EB;min-width:38px;}
+  .mz-bar span{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#216B50;}
   .mz-bar span.no{background:var(--amber);}
-  .mz-bar span.warn{background:#9C6B2E;}
-  .mz-bar i.mk{position:absolute;top:-3px;bottom:-3px;width:2px;background:#0F4E2F;opacity:.5;}
+  .mz-bar span.warn{background:#805B24;}
+  .mz-bar i.mk{position:absolute;top:-3px;bottom:-3px;width:2px;background:#103E32;opacity:.5;}
   /* O selo e a barra cederam o que podiam (15/11/2026): a largura que sai
      daqui vai para o nome do curso. Com 200px de texto, 17 dos 21 nomes
      cabem numa linha so; os quatro que sobram sao longos de verdade
      ("Ciencias Biologicas/Biologia (LICENCIATURA)" pede 265px). */
   .mz-sit{font-size:9.5px;font-weight:700;border-radius:6px;padding:3px 5px;white-space:nowrap;display:inline-block;}
-  .mz-sit.sim{background:#E3F1E9;color:var(--green-800);}
+  .mz-sit.sim{background:#E9EEE6;color:var(--green-800);}
   .mz-sit.abaixo{background:var(--amber-bg);color:var(--amber-ink);}
-  .mz-sit.inconsistente{background:#F4E6D2;color:#8A5A1E;}
-  .mz-sit.nao{background:#FAE4E0;color:#9B3025;}
-  /* O ponto antes do nome: cheio = o curso já registrou atividade no SIGAA. */
-  .mz-dot{display:inline-block;width:7px;height:7px;border-radius:50%;border:1.5px solid #AFC2B8;background:#fff;margin-right:7px;vertical-align:1px;box-sizing:border-box;}
-  .mz-dot.on{border-color:#1B7A48;background:#1B7A48;}
-  .mz-foot{font-size:11.5px;color:var(--muted);margin-top:9px;font-weight:500;line-height:1.5;}
+  .mz-sit.inconsistente{background:#F4EBDA;color:#805B24;}
+  .mz-sit.nao{background:#F8E9E7;color:#A13232;}
+  .mz-foot{font-size:11.5px;color:var(--muted);margin-top:8px;font-weight:500;line-height:1.5;}
 
   /* O Forma Pará (cartão, mapa e lista de ações) saiu desta página em 07/12/2026:
      está em forma-para-pos.html. Ficou o cartão dos cursos de sede. */
@@ -318,9 +324,9 @@
      mapa do Forma Pará e pegava a altura dele emprestada). Agora vale o próprio
      conteúdo, com teto: a lista rola por dentro quando um curso é aberto. */
   .cv-bloco{display:flex;flex-direction:column;gap:10px;}
-  .cv-bloco > .card{display:flex;flex-direction:column;}
-  .cv-bloco .cv-wrap{flex:none;max-height:264px;}
-  .cv-ponte{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--green-50);font-size:12.5px;font-weight:500;color:var(--slate);text-decoration:none;line-height:1.45;}
+  .cv-bloco{gap:0;}
+  .cv-bloco .cv-wrap{flex:1;min-height:0;max-height:none;}
+  .cv-ponte{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line-2);border-radius:6px;background:var(--green-50);font-size:12.5px;font-weight:500;color:var(--slate);text-decoration:none;line-height:1.45;}
   .cv-ponte b{color:var(--green-800);font-weight:700;}
   .cv-ponte > i,.cv-ponte > svg{width:16px;height:16px;flex:none;color:var(--green-700);}
   .cv-ponte span{flex:1;min-width:0;}
@@ -352,8 +358,8 @@
   .cv-nome{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .cv-nome small{font-weight:500;color:var(--muted);margin-left:6px;}
   .cv-n{font-size:12px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;}
-  .cv-curso i.chev{width:13px;height:13px;color:var(--muted);transition:transform .18s;}
-  .cv-curso.on i.chev{transform:rotate(180deg);}
+  .cv-curso :is(i,svg).chev{width:13px;height:13px;color:var(--muted);transition:transform .18s;}
+  .cv-curso.on :is(i,svg).chev{transform:rotate(180deg);}
   /* A gaveta atravessa a grade, então também é grade: 16 ações em coluna
      única dentro de 1.300px seriam uma fila de um item só de largura. */
   .cv-acoes{padding:5px 0 10px 11px;border-left:2px solid var(--green-200);margin:0 0 6px 4px;
@@ -369,20 +375,20 @@
      Mesmo desenho do detalhe de evento (eventos.html): gaveta pela direita,
      fundo escurecido, fecha no X, no Esc, no botao e clicando fora. Quem ja
      abriu um reconhece o outro. */
-  .det-scrim{position:fixed;inset:0;background:rgba(8,30,20,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .24s ease;z-index:60;}
+  .det-scrim{position:fixed;inset:0;background:rgba(16,62,50,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .24s ease;z-index:60;}
   .det-scrim.open{opacity:1;visibility:visible;}
   .det{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:94vw;z-index:70;background:#fff;box-shadow:-26px 0 70px -30px rgba(0,0,0,.5);transform:translateX(102%);transition:transform .3s cubic-bezier(.4,0,.1,1);display:flex;flex-direction:column;}
   .det.open{transform:none;}
   .det-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 12px;border-bottom:1px solid var(--line-2);}
-  .det-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid #DCEAE1;border-radius:20px;padding:5px 12px;}
-  .det-x{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--slate);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  .det-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid #E9EEE6;border-radius:20px;padding:5px 12px;}
+  .det-x{width:32px;height:32px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--slate);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
   .det-x:hover{background:var(--green-50);color:var(--green-800);}
   .det-x svg{width:16px;height:16px;}
   .det-body{flex:1;overflow-y:auto;padding:18px 22px 10px;display:flex;flex-direction:column;gap:16px;}
   .det-tit{font-size:19px;font-weight:700;color:var(--green-900);line-height:1.22;letter-spacing:-.3px;}
-  .det-cod{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--green-800);background:var(--green-50);border:1px solid #CFE6D9;border-radius:20px;padding:4px 11px;font-variant-numeric:tabular-nums;}
+  .det-cod{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--green-800);background:var(--green-50);border:1px solid #CFDDD5;border-radius:20px;padding:4px 11px;font-variant-numeric:tabular-nums;}
   .det-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .det-num{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#FBFDFC;}
+  .det-num{border:1px solid var(--line);border-radius:7px;padding:12px 14px;background:#FFFFFF;}
   .det-num.amb{background:var(--amber-bg);border-color:var(--amber-line);}
   .det-num .lab{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);line-height:1.3;}
   .det-num .n{font-size:26px;font-weight:700;color:var(--green-900);letter-spacing:-.8px;line-height:1.1;margin-top:6px;display:block;font-variant-numeric:tabular-nums;}
@@ -396,18 +402,18 @@
   .det-campo .v.mudo{font-weight:500;color:var(--muted);}
   /* Um bloco por componente: uma acao pode estar presa a mais de um, e e
      justamente por isso que ela pode contar em dois cursos. */
-  .det-comp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;}
+  .det-comp{border:1px solid var(--line);border-radius:7px;padding:12px 14px;margin-top:10px;}
   .det-comp + .det-comp{margin-top:8px;}
   .det-comp .cod{font-size:11.5px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;}
   .det-comp .nome{font-size:13px;font-weight:600;color:var(--ink);line-height:1.35;margin-top:3px;}
   .det-comp .meta{font-size:11.5px;font-weight:500;color:var(--muted);margin-top:5px;}
   .det-comp .meta b{color:var(--slate);font-weight:600;}
   .det-tags{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;}
-  .det-tags span{font-size:11.5px;font-weight:600;color:var(--green-800);background:var(--green-50);border:1px solid #CFE6D9;border-radius:20px;padding:4px 10px;}
-  .det-nota{background:var(--green-50);border:1px solid #DCEAE1;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#3C564A;font-weight:500;line-height:1.5;}
+  .det-tags span{font-size:11.5px;font-weight:600;color:var(--green-800);background:var(--green-50);border:1px solid #CFDDD5;border-radius:20px;padding:4px 10px;}
+  .det-nota{background:var(--green-50);border:1px solid #E9EEE6;border-radius:7px;padding:12px 14px;font-size:12.5px;color:#536B5F;font-weight:500;line-height:1.5;}
   .det-nota b{color:var(--green-900);}
   .det-foot{padding:12px 22px 16px;border-top:1px solid var(--line-2);}
-  .det-voltar{width:100%;background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:11px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;}
+  .det-voltar{width:100%;background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:6px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;}
   .det-voltar:hover{background:var(--green-50);}
 
   /* ---------- SÉRIE POR CICLO (seção 02) ---------- */
@@ -442,14 +448,14 @@
 
   /* ---------- RODAPÉ DE DEFINIÇÕES ---------- */
   .defs{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow-sm);}
-  .defs summary{cursor:pointer;list-style:none;padding:13px 17px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:var(--green-800);}
+  .defs summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:750;color:var(--cds-forest);}
   .defs summary::-webkit-details-marker{display:none;}
-  .defs summary i{width:16px;height:16px;flex:none;}
-  .defs summary .fonte{margin-left:auto;font-size:11.5px;font-weight:500;color:var(--muted);}
-  .defs[open] summary i.chev{transform:rotate(180deg);}
+  .defs summary :is(i,svg){width:16px;height:16px;flex:none;color:var(--cds-green);}
+  .defs summary :is(i,svg).chev{margin-left:auto;transition:transform .15s;}
+  .defs[open] summary :is(i,svg).chev{transform:rotate(180deg);}
   /* A grade de duas colunas no .defs-body deixava a segunda vazia: o <dl> e
      um filho só. Quem precisa quebrar em duas é a própria lista. */
-  .defs-body{padding:2px 17px 18px;}
+  .defs-body{padding:2px 20px 18px;}
   .defs-body dl{columns:2;column-gap:34px;}
   .defs-body dt{break-after:avoid;}
   .defs-body dd{break-inside:avoid;}
@@ -462,8 +468,6 @@
   .col-stack{display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0;}
 
   /* QUADRO INTERPRETATIVO (narrativa auto-gerada) */
-  .nar{background:linear-gradient(180deg,#FBFDFB,#fff);min-height:0;}
-  .nar{display:flex;flex-direction:column;}
   /* 44 cursos num painel de altura fixa: a lista rola por dentro do cartão,
      e a nota fica ancorada embaixo. */
   /* O painel tem altura fixa: no cartão cabem só os cursos abaixo do piso,
@@ -494,66 +498,63 @@
      leitura certa para uma lista já ordenada por quantidade. */
   .ponte .p-lista{columns:2;column-gap:20px;max-height:none;overflow:visible;display:block;margin-top:6px;}
   .ponte .p-item{break-inside:avoid;}
-  .ponte .p-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:2px 0;border-bottom:1px solid #F4F7F5;}
+  .ponte .p-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:2px 0;border-bottom:1px solid #F7F8F5;}
   .ponte .p-curso{font-size:11.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .ponte .p-curso small{font-weight:500;color:var(--muted);margin-left:5px;}
   .ponte .p-n{font-size:11.5px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;}
   .ponte .p-txt{font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.45;}
-  .regua-curta{display:flex;flex-direction:column;gap:2px;margin-top:10px;flex:1;min-height:0;overflow:auto;}
   /* O rotulo do grupo acompanha a rolagem: com os 44 na lista, sem isso o
      leitor perde de vista se esta olhando quem falta ou quem ja chegou. */
   /* O rotulo fica preso no topo enquanto a lista rola, dentro da caixa do
      seu grupo. */
-  .regua-curta .rc-grupo{display:flex;flex-direction:column;gap:2px;}
-  .regua-curta .ten-sub{position:sticky;top:0;z-index:1;background:#FCFDFC;padding:3px 0 5px;}
   .regua-cursos{margin-top:4px;}
 
   /* ---------- COVERAGE STRIP ---------- */
-  .cov-strip{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 18px;box-shadow:var(--shadow-sm);flex:none;}
+  .cov-strip{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;background:var(--cds-card);border:1px solid var(--cds-line);border-radius:7px;padding:16px 20px;box-shadow:var(--shadow-sm);flex:none;}
   .cov-strip .cs-left{display:flex;align-items:center;gap:12px;}
-  .cov-strip .cs-left>i{width:17px;height:17px;color:var(--green-600);}
-  .cov-strip .cs-lab{font-size:12px;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.4px;}
-  .cov-strip .cs-pct{font-size:15px;font-weight:700;color:var(--green-800);}
-  .cov-strip .cs-bar{width:160px;height:8px;background:var(--green-50);border-radius:5px;overflow:hidden;}
-  .cov-strip .cs-fill{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green-500),var(--green-700));border-radius:5px;transition:width .35s ease;}
+  .cov-tt{flex:1 1 260px;min-width:0;}
+  .cov-tt h3{font-size:15px;font-weight:750;color:var(--cds-forest);margin:0;}
+  .cov-strip .cs-pct{font-size:22px;font-weight:750;letter-spacing:-.03em;color:var(--cds-forest);}
+  .cov-strip .cs-bar{width:180px;height:10px;background:#EDF1EB;border-radius:5px;overflow:hidden;}
+  .cov-strip .cs-fill{display:block;height:100%;width:0;background:var(--cds-green);border-radius:5px;transition:width .35s ease;}
   .cov-strip .cs-meta{font-size:12px;color:var(--muted);font-weight:500;}
   .cov-strip .cs-right{display:flex;align-items:center;gap:8px;}
-  .cov-strip .cs-right i{width:15px;height:15px;color:var(--green-600);flex:none;}
+  .cov-strip .cs-right :is(i,svg){width:15px;height:15px;color:var(--cds-green);flex:none;}
   .cov-strip .cs-right span{font-size:12px;color:var(--slate);line-height:1.3;font-weight:500;}
-  .cov-strip .cs-right span#cs-produtos{color:#8A6A1E;}
-  .cov-strip .cs-right span#cs-produtos b{color:#6B5214;font-weight:700;}
-  .cs-reset{display:none;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);color:var(--slate);border-radius:9px;padding:6px 12px;font-size:11.5px;font-weight:600;font-family:inherit;cursor:pointer;}
-  .cs-reset:hover{border-color:var(--green-300);color:var(--green-700);}
-  .cs-reset i{width:13px;height:13px;}
+  .cov-strip .cs-right span#cs-produtos{color:#805B24;}
+  .cov-strip .cs-right span#cs-produtos b{color:#5E4219;font-weight:700;}
+  .cs-reset{display:none;align-items:center;gap:6px;flex:none;min-height:30px;background:var(--cds-card);border:1px solid var(--cds-line);color:var(--cds-muted);border-radius:5px;padding:3px 12px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;}
+  .cs-reset:hover{border-color:var(--cds-green);color:var(--cds-green);}
+  .cs-reset :is(i,svg){width:13px;height:13px;}
 
   /* ---------- BOTÃO "POR CURSO" (cabeçalho) ---------- */
-  .btn-curso{display:flex;align-items:center;gap:8px;background:var(--green-700);color:#fff;border:1px solid var(--green-700);border-radius:10px;padding:8px 15px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .15s;}
-  .btn-curso:hover{background:var(--green-800);}
-  .btn-curso i{width:15px;height:15px;}
+  /* "Por curso" é .cds-btn.primary; "Feed" é .cds-btn.discovery (dourado); "Exportar" é .cds-btn. */
+  /* — */
+  /* — */
 
   /* ---------- OVERLAY: Curricularização por Curso ---------- */
-  .curso-scrim{position:absolute;inset:0;background:rgba(8,30,20,.42);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .28s ease;z-index:70;}
+  .curso-scrim{position:fixed;inset:0;background:rgba(16,62,50,.42);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .28s ease;z-index:70;}
   .curso-scrim.open{opacity:1;visibility:visible;}
-  .curso-panel{position:absolute;top:16px;right:16px;bottom:16px;left:16px;z-index:80;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 30px 80px -30px rgba(8,30,20,.6);display:flex;flex-direction:column;padding:20px 24px 16px;transform:translateY(14px) scale(.99);opacity:0;visibility:hidden;transition:opacity .26s ease, transform .26s ease, visibility .26s;}
+  .curso-panel{position:fixed;top:16px;right:16px;bottom:16px;left:calc(16px + var(--rail,0px) * var(--nav-z,1));z-index:80;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 30px 80px -30px rgba(16,62,50,.6);display:flex;flex-direction:column;padding:20px 24px 16px;transform:translateY(14px) scale(.99);opacity:0;visibility:hidden;transition:opacity .26s ease, transform .26s ease, visibility .26s;}
   .curso-panel.open{transform:none;opacity:1;visibility:visible;}
   .cp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:13px;border-bottom:1px solid var(--line);}
   .cp-title{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;color:var(--green-900);letter-spacing:-.3px;}
   .cp-title i{width:20px;height:20px;color:var(--green-600);}
   .cp-desc{font-size:12.5px;color:var(--slate);font-weight:500;margin-top:4px;}
   .cp-desc b{color:var(--green-800);font-weight:700;}
-  .cp-close{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--slate);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background .15s,border-color .15s;}
+  .cp-close{width:36px;height:36px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--slate);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background .15s,border-color .15s;}
   .cp-close:hover{background:var(--green-50);border-color:var(--green-300);color:var(--green-700);}
   .cp-close i{width:18px;height:18px;}
   .cp-summary{display:flex;gap:11px;flex-wrap:wrap;padding:14px 0;flex:none;}
-  .cp-cardc{flex:1 1 180px;min-width:170px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;box-shadow:var(--shadow-sm);cursor:pointer;transition:border-color .15s, box-shadow .15s;}
-  .cp-cardc:hover{border-color:var(--green-300);box-shadow:0 2px 10px rgba(12,40,28,.09);}
-  .cp-cardc.sel{border-color:var(--green-500);box-shadow:0 0 0 3px rgba(34,150,90,.12);}
+  .cp-cardc{flex:1 1 180px;min-width:170px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:11px 14px;box-shadow:var(--shadow-sm);cursor:pointer;transition:border-color .15s, box-shadow .15s;}
+  .cp-cardc:hover{border-color:var(--green-300);box-shadow:0 2px 10px rgba(32,51,45,.09);}
+  .cp-cardc.sel{border-color:var(--green-500);box-shadow:0 0 0 3px rgba(33,107,80,.12);}
   .cp-cardc .cc-curso{font-size:14px;font-weight:700;color:var(--green-900);line-height:1.15;}
   .cp-cardc .cc-campus{font-size:11.5px;color:var(--slate);font-weight:600;margin-top:2px;}
   .cp-cardc .cc-nums{display:flex;gap:18px;margin-top:10px;}
   .cp-cardc .cc-n{font-size:20px;font-weight:700;color:var(--green-800);letter-spacing:-.5px;line-height:1;}
   .cp-cardc .cc-k{font-size:9.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-top:4px;}
-  .cp-tablewrap{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;}
+  .cp-tablewrap{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:7px;background:#fff;}
   .cp-table{width:100%;border-collapse:collapse;font-size:12.5px;}
   .cp-table thead th{position:sticky;top:0;background:var(--green-50);color:var(--green-900);font-weight:700;text-align:left;padding:10px 14px;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;border-bottom:1px solid var(--line);z-index:1;}
   .cp-table td{padding:9px 14px;border-bottom:1px solid var(--line-2);color:var(--ink);vertical-align:top;}
@@ -578,15 +579,15 @@
   .ten-curso{font-size:13.5px;font-weight:700;color:var(--green-900);line-height:1.15;}
   .ten-curso small{display:block;font-size:11px;font-weight:600;color:var(--slate);margin-top:1px;}
   .ten-matriz{font-size:11px;font-weight:600;color:var(--slate);background:var(--green-50);border:1px solid var(--green-100);border-radius:6px;padding:3px 8px;text-align:center;white-space:nowrap;}
-  .ten-track{position:relative;height:16px;background:#EDF2EF;border:1px solid var(--line);border-radius:8px;overflow:visible;}
+  .ten-track{position:relative;height:16px;background:#EDF1EB;border:1px solid var(--line);border-radius:8px;overflow:visible;}
   .ten-fill{height:100%;border-radius:8px 0 0 8px;transition:width .5s ease;}
   .ten-fill.ok{background:linear-gradient(90deg,var(--green-500),var(--green-700));border-radius:8px;}
-  .ten-fill.no{background:linear-gradient(90deg,#EBCB6B,#D8A93A);}
+  .ten-fill.no{background:linear-gradient(90deg,#CFB17A,#CFB17A);}
   .ten-mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--green-900);opacity:.5;}
   .ten-mark::after{content:"10%";position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;color:var(--green-800);white-space:nowrap;}
   .ten-pct{font-size:16px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;line-height:1;}
   .ten-pct.ok{color:var(--green-700);}
-  .ten-pct.no{color:#B4881E;}
+  .ten-pct.no{color:#805B24;}
   .ten-pct.wait{color:var(--muted);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;}
   .cp-exec-cap{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--green-900);text-transform:uppercase;letter-spacing:.4px;padding:14px 0 2px;flex:none;}
   .cp-exec-cap i{width:15px;height:15px;color:var(--green-600);}
@@ -606,6 +607,100 @@
      A regua dourada de 4px e o recurso de marca do design system ("a marca
      aparece pela cor e pela regua, nao por ornamento"). */
 
+  /* ══ CONFLUÊNCIA + CONCEITO EM CAPÍTULOS (07/12/2026, a pedido) ══════════
+     A página segue o desenho de Eventos: cabeçalho claro, barra que gruda com
+     os filtros e os atalhos, capítulos numerados com título serifado, cartões
+     com título e subtítulo, a cobertura como capítulo de método e a faixa de
+     fonte no pé. Nenhum número nem função mudou. */
+  .gruda{position:sticky;top:0;z-index:30;background:var(--cds-page);margin:0 -26px;padding:10px 26px 0;box-shadow:0 1px 0 var(--cds-line);display:flex;flex-direction:column;gap:10px;}
+  .gruda-pe{display:flex;align-items:flex-start;gap:12px;}
+  .gruda-pe .atalhos{flex:1;min-width:0;}
+  section[id]{scroll-margin-top:var(--snap-topo,128px);}
+  .atalhos{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 10px;}
+  .atalhos a{display:inline-flex;align-items:center;min-height:30px;padding:3px 13px;font-size:13px;font-weight:500;color:var(--cds-green);text-decoration:none;background:var(--cds-card);border:1px solid var(--cds-line);border-radius:5px;transition:border-color var(--cds-motion),background-color var(--cds-motion);}
+  .atalhos a:hover{border-color:var(--cds-green);}
+  .atalhos a:focus-visible{outline:2px solid var(--cds-green);outline-offset:2px;}
+  .atalhos a.on{background:var(--cds-forest);border-color:var(--cds-forest);color:#fff;font-weight:600;}
+  @media print{.atalhos,.cs-reset{display:none !important;}.gruda{position:static;box-shadow:none;}}
+  /* O pé de cada cartão fica ancorado embaixo, na mesma linha do pé do cartão
+     verde: o conteúdo sobe, a sobra de altura fica entre a nota e o pé. */
+  /* Fileira do capítulo 02 com a borda mais apertada: é o que, somado à caixa
+     menor da tabela, tira os 20% de altura pedidos em 07/12/2026. */
+  .g-01 .card{padding:13px 18px;}
+  /* O terceiro cartao da fileira ("Cursos e acoes vinculadas"): a coluna
+     segura o lugar e o cartao e absoluto dentro dela, como o de campus, para
+     que a altura da fileira continue sendo a da tabela. */
+  .g-01 > .cv-col{position:relative;min-width:0;}
+  .g-01 > .cv-col > .card{position:absolute;inset:0;display:flex;flex-direction:column;}
+  .band .mini{justify-content:flex-start;}
+  .mini .m-pe{margin-top:auto;padding-top:8px;border-top:1px solid var(--cds-sub);font-size:12px;font-weight:500;color:var(--cds-muted);line-height:1.4;}
+  .mini .m-pe b{color:var(--cds-forest);font-weight:700;}
+  .mini .m-nota{margin-bottom:10px;}
+  .kpi-hero .h-sub b{color:#fff;font-weight:700;}
+  /* O quadro "Por curso" agora fica preso à janela e ROLA POR DENTRO. Antes ele
+     tinha a altura da janela mas a régua dos 44 cursos (790px) vazava para fora
+     da moldura e a tabela das ações ficava espremida em 2px. */
+  .curso-panel{overflow-y:auto;overscroll-behavior:contain;}
+  .cp-tablewrap{flex:none;overflow:visible;}
+  .cp-table thead th{position:static;}
+  /* Cabeçalho que não quebra palavra: em tela estreita os botões descem para
+     uma segunda linha inteiros, em vez de "Por / curso" em duas linhas. */
+  header.topbar{flex-wrap:wrap;row-gap:10px;}
+  .head-meta{flex-wrap:wrap;justify-content:flex-end;margin-left:auto;}
+  .head-meta .cds-btn,.meta-chip .v,.dev-badge{white-space:nowrap;}
+  .brand{min-width:0;}
+  /* NOTEBOOK PEQUENO A 100% (1366×768). Com a letra no tamanho de leitura sobra
+     menos largura de desenho ali (uns 1.030px por capítulo, contra 1.490 no
+     notebook de referência), e três colunas espremiam o nome dos cursos em
+     "Ciê…". A regra olha a LARGURA DO CAPÍTULO, não a da janela: a janela de
+     1366 a 100% é mais larga que a de 1280 a 150%, mas tem menos desenho.
+     Abaixo de 900 quem manda é o responsivo.css (tablet e celular). */
+  .sec{container-type:inline-size;}
+  /* A fileira chegou a ter 10% a menos de largura (07/12/2026), mas com o
+     TERCEIRO cartão ao lado o desconto não cabe: a 90% os nomes dos cursos
+     começam a quebrar em duas linhas. Voltou à largura inteira. */
+  @container (min-width:900px) and (max-width:1250px){
+    .band{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .band .kpi-hero{grid-column:1 / -1;}
+    /* Empilhado: lado a lado sobrava pouca largura para o nome do curso. O
+       cartão de campus, deitado, põe os sete campi em duas colunas. */
+    .g-01{grid-template-columns:minmax(0,1fr);}
+    .g-01 > .cmp-col{position:static;}
+    .g-01 > .cmp-col > .card{position:static;inset:auto;}
+    .g-01 > .cv-col{position:static;}
+    .g-01 > .cv-col > .card{position:static;inset:auto;}
+    #campusCred{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;align-content:start;}
+    .g-02{grid-template-columns:minmax(0,1fr);}
+    .g-02 .pilha{flex-direction:row;}
+    .g-02 .pilha .card{flex:1 1 0;}
+  }
+  /* A gaveta de detalhe, fechada, ficava fora da tela mas a sombra dela vazava
+     na beirada direita da página. Sombra só quando aberta. */
+  .det:not(.open){box-shadow:none;}
+  .cov-tt p{font-size:12px;color:var(--cds-muted);margin:2px 0 0;}
+  .cov-strip .cs-left{flex:0 1 auto;flex-wrap:wrap;min-width:0;gap:8px 12px;}
+  .fonte-pe{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;background:var(--cds-sub);border-left:3px solid var(--cds-gold);border-radius:6px;padding:9px 14px;font-size:11.5px;color:var(--cds-muted);}
+  .fonte-pe strong{color:var(--cds-forest);}
+  /* No celular a barra gruda recuada para cima: os filtros (altos demais para
+     ficar na tela) saem de vista e só a fileira de atalhos fica presa no topo,
+     numa linha que desliza para o lado. --topo-recuo é medido no script. */
+  @media (max-width:999px){
+    .gruda{top:var(--topo-recuo,0px);margin:0 -12px;padding:8px 12px 0;}
+    .gruda-pe{flex-wrap:wrap;gap:0 12px;}
+    .gruda-pe .atalhos{flex:1 1 100%;order:2;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:8px;margin:0 -12px;padding-left:12px;padding-right:12px;}
+    .gruda-pe .atalhos::-webkit-scrollbar{display:none;}
+    .atalhos a{flex:none;}
+    .gruda-pe .cs-reset{order:1;margin-top:8px;}
+    .sec h2{font-size:23px;}
+    .brand-txt h1{letter-spacing:-.03em;}
+    /* empilhado, o cartão de campus perde a altura que espaçava as barras */
+    #campusCred{gap:12px;}
+  }
+  /* Celular estreito (360px): a frase do cartão verde é de UMA linha — a 12,5px
+     ela passava por 20px e quebrava só para levar "· PPCs de 2023" embaixo. */
+  @media (max-width:420px){
+    .kpi-hero .h-sub{font-size:11.5px;}
+  }
 </style>
 <!-- O desenho de celular e tablet mora num arquivo so: responsivo.css.
      Entra DEPOIS do <style> da pagina de proposito: em empate de
@@ -628,7 +723,7 @@
         <div class="brand-txt">
           <div class="title-row">
             <h1>Curricularização da Extensão</h1>
-            <span class="dev-badge"><i data-lucide="flask-conical"></i>Painel em desenvolvimento</span>
+            <span class="dev-badge">EM DESENVOLVIMENTO</span>
           </div>
           <div class="sub"><span>Atividades Curriculares de Extensão (ACE) · 10% — Res. CNE/CES nº 7/2018</span></div>
         </div>
@@ -636,12 +731,14 @@
       <div class="head-meta">
         <div class="meta-chip"><i data-lucide="database"></i><div><div class="k">Fonte</div><div class="v">SIGAA</div></div></div>
         <div class="meta-chip"><i data-lucide="refresh-cw"></i><div><div class="k">Atualizado</div><div class="v num" id="meta-atualizado">—</div></div></div>
-        <button class="btn-curso" id="btn-curso"><i data-lucide="graduation-cap"></i>Por curso</button>
-        <a class="btn-export" href="feed.html" title="Feed da Extensão — os cursos e eventos em cartaz" style="text-decoration:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg> Feed</a><button class="btn-export" id="btn-export"><i data-lucide="download"></i>Exportar</button>
+        <button class="btn-curso cds-btn primary" id="btn-curso"><i data-lucide="graduation-cap"></i>Por curso</button>
+        <a class="btn-export cds-btn discovery" href="feed.html" title="Feed da Extensão — os cursos e eventos em cartaz" style="text-decoration:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg> Feed da Extensão ↗</a><button class="btn-export cds-btn" id="btn-export"><i data-lucide="download"></i>Exportar</button>
       </div>
     </header>
 
-    <!-- FILTERS -->
+    <!-- BARRA QUE GRUDA NO TOPO (07/12/2026): os filtros valem para a página
+         toda e os atalhos levam a cada capítulo, de qualquer ponto da rolagem. -->
+    <div class="gruda" id="gruda">
     <div class="filters">
       <div class="slicer active" id="slicer-ano">
         <div class="s-txt"><div class="s-k">Ano</div><div class="s-v num" id="f-ano">—</div></div>
@@ -664,9 +761,25 @@
         <div class="slicer-menu" id="menu-campus"></div>
       </div>
     </div>
+    <div class="gruda-pe">
+      <nav class="atalhos" id="atalhos" aria-label="Ir para a seção">
+        <a href="#s-regua">Síntese</a>
+        <a href="#s-01">Cursos e matrizes</a>
+        <a href="#s-02">Oferta</a>
+        <a href="#s-03">Crédito</a>
+        <a href="#s-04">Pendências</a>
+        <a href="#s-cobertura">Método</a>
+      </nav>
+      <button class="cs-reset" id="btn-reset"><i data-lucide="rotate-ccw"></i>Limpar filtros</button>
+    </div>
+    </div>
 
-    <!-- KPI BAND: Maturidade (herói) + KPIs -->
-    <section class="band">
+    <!-- ============ 01 · SÍNTESE ============ -->
+    <section class="sec" id="s-regua">
+      <div class="sec-head">
+        <div class="tit"><span class="sec-num">01</span><h2>A régua dos 10%</h2></div>
+      </div>
+    <div class="band">
       <div class="kpi-hero">
         <div class="h-top">
           <span class="h-eyebrow">A régua — Res. CNE/CES nº 7/2018, Art. 4º</span>
@@ -674,47 +787,62 @@
         </div>
         <div class="h-mid">
           <div class="h-numwrap"><div class="h-num num" id="cred-num">—</div><span class="h-unit" id="cred-unit">de 44 cursos</span></div>
-          <div class="h-sub">atingem o mínimo de <b>10% da carga horária</b> em extensão dentro da matriz curricular</div>
+          <div class="h-sub">atingem os <b>10% de extensão</b> na matriz <span class="h-fonte">· PPCs de 2023</span></div>
           <div class="cred-barra" id="cred-barra"></div>
           <div class="cred-leg" id="cred-leg"></div>
         </div>
-        <div class="h-foot"><i data-lucide="info"></i><b>PPCs de 2023</b> — não muda com o ano do filtro.</div>
       </div>
+      <!-- Cartões no desenho do modelo (07/12/2026): título, subtítulo, número e
+           nota. Os dois da direita são os indicadores nacionais que esta página
+           sustenta: o PA2 é a mesma matriz do cartão verde lida por outro ângulo,
+           e o PA6 diz quantos estudantes a extensão alcança. -->
       <div class="mini mod">
-        <div class="m-top"><span class="m-ic" style="background:#FBF0D9"><i data-lucide="construction"></i></span><span class="m-share num" id="kpi-falta-cursos">—</span></div>
+        <div class="m-tit">Distância do piso</div>
+        <div class="m-sub">Horas a somar nas matrizes para todos chegarem aos 10%</div>
         <div class="m-num num" id="kpi-falta">—</div>
-        <div class="m-lab">Faltam para todos chegarem ao piso <span class="m-meta">horas a somar nas matrizes</span></div>
+        <div class="m-nota num" id="kpi-falta-cursos">—</div>
+        <div class="m-pe"><b>PPCs de 2023</b> · curso sem carga total informada não entra na soma</div>
       </div>
-      <!-- Os dois indicadores nacionais que esta página sustenta. Ficam aqui
-           em cima, e não só na página de Indicadores, porque é aqui que a
-           pergunta nasce: o PA2 é a mesma matriz do herói lida por outro
-           ângulo, e o PA6 diz quantos estudantes a extensão alcança. -->
       <div class="mini">
-        <div class="m-top"><span class="m-ic" style="background:#E3F1E9"><i data-lucide="book-open-check"></i></span><span class="m-share">IBEU · PA2</span></div>
+        <div class="m-tit">Extensão na matriz</div>
+        <div class="m-sub">Cursos com extensão prevista no PPC</div>
         <div class="m-num num" id="kpi-pa2">—</div>
-        <div class="m-lab">Cursos com extensão na matriz <span class="m-meta" id="kpi-pa2-meta">levantamento dos PPCs</span></div>
+        <div class="m-nota num" id="kpi-pa2-meta">levantamento dos PPCs</div>
+        <div class="m-pe">Indicador nacional <b>IBEU · PA2</b></div>
       </div>
       <div class="mini">
-        <div class="m-top"><span class="m-ic" style="background:#E3F1E9"><i data-lucide="users"></i></span><span class="m-share">IBEU · PA6</span></div>
+        <div class="m-tit">Formação discente</div>
+        <div class="m-sub">Estudantes de graduação nas equipes</div>
         <div class="m-num num" id="kpi-pa6">—</div>
-        <div class="m-lab">Estudantes de graduação nas equipes <span class="m-meta" id="kpi-pa6-meta">sobre os estudantes ativos</span></div>
+        <div class="m-nota num" id="kpi-pa6-meta">sobre os estudantes ativos</div>
+        <div class="m-pe">Indicador nacional <b>IBEU · PA6</b> · muda com o ano do filtro</div>
       </div>
+    </div>
     </section>
 
-    <!-- ============ 01 ============ -->
+    <!-- ============ 02 · CURSOS E MATRIZES ============ -->
     <section class="sec" id="s-01">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">01</span><h2>Cursos e matrizes</h2></div>
-        <div class="sec-note">O 10% é da <b>matriz</b>: carga horária de extensão prevista no PPC dividida pela carga total do curso. A linha vertical em cada barra é o piso da norma; a escala vai até 15%.</div>
+        <div class="tit"><span class="sec-num">02</span><h2>Cursos e matrizes</h2></div>
       </div>
       <div class="g-01">
+        <div class="cmp-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="ttl">Cumprimento por campus</div>
+              <div class="desc">Cursos que atingem o piso</div>
+            </div>
+          </div>
+          <div class="campus-bars" id="campusCred"></div>
+        </div>
+        </div>
         <div class="card">
           <div class="card-head">
             <div>
               <div class="ttl">Os cursos de graduação</div>
               <div class="desc" id="mzDesc">—</div>
             </div>
-            <i data-lucide="table-2" class="hint"></i>
           </div>
           <div class="mz-tools">
             <label class="mz-busca"><i data-lucide="search"></i><input id="mzBusca" type="search" placeholder="Buscar curso ou campus" autocomplete="off" /></label>
@@ -743,46 +871,20 @@
           </div>
           <div class="mz-foot" id="mzFoot">—</div>
         </div>
-        <div class="nar-col">
-        <div class="card nar">
-          <div class="card-head">
-            <div>
-              <div class="ttl">A leitura do quadro</div>
-              <div class="desc">Extensão na matriz ÷ CH do curso</div>
-            </div>
-            <i data-lucide="scroll-text" class="hint"></i>
-          </div>
-          <div class="regua-curta" id="reguaCurta"></div>
-        </div>
-        </div>
-        <div class="cmp-col">
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <div class="ttl">Cumprimento por campus</div>
-              <div class="desc">Cursos que atingem o piso</div>
-            </div>
-            <i data-lucide="building-2" class="hint"></i>
-          </div>
-          <div class="campus-bars" id="campusCred"></div>
-        </div>
-        </div>
-      </div>
-      <!-- O Forma Pará (mapa dos 38 polos e as ações do programa) saiu daqui em
-           07/12/2026 para a página própria, forma-para-pos.html. Ficou o cartão
-           dos cursos de sede, agora na largura inteira. -->
-      <div class="cv-bloco">
+      <div class="cv-col">
         <div class="card">
         <div class="card-head">
           <div>
             <div class="ttl">Cursos e ações vinculadas</div>
             <div class="desc" id="cvDesc">—</div>
           </div>
-          <i data-lucide="list-filter" class="hint"></i>
         </div>
         <label class="mz-busca cv-busca"><i data-lucide="search"></i><input id="cvBusca" type="search" placeholder="Buscar curso, campus, ação ou componente" autocomplete="off" /></label>
         <div class="cv-wrap"><div id="cvLista"></div></div>
         </div>
+      </div>
+      </div>
+      <div class="cv-bloco">
         <a class="cv-ponte" href="forma-para-pos.html"><i data-lucide="school"></i><span>O <b>Forma Pará</b> fica fora deste quadro e tem página própria: o mapa dos 38 polos e as ações de extensão do programa estão em <b>Forma Pará e Pós-Graduação</b>.</span><i data-lucide="arrow-right"></i></a>
       </div>
     </section>
@@ -790,7 +892,7 @@
     <!-- ============ 02 ============ -->
     <section class="sec" id="s-02">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">02</span><h2>Oferta vinculada ao currículo</h2></div>
+        <div class="tit"><span class="sec-num">03</span><h2>Oferta vinculada ao currículo</h2></div>
         <div class="sec-note">Aqui não é mais a matriz, é a <b>prática</b>: ações que o SIGAA marcou como Atividade Curricular de Extensão e a qual componente elas se ligam. Muda com o ano escolhido no filtro.</div>
       </div>
       <div class="g-02">
@@ -798,7 +900,6 @@
         <div class="card">
           <div class="card-head">
             <div><div class="ttl">A execução no ciclo</div><div class="desc" id="execDesc">—</div></div>
-            <i data-lucide="calendar-days" class="hint"></i>
           </div>
           <div class="campus-bars" id="modBars"></div>
           <div class="exec-nota">Isto é <b>adoção</b>: ações que o SIGAA marcou como atividade curricular. Não é o 10%, que se mede na matriz.</div>
@@ -806,7 +907,6 @@
                 <div class="card">
           <div class="card-head">
             <div><div class="ttl">Ações ACE por ciclo</div><div class="desc">Quantas por ano, desde o primeiro registro</div></div>
-            <i data-lucide="trending-up" class="hint"></i>
           </div>
           <div class="ciclos" id="ciclos"></div>
           <div class="exec-nota" id="cicloNota">—</div>
@@ -815,7 +915,6 @@
         <div class="card">
           <div class="card-head">
             <div><div class="ttl">A ponte com o currículo</div><div class="desc" id="ponteDesc">Ações ACE ligadas a um componente curricular</div></div>
-            <i data-lucide="link" class="hint"></i>
           </div>
           <div class="ponte" id="ponte"></div>
         </div>
@@ -825,14 +924,13 @@
     <!-- ============ 03 ============ -->
     <section class="sec" id="s-03">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">03</span><h2>Como a UFRA credita</h2></div>
+        <div class="tit"><span class="sec-num">04</span><h2>Como a UFRA credita</h2></div>
         <div class="sec-note">De volta à matriz. Por qual caminho a carga de extensão foi creditada no PPC — dentro de uma disciplina que já existia, ou em componente criado para ela.</div>
       </div>
       <div class="g-03">
         <div class="card">
           <div class="card-head">
             <div><div class="ttl">Disciplina ou componente próprio</div><div class="desc">DCE × ACE, nas matrizes dos 44 cursos</div></div>
-            <i data-lucide="split" class="hint"></i>
           </div>
           <div class="cred-modo" id="credModo"></div>
         </div>
@@ -842,7 +940,7 @@
     <!-- ============ 04 ============ -->
     <section class="sec" id="s-04">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">04</span><h2>Pendências para encaminhamento</h2></div>
+        <div class="tit"><span class="sec-num">05</span><h2>Pendências para encaminhamento</h2></div>
         <div class="sec-note">O que precisa de ação de alguém, e de quem. Linha zerada fica à vista de propósito: "conferido e sem pendência" também é informação.</div>
       </div>
       <div class="card">
@@ -855,30 +953,33 @@
       </div>
     </section>
 
-    <!-- FAIXA DE COBERTURA -->
-    <div class="cov-strip">
-      <div class="cs-left">
-        <i data-lucide="shield-check"></i>
-        <span class="cs-lab">Cobertura da coleta</span>
-        <span class="cs-pct num" id="cov-pct">—</span>
-        <span class="cs-bar"><span class="cs-fill" id="cov-fill"></span></span>
-        <span class="cs-meta num" id="cov-meta">—</span>
+    <!-- ============ 06 · MÉTODO ============ -->
+    <section class="sec" id="s-cobertura">
+      <div class="sec-head">
+        <div class="tit"><span class="sec-num">06</span><h2>Metodologia e qualidade</h2></div>
+        <div class="sec-note">De onde vêm os números, quanto do SIGAA já foi lido e o que esta página não mede.</div>
       </div>
-      <div class="cs-right">
-        <button class="cs-reset" id="btn-reset"><i data-lucide="rotate-ccw"></i>Limpar filtros</button>
-        <i data-lucide="calendar-check"></i>
-        <span id="cs-periodo">—</span>
+      <div class="cov-strip">
+        <div class="cov-tt"><h3>Cobertura da coleta</h3><p>Ações do ano já detalhadas no SIGAA</p></div>
+        <div class="cs-left">
+          <span class="cs-pct num" id="cov-pct">—</span>
+          <span class="cs-bar"><span class="cs-fill" id="cov-fill"></span></span>
+          <span class="cs-meta num" id="cov-meta">—</span>
+        </div>
+        <div class="cs-right">
+          <i data-lucide="calendar-check"></i>
+          <span id="cs-periodo">—</span>
+        </div>
       </div>
-    </div>
 
     <!-- ============ RODAPÉ DE DEFINIÇÕES ============ -->
     <details class="defs">
-      <summary><i data-lucide="book-marked"></i>Definições, fórmulas e o que esta página não mede<span class="fonte">Fontes: quadro de PPCs da PROEX (2023) e SIGAA Extensão</span><i data-lucide="chevron-down" class="chev"></i></summary>
+      <summary><i data-lucide="book-marked"></i>Definições, fórmulas e o que esta página não mede<i data-lucide="chevron-down" class="chev"></i></summary>
       <div class="defs-body">
         <dl>
           <dt>Curricularização da extensão</dt>
           <dd>Res. CNE/CES nº 7/2018, art. 4º: <b>no mínimo 10%</b> da carga horária total do curso de graduação deve ser em atividades de extensão, dentro da matriz curricular.</dd>
-          <dt>% previsto (a conta da seção 01)</dt>
+          <dt>% previsto (a conta do capítulo 02)</dt>
           <dd>CH de extensão prevista no PPC ÷ CH total do curso. Calculado aqui, curso a curso; a <b>situação</b> ao lado é a que a PROEX atribuiu no levantamento.</dd>
           <dt>DCE e ACE</dt>
           <dd><b>DCE</b> é extensão creditada dentro de uma disciplina regular; <b>ACE</b> é componente curricular próprio de extensão. Os dois somam a CH de extensão da matriz.</dd>
@@ -897,6 +998,8 @@
         </dl>
       </div>
     </details>
+      <div class="fonte-pe"><span><strong>Fonte: SIGAA Extensão</strong> · quadro de PPCs da PROEX (2023) · turmas e componentes lidos ação por ação</span><span>Observatório da Extensão · PROEX/UFRA</span></div>
+    </section>
 
     <!-- OVERLAY: Curricularização por Curso -->
     <div class="curso-scrim" id="cursoScrim"></div>
@@ -945,6 +1048,57 @@
   <div class="det-foot"><button class="det-voltar" id="detVoltar" type="button">← Voltar à lista</button></div>
 </aside>
 
+<script>
+  // Atalhos dos capítulos: rolagem suave até a seção e marca a que está na tela.
+  // (A mesma peça de Eventos, medindo a barra desta página.)
+  (function(){
+    const nav = document.getElementById('atalhos'), barra = document.getElementById('gruda');
+    if (!nav || !barra) return;
+    const links = [...nav.querySelectorAll('a')];
+    const alvos = links.map((a) => document.querySelector(a.getAttribute('href')));
+    nav.addEventListener('click', (e) => {
+      const a = e.target.closest('a'); if (!a) return;
+      const el = document.querySelector(a.getAttribute('href')); if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', location.pathname + location.search + a.getAttribute('href'));
+    });
+    let pedido = 0;
+    const marcar = () => {
+      pedido = 0;
+      const linha = barra.getBoundingClientRect().bottom + 40;
+      let i = 0;
+      alvos.forEach((el, k) => { if (el && el.getBoundingClientRect().top <= linha) i = k; });
+      // O método fica no pé e pode não chegar ao topo: inteiro na tela, é ele.
+      const ult = alvos[alvos.length - 1];
+      if (ult && ult.getBoundingClientRect().bottom <= window.innerHeight + 2) i = alvos.length - 1;
+      links.forEach((a, k) => {
+        const era = a.classList.contains('on');
+        a.classList.toggle('on', k === i);
+        if (k === i) {
+          a.setAttribute('aria-current', 'true');
+          // No celular a fileira desliza para o lado: traz o marcado para a vista.
+          if (!era && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+        } else a.removeAttribute('aria-current');
+      });
+    };
+    const agenda = () => { if (!pedido) pedido = requestAnimationFrame(marcar); };
+    // No celular a barra gruda recuada (sobe a altura dos filtros); a folga das
+    // âncoras é a parte da barra que fica à vista, mais um respiro.
+    const medir = () => {
+      const estreita = window.innerWidth < 1000;
+      const raiz = document.documentElement.style;
+      raiz.setProperty('--topo-recuo', estreita ? -nav.offsetTop + 'px' : '0px');
+      raiz.setProperty('--snap-topo', ((estreita ? nav.offsetHeight : barra.offsetHeight) + 14) + 'px');
+      agenda();
+    };
+    window.addEventListener('scroll', agenda, { passive: true });
+    window.addEventListener('resize', medir);
+    window.addEventListener('load', medir);
+    medir();
+    setTimeout(medir, 800);   // os filtros ganham os valores depois que os dados chegam
+  })();
+</script>
 <script src="ibeu.js"></script>
 <script src="escala-painel.js"></script>
 <script>
@@ -1147,7 +1301,7 @@
      nao fala de acoes, fala da MATRIZ — CH de extensao / CH total do curso.
      O painel exibia "10%" no cartao principal, que e a REGRA, nao o resultado.
      ------------------------------------------------------------------ */
-  const CRED_CORES = { sim:'#8FE3B4', abaixo:'#F2C14E', inconsistente:'#D08C3C', nao:'#E5604D' };
+  const CRED_CORES = { sim:'#A7C2B5', abaixo:'#CFB17A', inconsistente:'#C9977F', nao:'#EBC7C2' }; // tons claros do Confluência, sobre o verde-floresta
   const CRED_ROTULO = { sim:'atingem os 10%', abaixo:'abaixo do m\u00ednimo', inconsistente:'PPC com inconsist\u00eancia', nao:'sem curriculariza\u00e7\u00e3o' };
 
   function cursosCreditacao(){
@@ -1191,7 +1345,7 @@
       const dica = (ativ ? 'J\u00e1 registra atividade no SIGAA' : 'Sem atividade registrada no SIGAA')
         + (c.ressalva ? ' \u00b7 ' + c.ressalva : '');
       return '<tr>'
-        + '<td><span class="mz-dot' + (ativ?' on':'') + '"></span><span class="mz-curso">' + esc(c.curso) + '</span>'
+        + '<td><span class="mz-curso" title="' + esc(dica) + '">' + esc(c.curso) + '</span>'
           + '<span class="mz-campus">' + esc(c.campus) + '</span></td>'
         + '<td class="mz-n">' + (c.chTotal ? intBR(c.chTotal) + ' h' : '\u2014') + '</td>'
         + '<td class="mz-n">' + (c.chExtensao==null ? '\u2014' : intBR(c.chExtensao) + ' h') + '</td>'
@@ -1208,8 +1362,7 @@
       ? intBR(base.length) + ' cursos com PPC 2023'
       : intBR(lista.length) + ' de ' + intBR(base.length) + ' cursos');
     setText('mzFoot', lista.length
-      ? 'O ponto antes do nome marca quem j\u00e1 registrou atividade curricular no SIGAA: <b>'
-        + intBR(nAtiv) + ' de ' + intBR(lista.length) + '</b> na lista atual. '
+      ? '<b>' + intBR(nAtiv) + ' de ' + intBR(lista.length) + '</b> cursos da lista j\u00e1 registraram atividade curricular no SIGAA. '
         + 'A situa\u00e7\u00e3o vem do quadro da PROEX; o percentual \u00e9 calculado aqui.'
       : '');
   }
@@ -1379,7 +1532,7 @@
       + 'desta ação no SIGAA, lê no Plano de Curso o código do componente e do código '
       + 'deriva o curso. A carga horária é a da ação, não a que foi creditada ao '
       + 'estudante: <b>estar vinculada ao componente não é estar na matriz</b> — o '
-      + '10% se mede no PPC, na seção 01.</div>';
+      + '10% se mede no PPC, no capítulo 02.</div>';
 
     $('det').classList.add('open');
     $('det').setAttribute('aria-hidden', 'false');
@@ -1466,7 +1619,7 @@
         + (p.share==null ? '' : ' \u00b7 ' + pctBR(p.share) + ' das ' + intBR(p.total) + ' a\u00e7\u00f5es do ano')
         + (p.parcial ? ' \u00b7 ciclo em andamento' : '');
       const marca = p.n === 0
-        ? '<circle cx="' + cx + '" cy="' + cy + '" r="2.6" fill="#C7D6CE"/>'
+        ? '<circle cx="' + cx + '" cy="' + cy + '" r="2.6" fill="#CFDDD5"/>'
         : (p.parcial
             ? '<circle cx="' + cx + '" cy="' + cy + '" r="4.6" fill="#fff" stroke="var(--green-600)" stroke-width="2.2"/>'
             : '<circle cx="' + cx + '" cy="' + cy + '" r="4.4" fill="var(--green-700)" stroke="#fff" stroke-width="2"/>');
@@ -1487,8 +1640,8 @@
       '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="A\u00e7\u00f5es ACE por ano, de '
         + esc(serie[0].ano) + ' a ' + esc(serie[serie.length-1].ano) + '">'
       + '<defs><linearGradient id="ckGrad" x1="0" y1="0" x2="0" y2="1">'
-      + '<stop offset="0%" stop-color="#1B7A48" stop-opacity=".20"/>'
-      + '<stop offset="100%" stop-color="#1B7A48" stop-opacity="0"/></linearGradient></defs>'
+      + '<stop offset="0%" stop-color="#216B50" stop-opacity=".20"/>'
+      + '<stop offset="100%" stop-color="#216B50" stop-opacity="0"/></linearGradient></defs>'
       + '<line x1="' + xIni + '" y1="' + yBase + '" x2="' + xFim + '" y2="' + yBase + '" stroke="var(--line-2)" stroke-width="1"/>'
       + '<path d="' + area + '" fill="url(#ckGrad)"/>'
       + '<path d="' + linha + '" fill="none" stroke="var(--green-700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -1591,7 +1744,7 @@
       : '';
 
     setText('kpi-falta', falta ? intBR(Math.round(falta))+'h' : (n ? '0h' : '\u2014'));
-    setText('kpi-falta-cursos', nFalta ? (nFalta + (nFalta===1?' curso':' cursos')) : (n?'nenhum curso':''));
+    setText('kpi-falta-cursos', nFalta ? (nFalta + (nFalta===1?' curso abaixo do piso':' cursos abaixo do piso')) : (n?'nenhum curso abaixo do piso':''));
 
     // O agregado continua sendo calculado: ele aparece por escrito na leitura
     // do quadro, logo abaixo. Deixou de ter cart\u00e3o pr\u00f3prio porque dizia quase
@@ -1637,7 +1790,6 @@
     // em 13/11/2026, 35 pares curso+campus, nenhum fora do quadro.
     const comAtividade = new Set((DADOS.cursos||[]).map(c => (c.curso||'')+'|'+(c.campus||'')));
     const temAtiv = (c) => comAtividade.has(c.curso+'|'+c.campus);
-    const curta = $('reguaCurta');
     const el = $('reguaCursos');
     const ESCALA = 15, marca = (10/ESCALA*100).toFixed(1);
     const ordenada = lista.slice().sort((a,b) => (b.pct==null?-1:b.pct) - (a.pct==null?-1:a.pct));
@@ -1660,17 +1812,6 @@
         + rot + '</div>';
     };
     if (el) el.innerHTML = n ? ordenada.map(linhaRegua).join('') : '<div class="empty">Nenhum curso neste campus.</div>';
-    if (curta){
-      // So os que exigem acao (a pedido, 15/11/2026): os 35 que ja estao no
-      // piso chegaram a entrar aqui embaixo para preencher a altura, mas eram
-      // os mesmos da tabela ao lado, que ja tem filtro por situacao.
-      const criticos = ordenada.filter(c => c.situacao !== 'sim');
-      curta.innerHTML = !n ? '<div class="empty">Nenhum curso neste campus.</div>'
-        : criticos.length
-          ? '<div class="rc-grupo"><div class="ten-sub">Abaixo do piso ou com pend\u00eancia \u2014 '
-            + criticos.length + ' de ' + n + '</div>' + criticos.map(linhaRegua).join('') + '</div>'
-          : '<div class="empty">Todos os cursos do recorte atingem o piso.</div>';
-    }
     // A nota cruza as duas metades da p\u00e1gina: a matriz (norma no papel) e o
     // registro (pr\u00e1tica no SIGAA). O cruzamento \u00e9 o achado \u2014 estar no piso n\u00e3o
     // implica registrar, e registrar n\u00e3o implica estar no piso.
@@ -1702,23 +1843,22 @@
     const elC = $('campusCred');
     if (elC) elC.innerHTML = campi.map(([nome,v]) => {
       const pct = v.ok/v.n*100, tudo = v.ok===v.n;
-      // Nome e numero em cima, barra embaixo: na terceira coluna nao ha
-      // largura para os tres lado a lado sem encolher a barra ate o toco.
+      // Nome, barra e numero lado a lado.
       return '<div class="cp-row">'
-        + '<div class="cp-top"><span class="cp-name" title="'+esc(nome)+'">'+esc(nome)+'</span>'
-        + '<span class="cp-val num">'+v.ok+'/'+v.n+'</span></div>'
-        + '<div class="cp-track"><div class="cp-fill" style="width:'+pct.toFixed(1)+'%;background:'+(tudo?'#1B7A48':'#C9A227')+'"></div></div>'
+        + '<span class="cp-name" title="'+esc(nome)+'">'+esc(nome)+'</span>'
+        + '<div class="cp-track"><div class="cp-fill" style="width:'+pct.toFixed(1)+'%;background:'+(tudo?'#216B50':'#CFB17A')+'"></div></div>'
+        + '<span class="cp-val num">'+v.ok+'/'+v.n+'</span>'
         + '</div>';
     }).join('') || '<div class="empty">Sem cursos.</div>';
 
     const elM = $('credModo');
     if (elM) elM.innerHTML = (dce+ace)
       ? '<div class="cm-barra">'
-        + '<div style="width:'+(dce/(dce+ace)*100).toFixed(1)+'%;background:#15683E;color:#fff">'+intBR(Math.round(dce))+'h</div>'
-        + '<div style="width:'+(ace/(dce+ace)*100).toFixed(1)+'%;background:#7CC59C;color:#0C3B24">'+intBR(Math.round(ace))+'h</div>'
+        + '<div style="width:'+(dce/(dce+ace)*100).toFixed(1)+'%;background:#216B50;color:#fff">'+intBR(Math.round(dce))+'h</div>'
+        + '<div style="width:'+(ace/(dce+ace)*100).toFixed(1)+'%;background:#A7C2B5;color:#103E32">'+intBR(Math.round(ace))+'h</div>'
         + '</div>'
-        + '<div class="cm-leg"><span><i style="background:#15683E"></i>Disciplina (DCE) \u00b7 '+pctBR(dce/(dce+ace)*100)+'</span>'
-        + '<span><i style="background:#7CC59C"></i>Componente pr\u00f3prio (ACE) \u00b7 '+pctBR(ace/(dce+ace)*100)+'</span></div>'
+        + '<div class="cm-leg"><span><i style="background:#216B50"></i>Disciplina (DCE) \u00b7 '+pctBR(dce/(dce+ace)*100)+'</span>'
+        + '<span><i style="background:#A7C2B5"></i>Componente pr\u00f3prio (ACE) \u00b7 '+pctBR(ace/(dce+ace)*100)+'</span></div>'
       : '<div class="empty">Sem carga hor\u00e1ria creditada no recorte.</div>';
   }
 

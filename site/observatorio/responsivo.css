@@ -323,10 +323,10 @@
   [data-pagina="curricularizacao"] .g-02,
   [data-pagina="curricularizacao"] .g-03,
   [data-pagina="curricularizacao"] .charts { grid-template-columns: minmax(0, 1fr) !important; }
-  [data-pagina="curricularizacao"] .g-01 > .nar-col,
   [data-pagina="curricularizacao"] .g-01 > .cmp-col { position: static !important; }
-  [data-pagina="curricularizacao"] .g-01 > .nar-col > .card,
   [data-pagina="curricularizacao"] .g-01 > .cmp-col > .card { position: static !important; inset: auto !important; }
+  [data-pagina="curricularizacao"] .g-01 > .cv-col { position: static !important; }
+  [data-pagina="curricularizacao"] .g-01 > .cv-col > .card { position: static !important; inset: auto !important; }
   [data-pagina="curricularizacao"] .band { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   [data-pagina="curricularizacao"] .kpi-hero { grid-column: 1 / -1 !important; }
   /* O Forma Para saiu da pagina em 07/12/2026 (forma-para-pos.html). O cartao
