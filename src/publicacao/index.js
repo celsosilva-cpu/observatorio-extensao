@@ -135,7 +135,7 @@ function rodarProcesso(raiz, args, ambiente, limiteMs = 15 * 60 * 1000) {
 function criarPublicador({
   token = (process.env.GITHUB_TOKEN_SITE || '').trim(),
   chaveDePerfil = (process.env.CPF_HASH_KEY || '').trim(),
-  repo = process.env.SITE_REPO || 'celsosilva-cpu/observatorio-extensao',
+  repo = process.env.SITE_REPO || 'observatorio-ufra/observatorio-ufra.github.io',
   ramo = process.env.SITE_RAMO || 'main',
   raiz = path.join(__dirname, '..', '..'),
   buscar = fetch,
