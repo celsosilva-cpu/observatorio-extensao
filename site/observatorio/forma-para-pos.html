@@ -971,6 +971,11 @@
   .atalhos a.on{background:var(--cds-forest);border-color:var(--cds-forest);color:#fff;font-weight:600;}
   .ctl-row{padding-bottom:10px;}
   @media print{.atalhos{display:none;}}
+  /* Painel escondido (10/12/2026). NA IMPRESSÃO todos voltam: no papel não há
+     botão para trocar de painel, e um capítulo que some do PDF é um capítulo
+     que não existe — a mesma regra das ressalvas em ícone. */
+  section[data-painel].oculto{display:none;}
+  @media print{section[data-painel].oculto{display:block;}}
   /* No celular a barra volta a grudar, mas recuada para cima: os filtros
      (altos demais para ficar na tela) saem de vista e só a fileira de atalhos
      fica presa no topo, numa linha que desliza para o lado.
@@ -1190,7 +1195,31 @@
 .pg .leg i::before{content:"";width:8px;height:8px;border-radius:2px;background:currentColor;}
 .pg .leg .vm{color:#216B50;font-weight:700;}
 .pg .leg .vd{color:#4F8A72;font-weight:700;}
-.g-pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:stretch;}
+/* 10/12/2026: era de três colunas e não era usada por ninguém. Virou a grade
+   das QUATRO da pós — equipe em cima, público embaixo —, agora que os dois
+   capítulos viraram um painel só. Duas linhas de duas, e não quatro em pé:
+   em pé, cada cartão ficaria com um quarto da altura da tela. */
+/* A GRADE DO PAINEL DO FORMA PARÁ (10/12/2026) — três colunas, seis cartões.
+   O mapa fica na coluna estreita e alta porque é a FORMA dele: num cartão
+   largo, o SVG (viewBox 1620×980) encolhia pela altura e deixava centenas de
+   pixels de branco nas laterais. A lista de ações é a única peça que rola por
+   dentro; as quatro pequenas são leitura de relance. */
+.fp-grade{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.78fr) minmax(0,1.12fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:12px;align-items:stretch;}
+.fp-grade > .card{min-height:0;}
+/* As duas colunas altas vão de ponta a ponta: o mapa porque quanto mais
+   altura, mais legível fica o nome dos polos, e a lista porque é ela que
+   rola — toda linha a mais na tela é uma rolagem a menos. As quatro de
+   leitura rápida se empilham no meio, cada uma do tamanho do seu conteúdo. */
+.fp-grade > .c-mapa{grid-column:1;grid-row:1 / span 4;display:flex;flex-direction:column;}
+.fp-grade > .c-prog{grid-column:2;grid-row:1;}
+.fp-grade > .c-polos{grid-column:2;grid-row:2;}
+.fp-grade > .c-ano{grid-column:2;grid-row:3;}
+.fp-grade > .c-campus{grid-column:2;grid-row:4;overflow:auto;}
+.fp-grade > .c-lista{grid-column:3;grid-row:1 / span 4;display:flex;flex-direction:column;}
+/* Os três números do programa, lado a lado dentro do cartão. */
+.c-prog .fp-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 0;}
+.c-prog .fp-tile{background:transparent;border:0;padding:0;}
+.g-pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-auto-rows:minmax(0,1fr);gap:14px;align-items:stretch;}
 .campi{display:flex;flex-wrap:wrap;gap:6px;}
 .campi span{display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px;border-radius:999px;background:#F7F8F5;border:1px solid var(--line-2);font-size:11px;color:var(--slate);}
 .campi span b{font-size:12.5px;font-weight:800;color:var(--ink);}
@@ -1234,9 +1263,8 @@
   .fp-num{border-radius:6px;}
   .fp-acoes{flex:1;min-height:0;overflow:auto;}
   #fpMapa text.rot{font-family:Manrope,sans-serif;}
-  .g-pos-eq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:stretch;}
-  .g-pos-pub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:stretch;}
-  .g-pos-eq > .card,.g-pos-pub > .card,.g-met > .card{padding:16px 20px 14px;}
+  /* As duas grades da pós viraram uma só (.g-pos) em 10/12/2026. */
+  .g-pos > .card,.g-met > .card{padding:16px 20px 14px;}
   .sec-head .seg{margin-left:auto;}
   .prog-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px;margin-top:10px;}
   .pos-serie{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;margin-top:8px;}
@@ -1245,8 +1273,8 @@
   .pos-serie td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--cds-sub);color:var(--cds-ink);}
   .pos-serie td small{display:inline-block;min-width:38px;margin-left:6px;font-size:10.5px;font-weight:500;color:var(--cds-muted);}
   /* conteúdo no topo, sobra no pé: a nota vem logo depois das linhas */
-  .g-pos-eq .base-nota{margin-top:12px;}
-  .g-pos-eq .pos-l{padding:8px 0;}
+  .g-pos .base-nota{margin-top:12px;}
+  .g-pos .pos-l{padding:8px 0;}
   .pos-serie .on{background:var(--cds-sub);font-weight:750;}
   .pos-serie td.vazio{color:var(--cds-control);}
   .pos-serie-wrap{overflow-x:auto;}
@@ -1257,9 +1285,40 @@
   .met dd b{color:var(--cds-ink);}
   .volta{font-size:12px;color:var(--cds-muted);margin-top:10px;}
   .volta a{color:var(--cds-green);font-weight:650;}
+
+  /* ---------- PAINEL QUE CABE NA TELA (10/12/2026) ----------
+     A página deixou de rolar: mostra um assunto de cada vez e o painel
+     escolhido ocupa a altura que sobra da janela. Quem rola é a LISTA dentro
+     do cartão — e ela já nascia pronta para isso (.fp-acoes sempre teve
+     overflow:auto). O mapa vira elástico: perde a proporção fixa e passa a
+     preencher o que sobrar, sem deformar, porque o SVG tem viewBox.
+     Só vale na tela larga. No celular a página volta a rolar como documento:
+     ali não cabe um painel inteiro, e insistir nisso faria o cartão encolher
+     até o texto ficar ilegível. */
+  @media (min-width:1000px){
+    html,body{height:100%;}
+    body{overflow:hidden;}
+    .page{height:100%;display:flex;flex-direction:column;padding-bottom:0;}
+    .corpo{flex:1;min-height:0;overflow:hidden;padding-bottom:16px;}
+    section[data-painel]{flex:1;min-height:0;display:flex;flex-direction:column;}
+    .fp-grade,.g-pos,.g-met{flex:1;min-height:0;margin-bottom:0;}
+    .fp-mapa{aspect-ratio:auto;flex:1;min-height:0;}
+    /* Cartões menores: o painel inteiro tem de caber, e o número grande não
+       precisa de 30px para ser lido de relance. */
+    .fp-tiles{gap:10px;margin-bottom:10px;}
+    .fp-tile{padding:9px 13px;}
+    .fp-tile b{font-size:23px;}
+    .fp-tile span{font-size:11.5px;margin-top:4px;}
+    .fp-grade > .card,.g-pos > .card,.g-met > .card{padding:12px 16px 11px;}
+    /* cada cartão guarda a própria altura e rola por dentro, se precisar */
+    .g-pos > .card{min-height:0;overflow:auto;}
+    .corpo{gap:14px;}
+  }
+
   @media (max-width:999px){
     .fp-tiles{grid-template-columns:repeat(2,minmax(0,1fr));}
-    .fp-wrap,.g-pos-eq,.g-pos-pub,.g-met{grid-template-columns:minmax(0,1fr);}
+    .fp-grade,.g-pos,.g-met{grid-template-columns:minmax(0,1fr);grid-template-rows:none;}
+    .fp-grade > .card{grid-column:auto !important;grid-row:auto !important;}
     .fp-lado > .card{position:static;}
     .fp-wrap .head{flex-wrap:wrap;}
     .pos-serie td small{display:block;margin-left:0;min-width:0;}
@@ -1305,11 +1364,16 @@
        único filtro é o ano, e ele só vale para a pós na equipe (capítulo 02). -->
   <div class="topo">
     <div class="topo-in">
-      <nav class="atalhos" id="atalhos" aria-label="Ir para a seção">
-        <a href="#s-fp">Forma Pará</a>
-        <a href="#s-pos-eq">Pós na equipe</a>
-        <a href="#s-pos-pub">Pós no público</a>
-        <a href="#s-cobertura">Método</a>
+      <!-- 10/12/2026: deixaram de ser atalhos que rolam e viraram BOTÕES que
+           trocam de painel. A página mostra um assunto de cada vez e cabe na
+           tela, sem rolagem: as duas frentes são independentes e ninguém
+           compara uma com a outra — quem quer o Forma Pará não quer passar
+           pela pós no caminho. "Pós na equipe" e "Pós no público" viraram um
+           botão só, porque são a mesma frente vista de dois lados. -->
+      <nav class="atalhos" id="atalhos" aria-label="Escolher o painel">
+        <a href="#s-fp" data-painel="fp">Forma Pará</a>
+        <a href="#s-pos-eq" data-painel="pos">Pós-Graduação</a>
+        <a href="#s-cobertura" data-painel="met">Método</a>
       </nav>
     </div>
   </div>
@@ -1326,13 +1390,22 @@
   <div class="corpo">
 
     <!-- 01 · FORMA PARÁ (veio de Curricularização em 07/12/2026) -->
-    <section id="s-fp">
+    <section id="s-fp" data-painel="fp">
       <div class="sec-head">
         <div class="tit"><span class="sec-num">01</span><h2>O Forma Pará no mapa e na extensão</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">O <strong>Programa Forma Pará</strong> leva cursos de graduação da UFRA a polos fora de sede. Esses cursos <strong>não entram na régua dos 10%</strong> da curricularização, que é dos PPCs dos cursos de sede — por isso o programa tem página própria.<br><br>O SIGAA <strong>não tem campo</strong> que marque o programa. Uma ação aparece aqui quando está amarrada a uma disciplina do programa ou quando o resumo diz que a turma é do programa. O número de ações é, por isso, um <strong>piso</strong>.<br><br>Nada nesta seção muda com o ano: o programa é o que é, e as ações somam todos os ciclos.</span></span></div>
       </div>
-      <div class="fp-tiles" id="fpTiles"></div>
-      <div class="fp-wrap" id="fpWrap">
-        <div class="card fp">
+      <!-- A GRADE DO PAINEL (10/12/2026) — seis cartões.
+           Antes eram dois cartões largos e uma fileira de quatro quadros em
+           cima. Três coisas estavam erradas: o mapa do Pará é mais largo que
+           alto e, num cartão de 1000px, sobravam 300px de branco de cada lado
+           dele; "45 ações" aparecia duas vezes na mesma tela (no quadro de
+           cima e dentro do cartão das ações), e "19 polos com ação" também;
+           e oferta por campus e ações por ano viviam espremidas como faixas
+           no pé de outro cartão, quando são assuntos por si.
+           Agora: o mapa tem coluna estreita e alta, que é a forma dele; cada
+           número mora num lugar só; e as faixas viraram cartões. -->
+      <div class="fp-grade" id="fpWrap">
+        <div class="card fp c-mapa">
           <div class="head">
             <div class="fp-id">
               <svg class="fp-marca" viewBox="0 0 64 64" role="img" aria-label="Marca do Forma Pará">
@@ -1347,7 +1420,7 @@
                 <path d="M61 41.5 C51 47.5 41.5 52.6 32 56.4 L32 60.4 C41.5 56.6 51 51.5 61 45.5 Z" fill="var(--amber,#C9A227)"/>
                 <path d="M3 34.2 C13 40.2 22.5 45.3 32 49.1 C41.5 45.3 51 40.2 61 34.2 L61 40.6 C51 46.6 41.5 51.7 32 55.5 C22.5 51.7 13 46.6 3 40.6 Z" fill="var(--green-800)"/>
               </svg>
-              <div class="card-tt">Os 38 polos no mapa do estado</div>
+              <div class="card-tt">Os 38 polos no mapa do estado<span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como o programa é reconhecido no SIGAA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="fpNota"></span></span></div>
             </div>
             <div class="fp-modo" role="group" aria-label="Divisão do mapa">
               <button type="button" id="fpModoRI" class="on">Regiões</button>
@@ -1359,29 +1432,42 @@
                  aria-label="Mapa do Pará com os 38 polos do Programa Forma Pará; o tom da área indica quantos polos ela tem. O nome de cada polo está escrito na margem, ligado ao seu ponto por uma linha."></svg>
           </div>
           <div class="fp-regua" id="fpRegua"><span>Menos</span><i></i><span>Mais polos na área</span></div>
+        </div>
+
+        <div class="card c-prog">
+          <div class="head"><div><div class="card-tt">O programa</div><div class="card-sub">O que a UFRA leva para fora da sede</div></div></div>
+          <div class="fp-tiles" id="fpTiles"></div>
+        </div>
+
+        <div class="card c-polos">
+          <div class="head"><div><div class="card-tt">Polos alcançados</div><div class="card-sub">Quantos dos 38 já aparecem em ação de extensão</div></div></div>
           <div class="fp-marc" id="fpMarc"></div>
+        </div>
+
+        <div class="card c-campus">
+          <div class="head"><div><div class="card-tt">Oferta por campus</div><div class="card-sub">Quem oferta os cursos dos polos</div></div></div>
           <div class="fp-legenda" id="fpCampus"></div>
-          <div class="fp-nota" id="fpNota"></div>
         </div>
-        <div class="fp-lado">
-          <div class="card">
-            <div class="head"><div><div class="card-tt">As ações de extensão do programa</div><div class="card-sub" id="fpAcDesc">—</div></div></div>
-            <div class="fp-nums" id="fpNums"></div>
-            <div class="fp-legenda" id="fpAno"></div>
-            <div class="fp-cap" id="fpAcCap">As ações, da mais recente para a mais antiga</div>
-            <div class="fp-acoes" id="fpAcoes"></div>
-          </div>
+
+        <div class="card c-ano">
+          <div class="head"><div><div class="card-tt">Ações por ano</div><div class="card-sub">Somando todos os ciclos, sem depender do filtro</div></div></div>
+          <div class="fp-legenda" id="fpAno"></div>
         </div>
-      </div>
+
+        <div class="card c-lista">
+          <div class="head"><div><div class="card-tt">As ações de extensão do programa</div><div class="card-sub" id="fpAcDesc">—</div></div></div>
+          <div class="fp-cap" id="fpAcCap">As ações, da mais recente para a mais antiga</div>
+          <div class="fp-acoes" id="fpAcoes"></div>
+        </div>
     </section>
 
     <!-- 02 · PÓS NA EQUIPE (veio de Comunidade e Alcance em 07/12/2026) -->
-    <section id="s-pos-eq" class="sec-quebra">
+    <section id="s-pos-eq" class="sec-quebra" data-painel="pos">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">02</span><h2>A pós-graduação na equipe</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="nota-pos"></span></span></div>
+        <div class="tit"><span class="sec-num">02</span><h2>A pós-graduação na extensão</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="nota-pos"></span></span></div>
         <div class="seg" id="seg-anos" role="group" aria-label="Ano"></div>
       </div>
-      <div class="g-pos-eq">
+      <div class="g-pos">
         <div class="card">
           <div class="head"><div><div class="card-tt">Quem organiza, por modalidade</div><div class="card-sub" id="pos-sub">—</div></div></div>
           <div id="pos-rows"></div>
@@ -1391,17 +1477,8 @@
           <div class="head"><div><div class="card-tt">Ano a ano</div><div class="card-sub">Estudantes de pós nas equipes, e quanto isso é da equipe de estudantes</div></div></div>
           <div class="pos-serie-wrap" id="pos-serie"></div>
         </div>
-      </div>
-    </section>
-
-    <!-- 03 · PÓS NO PÚBLICO -->
-    <section id="s-pos-pub" class="sec-quebra">
-      <div class="sec-head">
-        <div class="tit"><span class="sec-num">03</span><h2>A pós-graduação no público</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">Quem recebeu certificado de participante e, conferido um a um no módulo Stricto Sensu do SIGAA, é aluno da pós da UFRA. Até 03/12/2026 essas pessoas contavam como comunidade externa.<br><br>São <strong>pessoas</strong>, não participações, e <strong>não há recorte por ano</strong>: a varredura guarda quem é a pessoa, não em que lista ela apareceu. O ano escolhido no capítulo 02 não vale aqui.<br><br>A ficha completa do método está no ⓘ do capítulo 02.</span></span></div>
-      </div>
-      <div class="g-pos-pub">
         <div class="card">
-          <div class="head"><div><div class="card-tt">Mestrado e doutorado</div><div class="card-sub">Estudantes de pós achados nas listas de participantes</div></div></div>
+          <div class="head"><div><div class="card-tt">Mestrado e doutorado<span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">Quem recebeu certificado de participante e, conferido um a um no módulo Stricto Sensu do SIGAA, é aluno da pós da UFRA. Até 03/12/2026 essas pessoas contavam como comunidade externa.<br><br>São <strong>pessoas</strong>, não participações, e <strong>não há recorte por ano</strong>: a varredura guarda quem é a pessoa, não em que lista ela apareceu. O ano escolhido no capítulo 02 não vale aqui.<br><br>A ficha completa do método está no ⓘ do capítulo 02.</span></span></div><div class="card-sub">Estudantes de pós achados nas listas de participantes</div></div></div>
           <div class="deg" id="pos-niveis"></div>
           <div class="pos-campi-tit">De que campus vêm</div>
           <div class="campi" id="pos-campi"></div>
@@ -1414,8 +1491,8 @@
     </section>
 
     <!-- 04 · METODOLOGIA E QUALIDADE -->
-    <section id="s-cobertura" class="sec-quebra">
-      <div class="sec-head"><div class="tit"><span class="sec-num">04</span><h2>Metodologia e qualidade</h2></div></div>
+    <section id="s-cobertura" class="sec-quebra" data-painel="met">
+      <div class="sec-head"><div class="tit"><span class="sec-num">03</span><h2>Metodologia e qualidade</h2></div></div>
       <div class="g-met">
         <div class="card">
           <div class="head"><div><div class="card-tt">Como lemos o Forma Pará</div><div class="card-sub">O que é o programa e como uma ação é reconhecida</div></div></div>
@@ -1452,49 +1529,54 @@
 <script src="mapa-municipios.js"></script>
 <script>
 
-  // Atalhos das seções: rolagem suave até a seção e marca a que está na tela.
+  // PAINÉIS (10/12/2026) — os botões do topo trocam o assunto na tela.
+  //
+  // Antes isto era um atalho que ROLAVA até a seção e acendia a que estava na
+  // vista. A página virou painel: mostra um assunto de cada vez e cabe inteira
+  // na tela. As seções escondidas continuam no documento (só com display:none)
+  // porque todo gráfico daqui é SVG com viewBox — escala sozinho e não precisa
+  // ser medido ao aparecer. Se algum dia entrar um gráfico que meça a própria
+  // largura, ele terá de ser redesenhado dentro de `mostrar`.
   (function(){
     const nav = document.getElementById('atalhos'); if (!nav) return;
-    const links = [...nav.querySelectorAll('a')];
-    const alvos = links.map((a) => document.querySelector(a.getAttribute('href')));
-    nav.addEventListener('click', (e) => {
-      const a = e.target.closest('a'); if (!a) return;
-      const el = document.querySelector(a.getAttribute('href')); if (!el) return;
-      e.preventDefault();
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      history.replaceState(null, '', location.pathname + location.search + a.getAttribute('href'));
-    });
-    let pedido = 0;
-    const marcar = () => {
-      pedido = 0;
-      const topo = document.querySelector('.topo');
-      const linha = (topo ? topo.getBoundingClientRect().bottom : 0) + 40;
-      let i = 0;
-      alvos.forEach((el, k) => { if (el && el.getBoundingClientRect().top <= linha) i = k; });
-      // A cobertura fica no pé e nunca chega ao topo: inteira na tela, é ela.
-      const ult = alvos[alvos.length - 1];
-      if (ult && ult.getBoundingClientRect().bottom <= window.innerHeight + 2) i = alvos.length - 1;
-      links.forEach((a, k) => {
-        const era = a.classList.contains('on');
-        a.classList.toggle('on', k === i);
-        if (k === i) {
-          a.setAttribute('aria-current', 'true');
-          // No celular a fileira desliza para o lado: traz o marcado para a vista.
-          if (!era && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
-        } else a.removeAttribute('aria-current');
+    const links = [...nav.querySelectorAll('a[data-painel]')];
+    const secoes = [...document.querySelectorAll('section[data-painel]')];
+    if (!links.length || !secoes.length) return;
+
+    const mostrar = (qual, gravaHash) => {
+      secoes.forEach(s => s.classList.toggle('oculto', s.dataset.painel !== qual));
+      links.forEach(a => {
+        const on = a.dataset.painel === qual;
+        a.classList.toggle('on', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
+      // O balão de ressalva mede a própria borda para decidir se vira para a
+      // esquerda. Escondido, ele media zero e nunca virava.
+      if (window.virarNotas) window.virarNotas();
+      if (gravaHash) {
+        const alvo = links.find(a => a.dataset.painel === qual);
+        if (alvo) history.replaceState(null, '', location.pathname + location.search + alvo.getAttribute('href'));
+      }
+      window.scrollTo({ top: 0 });
     };
-    const agenda = () => { if (!pedido) pedido = requestAnimationFrame(marcar); };
-    // No celular a barra gruda recuada: sobe a altura dos filtros e deixa só os atalhos.
-    const recuo = () => {
-      const estreita = window.innerWidth < 1000;
-      document.documentElement.style.setProperty('--topo-recuo', estreita ? -nav.offsetTop + 'px' : '0px');
-      agenda();
+
+    nav.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-painel]'); if (!a) return;
+      e.preventDefault();
+      mostrar(a.dataset.painel, true);
+    });
+
+    // Link de fora com âncora (curricularizacao.html manda para #s-fp) abre o
+    // painel daquela seção, em vez de cair numa página que não rola.
+    const porHash = () => {
+      if (!location.hash || location.hash.length < 2) return null;
+      let alvo = null;
+      try { alvo = document.querySelector(location.hash); } catch (e) { return null; }
+      const sec = alvo && alvo.closest('section[data-painel]');
+      return sec ? sec.dataset.painel : null;
     };
-    window.addEventListener('scroll', agenda, { passive: true });
-    window.addEventListener('resize', recuo);
-    recuo();
-    setTimeout(recuo, 800);   // os filtros ganham as opções depois que os dados chegam
+    mostrar(porHash() || links[0].dataset.painel, false);
+    window.addEventListener('hashchange', () => { const q = porHash(); if (q) mostrar(q, false); });
   })();
 
   // Folga do ímã de rolagem: a altura real da barra de recortes que gruda no
@@ -1564,8 +1646,10 @@
     setHTML('fpTiles',
         '<div class="fp-tile"><b>' + intBR(n(f.polos)) + '</b><span>polos fora de sede</span></div>'
       + '<div class="fp-tile"><b>' + intBR(n(f.cursos)) + '</b><span>cursos ofertados</span></div>'
-      + '<div class="fp-tile"><b>' + intBR(n(f.campi)) + '</b><span>campi ofertantes</span></div>'
-      + '<div class="fp-tile ouro"><b>' + intBR(ac.total || 0) + '</b><span>ações de extensão identificadas (piso)</span></div>');
+      + '<div class="fp-tile"><b>' + intBR(n(f.campi)) + '</b><span>campi ofertantes</span></div>');
+    // O quarto quadro dizia "45 ações de extensão identificadas (piso)" e saiu
+    // em 10/12/2026: o mesmo 45 estava, na mesma tela, no cartão das ações.
+    // Número repetido não acrescenta — faz o leitor conferir se são o mesmo.
   }
 
   // ---------------------------------------------------------------------------
@@ -1609,17 +1693,13 @@
 
   function renderFormaPara(){
     const f = CURR.formaPara;
-    if (!f || !$('fpNums')) return;
+    if (!f || !$('fpAcoes')) return;
     const ac = f.acoes || {};
 
-    // ESTE CARTÃO É DAS AÇÕES (14/11/2026). Até aqui ele media o PROGRAMA —
-    // 38 polos, 12 cursos, quantos polos cada curso tem —, o que já se lê no
-    // mapa ao lado e não dizia nada sobre extensão. Agora ele responde a
-    // pergunta que a página faz: o que a extensão registrou no Forma Pará.
-    setHTML('fpNums',
-        '<div class="fp-num"><b>' + intBR(ac.total || 0) + '</b><span>ações de extensão</span></div>'
-      + '<div class="fp-num"><b>' + intBR(ac.polosComAcao || 0) + '</b><span>dos ' + intBR(f.polos)
-        + ' polos, com ação</span></div>');
+    // Os dois números grandes que abriam este cartão (45 ações / 19 dos 38
+    // polos) saíram em 10/12/2026: o 45 está no título do cartão pela soma da
+    // lista, e o 19 virou cartão próprio, "Polos alcançados", ao lado do mapa
+    // que ele explica.
 
     // O subtítulo do cartão é a repartição por modalidade: cabe numa linha e
     // evita um terceiro bloco só para dizer "29 eventos".
@@ -1639,8 +1719,7 @@
 
     // Por ano, em fichas: a curva importa (1 em 2022, 17 em 2026) e cinco
     // números numa linha dizem isso sem precisar de um gráfico.
-    setHTML('fpAno', '<span class="fp-chip-cap">Por ano</span>'
-      + (ac.porAno || []).map((x) =>
+    setHTML('fpAno', (ac.porAno || []).map((x) =>
         '<span class="fp-chip">' + esc(x[0]) + ' <b>' + intBR(x[1]) + '</b></span>').join(''));
 
     // A legenda do ponto fica no título da lista, e não numa quarta faixa: é
@@ -1686,7 +1765,7 @@
     // A oferta por campus mora embaixo do mapa desde 14/11/2026: ela fala dos
     // polos, que é o que o mapa desenha. Sem bolinha de cor — a cor ali é da
     // área e diz quantidade, não campus.
-    setHTML('fpCampus', '<span class="fp-chip-cap">Oferta por campus</span>'
+    setHTML('fpCampus', ''
       + (f.porCampus || []).map((x) =>
         '<span class="fp-chip">' + esc(x[0]) + ' <b>' + intBR(x[1]) + '</b></span>').join(''));
 
