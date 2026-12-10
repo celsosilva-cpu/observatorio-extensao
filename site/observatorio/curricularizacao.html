@@ -253,21 +253,15 @@
   /* stretch, nao start: três cartões de alturas diferentes lado a lado ficam
      com a base serrilhada. O conteúdo de cada um é que manda na altura da
      linha, e os vizinhos acompanham. */
-  /* Duas colunas, não três: a ponte tem lista de 33 cursos e pede altura; os
-     outros dois têm quatro linhas cada. Lado a lado em três, sobrava meio
-     cartão de vazio em dois deles. Empilhados, a coluna da esquerda fecha
-     na mesma altura da ponte sem vão. */
-  .g-02{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;align-items:stretch;}
-  .g-02 .pilha{display:flex;flex-direction:column;gap:12px;}
-  /* 1 0 auto, nao 1: com flex:1 os dois cartoes dividiam ao meio a altura
-     que vinha do cartao vizinho, e o de baixo, com o grafico e a leitura,
-     passou a ter conteudo demais para a metade dele -- o texto transbordava
-     por fora da borda. Assim cada um guarda a sua altura minima e a linha
-     cresce se precisar; o vizinho da direita, que tem lista, ganha com isso. */
-  .g-02 .pilha .card{flex:1 0 auto;}
+  /* Duas colunas de largura quase igual (09/12/2026): a série do ACE por ano
+     e as barras por campus têm o mesmo peso. A pilha de dois cartões numa
+     coluna saiu junto com o cartão da ponte. */
+  .g-02{display:grid;grid-template-columns:1fr 1.05fr;gap:12px;align-items:stretch;}
   /* Um cartão só desde 15/11/2026: o cumprimento por campus subiu para a
      linha 01, ao lado da tabela que ele resume. */
   .g-03{display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch;}
+  /* A linha de baixo da seção 03, de largura inteira, embaixo das duas colunas. */
+  .g-02 + .g-03{margin-top:12px;}
 
   /* ---------- TABELA DOS CURSOS (seção 01) ---------- */
   /* Os 44 cursos cabem aqui porque a página rola. No painel antigo só davam
@@ -323,14 +317,6 @@
   /* Sozinho na largura inteira desde 07/12/2026 (antes dividia a fileira com o
      mapa do Forma Pará e pegava a altura dele emprestada). Agora vale o próprio
      conteúdo, com teto: a lista rola por dentro quando um curso é aberto. */
-  .cv-bloco{display:flex;flex-direction:column;gap:10px;}
-  .cv-bloco{gap:0;}
-  .cv-bloco .cv-wrap{flex:1;min-height:0;max-height:none;}
-  .cv-ponte{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line-2);border-radius:6px;background:var(--green-50);font-size:12.5px;font-weight:500;color:var(--slate);text-decoration:none;line-height:1.45;}
-  .cv-ponte b{color:var(--green-800);font-weight:700;}
-  .cv-ponte > i,.cv-ponte > svg{width:16px;height:16px;flex:none;color:var(--green-700);}
-  .cv-ponte span{flex:1;min-width:0;}
-  .cv-ponte:hover{border-color:var(--green-500);}
   .defs-body dd a{color:var(--green-700);font-weight:600;}
   /* `flex:none` desfaz o `flex:1` que a caixa de busca traz da tabela de
      matrizes: aqui o pai é uma coluna flex, e o `1` a esticava para 140px de
@@ -416,7 +402,7 @@
   .det-voltar{width:100%;background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:6px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;}
   .det-voltar:hover{background:var(--green-50);}
 
-  /* ---------- SÉRIE POR CICLO (seção 02) ---------- */
+  /* ---------- SÉRIE POR CICLO (seção 03) ---------- */
   /* Era uma barra por ano, e só dos anos com registro — três barras soltas.
      Mas a pergunta aqui é de crescimento, e numa barra empilhada de três anos
      ninguém vê curva. Virou linha (15/11/2026), com os anos de zero dentro:
@@ -428,22 +414,14 @@
   .ck-ano{font-size:11px;font-weight:600;fill:var(--muted);}
   .ck-ano.on{fill:var(--slate);font-weight:700;}
   .ck-nota{font-size:10.5px;font-weight:600;fill:var(--muted);}
+  /* A marca do PPC (09/12/2026). Cor de areia, não verde: ela não é um ponto
+     da série, é uma data vinda da matriz — outro dado, outra cor. */
+  .ck-ppc{font-size:10px;font-weight:700;fill:#A98F57;}
   .ck-alvo{cursor:default;}
 
-  /* ---------- PENDÊNCIAS (seção 04) ---------- */
-  table.pend{width:100%;border-collapse:collapse;font-size:13px;}
-  table.pend thead th{background:var(--green-50);color:var(--green-800);font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;padding:9px 12px;text-align:left;border-bottom:1px solid var(--line-3);}
-  table.pend thead th.c{text-align:center;width:110px;}
-  table.pend td{padding:10px 12px;border-bottom:1px solid var(--line-2);vertical-align:top;}
-  table.pend tbody tr:last-child td{border-bottom:0;}
-  table.pend td.q{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;font-size:15px;color:var(--amber-ink);}
-  table.pend td.enc{color:var(--slate);font-size:12.5px;}
-  table.pend td.reg b{color:var(--ink);font-weight:600;}
-  table.pend td.reg small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:2px;}
-  /* Linha zerada fica, e fica em verde: "conferido e sem pendência" é
-     informação, e some-la daria a impressão de que ninguém olhou. */
-  table.pend tbody tr.zero td.q{color:var(--green-700);}
-  table.pend tbody tr.nossa td.q{color:var(--green-800);}
+  /* A tabela de pendências saiu em 10/12/2026 e levou junto o estilo
+     table.pend. Esta linha fica: é o "nenhum curso com esse filtro" da
+     tabela dos 44 cursos, na seção 02. */
   .pend-vazio{padding:16px;font-size:13px;color:var(--muted);text-align:center;}
 
   /* ---------- RODAPÉ DE DEFINIÇÕES ---------- */
@@ -475,9 +453,38 @@
   .cred-modo{display:flex;flex-direction:column;gap:9px;margin-top:12px;}
   .cred-modo .cm-barra{display:flex;height:26px;border-radius:8px;overflow:hidden;gap:2px;}
   .cred-modo .cm-barra div{display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;}
-  .cred-modo .cm-leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;font-weight:600;color:var(--ink);}
-  .cred-modo .cm-leg i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;}
+  .cm-leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;font-weight:600;color:var(--ink);}
+  .cm-leg i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;}
+  /* O mesmo corte DCE × ACE, campus a campus. A linha segue o desenho do
+     .cp-row (nome, barra, número); o que muda é a barra, que aqui é empilhada
+     em duas partes em vez de ser um preenchimento só. */
+  .cred-campi{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+  .cc-row{display:grid;grid-template-columns:minmax(0,152px) 1fr auto;align-items:center;gap:12px;}
+  .cc-name{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cc-name small{font-weight:500;color:var(--muted);margin-left:6px;}
+  .cc-barra{display:flex;height:16px;border-radius:5px;overflow:hidden;gap:2px;background:#EDF1EB;}
+  .cc-barra div{min-width:2px;}
+  .cc-val{font-size:12.5px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;text-align:right;min-width:54px;}
+  /* A legenda fecha a lista, e não a linha: por isso fora do .cc-row. */
+  .cred-campi .cm-leg{margin-top:4px;}
   .exec-nota{margin-top:auto;padding-top:10px;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.45;}
+
+  /* ---------- RESSALVA EM ÍCONE ----------
+     A mesma peça das outras páginas do Observatório (Eventos, Cursos, ODS…),
+     trazida para cá em 10/12/2026: a leitura do cartão deixa de ficar aberta
+     no pé e passa a morar atrás do "i". Passar o mouse abre; o clique prende,
+     que é o único caminho no celular. NA IMPRESSÃO o balão volta a ser texto
+     corrido — ressalva que some no PDF é ressalva que não existe. */
+  .nota{position:relative;display:inline-flex;margin-left:8px;vertical-align:middle;}
+  .nota-bt{width:18px;height:18px;border-radius:50%;border:1px solid var(--line-3);background:#fff;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;}
+  .nota-bt svg{width:11px;height:11px;}
+  .nota-bt:hover,.nota:focus-within .nota-bt,.nota.aberta .nota-bt{border-color:var(--green-500);background:var(--green-50);color:var(--green-700);}
+  .nota-bt:focus-visible{outline:2px solid var(--green-500);outline-offset:2px;}
+  .nota-balao{position:absolute;top:calc(100% + 9px);left:-8px;z-index:45;width:min(380px,76vw);background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:0 18px 44px -18px rgba(12,40,28,.42);padding:12px 15px;font-size:12.5px;font-weight:500;line-height:1.52;color:var(--slate);text-align:left;opacity:0;visibility:hidden;transition:opacity .16s ease;pointer-events:none;}
+  .nota-balao.esq{left:auto;right:-8px;}
+  .nota-balao b,.nota-balao strong{color:var(--ink);font-weight:600;}
+  .nota:hover .nota-balao,.nota:focus-within .nota-balao,.nota.aberta .nota-balao{opacity:1;visibility:visible;pointer-events:auto;}
+  .nota.vazia{display:none;}
   .ponte{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
   .ponte .p-num{display:flex;align-items:baseline;gap:8px;}
   .ponte .p-num b{font-size:30px;font-weight:700;color:var(--green-800);letter-spacing:-1px;line-height:1;}
@@ -621,7 +628,14 @@
   .atalhos a:hover{border-color:var(--cds-green);}
   .atalhos a:focus-visible{outline:2px solid var(--cds-green);outline-offset:2px;}
   .atalhos a.on{background:var(--cds-forest);border-color:var(--cds-forest);color:#fff;font-weight:600;}
-  @media print{.atalhos,.cs-reset{display:none !important;}.gruda{position:static;box-shadow:none;}}
+  @media print{
+    .atalhos,.cs-reset{display:none !important;}
+    .gruda{position:static;box-shadow:none;}
+    /* No papel não há mouse: a ressalva sai do ícone e vira texto. */
+    .nota-bt{display:none !important;}
+    .nota{display:block;margin:6px 0 0;}
+    .nota-balao{position:static;opacity:1;visibility:visible;width:auto;max-width:72ch;border:none;box-shadow:none;padding:0;background:transparent;}
+  }
   /* O pé de cada cartão fica ancorado embaixo, na mesma linha do pé do cartão
      verde: o conteúdo sobe, a sobra de altura fica entre a nota e o pé. */
   /* Fileira do capítulo 02 com a borda mais apertada: é o que, somado à caixa
@@ -671,8 +685,6 @@
     .g-01 > .cv-col > .card{position:static;inset:auto;}
     #campusCred{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;align-content:start;}
     .g-02{grid-template-columns:minmax(0,1fr);}
-    .g-02 .pilha{flex-direction:row;}
-    .g-02 .pilha .card{flex:1 1 0;}
   }
   /* A gaveta de detalhe, fechada, ficava fora da tela mas a sombra dela vazava
      na beirada direita da página. Sombra só quando aberta. */
@@ -765,9 +777,7 @@
       <nav class="atalhos" id="atalhos" aria-label="Ir para a seção">
         <a href="#s-regua">Síntese</a>
         <a href="#s-01">Cursos e matrizes</a>
-        <a href="#s-02">Oferta</a>
-        <a href="#s-03">Crédito</a>
-        <a href="#s-04">Pendências</a>
+        <a href="#s-02">ACE e DCE</a>
         <a href="#s-cobertura">Método</a>
       </nav>
       <button class="cs-reset" id="btn-reset"><i data-lucide="rotate-ccw"></i>Limpar filtros</button>
@@ -884,48 +894,32 @@
         </div>
       </div>
       </div>
-      <div class="cv-bloco">
-        <a class="cv-ponte" href="forma-para-pos.html"><i data-lucide="school"></i><span>O <b>Forma Pará</b> fica fora deste quadro e tem página própria: o mapa dos 38 polos e as ações de extensão do programa estão em <b>Forma Pará e Pós-Graduação</b>.</span><i data-lucide="arrow-right"></i></a>
-      </div>
-    </section>
-
-    <!-- ============ 02 ============ -->
-    <section class="sec" id="s-02">
-      <div class="sec-head">
-        <div class="tit"><span class="sec-num">03</span><h2>Oferta vinculada ao currículo</h2></div>
-        <div class="sec-note">Aqui não é mais a matriz, é a <b>prática</b>: ações que o SIGAA marcou como Atividade Curricular de Extensão e a qual componente elas se ligam. Muda com o ano escolhido no filtro.</div>
-      </div>
-      <div class="g-02">
-        <div class="pilha">
-        <div class="card">
-          <div class="card-head">
-            <div><div class="ttl">A execução no ciclo</div><div class="desc" id="execDesc">—</div></div>
-          </div>
-          <div class="campus-bars" id="modBars"></div>
-          <div class="exec-nota">Isto é <b>adoção</b>: ações que o SIGAA marcou como atividade curricular. Não é o 10%, que se mede na matriz.</div>
-        </div>
-                <div class="card">
-          <div class="card-head">
-            <div><div class="ttl">Ações ACE por ciclo</div><div class="desc">Quantas por ano, desde o primeiro registro</div></div>
-          </div>
-          <div class="ciclos" id="ciclos"></div>
-          <div class="exec-nota" id="cicloNota">—</div>
-        </div>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <div><div class="ttl">A ponte com o currículo</div><div class="desc" id="ponteDesc">Ações ACE ligadas a um componente curricular</div></div>
-          </div>
-          <div class="ponte" id="ponte"></div>
-        </div>
-      </div>
     </section>
 
     <!-- ============ 03 ============ -->
-    <section class="sec" id="s-03">
+    <!-- Remontada em 09/12/2026. Antes eram duas seções: "Oferta vinculada ao
+         currículo" (as ações ACE do ano) e "Como a UFRA credita" (as horas da
+         matriz). Viraram uma só, porque a pergunta é a mesma — por onde a
+         extensão entra no currículo — e as duas respostas ganham em ficar lado
+         a lado. Saíram daqui os cartões "A execução no ciclo" e "A ponte com o
+         currículo"; o código dos dois está guardado no fim desta seção. -->
+    <section class="sec" id="s-02">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">04</span><h2>Como a UFRA credita</h2></div>
-        <div class="sec-note">De volta à matriz. Por qual caminho a carga de extensão foi creditada no PPC — dentro de uma disciplina que já existia, ou em componente criado para ela.</div>
+        <div class="tit"><span class="sec-num">03</span><h2>ACE e DCE: os dois caminhos</h2></div>
+      </div>
+      <div class="g-02">
+        <div class="card">
+          <div class="card-head">
+            <div><div class="ttl">Ações ACE por ciclo<span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler este cartão"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="cicloNota"></span></span></div><div class="desc">Quantas por ano, desde o primeiro registro</div></div>
+          </div>
+          <div class="ciclos" id="ciclos"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><div class="ttl">Quanto é DCE em cada campus<span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler este cartão"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="credCampiNota"></span></span></div><div class="desc">A parte creditada dentro de disciplina, na matriz do PPC</div></div>
+          </div>
+          <div class="cred-campi" id="credCampi"></div>
+        </div>
       </div>
       <div class="g-03">
         <div class="card">
@@ -937,26 +931,37 @@
       </div>
     </section>
 
-    <!-- ============ 04 ============ -->
-    <section class="sec" id="s-04">
-      <div class="sec-head">
-        <div class="tit"><span class="sec-num">05</span><h2>Pendências para encaminhamento</h2></div>
-        <div class="sec-note">O que precisa de ação de alguém, e de quem. Linha zerada fica à vista de propósito: "conferido e sem pendência" também é informação.</div>
+    <!-- GUARDADOS EM 09/12/2026, à espera de lugar. Os dois cartões abaixo
+         saíram da seção 03 na remontagem. O JavaScript que os preenche
+         continua rodando e não quebra sem eles (renderBarras, setText e o
+         bloco da ponte testam se o elemento existe antes de escrever), então
+         basta recolar o trecho onde ele for ficar.
+
+      <div class="card">
+        <div class="card-head">
+          <div><div class="ttl">A execução no ciclo</div><div class="desc" id="execDesc">—</div></div>
+        </div>
+        <div class="campus-bars" id="modBars"></div>
+        <div class="exec-nota">Isto é <b>adoção</b>: ações que o SIGAA marcou como atividade curricular. Não é o 10%, que se mede na matriz.</div>
       </div>
       <div class="card">
-        <table class="pend">
-          <thead>
-            <tr><th>Registro</th><th class="c">Quantidade</th><th>Encaminhamento</th></tr>
-          </thead>
-          <tbody id="pendBody"></tbody>
-        </table>
+        <div class="card-head">
+          <div><div class="ttl">A ponte com o currículo</div><div class="desc" id="ponteDesc">Ações ACE ligadas a um componente curricular</div></div>
+        </div>
+        <div class="ponte" id="ponte"></div>
       </div>
-    </section>
+    -->
 
-    <!-- ============ 06 · MÉTODO ============ -->
+    <!-- O capítulo "Pendências para encaminhamento" saiu em 10/12/2026, a pedido
+         do Celso. Era uma tabela de seis linhas (curso abaixo do piso, curso sem
+         atividade, produto marcado como ACE, ação sem CH, ação sem turma, ação
+         não conferida) com o encaminhamento ao lado. Saíram com ele a função
+         renderPendencias e o estilo table.pend. -->
+
+    <!-- ============ 04 · MÉTODO ============ -->
     <section class="sec" id="s-cobertura">
       <div class="sec-head">
-        <div class="tit"><span class="sec-num">06</span><h2>Metodologia e qualidade</h2></div>
+        <div class="tit"><span class="sec-num">04</span><h2>Metodologia e qualidade</h2></div>
         <div class="sec-note">De onde vêm os números, quanto do SIGAA já foi lido e o que esta página não mede.</div>
       </div>
       <div class="cov-strip">
@@ -1211,21 +1216,9 @@
     const aceAno = DADOS.acoes.filter(a => a.ano===d.ano && a.ac===true &&
       (!filtros.tipo || a.tipo===filtros.tipo) && (!filtros.area || a.area===filtros.area) && (!filtros.campus || a.campus===filtros.campus));
     const comVinculo = new Set((DADOS.cursos||[]).filter(c=>c.ano===d.ano).map(c=>c.codigo));
-    // Só cobra carga horária de quem tem onde informar. Projeto, programa e
-    // prestação de serviços não têm esse campo no SIGAA — se definem por
-    // período de execução. Eram 34 das 36 "pendências" de carga horária.
-    const TEM_CH = new Set(DADOS.tiposComCH || ['CURSO', 'EVENTO']);
-    const semCH = aceAno.filter(a => TEM_CH.has(a.tipo) && !a.ch).length;
-    // "Sem turma vinculada" só vale para ação que o robô JA ABRIU (a.dr) e que,
-    // aberta, não tinha turma nenhuma (a.tv falso). Antes contava todas as que
-    // não apareciam na lista de cursos — e isso misturava erro de cadastro com
-    // coleta que ainda não foi feita, acusando a comunidade pela nossa lacuna.
-    const semTurma = aceAno.filter(a => a.dr && !a.tv).length;
+    // Ação ACE que o robô ainda não abriu. Alimentava a tabela de pendências,
+    // que saiu em 10/12/2026; fica porque o cartão da ponte também usa.
     const naoConferidas = aceAno.filter(a => !a.dr).length;
-    // A se\u00e7\u00e3o 04 mostra isso como tabela de encaminhamento: cada linha diz
-    // QUEM resolve. A frase corrida que vivia aqui n\u00e3o cabia mais \u2014 eram seis
-    // pend\u00eancias diferentes espremidas numa linha de rodap\u00e9.
-    renderPendencias(d, { semCH: semCH, semTurma: semTurma, naoConferidas: naoConferidas });
 
     // O quadro interpretativo saiu em 15/11/2026, com o paragrafo que ele
     // escrevia: quem ocupa o cartao da leitura agora e a regua dos cursos
@@ -1636,6 +1629,33 @@
       '<text class="ck-ano' + (p.n?' on':'') + '" x="' + num(pts[i][0]) + '" y="' + (H-6) + '" text-anchor="middle">'
       + esc(p.ano) + '</text>').join('');
 
+    // ---- a marca do PPC ----------------------------------------------------
+    // O DCE nao tem serie por ano: ele nao vira acao no SIGAA, so existe como
+    // carga na matriz, e as matrizes foram refeitas todas de uma vez. Em vez
+    // de um grafico impossivel, a data entra AQUI, no unico eixo de tempo da
+    // pagina -- e explica por que a linha da ACE so sai do zero no ano
+    // seguinte. Se um dia os PPCs tiverem periodos variados, a marca segue o
+    // mais comum e a nota diz quantos cursos ela cobre.
+    const cursosPPC = (DADOS.creditacao && DADOS.creditacao.cursos) || [];
+    const contaPer = {};
+    cursosPPC.forEach(c => { if (c.periodo) contaPer[c.periodo] = (contaPer[c.periodo] || 0) + 1; });
+    const perMaior = Object.keys(contaPer).sort((a,b) => contaPer[b] - contaPer[a])[0];
+    const casaPer = perMaior ? /^(\d{4})\.([12])$/.exec(perMaior) : null;
+    const iPer = casaPer ? serie.findIndex(p => String(p.ano) === casaPer[1]) : -1;
+    // Precisa do ano seguinte na serie para saber onde cai o meio do semestre.
+    const temMarco = iPer >= 0 && iPer < serie.length - 1;
+    let marco = '';
+    if (temMarco) {
+      const xM = X(iPer) + (X(iPer+1) - X(iPer)) * (casaPer[2] === '2' ? 0.5 : 0.1);
+      marco = '<g class="ck-alvo"><title>' + esc('As matrizes com extens\u00e3o entraram em ' + perMaior
+          + ' \u00b7 ' + contaPer[perMaior] + ' de ' + cursosPPC.length + ' PPCs. O DCE n\u00e3o tem s\u00e9rie por ano: entrou de uma vez.') + '</title>'
+        + '<line x1="' + num(xM) + '" y1="' + yBase + '" x2="' + num(xM) + '" y2="' + (yTopo - 2)
+          + '" stroke="#C7B48A" stroke-width="1.2" stroke-dasharray="4 3"/>'
+        + '<text class="ck-ppc" x="' + num(xM) + '" y="13" text-anchor="middle">matrizes \u00b7 ' + esc(perMaior) + '</text>'
+        + '<rect x="' + num(xM-9) + '" y="' + (yTopo-8) + '" width="18" height="' + (yBase-yTopo+8) + '" fill="transparent"/>'
+        + '</g>';
+    }
+
     el.innerHTML =
       '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="A\u00e7\u00f5es ACE por ano, de '
         + esc(serie[0].ano) + ' a ' + esc(serie[serie.length-1].ano) + '">'
@@ -1643,6 +1663,7 @@
       + '<stop offset="0%" stop-color="#216B50" stop-opacity=".20"/>'
       + '<stop offset="100%" stop-color="#216B50" stop-opacity="0"/></linearGradient></defs>'
       + '<line x1="' + xIni + '" y1="' + yBase + '" x2="' + xFim + '" y2="' + yBase + '" stroke="var(--line-2)" stroke-width="1"/>'
+      + marco
       + '<path d="' + area + '" fill="url(#ckGrad)"/>'
       + '<path d="' + linha + '" fill="none" stroke="var(--green-700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
       + (tracejada ? '<path d="' + tracejada + '" fill="none" stroke="var(--green-600)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>' : '')
@@ -1668,50 +1689,13 @@
       txt += 'A fatia das a\u00e7\u00f5es do ano que s\u00e3o ACE foi de ' + pctBR(ant.share) + ' em ' + esc(ant.ano)
            + ' para <b>' + pctBR(ult.share) + '</b> em ' + esc(ult.ano) + '. ';
     }
+    if (temMarco) {
+      txt += 'O tracinho em <b>' + esc(perMaior) + '</b> \u00e9 quando as matrizes com extens\u00e3o entraram ('
+           + contaPer[perMaior] + ' dos ' + cursosPPC.length + ' PPCs): o DCE n\u00e3o tem s\u00e9rie por ano, '
+           + 'entrou de uma vez \u2014 e a ACE s\u00f3 sai do zero no ano seguinte. ';
+    }
     txt += 'N\u00e3o depende dos filtros de tipo, \u00e1rea e campus.';
     setText('cicloNota', txt);
-  }
-
-  // ---------------------------------------------------------------------------
-  // SE\u00c7\u00c3O 04 \u2014 pend\u00eancias, com o encaminhamento ao lado
-  // ---------------------------------------------------------------------------
-  // Cada linha diz QUEM resolve. A \u00faltima \u00e9 nossa, e fica junto das outras de
-  // prop\u00f3sito: esconder a pr\u00f3pria lacuna no meio das alheias foi exatamente o
-  // defeito que esta p\u00e1gina tinha at\u00e9 ontem.
-  function renderPendencias(d, x){
-    const corpo = $('pendBody');
-    if (!corpo) return;
-    const quadro = cursosCreditacao();
-    const comAtividade = cursosComAtividade();
-    const foraDoPiso = quadro.filter(c => c.situacao !== 'sim').length;
-    const semAtividade = quadro.filter(c => !comAtividade.has(c.curso + '|' + c.campus)).length;
-    const ano = d.ano;
-    const linhas = [
-      { n: foraDoPiso, reg: 'Cursos com previs\u00e3o abaixo de 10% na matriz',
-        det: 'Inclui PPC com inconsist\u00eancia e curso sem curriculariza\u00e7\u00e3o',
-        enc: 'Rever o PPC junto \u00e0 coordena\u00e7\u00e3o do curso' },
-      { n: semAtividade, reg: 'Cursos sem nenhuma atividade registrada',
-        det: 'Em nenhum ciclo, desde 2021',
-        enc: 'Procurar a coordena\u00e7\u00e3o: a matriz prev\u00ea, o SIGAA n\u00e3o registra' },
-      { n: d.nProduto, reg: 'Produtos marcados como ACE em ' + ano,
-        det: 'Produto n\u00e3o \u00e9 modalidade do art. 8\u00ba',
-        enc: 'Desmarcar a atividade curricular no cadastro da a\u00e7\u00e3o' },
-      { n: x.semCH, reg: 'A\u00e7\u00f5es ACE sem carga hor\u00e1ria em ' + ano,
-        det: 'S\u00f3 curso e evento t\u00eam esse campo no SIGAA',
-        enc: 'Informar a CH na ficha da a\u00e7\u00e3o' },
-      { n: x.semTurma, reg: 'A\u00e7\u00f5es ACE sem turma vinculada em ' + ano,
-        det: 'Conferidas pelo rob\u00f4, e sem turma nenhuma',
-        enc: 'Vincular a turma do componente curricular' },
-      { n: x.naoConferidas, reg: 'A\u00e7\u00f5es ACE ainda n\u00e3o conferidas em ' + ano,
-        det: 'Pend\u00eancia NOSSA, n\u00e3o de quem cadastrou',
-        enc: 'A coleta precisa abrir as turmas dessas a\u00e7\u00f5es', nossa: true },
-    ];
-    corpo.innerHTML = linhas.map(l =>
-      '<tr class="' + (l.n ? (l.nossa ? 'nossa' : '') : 'zero') + '">'
-      + '<td class="reg"><b>' + l.reg + '</b><small>' + l.det + '</small></td>'
-      + '<td class="q">' + intBR(l.n || 0) + '</td>'
-      + '<td class="enc">' + (l.n ? l.enc : 'Nada a fazer neste recorte') + '</td>'
-      + '</tr>').join('');
   }
 
   function renderCreditacao(){
@@ -1860,6 +1844,62 @@
         + '<div class="cm-leg"><span><i style="background:#216B50"></i>Disciplina (DCE) \u00b7 '+pctBR(dce/(dce+ace)*100)+'</span>'
         + '<span><i style="background:#A7C2B5"></i>Componente pr\u00f3prio (ACE) \u00b7 '+pctBR(ace/(dce+ace)*100)+'</span></div>'
       : '<div class="empty">Sem carga hor\u00e1ria creditada no recorte.</div>';
+
+    // ---- bloco 3: o mesmo corte, campus a campus --------------------------
+    // O agregado esconde a diferen\u00e7a que mais importa aqui: h\u00e1 campus que
+    // creditou quase tudo dentro de disciplina que j\u00e1 existia e campus que
+    // criou componente pr\u00f3prio para um ter\u00e7o da carga. Mesma fonte do quadro
+    // de cima (a matriz do PPC), e por isso tamb\u00e9m n\u00e3o tem s\u00e9rie por ano.
+    const elCampi = $('credCampi');
+    if (elCampi) {
+      const porCampus = {};
+      lista.forEach(c => {
+        const k = c.campus || '\u2014';
+        const v = porCampus[k] = porCampus[k] || { dce:0, ace:0, n:0 };
+        v.dce += c.dce || 0; v.ace += c.ace || 0; v.n++;
+      });
+      // Ordenado pelo DCE, nao pelo tamanho do campus: a pergunta do cartao e
+      // "quanto desta carga e DCE", entao quem mais usa disciplina abre a lista
+      // e quem menos usa fecha. O tamanho do campus fica no total em cinza.
+      const linhas = Object.keys(porCampus)
+        .map(k => ({ campus:k, dce:porCampus[k].dce, ace:porCampus[k].ace, n:porCampus[k].n }))
+        .filter(v => (v.dce + v.ace) > 0)
+        .sort((a,b) => (b.dce/(b.dce+b.ace)) - (a.dce/(a.dce+a.ace)));
+      elCampi.innerHTML = linhas.length ? (linhas.map(v => {
+        const tot = v.dce + v.ace;
+        return '<div class="cc-row">'
+          + '<span class="cc-name" title="' + esc(v.campus) + '">' + esc(v.campus)
+          + '<small>' + intBR(Math.round(tot)) + 'h</small></span>'
+          + '<div class="cc-barra" title="' + esc(v.campus + ' \u00b7 disciplina (DCE) ' + intBR(Math.round(v.dce))
+              + 'h \u00b7 componente pr\u00f3prio (ACE) ' + intBR(Math.round(v.ace)) + 'h \u00b7 '
+              + v.n + (v.n===1 ? ' curso' : ' cursos')) + '">'
+          + '<div style="width:' + (v.dce/tot*100).toFixed(1) + '%;background:#216B50"></div>'
+          + '<div style="width:' + (v.ace/tot*100).toFixed(1) + '%;background:#A7C2B5"></div>'
+          + '</div>'
+          + '<span class="cc-val">' + pctBR(v.dce/tot*100) + '</span>'
+          + '</div>';
+      }).join('')
+        + '<div class="cm-leg"><span><i style="background:#216B50"></i>Disciplina (DCE)</span>'
+        + '<span><i style="background:#A7C2B5"></i>Componente pr\u00f3prio (ACE)</span></div>')
+        : '<div class="empty">Sem carga hor\u00e1ria creditada no recorte.</div>';
+
+      const soDce = lista.filter(c => (c.dce||0) > 0 && !(c.ace||0)).length;
+      const osDois = lista.filter(c => (c.dce||0) > 0 && (c.ace||0) > 0).length;
+      let t = '';
+      if (linhas.length > 1) {
+        const alto = linhas[0], baixo = linhas[linhas.length-1];
+        t += 'O caminho escolhido muda com o campus: em <b>' + esc(alto.campus) + '</b>, '
+           + pctBR(alto.dce/(alto.dce+alto.ace)*100) + ' da carga de extens\u00e3o da matriz est\u00e1 '
+           + 'dentro de disciplina; em <b>' + esc(baixo.campus) + '</b>, '
+           + pctBR(baixo.dce/(baixo.dce+baixo.ace)*100) + ' \u2014 o resto \u00e9 componente pr\u00f3prio. ';
+      }
+      if (soDce || osDois) {
+        t += 'Dos cursos deste recorte, <b>' + soDce + '</b> creditam s\u00f3 dentro de disciplina e <b>'
+           + osDois + '</b> usam os dois caminhos. ';
+      }
+      t += 'Vem da matriz do PPC \u2014 n\u00e3o das a\u00e7\u00f5es do ano, e por isso n\u00e3o muda com o filtro de ano.';
+      setText('credCampiNota', t);
+    }
   }
 
   // Herói: mini-resumo do piloto de medição do 10% por curso
@@ -2086,6 +2126,49 @@
     refreshLabels();
     render();
   }
+
+  // RESSALVA EM ÍCONE — a mesma peça das outras páginas. Passar o mouse abre
+  // (é CSS); o clique PRENDE aberto, que serve para ler com calma e é o único
+  // caminho no celular. O balão abre para a direita; no cartão encostado na
+  // borda ele viraria para fora da tela, então ali é virado para a esquerda.
+  // A medida usa clientWidth, não innerWidth: o segundo inclui a barra de
+  // rolagem e sobram pixels. Medido também ao carregar, ao redimensionar e
+  // quando a fonte chega (com a fonte de reserva o balão sai mais estreito,
+  // cabe, e não é virado — quando a IBM Plex entra, cresce e cruza a borda).
+  (function(){
+    const notas = [...document.querySelectorAll('.nota')];
+    if (!notas.length) return;
+    const fechaTodas = (menos) => notas.forEach(n => {
+      if (n === menos) return;
+      n.classList.remove('aberta');
+      const b = n.querySelector('.nota-bt'); if (b) b.setAttribute('aria-expanded','false');
+    });
+    notas.forEach(n => {
+      const bt = n.querySelector('.nota-bt');
+      if (!bt) return;
+      bt.addEventListener('click', e => {
+        e.stopPropagation();
+        const abrindo = !n.classList.contains('aberta');
+        fechaTodas(n);
+        n.classList.toggle('aberta', abrindo);
+        bt.setAttribute('aria-expanded', abrindo ? 'true' : 'false');
+      });
+    });
+    document.addEventListener('click', () => fechaTodas(null));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fechaTodas(null); });
+
+    const virar = (n) => {
+      const bal = n.querySelector('.nota-balao'); if (!bal) return;
+      bal.classList.remove('esq');
+      const limite = document.documentElement.clientWidth - 12;
+      if (bal.getBoundingClientRect().right > limite) bal.classList.add('esq');
+    };
+    const virarTodas = () => notas.forEach(virar);
+    notas.forEach(n => { n.addEventListener('mouseenter', () => virar(n)); n.addEventListener('focusin', () => virar(n)); });
+    virarTodas();
+    window.addEventListener('resize', virarTodas);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(virarTodas).catch(()=>{});
+  })();
 
   (async function(){
     let dados=FALLBACK;
