@@ -82,3 +82,29 @@ test('falha ao gravar não derruba a coleta', () => {
   assert.equal(r.gravou, false);
   assert.equal(r.motivo, 'erro');
 });
+
+test('com o índice ligado, cada página guardada leva a hora da captura', () => {
+  const dir = pasta();
+  const relogio = () => new Date('2026-12-11T15:00:00.000Z');
+  guardarAmostra('EV001-2025', 'a', { destino: dir, indice: true, agora: relogio });
+  guardarAmostra('CR002-2025', 'b', { destino: dir, indice: true, agora: relogio });
+  // Repetida não regrava — e por isso também não ganha segunda linha.
+  guardarAmostra('EV001-2025', 'c', { destino: dir, indice: true, agora: relogio });
+  const linhas = fs.readFileSync(path.join(dir, '_indice.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  assert.deepEqual(linhas, [
+    { codigo: 'EV001-2025', capturadoEm: '2026-12-11T15:00:00.000Z' },
+    { codigo: 'CR002-2025', capturadoEm: '2026-12-11T15:00:00.000Z' },
+  ]);
+});
+
+test('o índice não conta para o limite, e sem pedir ele não existe', () => {
+  const dir = pasta();
+  guardarAmostra('EV001-2025', 'a', { destino: dir, limite: 2, indice: true });
+  const r = guardarAmostra('EV002-2025', 'b', { destino: dir, limite: 2, indice: true });
+  assert.equal(r.gravou, true);
+  assert.equal(guardarAmostra('EV003-2025', 'c', { destino: dir, limite: 2, indice: true }).motivo, 'limite');
+
+  const outro = pasta();
+  guardarAmostra('EV001-2025', 'a', { destino: outro });
+  assert.deepEqual(arquivos(outro), ['EV001-2025.txt']);
+});

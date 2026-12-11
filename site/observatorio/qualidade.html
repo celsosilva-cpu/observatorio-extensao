@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-pagina="qualidade">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Qualidade dos Dados — Observatório da Extensão</title>
+<meta name="description" content="Avaliação da qualidade dos dados publicados pelo Observatório da Extensão da UFRA: completude, conformidade, plausibilidade e validação por amostra, com método, medidas, limites e referências." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="confluencia.css" />
+<style>
+  /* Página que rola, no Confluência DS 1.2. O tamanho na tela vem do
+     escala-painel.js (modo "página que rola"), o mesmo de Eventos.
+     Estrutura de texto acadêmico: resumo, quadro de referência, resultados
+     em tabelas numeradas (título acima, fonte abaixo), limites, referências. */
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  html{background:var(--cds-page);}
+  body{background:var(--cds-page);color:var(--cds-ink);font-family:var(--cds-font-ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-x:clip;}
+  a{color:var(--cds-green);text-underline-offset:2px;}
+  .page{max-width:1500px;margin:0 auto;padding-bottom:40px;}
+
+  /* ---------- CAPA (igual às outras páginas) ---------- */
+  .capa-in{padding:16px 26px 8px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:14px;}
+  .menu-btn{width:40px;height:40px;border-radius:6px;border:1px solid var(--cds-line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;}
+  .brand-bar{width:5px;height:46px;border-radius:2px;background:var(--cds-forest);flex:none;}
+  .capa h1{font-size:27px;font-weight:800;color:var(--cds-forest);letter-spacing:-.04em;line-height:1.05;}
+  .capa .sub{font-size:13px;color:var(--cds-muted);font-weight:500;margin-top:4px;}
+  .topo-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .meta-chip{display:flex;align-items:center;gap:8px;background:var(--cds-card);border:1px solid var(--cds-line);border-radius:var(--cds-radius-control);padding:2px 11px;min-height:33px;}
+  .meta-chip svg{width:16px;height:16px;color:var(--cds-green);flex:none;}
+  .meta-chip .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--cds-muted);font-weight:700;line-height:1.15;}
+  .meta-chip .v{font:500 12px/1.2 var(--cds-font-mono);color:var(--cds-ink);}
+
+  /* ---------- CORPO ---------- */
+  .corpo{padding:14px 26px 0;display:flex;flex-direction:column;gap:34px;}
+  section{display:flex;flex-direction:column;gap:14px;}
+  .sec-head .tit{display:flex;align-items:baseline;gap:10px;}
+  .sec-num{font-size:12px;font-weight:700;color:var(--cds-green);letter-spacing:.04em;}
+  .sec-head h2{font-family:var(--cds-font-editorial);font-weight:400;font-size:26px;letter-spacing:-.02em;line-height:1.15;color:var(--cds-forest);}
+  .sec-head .conceito{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--cds-muted);margin-top:6px;}
+  .prosa{font-size:15px;color:var(--cds-ink);max-width:92ch;}
+  .prosa + .prosa{margin-top:-4px;}
+  .prosa b{font-weight:700;color:var(--cds-forest);}
+  .formula{font:500 13.5px/1.5 var(--cds-font-mono);color:var(--cds-forest);background:var(--cds-sub);border-radius:5px;padding:7px 12px;align-self:flex-start;}
+  h3.sub-sec{font-size:15px;font-weight:750;color:var(--cds-forest);margin-top:6px;}
+
+  /* Resumo + quadro-síntese. */
+  .abre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start;}
+  .abre .cds-hero{min-height:0;justify-content:flex-start;gap:12px;padding:22px 24px 24px;}
+  .abre .cds-hero p{font-size:14.5px;line-height:1.6;color:#E6EBE7;}
+  .abre .cds-hero p b{color:#fff;font-weight:700;}
+  .abre .palavras{font-size:12.5px;color:#C9D6CE;border-top:1px solid rgba(255,255,255,.18);padding-top:10px;}
+  .abre .palavras b{color:var(--cds-gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px;margin-right:6px;}
+
+  /* Figuras numeradas: título acima, fonte abaixo (ABNT). */
+  figure.tab{display:flex;flex-direction:column;gap:10px;min-width:0;}
+  .abre > *,.defs > *,.limites > *,.repro > *{min-width:0;}
+  figure.tab figcaption{font-size:13.5px;color:var(--cds-ink);}
+  figure.tab figcaption b{font-weight:750;color:var(--cds-forest);}
+  figure.tab .fonte{font-size:12.5px;color:var(--cds-muted);}
+  .cartao-rola{overflow-x:auto;}
+
+  table.med{width:100%;border-collapse:collapse;font-size:14.5px;}
+  table.med th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cds-muted);font-weight:700;padding:0 14px 8px 0;border-bottom:1.5px solid var(--cds-forest);white-space:nowrap;vertical-align:bottom;}
+  table.med td{padding:9px 14px 9px 0;border-bottom:1px solid var(--cds-sub);vertical-align:top;}
+  table.med tr:last-child td{border-bottom:1.5px solid var(--cds-forest);}
+  table.med th:last-child,table.med td:last-child{padding-right:0;}
+  table.med .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  table.med .forte{font-weight:700;color:var(--cds-forest);}
+  table.med td.forte{white-space:nowrap;}
+  table.med .sub{display:block;font-size:12.5px;color:var(--cds-muted);font-weight:500;}
+  table.med .rot{font-weight:650;color:var(--cds-forest);white-space:nowrap;}
+  table.med .falta{color:var(--cds-warning);font-weight:700;}
+  .tag-parcial{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cds-warning);background:#FBF8EE;border:1px solid var(--cds-sand);border-radius:4px;padding:1px 6px;margin-left:8px;white-space:nowrap;}
+  .selo{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:4px;padding:2px 7px;white-space:nowrap;}
+  .selo.ok{background:var(--cds-sub);color:var(--cds-forest);}
+  .selo.falta{background:#FBF8EE;border:1px solid var(--cds-sand);color:var(--cds-warning);}
+  .selo.fora{background:transparent;border:1px solid var(--cds-line);color:var(--cds-muted);}
+
+  /* Quadro de referência: três definições. */
+  .defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .defs .cds-card{display:flex;flex-direction:column;gap:6px;}
+  .defs dt{font-size:16px;font-weight:750;color:var(--cds-forest);}
+  .defs dd{font-size:14px;color:var(--cds-ink);}
+  .defs .cit{font-size:12.5px;color:var(--cds-muted);}
+
+  /* Validação. */
+  .estado{display:flex;flex-direction:column;gap:6px;background:#FBF8EE;border-color:var(--cds-sand);}
+  .estado h3{font-size:16px;font-weight:750;color:var(--cds-warning);}
+  .estado p{font-size:14.5px;color:var(--cds-ink);max-width:92ch;}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .kpis .cds-kpi{font-size:30px;}
+  .kpis .cds-note{font-size:13px;}
+
+  /* Limites. */
+  .limites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .limites .cds-card{border-left:3px solid var(--cds-gold);display:flex;flex-direction:column;gap:4px;}
+  .limites .tipo{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--cds-muted);}
+  .limites h3{font-size:15.5px;font-weight:750;color:var(--cds-forest);}
+  .limites p{font-size:14px;color:var(--cds-ink);}
+
+  /* Reprodutibilidade e referências. */
+  .repro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;}
+  .repro .cds-card{display:flex;flex-direction:column;gap:8px;}
+  .repro h3{font-size:15.5px;font-weight:750;color:var(--cds-forest);}
+  .repro li,.repro p{font-size:14px;color:var(--cds-ink);}
+  .repro ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .repro li{padding-left:14px;border-left:2px solid var(--cds-line);}
+  .citar{font-family:var(--cds-font-editorial);font-size:14.5px;line-height:1.5;background:var(--cds-sub);border-radius:5px;padding:10px 14px;}
+  .refs{list-style:none;display:flex;flex-direction:column;gap:11px;}
+  .refs li{font-family:var(--cds-font-editorial);font-size:14.5px;line-height:1.5;color:var(--cds-ink);max-width:110ch;}
+  .refs a{word-break:break-all;}
+
+  /* Carga e erro (mesmo comportamento das outras páginas). */
+  .aviso-carga{display:none;align-items:center;gap:10px;background:#fff;border:1px solid var(--cds-line);border-radius:6px;padding:10px 16px;font-size:13px;font-weight:600;color:var(--cds-muted);margin:14px 26px 0;}
+  body.carregando .aviso-carga{display:flex;}
+  body.carregando .corpo{opacity:.35;}
+  .spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--cds-sub);border-top-color:var(--cds-green);animation:gira .8s linear infinite;flex:none;}
+  @keyframes gira{to{transform:rotate(360deg);}}
+  .erro-carga{display:none;background:#F8E9E7;border:1px solid #EBC7C2;border-radius:7px;padding:18px 22px;color:#A13232;margin:14px 26px 0;}
+  body.falhou .erro-carga{display:block;}
+  body.falhou .corpo{display:none;}
+  .erro-carga .t{font-size:16px;font-weight:700;margin-bottom:6px;}
+  .erro-carga p{font-size:13.5px;}
+  .erro-carga button{margin-top:12px;font-family:inherit;font-size:13px;font-weight:600;color:#fff;background:#A13232;border:none;border-radius:6px;padding:9px 16px;cursor:pointer;}
+
+  @media(max-width:999px){
+    .capa-in{padding:12px 16px 6px;}
+    .capa h1{font-size:22px;}
+    .corpo{padding:10px 16px 0;gap:26px;}
+    .abre,.defs,.limites,.repro,.kpis{grid-template-columns:1fr;}
+    .sec-head h2{font-size:22px;}
+    table.med{font-size:13.5px;min-width:600px;}
+    table.med .rot{white-space:normal;}
+  }
+  @media print{
+    html,body{background:#fff;}
+    .menu-btn{display:none;}
+    figure.tab,.limites .cds-card{break-inside:avoid;}
+  }
+</style>
+<link rel="stylesheet" href="menu-lateral.css" />
+</head>
+<body class="carregando">
+<script src="menu-lateral.js"></script>
+
+<div class="page">
+
+  <div class="capa">
+    <div class="capa-in">
+      <div class="brand">
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E5043" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+        <div class="brand-bar"></div>
+        <div>
+          <h1>Qualidade dos Dados</h1>
+          <div class="sub">O que foi verificado, o que falta validar e com que método</div>
+        </div>
+      </div>
+      <div class="topo-right">
+        <div class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><div><div class="k">Fonte</div><div class="v">SIGAA · Extensão</div></div></div>
+        <div class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><div><div class="k">Dados de</div><div class="v" id="atualizado">—</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="aviso-carga"><span class="spin"></span>Carregando os dados…</div>
+  <div class="erro-carga">
+    <div class="t">Não foi possível carregar os dados</div>
+    <p>A página não está vazia: ela não conseguiu ler <code>dados.json</code>. Costuma ser falha de rede. Nenhuma medida abaixo deve ser considerada.</p>
+    <button onclick="location.reload()">Tentar de novo</button>
+  </div>
+
+  <div class="corpo">
+
+    <!-- RESUMO E QUADRO-SÍNTESE -->
+    <section id="s-resumo">
+      <div class="abre">
+        <div class="cds-card cds-hero">
+          <span class="cds-eyebrow">Resumo</span>
+          <p>Esta página avalia a qualidade dos dados que o Observatório publica, entendida como <b>fidelidade ao registro do SIGAA</b>. A avaliação separa a <b>verificação</b>, em que o dado é conferido contra si mesmo, da <b>validação</b>, em que é conferido contra uma referência externa (Kahn <i>et al.</i>, 2016), e usa medidas simples, uma por dimensão, sem índice agregado (Pipino; Lee; Wang, 2002).</p>
+          <p>Na verificação, as <b id="rN">—</b> ações publicadas correspondem a <b id="rCob">—</b> das que a busca do SIGAA devolve, o preenchimento dos campos varia de <b id="rMin">—</b> a <b id="rMax">—</b>, e <b id="rRegras">—</b>. A validação, por conferência humana de uma amostra de 300 ações, <b id="rVal">está desenhada e ainda não foi realizada</b>: até que seja, nenhuma taxa de acerto de leitura é afirmada.</p>
+          <p class="palavras"><b>Palavras-chave</b>qualidade de dados · verificação e validação · completude · plausibilidade · amostragem estratificada</p>
+        </div>
+        <figure class="tab">
+          <figcaption><b>Quadro 1</b> — Síntese da avaliação, por dimensão</figcaption>
+          <div class="cds-card cartao-rola">
+            <table class="med" id="tabSintese">
+              <thead><tr><th>Dimensão</th><th>O que mede</th><th>Resultado</th><th>Evidência</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="fonte">Fonte: elaboração própria, com dados do SIGAA lidos até <span class="dataDados">—</span>. Dimensões conforme Kahn <i>et al.</i> (2016).</div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01 · QUADRO DE REFERÊNCIA -->
+    <section id="s-referencial">
+      <div class="sec-head">
+        <div class="tit"><span class="sec-num">01</span><h2>Quadro de referência</h2></div>
+      </div>
+      <p class="prosa">O Observatório não produz dado: lê, por automação, o que está registrado no SIGAA e o publica. A pergunta de qualidade pertinente é, portanto, se a leitura foi <b>completa</b> e <b>fiel</b>. Três definições organizam a resposta.</p>
+      <dl class="defs">
+        <div class="cds-card"><dt>Verificação</dt><dd>Avaliação do dado com recursos internos ao próprio conjunto: regras, totais e relações entre campos. Pode ser refeita por inteiro, de forma automática, a cada atualização.</dd><dd class="cit">Kahn <i>et al.</i> (2016)</dd></div>
+        <div class="cds-card"><dt>Validação</dt><dd>Avaliação do dado contra uma referência externa de confiança. Como o SIGAA não exporta a ficha das ações, a única referência disponível é a leitura humana da tela, feita por amostra.</dd><dd class="cit">Kahn <i>et al.</i> (2016); Jiménez; Corchuelo (2022)</dd></div>
+        <div class="cds-card"><dt>Medida</dt><dd>Razão simples entre os casos que atendem ao critério e os casos avaliados, sempre com o denominador à vista. As dimensões não são somadas em uma nota: os pesos seriam arbitrários e ocultariam a que vai mal.</dd><dd class="cit">Pipino; Lee; Wang (2002)</dd></div>
+      </dl>
+    </section>
+
+    <!-- 02 · COMPLETUDE -->
+    <section id="s-completude">
+      <div class="sec-head">
+        <div class="tit"><span class="sec-num">02</span><h2>Completude</h2></div>
+        <div class="conceito">Verificação · o que deveria estar presente está?</div>
+      </div>
+      <p class="prosa">Pipino, Lee e Wang (2002) distinguem a completude da <b>população</b> (todos os registros esperados estão presentes) da completude da <b>coluna</b> (cada campo tem valor). As duas são medidas em separado.</p>
+
+      <h3 class="sub-sec">2.1 Completude da população</h3>
+      <span class="formula">cobertura = ações com ficha lida por inteiro ÷ ações devolvidas pela busca do SIGAA</span>
+      <p class="prosa">O denominador é o resultado da própria busca do SIGAA, por ano e modalidade. A medida detecta ficha que deixou de ser lida, mas não detecta ação que a busca não devolve. Ações canceladas, removidas, devolvidas ou não aprovadas são lidas e ficam fora do painel, por não constituírem extensão realizada; ações que o SIGAA ainda não numerou não podem ser abertas e são contadas à parte.</p>
+      <figure class="tab">
+        <figcaption><b>Tabela 1</b> — Completude da população, por ano de referência</figcaption>
+        <div class="cds-card cartao-rola">
+          <table class="med" id="tabAnos">
+            <thead><tr><th>Ano</th><th class="n">Devolvidas pela busca</th><th class="n">Lidas por inteiro</th><th class="n">Cobertura</th><th class="n">Produtos lidos</th><th class="n">Fora do painel</th><th class="n">Sem número</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="fonte">Fonte: elaboração própria, com dados do SIGAA lidos até <span class="dataDados">—</span>. Produtos são contados à parte por não constituírem ação de extensão.</div>
+      </figure>
+
+      <h3 class="sub-sec">2.2 Completude dos campos</h3>
+      <span class="formula">preenchimento = ações com valor no campo ÷ ações em que o campo se aplica</span>
+      <p class="prosa">Campo sem valor no Observatório corresponde, em regra, a campo sem valor no SIGAA: nenhum valor é atribuído para suprir lacuna. Esta medida descreve, portanto, tanto a leitura quanto o próprio registro de origem.</p>
+      <figure class="tab">
+        <figcaption><b>Tabela 2</b> — Completude dos campos nas ações publicadas</figcaption>
+        <div class="cds-card cartao-rola">
+          <table class="med" id="tabCampos">
+            <thead><tr><th>Campo</th><th class="n">Com valor</th><th class="n">Avaliadas</th><th class="n">Sem valor</th><th class="n">Preenchimento</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="fonte">Fonte: elaboração própria, com dados do SIGAA lidos até <span class="dataDados">—</span>.</div>
+      </figure>
+    </section>
+
+    <!-- 03 · CONFORMIDADE E PLAUSIBILIDADE -->
+    <section id="s-regras">
+      <div class="sec-head">
+        <div class="tit"><span class="sec-num">03</span><h2>Conformidade e plausibilidade</h2></div>
+        <div class="conceito">Verificação · os valores obedecem ao formato e são críveis?</div>
+      </div>
+      <p class="prosa"><b>Conformidade</b> é a aderência do valor a um formato ou a um cálculo definido; <b>plausibilidade</b> é a sua credibilidade diante de outros valores do mesmo registro (Kahn <i>et al.</i>, 2016). As regras abaixo são aplicadas a todas as ações publicadas. São condições necessárias, e não suficientes: uma regra descumprida indica onde procurar erro, mas uma regra cumprida não demonstra que a leitura está correta.</p>
+      <figure class="tab">
+        <figcaption><b>Tabela 3</b> — Regras de conformidade e de plausibilidade</figcaption>
+        <div class="cds-card cartao-rola">
+          <table class="med" id="tabRegras">
+            <thead><tr><th>Categoria</th><th>Regra</th><th class="n">Cumprem</th><th class="n">Avaliadas</th><th class="n">Descumprem</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="fonte">Fonte: elaboração própria. Categorias conforme Kahn <i>et al.</i> (2016). Não há regra de plausibilidade temporal, porque o painel não publica datas.</div>
+      </figure>
+    </section>
+
+    <!-- 04 · VALIDAÇÃO POR AMOSTRA -->
+    <section id="s-validacao">
+      <div class="sec-head">
+        <div class="tit"><span class="sec-num">04</span><h2>Validação por amostra</h2></div>
+        <div class="conceito">Validação · o valor publicado é o que está no SIGAA?</div>
+      </div>
+      <p class="prosa">As seções 02 e 03 não respondem a esta pergunta: um título lido da ação errada, por exemplo, passa em todas as regras. A resposta exige comparar o valor publicado com a tela do SIGAA. O desenho segue as três declarações que Jiménez e Corchuelo (2022) exigem de toda validação de extração (completude do gabarito, conferência da estrutura e critério de acerto) e a recomendação de Boegershausen <i>et al.</i> (2022) de guardar a página de origem na data da leitura.</p>
+      <div class="cds-card estado" id="valEstado">
+        <h3>Situação: desenhada, ainda não realizada</h3>
+        <p>Nenhuma rodada de conferência foi concluída. Os resultados serão publicados nesta seção, um por campo, com intervalo de confiança, sem meta fixada de antemão.</p>
+      </div>
+      <figure class="tab">
+        <figcaption><b>Quadro 2</b> — Desenho da validação por amostra</figcaption>
+        <div class="cds-card cartao-rola">
+          <table class="med">
+            <thead><tr><th>Elemento</th><th>Definição</th></tr></thead>
+            <tbody>
+              <tr><td class="rot">População</td><td>As <span id="vN">—</span> ações publicadas, de <span id="vAnos">—</span>.</td></tr>
+              <tr><td class="rot">Amostra</td><td>300 ações, por sorteio estratificado proporcional a ano e modalidade, com ao menos uma ação por estrato. A semente do sorteio é registrada, de modo que a amostra pode ser reconstituída por terceiros.</td></tr>
+              <tr><td class="rot">Unidade de análise</td><td>O campo. São dez por ação (título, coordenação, modalidade, situação, área temática, campus, carga horária, municípios, ODS e equipe por categoria), ou 3.000 conferências por avaliadora.</td></tr>
+              <tr><td class="rot">Referência</td><td>A página da ação no SIGAA, guardada na data da leitura, para que alteração posterior na fonte não seja contada como erro de leitura (Boegershausen <i>et al.</i>, 2022).</td></tr>
+              <tr><td class="rot">Avaliação</td><td>Duas pessoas, de forma independente. Divergências são resolvidas por uma terceira leitura antes do cálculo. O gabarito é completo dentro da amostra: rodada com campo sem resposta não é publicada.</td></tr>
+              <tr><td class="rot">Critério de acerto</td><td>Definido por campo antes da conferência: igualdade para códigos, categorias e números; mesmo texto, desconsideradas maiúsculas e espaços, para títulos; mesmos itens, em qualquer ordem, para listas (Jiménez; Corchuelo, 2022).</td></tr>
+              <tr><td class="rot">Estimador</td><td>Proporção de campos que conferem, geral e por campo, com intervalo de confiança de 95% pelo método de Wilson (1927).</td></tr>
+              <tr><td class="rot">Concordância</td><td>Percentual de concordância entre as avaliadoras e coeficiente kappa (Cohen, 1960).</td></tr>
+              <tr><td class="rot">Precisão esperada</td><td>Se as 300 ações forem conferidas sem erro, o limite inferior do intervalo é 98,7%.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fonte">Fonte: elaboração própria.</div>
+      </figure>
+    </section>
+
+    <!-- 05 · LIMITES -->
+    <section id="s-limites">
+      <div class="sec-head">
+        <div class="tit"><span class="sec-num">05</span><h2>Limites e ameaças à validade</h2></div>
+      </div>
+      <div class="limites">
+        <div class="cds-card"><span class="tipo">Validade de construto</span><h3>Fidelidade à fonte não é fidelidade ao fato</h3><p>Todas as medidas desta página tomam o SIGAA como verdade. Um público informado com erro por quem cadastrou a ação é reproduzido com exatidão. A qualidade do registro de origem não é objeto desta avaliação.</p></div>
+        <div class="cds-card"><span class="tipo">Referência interna</span><h3>A cobertura é medida contra a própria busca</h3><p>Uma ação que a busca do SIGAA não devolve não entra no denominador e, portanto, não aparece como falta. A completude da população é um limite superior, e não uma prova de exaustividade.</p></div>
+        <div class="cds-card"><span class="tipo">Inferência não validada</span><h3>A categoria de cada pessoa é dedução</h3><p>Classificar um participante como discente, servidor ou externo resulta do cruzamento do CPF com cadastros da Universidade, e não da cópia de um campo. Essa inferência exige validação própria, ainda não desenhada em detalhe, e está fora da amostra da seção 04.</p></div>
+        <div class="cds-card"><span class="tipo">Validade temporal</span><h3>Os números são um retrato datado</h3><p>O SIGAA é alterado continuamente. As medidas valem para a data indicada no alto da página; ações concluídas ou corrigidas depois só são refletidas na atualização seguinte.</p></div>
+      </div>
+    </section>
+
+    <!-- 06 · REPRODUTIBILIDADE -->
+    <section id="s-repro">
+      <div class="sec-head">
+        <div class="tit"><span class="sec-num">06</span><h2>Transparência e reprodutibilidade</h2></div>
+      </div>
+      <p class="prosa">O Observatório é desenvolvido como pesquisa em ciência do projeto (<i>Design Science Research</i>), que exige a avaliação do artefato construído (Hevner <i>et al.</i>, 2004; Peffers <i>et al.</i>, 2007). Esta página é parte dessa avaliação.</p>
+      <div class="repro">
+        <div class="cds-card">
+          <h3>O que pode ser refeito por terceiros</h3>
+          <ul>
+            <li>As medidas das seções 02 e 03 são calculadas no navegador, a partir do arquivo de dados público (<a href="dados.json">dados.json</a>), pelo programa <a href="qualidade.js">qualidade.js</a>.</li>
+            <li>O <a href="https://github.com/observatorio-ufra/observatorio-ufra.github.io" rel="noopener">código do Observatório</a> é aberto e passa por testes automáticos a cada alteração; o resultado de cada rodada é público (<a href="https://github.com/observatorio-ufra/observatorio-ufra.github.io/actions/workflows/testes.yml" rel="noopener">rodadas de teste</a>).</li>
+            <li>O sorteio da amostra é determinístico: com a mesma semente e os mesmos dados, obtêm-se as mesmas ações.</li>
+          </ul>
+        </div>
+        <div class="cds-card">
+          <h3>Como citar esta página</h3>
+          <p class="citar" id="citar">UNIVERSIDADE FEDERAL RURAL DA AMAZÔNIA. Pró-Reitoria de Extensão. <b>Observatório da Extensão</b>: qualidade dos dados. Belém: UFRA, 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERÊNCIAS -->
+    <section id="s-referencias">
+      <div class="sec-head">
+        <div class="tit"><h2>Referências</h2></div>
+      </div>
+      <div class="cds-card">
+        <ul class="refs">
+          <li>BOEGERSHAUSEN, J.; DATTA, H.; BORAH, A.; STEPHEN, A. T. Fields of gold: scraping web data for marketing insights. <b>Journal of Marketing</b>, v. 86, n. 5, p. 1-20, 2022. DOI: <a href="https://doi.org/10.1177/00222429221100750" rel="noopener">10.1177/00222429221100750</a>.</li>
+          <li>COHEN, J. A coefficient of agreement for nominal scales. <b>Educational and Psychological Measurement</b>, v. 20, n. 1, p. 37-46, 1960. DOI: <a href="https://doi.org/10.1177/001316446002000104" rel="noopener">10.1177/001316446002000104</a>.</li>
+          <li>HEVNER, A. R.; MARCH, S. T.; PARK, J.; RAM, S. Design science in information systems research. <b>MIS Quarterly</b>, v. 28, n. 1, p. 75-105, 2004. DOI: <a href="https://doi.org/10.2307/25148625" rel="noopener">10.2307/25148625</a>.</li>
+          <li>JIMÉNEZ, P.; CORCHUELO, R. On validating web information extraction proposals. <b>Expert Systems with Applications</b>, v. 199, 116700, 2022. DOI: <a href="https://doi.org/10.1016/j.eswa.2022.116700" rel="noopener">10.1016/j.eswa.2022.116700</a>.</li>
+          <li>KAHN, M. G. <i>et al.</i> A harmonized data quality assessment terminology and framework for the secondary use of electronic health record data. <b>eGEMs</b>, v. 4, n. 1, 1244, 2016. DOI: <a href="https://doi.org/10.13063/2327-9214.1244" rel="noopener">10.13063/2327-9214.1244</a>.</li>
+          <li>PEFFERS, K.; TUUNANEN, T.; ROTHENBERGER, M. A.; CHATTERJEE, S. A design science research methodology for information systems research. <b>Journal of Management Information Systems</b>, v. 24, n. 3, p. 45-77, 2007. DOI: <a href="https://doi.org/10.2753/MIS0742-1222240302" rel="noopener">10.2753/MIS0742-1222240302</a>.</li>
+          <li>PIPINO, L. L.; LEE, Y. W.; WANG, R. Y. Data quality assessment. <b>Communications of the ACM</b>, v. 45, n. 4, p. 211-218, 2002. DOI: <a href="https://doi.org/10.1145/505248.506010" rel="noopener">10.1145/505248.506010</a>.</li>
+          <li>WILSON, E. B. Probable inference, the law of succession, and statistical inference. <b>Journal of the American Statistical Association</b>, v. 22, n. 158, p. 209-212, 1927. DOI: <a href="https://doi.org/10.1080/01621459.1927.10502953" rel="noopener">10.1080/01621459.1927.10502953</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="escala-painel.js"></script>
+<script src="qualidade.js"></script>
+<script>
+(function () {
+  var nf = new Intl.NumberFormat('pt-BR');
+  var int = function (v) { return nf.format(v); };
+  var pct = function (v) {
+    if (v == null) return '—';
+    // 100% só quando é 100 de verdade: 2.995 de 2.996 não pode virar "100%".
+    if (v < 1 && v > 0.9995) return '99,9%';
+    if (v === 1) return '100%';
+    return (v * 100).toFixed(1).replace('.', ',') + '%';
+  };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var maiuscula = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+  var txt = function (id, v) { document.getElementById(id).textContent = v; };
+  var extenso = ['nenhuma', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez'];
+  var num = function (k) { return extenso[k] || String(k); };
+  var VERIF = '<span class="selo ok">Verificação</span>';
+
+  function desenhar(q) {
+    txt('atualizado', q.atualizado || '—');
+    Array.prototype.forEach.call(document.querySelectorAll('.dataDados'), function (e) { e.textContent = q.atualizado || '—'; });
+
+    // Totais para o resumo e o Quadro 1.
+    var lidas = 0, achadas = 0;
+    q.anos.forEach(function (a) { lidas += a.acoes.certos; achadas += a.acoes.avaliados; });
+    var cob = achadas ? lidas / achadas : null;
+    var taxas = q.campos.map(function (c) { return c.m.taxa; }).filter(function (t) { return t != null; });
+    var min = Math.min.apply(null, taxas), max = Math.max.apply(null, taxas);
+    var grupo = function (prefixo) { return q.regras.filter(function (r) { return r.categoria.indexOf(prefixo) === 0; }); };
+    var falhas = function (lista) { return lista.reduce(function (s, r) { return s + (r.m.avaliados - r.m.certos); }, 0); };
+    var conf = grupo('conformidade'), plaus = grupo('plausibilidade');
+    var resultadoRegras = function (lista) {
+      var f = falhas(lista);
+      return maiuscula(num(lista.length)) + ' regras, ' + (f ? int(f) + ' descumprimentos' : 'nenhuma descumprida');
+    };
+    var fTot = falhas(q.regras);
+
+    txt('rN', int(q.total));
+    txt('rCob', pct(cob));
+    txt('rMin', pct(min));
+    txt('rMax', pct(max));
+    txt('rRegras', fTot ? 'as ' + num(q.regras.length) + ' regras de conformidade e plausibilidade registram ' + int(fTot) + ' descumprimentos'
+                        : 'nenhuma das ' + num(q.regras.length) + ' regras de conformidade e plausibilidade é descumprida');
+    txt('vN', int(q.total));
+    txt('vAnos', q.anos.length ? q.anos[0].ano + ' a ' + q.anos[q.anos.length - 1].ano : '—');
+
+    document.querySelector('#tabSintese tbody').innerHTML = [
+      ['Completude da população', 'Ações lidas ÷ ações devolvidas pela busca do SIGAA', int(lidas) + ' de ' + int(achadas) + ' (' + pct(cob) + ')', VERIF],
+      ['Completude dos campos', 'Ações com valor ÷ ações em que o campo se aplica', pct(min) + ' a ' + pct(max) + ', em ' + num(q.campos.length) + ' campos', VERIF],
+      ['Conformidade', 'Aderência a formato e a cálculo definidos', resultadoRegras(conf), VERIF],
+      ['Plausibilidade', 'Coerência entre valores do mesmo registro', resultadoRegras(plaus), VERIF],
+      ['Fidelidade à fonte', 'Campos que conferem com a tela do SIGAA ÷ campos conferidos, em amostra', '<span id="sVal">Não medida</span>', '<span class="selo falta" id="sValSelo">Validação pendente</span>'],
+      ['Fidelidade ao fato', 'Correspondência entre o registro do SIGAA e o que ocorreu', 'Não avaliada', '<span class="selo fora">Fora do escopo</span>']
+    ].map(function (l) {
+      return '<tr><td class="rot">' + l[0] + '</td><td>' + l[1] + '</td><td class="forte" style="white-space:normal">' + l[2] + '</td><td>' + l[3] + '</td></tr>';
+    }).join('');
+
+    document.querySelector('#tabAnos tbody').innerHTML = q.anos.map(function (a) {
+      return '<tr><td class="forte">' + esc(a.ano) + (a.parcial ? '<span class="tag-parcial">em andamento</span>' : '') + '</td>' +
+        '<td class="n">' + int(a.acoes.avaliados) + '</td><td class="n">' + int(a.acoes.certos) + '</td>' +
+        '<td class="n forte">' + pct(a.acoes.taxa) + '</td>' +
+        '<td class="n">' + int(a.producao.certos) + ' de ' + int(a.producao.avaliados) + '</td>' +
+        '<td class="n">' + (a.retiradas ? int(a.retiradas) : '—') + '</td>' +
+        '<td class="n">' + (a.aguardandoNumero ? int(a.aguardandoNumero) : '—') + '</td></tr>';
+    }).join('') +
+      '<tr><td class="forte">Total</td><td class="n forte">' + int(achadas) + '</td><td class="n forte">' + int(lidas) + '</td><td class="n forte">' + pct(cob) + '</td><td class="n"></td><td class="n"></td><td class="n"></td></tr>';
+
+    document.querySelector('#tabCampos tbody').innerHTML = q.campos.map(function (c) {
+      var sem = c.m.avaliados - c.m.certos;
+      return '<tr><td>' + esc(c.campo) + (c.nota ? '<span class="sub">' + esc(c.nota) + '</span>' : '') + '</td>' +
+        '<td class="n">' + int(c.m.certos) + '</td><td class="n">' + int(c.m.avaliados) + '</td>' +
+        '<td class="n' + (sem ? ' falta' : '') + '">' + (sem ? int(sem) : '—') + '</td>' +
+        '<td class="n forte">' + pct(c.m.taxa) + '</td></tr>';
+    }).join('');
+
+    document.querySelector('#tabRegras tbody').innerHTML = q.regras.map(function (r) {
+      var fora = r.m.avaliados - r.m.certos;
+      return '<tr><td class="rot">' + esc(maiuscula(r.categoria)) + '</td>' +
+        '<td>' + esc(r.regra) + '<span class="sub">' + esc(r.exemplo) + '</span></td>' +
+        '<td class="n">' + int(r.m.certos) + '</td><td class="n">' + int(r.m.avaliados) + '</td>' +
+        '<td class="n' + (fora ? ' falta' : ' forte') + '">' + (fora ? int(fora) : 'nenhuma') + '</td></tr>';
+    }).join('');
+
+    // Referência no formato da ABNT, com o endereço e a data de quem lê.
+    var meses = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+    var h = new Date();
+    document.getElementById('citar').innerHTML =
+      'UNIVERSIDADE FEDERAL RURAL DA AMAZÔNIA. Pró-Reitoria de Extensão. <b>Observatório da Extensão</b>: qualidade dos dados. Belém: UFRA, ' +
+      h.getFullYear() + '. Disponível em: ' + esc(location.origin + location.pathname) + '. Acesso em: ' + h.getDate() + ' ' + meses[h.getMonth()] + ' ' + h.getFullYear() + '.';
+  }
+
+  // A validação só aparece com número se a rodada existir E estiver fechada.
+  function desenharValidacao(v) {
+    if (!v || !v.geral || !v.porCampo || !v.declaracoes || !v.declaracoes.gabaritoCompleto) return;
+    var ic = function (i) { return i ? pct(i.de) + ' a ' + pct(i.ate) : '—'; };
+    var k = v.concordancia && v.concordancia.kappa;
+    var quando = esc(v.conferidoEm || v.rodada);
+    document.getElementById('sVal').textContent = pct(v.geral.taxa) + ' de ' + int(v.geral.conferidos) + ' campos' + (v.geral.intervalo ? ' (IC 95%: ' + ic(v.geral.intervalo) + ')' : '');
+    var selo = document.getElementById('sValSelo');
+    selo.textContent = 'Validação'; selo.className = 'selo ok';
+    document.getElementById('rVal').textContent = 'foi realizada em ' + (v.conferidoEm || v.rodada) + ' e encontrou ' + pct(v.geral.taxa) + ' de campos conferentes';
+    document.getElementById('valEstado').outerHTML =
+      '<figure class="tab"><figcaption><b>Tabela 4</b> — Resultado da validação por amostra, por campo (rodada ' + esc(v.rodada) + ')</figcaption>' +
+      '<div class="cds-card" style="display:flex;flex-direction:column;gap:14px">' +
+        '<div class="kpis">' +
+          '<div><div class="cds-kpi">' + int(v.acoes.conferidasPorInteiro) + '</div><div class="cds-note">ações conferidas por duas pessoas</div></div>' +
+          '<div><div class="cds-kpi">' + pct(v.geral.taxa) + '</div><div class="cds-note">dos ' + int(v.geral.conferidos) + ' campos conferem com o SIGAA</div></div>' +
+          '<div><div class="cds-kpi">' + pct(v.concordancia.taxa) + '</div><div class="cds-note">de concordância entre as avaliadoras' + (k == null ? '' : ' (kappa ' + k.toFixed(2).replace('.', ',') + ')') + '</div></div>' +
+        '</div>' +
+        '<div class="cartao-rola"><table class="med"><thead><tr><th>Campo</th><th class="n">Conferem</th><th class="n">Conferidos</th><th class="n">Acerto</th><th class="n">IC 95% (Wilson)</th></tr></thead><tbody>' +
+        v.porCampo.map(function (c) {
+          return '<tr><td>' + esc(c.campo) + '</td><td class="n">' + int(c.certos) + '</td><td class="n">' + int(c.conferidos) + '</td><td class="n forte">' + pct(c.taxa) + '</td><td class="n">' + ic(c.intervalo) + '</td></tr>';
+        }).join('') + '</tbody></table></div>' +
+      '</div>' +
+      '<div class="fonte">Fonte: elaboração própria. Conferência concluída em ' + quando + '; sorteio com semente ' + esc(v.semente) + (v.capturadoEm ? '; páginas do SIGAA guardadas em ' + esc(v.capturadoEm) : '') + '.</div></figure>';
+  }
+
+  fetch('dados.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (dados) {
+      desenhar(window.Qualidade.calcularQualidade(dados));
+      document.body.classList.remove('carregando');
+      // qualidade.json sem rodada é o estado normal até a primeira conferência.
+      return fetch('qualidade.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(desenharValidacao).catch(function () {});
+    })
+    .catch(function () { document.body.classList.remove('carregando'); document.body.classList.add('falhou'); });
+})();
+</script>
+</body>
+</html>

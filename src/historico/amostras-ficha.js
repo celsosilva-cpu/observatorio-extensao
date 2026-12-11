@@ -23,7 +23,18 @@ const LIMITE_PADRAO = Number(process.env.AMOSTRAS_FICHA_LIMITE) || 12;
 // Só o que o SIGAA usa em código de ação: letras, números e hífen.
 const CODIGO_OK = /^[A-Za-z]{2,}[A-Za-z0-9]*-?\d{0,4}$/;
 
-function guardarAmostra(codigo, texto, { destino = process.env.AMOSTRAS_FICHA_DIR, limite = LIMITE_PADRAO } = {}) {
+// O ÍNDICE (11/12/2026). A validação por amostra compara o que foi publicado
+// com a página do SIGAA — e o SIGAA muda: uma ação "em execução" hoje está
+// "concluída" amanhã. Para a comparação valer, é preciso saber QUANDO cada
+// página foi guardada. Com `indice` ligado, cada gravação acrescenta uma linha
+// a `_indice.jsonl` (código e hora). É opcional porque quem só quer o formato
+// da tela, para virar teste, não precisa dele.
+function guardarAmostra(codigo, texto, {
+  destino = process.env.AMOSTRAS_FICHA_DIR,
+  limite = Number(process.env.AMOSTRAS_FICHA_LIMITE) || LIMITE_PADRAO,
+  indice = process.env.AMOSTRAS_FICHA_INDICE === '1',
+  agora = () => new Date(),
+} = {}) {
   if (!destino) return { gravou: false, motivo: 'desligado' };
 
   const cod = String(codigo ?? '').trim();
@@ -40,6 +51,9 @@ function guardarAmostra(codigo, texto, { destino = process.env.AMOSTRAS_FICHA_DI
     if (jaTem.includes(`${cod}.txt`)) return { gravou: false, motivo: 'ja-tem' };
     if (jaTem.length >= limite) return { gravou: false, motivo: 'limite' };
     fs.writeFileSync(path.join(destino, `${cod}.txt`), String(texto ?? ''), 'utf8');
+    if (indice) {
+      fs.appendFileSync(path.join(destino, '_indice.jsonl'), JSON.stringify({ codigo: cod, capturadoEm: agora().toISOString() }) + '\n', 'utf8');
+    }
     return { gravou: true, motivo: null };
   } catch (err) {
     // Guardar amostra é conveniência: nunca derruba uma coleta.
