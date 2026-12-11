@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Feed da Extensão — Observatório da Extensão da UFRA</title>
 <meta name="description" content="A agenda da extensão da UFRA num feed vertical de celular: o que está com inscrição aberta, o que está em cartaz e o que acabou de acontecer." />
-<meta name="theme-color" content="#0C241E" />
+<meta name="theme-color" content="#1A443A" />
 <script>
 /* Aplica a cor escolhida antes de desenhar, para o feed não piscar no verde. */
 (function(){try{var c=localStorage.getItem("feed-atmosfera");if(c&&/^(argila|acai|rio|madeira)$/.test(c))document.documentElement.setAttribute("data-atmosfera",c);}catch(e){}})();
@@ -22,11 +22,11 @@
      consolidada: Deep Forest no fundo (a experiência imersiva), Amazon Forest
      nas superfícies, Living Green SÓ no que pede toque ou atenção, Solar nos
      destaques editoriais e o laranja tropical no prazo que aperta. */
-  --fundo:#0C241E; --fundo-2:#103F35; --verde:#164B3D; --fundo-0:#06140f;
+  --fundo:#1A443A; --fundo-2:#1F5046; --verde:#215748; --fundo-0:#183E31;
   --fundo-rgb:12,36,30; --verde-rgb:22,75,61; --medio-rgb:182,215,205; --fundo0-rgb:2,20,16;
   --acento:#B9F06A;
-  --claro:#F7F8F4; --medio:#B4D5C6; --fraco:#84B6A1;
-  --vivo:#B9F06A; --no-vivo:#0C241E; --solar:#D8BA80; --tropical:#FFB978;
+  --claro:#F7F8F4; --medio:#BFD2C9; --fraco:#84B6A1;
+  --vivo:#B9F06A; --no-vivo:#1A443A; --solar:#D8BA80; --tropical:#FFB978;
   --titulo:'Sora','Inter',system-ui,sans-serif;
   --topo:env(safe-area-inset-top,0px); --base:env(safe-area-inset-bottom,0px);
 }
@@ -132,8 +132,8 @@ html[data-atmosfera="argila"]{--fundo:#2D1D18;--fundo-2:#473129;--verde:#5A3E33;
   --fundo-rgb:45,29,24;--verde-rgb:90,62,51;--medio:#E4CFC0;--fraco:#C4A897;--medio-rgb:228,207,192;--fundo0-rgb:30,19,15;--acento:#E8BA92}
 html[data-atmosfera="acai"]{--fundo:#251827;--fundo-2:#3D293E;--verde:#4D3550;--fundo-0:#180F19;
   --fundo-rgb:37,24,39;--verde-rgb:77,53,80;--medio:#E1CBDE;--fraco:#BFA3BB;--medio-rgb:225,203,222;--fundo0-rgb:24,15,25;--acento:#D9B5D4}
-html[data-atmosfera="rio"]{--fundo:#102931;--fundo-2:#193C48;--verde:#21505E;--fundo-0:#0A1B21;
-  --fundo-rgb:16,41,49;--verde-rgb:33,80,94;--medio:#C5DFE4;--fraco:#9EC3CA;--medio-rgb:197,223,228;--fundo0-rgb:10,27,33;--acento:#9AD7DD}
+html[data-atmosfera="rio"]{--fundo:#1F4551;--fundo-2:#234E5C;--verde:#265765;--fundo-0:#1C3E4B;
+  --fundo-rgb:16,41,49;--verde-rgb:33,80,94;--medio:#D1DDDF;--fraco:#ABC1C5;--medio-rgb:197,223,228;--fundo0-rgb:10,27,33;--acento:#BED0D2}
 html[data-atmosfera="madeira"]{--fundo:#251E19;--fundo-2:#3A3028;--verde:#4A3D33;--fundo-0:#18130F;
   --fundo-rgb:37,30,25;--verde-rgb:74,61,51;--medio:#DED0BD;--fraco:#BCAA92;--medio-rgb:222,208,189;--fundo0-rgb:24,19,15;--acento:#D8BA80}
 .btn-cores{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--claro);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
@@ -223,7 +223,7 @@ html[data-atmosfera="madeira"]{--fundo:#251E19;--fundo-2:#3A3028;--verde:#4A3D33
 /* O maço da equipe, na ponta direita da linha: um círculo de iniciais e o "+N". */
 .maco{margin-left:auto}
 .maco .ava{width:30px;height:30px;font-size:10px;border-color:var(--fundo)}
-.ava.mais{background:#245849;color:#fff;font-weight:700;min-width:30px;width:auto;padding:0 5px;border-radius:999px}
+.ava.mais{background:#255B4C;color:#fff;font-weight:700;min-width:30px;width:auto;padding:0 5px;border-radius:999px}
 .ava.chefe{cursor:pointer;flex:none}
 /* O retrato de quem coordena. As iniciais ficam DEBAIXO da imagem: se o
    arquivo não carregar, a imagem é retirada e elas reaparecem sozinhas. */
@@ -526,10 +526,10 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
     <div class="cores" id="cores" hidden>
       <p>Escolha as cores do feed. Fica guardado neste aparelho.</p>
       <div class="cores-lista" role="group" aria-label="Cores do feed">
-        <button type="button" class="cor" data-cor="floresta" aria-pressed="false" style="--amostra:#103F35;--amostra-acento:#B9F06A"><i></i>Floresta</button>
+        <button type="button" class="cor" data-cor="floresta" aria-pressed="false" style="--amostra:#1F5046;--amostra-acento:#B9F06A"><i></i>Floresta</button>
         <button type="button" class="cor" data-cor="argila" aria-pressed="false" style="--amostra:#473129;--amostra-acento:#E8BA92"><i></i>Argila</button>
         <button type="button" class="cor" data-cor="acai" aria-pressed="false" style="--amostra:#3D293E;--amostra-acento:#D9B5D4"><i></i>Açaí</button>
-        <button type="button" class="cor" data-cor="rio" aria-pressed="false" style="--amostra:#193C48;--amostra-acento:#9AD7DD"><i></i>Rio</button>
+        <button type="button" class="cor" data-cor="rio" aria-pressed="false" style="--amostra:#234E5C;--amostra-acento:#BED0D2"><i></i>Rio</button>
         <button type="button" class="cor" data-cor="madeira" aria-pressed="false" style="--amostra:#3A3028;--amostra-acento:#D8BA80"><i></i>Madeira</button>
       </div>
     </div>
@@ -631,7 +631,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   var PALETAS = [
     ['#633806', '#854F0B', '#BA7517', '#FAC775'],
     ['#173404', '#3B6D11', '#639922', '#C0DD97'],
-    ['#04342C', '#0F6E56', '#1D9E75', '#9FE1CB'],
+    ['#1C4A43', '#296B5B', '#459A7F', '#C6D8D2'],
     ['#042C53', '#185FA5', '#378ADD', '#B5D4F4'],
     ['#4A1B0C', '#993C1D', '#D85A30', '#F5C4B3'],
     ['#26215C', '#534AB7', '#7F77DD', '#CECBF6'],
@@ -1569,7 +1569,7 @@ h2:focus-visible{outline:2px solid var(--medio);outline-offset:3px;border-radius
   // Abrir as cores fecha os filtros e vice-versa: só uma gaveta por vez no topo.
   var btnCores = document.getElementById('btn-cores');
   var gavetaCores = document.getElementById('cores');
-  var FUNDOS = { floresta: '#0C241E', argila: '#2D1D18', acai: '#251827', rio: '#102931', madeira: '#251E19' };
+  var FUNDOS = { floresta: '#1A443A', argila: '#2D1D18', acai: '#251827', rio: '#1F4551', madeira: '#251E19' };
   function corAtual() { return document.documentElement.getAttribute('data-atmosfera') || 'floresta'; }
   function marcarCor() {
     var atual = corAtual();

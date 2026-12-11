@@ -11,10 +11,10 @@
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <style>
   :root{
-    --green-900:#0C3B24; --green-800:#0F4E2F; --green-700:#15683E; --green-600:#1B7A48;
-    --green-500:#22965A; --green-300:#7CC59C; --green-100:#E2F1E8; --green-50:#F0F8F3;
-    --ink:#16201C; --slate:#566761; --muted:#8B9A93; --line:#E7ECEA; --line-2:#EEF2F0;
-    --bg:#EEF2F0; --card:#FFFFFF; --amber-bg:#FBF6EC; --amber-line:#EBDFC4; --amber-ink:#8A6A1E;
+    --green-900:#1E4E37; --green-800:#21583D; --green-700:#276746; --green-600:#357755;
+    --green-500:#429269; --green-300:#93C0A6; --green-100:#EBEFEC; --green-50:#F5F6F5;
+    --ink:#2C4038; --slate:#566761; --muted:#8B9A93; --line:#E7ECEA; --line-2:#EFF2F0;
+    --bg:#EFF2F0; --card:#FFFFFF; --amber-bg:#FBF6EC; --amber-line:#EBDFC4; --amber-ink:#8A6A1E;
     --shadow-sm:0 1px 2px rgba(12,40,28,.05);
     --shadow-md:0 2px 4px rgba(12,40,28,.05), 0 18px 36px -22px rgba(12,40,28,.18);
     --radius:16px; --radius-sm:11px;
@@ -22,7 +22,7 @@
   *{box-sizing:border-box;margin:0;padding:0;}
   html,body{height:100%;}
   body{
-    background:#0a1310;
+    background:#203D33;
     font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     color:var(--ink);
     display:flex;align-items:center;justify-content:center;
@@ -66,7 +66,7 @@
 
   /* ---------- FILTER BAR ---------- */
   .filters{display:grid;grid-template-columns:repeat(5,1fr);align-items:start;gap:12px;}
-  .slicer{position:relative;display:flex;align-items:center;gap:10px;background:#F4F8F6;border:1px solid #D7E1DC;border-radius:11px;padding:10px 14px;cursor:pointer;transition:border-color .15s, box-shadow .15s, background .15s;box-shadow:var(--shadow-sm);user-select:none;}
+  .slicer{position:relative;display:flex;align-items:center;gap:10px;background:#F6F8F7;border:1px solid #DAE0DD;border-radius:11px;padding:10px 14px;cursor:pointer;transition:border-color .15s, box-shadow .15s, background .15s;box-shadow:var(--shadow-sm);user-select:none;}
   .slicer:hover{border-color:var(--green-300);background:#fff;box-shadow:0 2px 8px rgba(12,40,28,.09);}
   .slicer.active{background:#fff;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(34,150,90,.12);}
   .slicer .s-k{font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);font-weight:600;line-height:1;}
@@ -95,7 +95,7 @@
   .kpi-hero .h-mid{position:relative;}
   .kpi-hero .h-numwrap{display:flex;align-items:baseline;gap:12px;}
   .kpi-hero .h-num{font-size:68px;font-weight:700;letter-spacing:-2px;line-height:.9;}
-  .kpi-hero .h-delta{display:inline-flex;align-items:center;gap:5px;background:rgba(146,222,178,.2);color:#BDEBD0;font-weight:700;font-size:14px;padding:4px 10px;border-radius:9px;}
+  .kpi-hero .h-delta{display:inline-flex;align-items:center;gap:5px;background:rgba(146,222,178,.2);color:#D7E4DC;font-weight:700;font-size:14px;padding:4px 10px;border-radius:9px;}
   .kpi-hero .h-delta i{width:15px;height:15px;}
   .kpi-hero .h-lab{font-size:16px;font-weight:600;margin-top:8px;}
   .kpi-hero .h-sub{font-weight:500;font-size:12.5px;color:rgba(255,255,255,.66);margin-top:3px;}
@@ -110,7 +110,7 @@
   .mini .m-num{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1;color:var(--green-900);}
   .mini .m-lab{font-size:12.5px;color:var(--slate);font-weight:600;line-height:1.2;margin-top:6px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
   .mini .m-meta{font-size:11px;color:var(--muted);font-weight:500;}
-  .mini.mod{background:linear-gradient(180deg,#FBFDFB,#fff);}
+  .mini.mod{background:linear-gradient(180deg,#FCFDFC,#fff);}
   .mini.mod::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:3px;background:var(--green-500);}
   .mini.mod .m-bar{height:4px;border-radius:3px;background:var(--green-50);overflow:hidden;margin-top:10px;}
   .mini.mod .m-bar span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green-500),var(--green-700));transition:width .35s ease;}
@@ -137,10 +137,10 @@
   .geo-rank .gr .vl{font-size:14px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;text-align:right;}
   .geo-rank .gr-cap{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px;}
   .geo-legend{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--muted);font-weight:600;}
-  .geo-legend .lg-bar{width:70px;height:7px;border-radius:4px;background:linear-gradient(90deg,#E2F1E8,#9CCFB4,#46A472,#2A8A5C,#0F4E2F);}
+  .geo-legend .lg-bar{width:70px;height:7px;border-radius:4px;background:linear-gradient(90deg,#EBEFEC,#B2C9BD,#5EA17D,#3D8764,#21583D);}
 
   /* card ÚNICO Agenda 2030 (cabeçalho com roda pequena + KPI como subtítulo) */
-  .agenda-card{flex:1;padding:15px 17px;min-height:0;background:linear-gradient(180deg,#FBFDFB,#fff);}
+  .agenda-card{flex:1;padding:15px 17px;min-height:0;background:linear-gradient(180deg,#FCFDFC,#fff);}
   .ag-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
   .ag-titles{min-width:0;}
   .ag-sub{font-size:10.5px;color:var(--muted);font-weight:500;line-height:1.35;margin-top:5px;}
@@ -172,7 +172,7 @@
   .or-name{font-size:11.5px;font-weight:600;color:var(--ink);white-space:nowrap;}
   .or-barline{display:flex;align-items:center;gap:9px;}
   .or-bar{flex:1;height:6px;background:var(--green-50);border-radius:4px;overflow:hidden;min-width:16px;}
-  .or-fill{height:100%;border-radius:4px;background:#0A5F38;transition:width .4s ease;}
+  .or-fill{height:100%;border-radius:4px;background:#245F44;transition:width .4s ease;}
   .or-val{font-size:12.5px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;flex:none;min-width:28px;text-align:right;}
 
   /* card Distribuição por Campus (barras horizontais minimalistas) */
@@ -180,7 +180,7 @@
   .cp-row{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:14px;}
   .cp-name{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;}
   .cp-track{height:18px;background:var(--green-50);border-radius:9px;overflow:hidden;}
-  .cp-fill{height:100%;border-radius:9px;background:#0A5F38;min-width:4px;transition:width .4s ease;}
+  .cp-fill{height:100%;border-radius:9px;background:#245F44;min-width:4px;transition:width .4s ease;}
   .cp-val{font-size:13.5px;font-weight:700;color:#111;font-variant-numeric:tabular-nums;text-align:right;min-width:32px;}
 
   .peak{display:flex;align-items:center;gap:7px;background:var(--green-50);border:1px solid var(--line-2);border-radius:8px;padding:6px 11px;font-size:12px;color:var(--green-700);font-weight:600;}
@@ -215,7 +215,7 @@
   .filters{grid-template-columns:repeat(6,1fr);}
   .geo .card-head{margin-bottom:6px;}
   .geo-body{grid-template-columns:1fr 130px;}
-  .paramap path.ri{fill:#EAF1ED;}
+  .paramap path.ri{fill:#EDF0EF;}
   .paramap circle.mun{fill:rgba(27,122,72,.72);stroke:#fff;stroke-width:1.5;transition:fill .15s;}
   .paramap circle.sede{fill:rgba(255,255,255,.55);stroke:var(--green-800);stroke-width:2.6;}
   .paramap circle:hover{fill:#C9A227;stroke:#8A6A1E;}
@@ -235,7 +235,7 @@
   table.mx .mx-ri{font-size:10.5px;color:var(--muted);font-weight:500;}
   table.mx .ring{width:9px;height:9px;border-radius:50%;border:2px solid var(--green-800);flex:none;}
   table.mx .mx-bar{display:inline-block;width:64px;height:7px;border-radius:4px;background:var(--green-50);vertical-align:middle;margin-right:8px;overflow:hidden;}
-  table.mx .mx-bar span{display:block;height:100%;border-radius:4px;background:#0A5F38;}
+  table.mx .mx-bar span{display:block;height:100%;border-radius:4px;background:#245F44;}
   table.mx .mx-tot{font-weight:700;color:var(--green-800);}
   table.mx td.heat{background:rgba(34,150,90,var(--h,0));font-weight:600;color:var(--ink);}
   table.mx .mx-cp{font-size:11.5px;color:var(--slate);white-space:nowrap;}
@@ -458,7 +458,7 @@
 
   // ===== LÓGICA DE DADOS =====
   // escala monocromática verde por posição no ranking (escuro = maior → claro = menor)
-  const CAMPUS_CORES = ['#0F5F38','#1E7D4C','#2E9461','#4DAA7B','#7BC29B','#A8D7BE'];
+  const CAMPUS_CORES = ['#245F42','#377A58','#419169','#67A586','#8FBDA4','#BDD1C7'];
   const MESES_ABREV = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
   const TOTAL_MUN_PARA = 144;
   // As cinco modalidades de ação de extensão, na mesma ordem institucional da
@@ -550,7 +550,7 @@
       sub += d.delta.periodo
         ? ' · vs. '+d.delta.prev+' no mesmo período de '+d.delta.anoPrev+' ('+d.delta.periodo+')'
         : ' · vs. '+d.delta.prev+' em '+d.delta.anoPrev;
-      if (d.delta.pos){ delta.style.background='rgba(146,222,178,.2)'; delta.style.color='#BDEBD0'; $('hero-delta-ic').setAttribute('data-lucide','trending-up'); }
+      if (d.delta.pos){ delta.style.background='rgba(146,222,178,.2)'; delta.style.color='#D7E4DC'; $('hero-delta-ic').setAttribute('data-lucide','trending-up'); }
       else { delta.style.background='rgba(255,255,255,.13)'; delta.style.color='#F1C7C2'; $('hero-delta-ic').setAttribute('data-lucide','trending-down'); }
     } else { delta.style.display='none'; }
     setText('hero-sub', sub);

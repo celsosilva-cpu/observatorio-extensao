@@ -115,7 +115,7 @@
   .card{background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;}
   .card-tt{font-size:15.5px;font-weight:700;color:var(--green-900);}
   .card-sub{font-size:12px;color:var(--slate);margin-top:2px;}
-  .card-sub .pd-total{font-weight:750;color:var(--cds-forest,#103E32);font-variant-numeric:tabular-nums;}
+  .card-sub .pd-total{font-weight:750;color:var(--cds-forest,#1E5043);font-variant-numeric:tabular-nums;}
   .tag{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--green-700);border:1px solid #CFDDD5;border-radius:5px;padding:2px 6px;}
   .tag.ambar{color:var(--amber-ink);border-color:#E6D3AE;}
   .pill{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid var(--green-100);border-radius:20px;padding:4px 9px;white-space:nowrap;}
@@ -152,7 +152,7 @@
   /* O indicador principal é o .cds-hero do sistema: verde-floresta liso, filete
      dourado no pé e a trama dourada só na metade direita — a única trama da página. */
   .hero{position:relative;isolation:isolate;overflow:hidden;background:var(--cds-forest);border-bottom:3px solid var(--cds-gold);border-radius:7px;padding:18px 22px;color:#fff;display:flex;flex-direction:column;gap:10px;}
-  .hero::after{content:'';position:absolute;z-index:-1;inset:0 0 0 auto;width:var(--cds-trama-width);background:var(--cds-trama) repeat;background-size:126px 134px;background-position:right -13px top -10px;opacity:var(--cds-trama-opacity);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 45%,#20332D 100%);pointer-events:none;}
+  .hero::after{content:'';position:absolute;z-index:-1;inset:0 0 0 auto;width:var(--cds-trama-width);background:var(--cds-trama) repeat;background-size:126px 134px;background-position:right -13px top -10px;opacity:var(--cds-trama-opacity);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 45%,#2E4A41 100%);pointer-events:none;}
   .hero .h-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;}
   .hero .h-lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cds-gold);}
   .hero .tag{color:var(--cds-gold);border-color:#cfb17a77;}
@@ -260,8 +260,8 @@
   .quem .sub-bloco{border-top:1px solid var(--line);padding-top:11px;display:flex;flex-direction:column;gap:8px;}
   .gen-barra{display:flex;height:32px;border-radius:8px;overflow:hidden;background:#F7F8F5;}
   .gen-barra > div{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;padding:0 11px;min-width:0;letter-spacing:0;text-transform:none;}
-  .gen-barra .gen-f{background:#216B50;color:#fff;}
-  .gen-barra .gen-m{background:#7FA898;color:#103E32;}
+  .gen-barra .gen-f{background:#2F6A54;color:#fff;}
+  .gen-barra .gen-m{background:#7FA898;color:#1E5043;}
   .gen-barra span{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   /* O símbolo fica DENTRO da faixa, do lado do número, e herda a cor dela. */
   .gen-barra svg.sx{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.92;}
@@ -505,7 +505,7 @@
   .decl .tr{min-height:28px;}
   .tr .nm{font-size:12.5px;line-height:1.25;text-wrap:pretty;font-weight:600;color:var(--ink);}
   .tr .bar{height:7px;border-radius:4px;background:var(--green-50);overflow:hidden;}
-  .tr .bar span{display:block;height:100%;border-radius:4px;background:#216B50;}
+  .tr .bar span{display:block;height:100%;border-radius:4px;background:#2F6A54;}
   .tr .bar span.social{background:var(--amber);}
   .tr .n{text-align:right;font-weight:700;color:var(--green-800);font-size:12.5px;}
   .tr .n.ambar{color:var(--amber-ink);}
@@ -530,7 +530,7 @@
   .temas-grade .valor b{font-size:21px;font-weight:700;color:var(--green-800);letter-spacing:-.6px;line-height:1;}
   .temas-grade .valor span{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
   .temas-grade .bar{height:6px;border-radius:3px;background:var(--green-50);overflow:hidden;}
-  .temas-grade .bar span{display:block;height:100%;border-radius:3px;background:#216B50;}
+  .temas-grade .bar span{display:block;height:100%;border-radius:3px;background:#2F6A54;}
   .temas-grade .pe{font-size:11.5px;font-weight:600;color:var(--muted);}
   .temas-grade .pe b{color:var(--amber-ink);font-weight:700;}
   .cols-ods{grid-template-columns:22px minmax(0,1fr) 58px 34px;}
@@ -619,7 +619,7 @@
   .onde .head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
   .geo-leg{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted);flex:none;}
   .geo-leg span{display:flex;align-items:center;gap:6px;}
-  .geo-leg .dot{width:11px;height:11px;border-radius:50%;background:#103E32;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--line);}
+  .geo-leg .dot{width:11px;height:11px;border-radius:50%;background:#1E5043;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--line);}
   .geo-leg .ring{width:11px;height:11px;border-radius:50%;border:2.2px solid var(--green-800);background:#fff;}
   .geo-leg .geo-marcas{flex-wrap:wrap;gap:4px 16px;}
   /* Altura fixa, metade do que o mapa ocupava quando esticava até a coluna
@@ -659,7 +659,7 @@
   #paramap path.i4{fill:#4F8A72;}
   /* Escuro com anel branco: \u00e9 o \u00fanico par leg\u00edvel tanto sobre o tom mais
      claro da rampa quanto sobre o mais fechado. O ponto n\u00e3o carrega volume. */
-  #paramap circle.mun{fill:#103E32;stroke:#fff;stroke-width:1.6;}
+  #paramap circle.mun{fill:#1E5043;stroke:#fff;stroke-width:1.6;}
   #paramap circle.sede{fill:rgba(255,255,255,.6);stroke:var(--green-800);stroke-width:2.6;}
   #paramap circle:hover{fill:var(--amber);stroke:var(--amber-ink);}
   .mun-th,.mun-tr{display:grid;grid-template-columns:1fr 62px 84px 74px;gap:10px;}
@@ -856,7 +856,7 @@
   .det-tags{display:flex;flex-wrap:wrap;gap:6px;}
   .det-tags span{font-size:11.5px;font-weight:600;color:var(--green-800);background:var(--green-50);border:1px solid #CFDDD5;border-radius:20px;padding:4px 10px;}
   /* Resumo da ação, no lugar do antigo "Como ler" (15/11/2026). */
-  .det-resumo-tx{padding-top:10px;font-size:13px;color:#20332D;font-weight:500;line-height:1.6;white-space:pre-line;text-wrap:pretty;}
+  .det-resumo-tx{padding-top:10px;font-size:13px;color:#2E4A41;font-weight:500;line-height:1.6;white-space:pre-line;text-wrap:pretty;}
   .det-resumo-tx.mudo{color:var(--muted);font-style:italic;}
   .det-foot{padding:12px 22px 16px;border-top:1px solid var(--line-2);}
   .det-voltar{width:100%;background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:6px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;}
@@ -1220,7 +1220,7 @@
   <div class="capa">
     <div class="capa-in">
       <div class="brand">
-        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#103E32" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E5043" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
         <div class="brand-bar"></div>
         <div>
           <div class="title-row"><h1>Projetos de Extensão</h1><span class="pill-dev">EM DESENVOLVIMENTO</span></div>
@@ -1644,7 +1644,7 @@
   const tipoEspTxt = t => t ? titulo(t) : '';
   const taxaDe = ev => null;  // projeto não tem lista de participantes
   const NOME_TIPO = { 'EVENTO':'eventos', 'CURSO':'cursos', 'PROJETO':'projetos', 'PRESTAÇÃO DE SERVIÇOS':'prestações de serviço', 'PRODUTO':'produtos', 'PROGRAMA':'programas', 'OUTRO':'outras' };
-  const COR_TIPO = { 'PROJETO':'#216B50', 'EVENTO':'#4F8A72', 'CURSO':'#7FA898', 'PRESTAÇÃO DE SERVIÇOS':'#315D65', 'PRODUTO':'#CFB17A', 'PROGRAMA':'#103E32', 'OUTRO':'#CFDDD5' };
+  const COR_TIPO = { 'PROJETO':'#2F6A54', 'EVENTO':'#4F8A72', 'CURSO':'#7FA898', 'PRESTAÇÃO DE SERVIÇOS':'#315D65', 'PRODUTO':'#CFB17A', 'PROGRAMA':'#1E5043', 'OUTRO':'#CFDDD5' };
   const ORDEM_TIPO = ['PROJETO','EVENTO','CURSO','PRESTAÇÃO DE SERVIÇOS','PRODUTO','PROGRAMA','OUTRO'];
   let TIPOS_DE = {};          // código → tipo, de todas as ações do painel
   let ACAO_DE = {};           // código → ação (para abrir o detalhe)
@@ -1998,10 +1998,10 @@
     serie.forEach((p,i)=>{
       const sel=p.ano===anoSel, parcial=p.ano===DADOS.anoParcial;
       const h=hEv(p.eventos), yt=BASE-h;
-      const fill = parcial ? 'url(#hachura)' : (sel ? '#216B50' : '#CFDDD5');
+      const fill = parcial ? 'url(#hachura)' : (sel ? '#2F6A54' : '#CFDDD5');
       s+=`<rect x="${(x(i)-bw/2).toFixed(1)}" y="${yt.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="8" fill="${fill}"${parcial?' stroke="#E9EEE6" stroke-width="1.5"':''}><title>${p.ano}: ${fmt(p.eventos)} projetos</title></rect>`;
       const dentro = h>32;
-      s+=`<text x="${x(i).toFixed(1)}" y="${(dentro? yt+24 : yt-9).toFixed(1)}" text-anchor="middle" font-size="${sel?25:21}" font-weight="700" fill="${parcial?'#536B5F':(sel&&dentro?'#fff':'#103E32')}">${fmt(p.eventos)}</text>`;
+      s+=`<text x="${x(i).toFixed(1)}" y="${(dentro? yt+24 : yt-9).toFixed(1)}" text-anchor="middle" font-size="${sel?25:21}" font-weight="700" fill="${parcial?'#536B5F':(sel&&dentro?'#fff':'#1E5043')}">${fmt(p.eventos)}</text>`;
     });
 
     // a linha por cima
@@ -2020,7 +2020,7 @@
     // eixo de anos
     serie.forEach((p,i)=>{
       const sel=p.ano===anoSel, parcial=p.ano===DADOS.anoParcial;
-      s+=`<text x="${x(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${sel?18:17}" font-weight="${sel?700:600}" fill="${sel?'#103E32':'#536B5F'}">${p.ano}</text>`;
+      s+=`<text x="${x(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${sel?18:17}" font-weight="${sel?700:600}" fill="${sel?'#1E5043':'#536B5F'}">${p.ano}</text>`;
       if (parcial) s+=`<text x="${x(i).toFixed(1)}" y="${Y_ANO+16}" text-anchor="middle" font-size="14" font-weight="600" fill="#87998D">parcial</text>`;
     });
     svg.innerHTML=s;
@@ -2062,17 +2062,17 @@
       const barra = (x, v, cor, rot, destaque) => {
         const h = y(v);
         let t = `<rect x="${(x - bw/2).toFixed(1)}" y="${(BASE-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h, v ? 2 : 0).toFixed(1)}" rx="5" fill="${cor}"><title>${p.ano}: ${plural(v,'projeto','projetos')} ${rot}</title></rect>`;
-        t += `<text x="${x.toFixed(1)}" y="${(BASE-h-8).toFixed(1)}" text-anchor="middle" font-size="${destaque?20:16}" font-weight="700" fill="${destaque?'#103E32':'#536B5F'}">${fmt(v)}</text>`;
+        t += `<text x="${x.toFixed(1)}" y="${(BASE-h-8).toFixed(1)}" text-anchor="middle" font-size="${destaque?20:16}" font-weight="700" fill="${destaque?'#1E5043':'#536B5F'}">${fmt(v)}</text>`;
         return t;
       };
       if (dupla){
         const gap = bw * 0.6;
-        s += barra(cx(i) - gap, p.cadastrados, on && d.modo==='cad' ? '#216B50' : '#4F8A72', 'cadastrados', on && d.modo==='cad');
+        s += barra(cx(i) - gap, p.cadastrados, on && d.modo==='cad' ? '#2F6A54' : '#4F8A72', 'cadastrados', on && d.modo==='cad');
         s += barra(cx(i) + gap, p.exec, on && d.modo==='exec' ? '#7FA898' : '#CFDDD5', 'em execução', on && d.modo==='exec');
       } else {
-        s += barra(cx(i), p.cadastrados, on ? '#216B50' : '#CFDDD5', 'cadastrados', on);
+        s += barra(cx(i), p.cadastrados, on ? '#2F6A54' : '#CFDDD5', 'cadastrados', on);
       }
-      s += `<text x="${cx(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${on?17:16}" font-weight="${on?700:600}" fill="${on?'#103E32':'#536B5F'}">${p.ano}</text>`;
+      s += `<text x="${cx(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${on?17:16}" font-weight="${on?700:600}" fill="${on?'#1E5043':'#536B5F'}">${p.ano}</text>`;
       if (p.ano === DADOS.anoParcial) s += `<text x="${cx(i).toFixed(1)}" y="${Y_SUB}" text-anchor="middle" font-size="13" font-weight="600" fill="#87998D">em andamento</text>`;
     });
     svg.innerHTML = s;
@@ -2083,7 +2083,7 @@
     const body = $('qp-body');
     setText('note-02', 'O projeto não tem lista de participantes no SIGAA: quem aparece aqui é quem o conduz. Membros de equipe vêm da tela “Selecionar Membros da Ação”.<br><br>“Técnicos” é a categoria que o SIGAA chama de <strong>Servidor/TAE</strong>.');
     if (!ev.total){ body.innerHTML = '<div class="empty">Sem projetos no recorte.</div>'; setText('qp-base',''); setText('qp-metodo',''); return; }
-    const e = ev.equipe, CORES = ['#7FA898', '#4F8A72', '#216B50', '#103E32'];
+    const e = ev.equipe, CORES = ['#7FA898', '#4F8A72', '#2F6A54', '#1E5043'];
     body.innerHTML = `<div class="eq-topo"><b class="num">${fmt(e.mediana)}</b><span>pessoas por projeto (mediana) · a maior equipe tem ${fmt(e.maior)}</span></div>`
       + '<div class="pirulito">'
       + e.faixas.map((f, i) => { const pc = ev.total ? f.n / ev.total * 100 : 0;
@@ -2105,7 +2105,7 @@
   function renderSituacao(ev){
     const el = $('sit-body');
     if (!ev.total){ el.innerHTML = '<div class="empty">Sem projetos no recorte.</div>'; return; }
-    const s = ev.situacao, cats = [['execucao','Em execução','#216B50','#fff'],['concluida','Concluído','#A7C2B5','#103E32']];
+    const s = ev.situacao, cats = [['execucao','Em execução','#2F6A54','#fff'],['concluida','Concluído','#A7C2B5','#1E5043']];
     el.innerHTML = `<div class="fmt-barra">${cats.filter(c=>s[c[0]]).map(c=>{ const pc=s[c[0]]/ev.total*100; return `<div style="width:${pc.toFixed(1)}%;background:${c[2]};color:${c[3]}">${pc>=12?'<span>'+pctBR(pc)+'</span>':''}</div>`; }).join('')}</div>`
       + `<div class="fmt-lista">${cats.map(c=>`<div class="fmt-linha"><span class="sq" style="background:${c[2]}"></span><span class="nm">${c[1]}<i>${pctBR(s[c[0]]/ev.total*100)} dos projetos</i></span><span class="qt num">${plural(s[c[0]],'projeto','projetos')}</span></div>`).join('')}</div>`;
     cortarRotulosQueNaoCabem(el);
@@ -2138,7 +2138,7 @@
     const progs = {}; d.dentro.forEach(a => (PROGRAMA_DE[a.cod] || []).forEach(p => { progs[p] = (progs[p] || 0) + 1; }));
     const lista = Object.entries(progs).sort((x, y) => y[1] - x[1]).slice(0, 4);
     el.innerHTML = `<div class="vinc-topo"><b class="num">${pctBR(pc)}</b><span>${fmt(n)} de ${plural(ev.total, 'projeto faz', 'projetos fazem')} parte de algum programa</span></div>`
-      + `<div class="fmt-barra"><div style="width:${pc.toFixed(1)}%;background:#103E32;color:#fff">${pc >= 12 ? '<span>' + pctBR(pc) + '</span>' : ''}</div><div style="width:${(100 - pc).toFixed(1)}%;background:#DDD5C8;color:#536B5F">${100 - pc >= 12 ? '<span>isolados ' + pctBR(100 - pc) + '</span>' : ''}</div></div>`
+      + `<div class="fmt-barra"><div style="width:${pc.toFixed(1)}%;background:#1E5043;color:#fff">${pc >= 12 ? '<span>' + pctBR(pc) + '</span>' : ''}</div><div style="width:${(100 - pc).toFixed(1)}%;background:#DDD5C8;color:#536B5F">${100 - pc >= 12 ? '<span>isolados ' + pctBR(100 - pc) + '</span>' : ''}</div></div>`
       + (lista.length ? `<div class="vinc-nums">${lista.slice(0, 3).map(([p, k]) => { const a = ACAO_DE[p]; return `<div title="${esc(a ? a.tit : p)}"><b class="num">${fmt(k)}</b><span>${esc(p)} · ${esc(a ? a.tit.slice(0, 40) + (a.tit.length > 40 ? '…' : '') : '')}</span></div>`; }).join('')}</div>` : '')
       + `<div class="vinc-avulsa">O resto é <b>projeto isolado</b>, como a definição permite. A lista vem da tela de cada programa no SIGAA ("Ações Vinculadas ao PROGRAMA").</div>`;
     cortarRotulosQueNaoCabem(el);
@@ -2209,7 +2209,7 @@
     setText('def-base', `Total: ${plural(ev.total,'projeto','projetos')} ${d.modo==='exec'?'em execução em':'cadastrados em'} ${d.ano}${temRecorte()?' no recorte':''}. Verde = presente em 95% ou mais; âmbar = presente, mas não em todos. Tela do SIGAA lida para ${fmt(pu.lidos)} deles.`);
 
     const F = ev.fin, nF = ev.total, B = ev.bolsas;
-    const cats = [['E','Recurso externo','#216B50','#fff'],['IE','Interno e externo','#4F8A72','#fff'],['I','Recurso interno','#7FA898','#103E32'],['A','Autofinanciado','#DDD5C8','#536B5F'],['ni','Não informado','#F7F8F5','#536B5F']];
+    const cats = [['E','Recurso externo','#2F6A54','#fff'],['IE','Interno e externo','#4F8A72','#fff'],['I','Recurso interno','#7FA898','#1E5043'],['A','Autofinanciado','#DDD5C8','#536B5F'],['ni','Não informado','#F7F8F5','#536B5F']];
     $('fin-body').innerHTML = `<div class="def-big"><b class="num">${pctBR(F.A/nF*100)}</b><span>autofinanciados · ${fmt(F.A)} de ${plural(nF,'projeto','projetos')}</span></div>`
       + `<div class="fmt-barra">${cats.filter(c=>F[c[0]]>0).map(c=>{ const pc=F[c[0]]/nF*100; return `<div style="width:${pc.toFixed(1)}%;background:${c[2]};color:${c[3]}">${pc>=12?'<span>'+pctBR(pc)+'</span>':''}</div>`; }).join('')}</div>`
       + `<div class="faixa-leg">${cats.filter(c=>F[c[0]]>0).map(c=>`<span><span class="sq" style="background:${c[2]}"></span>${c[1]} ${fmt(F[c[0]])}</span>`).join('')}</div>`
@@ -2250,7 +2250,7 @@
     ['pcd', 'PcD', 'pessoas com deficiência'],
   ];
   const PD_INGRESSO = [
-    ['renda', 'Cota de renda', '#216B50'],
+    ['renda', 'Cota de renda', '#2F6A54'],
     ['ep', 'Cota de escola pública', '#A7C2B5'],
     ['ampla', 'Ampla concorrência', '#A7C2B5'],
     ['forma_para', 'Forma Pará', '#A7C2B5'],
@@ -2470,7 +2470,7 @@
     // A barra mede FATIA DO TOTAL, como as do cartão ao lado: a contagem fica
     // na coluna "Coord." e o percentual na coluna "%", nessa ordem — primeiro
     // quantos, depois quanto é isso do todo.
-    const CORES = ['#7FA898', '#4F8A72', '#216B50'];
+    const CORES = ['#7FA898', '#4F8A72', '#2F6A54'];
     const TICKS = [0, 20, 40, 60, 80, 100];
     corpo.innerHTML = '<div class="pirulito">'
       + c.faixas.map((f, i) => {
@@ -2507,11 +2507,11 @@
     const faixa = (largura, cor, tinta, texto) => largura <= 0.0001 ? ''
       : `<div style="width:${largura.toFixed(1)}%;background:${cor};color:${tinta}${largura >= 7 ? '' : ';padding:0'}">${largura >= 7 ? '<span>'+texto+'</span>' : ''}</div>`;
     $('qc-conc').innerHTML = `<div class="conc-barra">`
-      + faixa(pD, '#216B50', '#fff', pctBR(pD))
-      + faixa(pT, '#7FA898', '#103E32', pctBR(pT))
+      + faixa(pD, '#2F6A54', '#fff', pctBR(pD))
+      + faixa(pT, '#7FA898', '#1E5043', pctBR(pT))
       + faixa(pN, '#E9EEE6', '#536B5F', pctBR(pN))
       + `</div>`
-      + `<div class="faixa-leg"><span><span class="sq" style="background:#216B50"></span>Docentes ${fmt(v.docente)} <i>(${pctBR(pD)})</i></span>`
+      + `<div class="faixa-leg"><span><span class="sq" style="background:#2F6A54"></span>Docentes ${fmt(v.docente)} <i>(${pctBR(pD)})</i></span>`
       + `<span><span class="sq" style="background:#7FA898"></span>Técnicos ${fmt(v.tecnico)} <i>(${pctBR(pT)})</i></span>`
       + (v.naoIdent ? `<span><span class="sq" style="background:#E9EEE6"></span>Não identificados ${fmt(v.naoIdent)} <i>(${pctBR(pN)})</i></span>` : '')
       + `</div>`;
@@ -2553,7 +2553,7 @@
         <div class="gen-m" style="width:${pm.toFixed(1)}%"><span>${pctBR(pm)}</span></div>
       </div>
       <div class="gen-leg">
-        <span><span class="sq" style="background:#216B50"></span>${SX_F}Mulheres ${fmt(g.f)} <i>(${pctBR(pf)})</i></span>
+        <span><span class="sq" style="background:#2F6A54"></span>${SX_F}Mulheres ${fmt(g.f)} <i>(${pctBR(pf)})</i></span>
         <span><span class="sq" style="background:#7FA898"></span>${SX_M}Homens ${fmt(g.m)} <i>(${pctBR(pm)})</i></span>
       </div>`;
     cortarRotulosQueNaoCabem(b);
@@ -2571,7 +2571,7 @@
     setText('qm-metodo', ev.mem.total ? `${fmt(ev.mem.total)} registros em “Membro de Equipe Organizadora” nos ${plural(ev.total,'projeto','projetos')}` : '—');
     if (!ev.mem.total){ setText('qm-total','—'); qm.innerHTML='<div class="empty">Sem equipe cadastrada para os recortes selecionados.</div>'; return; }
     setText('qm-total', `Distribuição de ${fmt(ev.mem.total)} registros de equipe`);
-    const cats=[['Discentes',ev.mem.dis,'#216B50'],['Docentes',ev.mem.doc,'#4F8A72'],['Técnicos',ev.mem.serv,'#7FA898'],['Externos',ev.mem.ext,'#CFB17A']];
+    const cats=[['Discentes',ev.mem.dis,'#2F6A54'],['Docentes',ev.mem.doc,'#4F8A72'],['Técnicos',ev.mem.serv,'#7FA898'],['Externos',ev.mem.ext,'#CFB17A']];
     // COLUNAS com eixo de 0 a 100%: a altura da coluna e a propria fatia, e o
     // eixo diz de quanto. Sem o eixo, "76,1%" seria so um texto ao lado de um
     // retangulo de tamanho arbitrario.
@@ -2685,7 +2685,7 @@
   // gráfico, seria um confete: cortamos nos 6 maiores e somamos o resto em
   // "Outros", dizendo no rodapé quantos tipos foram somados — senão o corte
   // vira apagamento.
-  const CORES_TIPO = ['#103E32','#103E32','#216B50','#216B50','#216B50','#216B50','#4F8A72','#4F8A72','#4F8A72','#7FA898','#7FA898','#A7C2B5','#A7C2B5'];
+  const CORES_TIPO = ['#1E5043','#1E5043','#2F6A54','#2F6A54','#2F6A54','#2F6A54','#4F8A72','#4F8A72','#4F8A72','#7FA898','#7FA898','#A7C2B5','#A7C2B5'];
   const COR_OUTROS = '#CFDDD5'; // cinza: "Outros" não é um tipo, é o resto.
   // Corte em 13. O teste é um só: "Outros" não pode ser a maior fatia, senão o
   // gráfico diz que o evento mais comum da UFRA é "outro". Em 2025 (437

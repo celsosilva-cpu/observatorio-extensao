@@ -58,7 +58,7 @@
 
      No modo janela o menu lateral recebe --nav-s:1, porque a página já está
      escalada pela raiz: escalar o menu de novo seria duas vezes. */
-  body{background:#20332D;color:var(--ink);font-family:var(--cds-font-ui);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  body{background:#2E4A41;color:var(--ink);font-family:var(--cds-font-ui);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;overflow:hidden;}
   button,input,select{font-family:inherit;}
   .num{font-variant-numeric:tabular-nums;}
   #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:auto;}
@@ -364,7 +364,7 @@
 
   <div class="topo">
     <div class="esq">
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#103E32" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E5043" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
       <div>
         <h1>Indicadores Brasileiros de Extensão Universitária</h1>
         <div class="sub">A régua do FORPROEX, de 2017 — os 52 indicadores do <b>IBEU</b> aplicados aos dados da UFRA: o que eles sustentam, e o que não sustentam.</div>
@@ -1201,17 +1201,17 @@
     const pontos = pts.map((p,i)=>p.v==null?null:[x(i),y(p.v)]).filter(Boolean);
     const linha = pontos.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
     s+=`<polygon points="${linha} ${pontos[pontos.length-1][0].toFixed(1)},${base} ${pontos[0][0].toFixed(1)},${base}" fill="rgba(27,122,72,.10)"/>`;
-    s+=`<polyline points="${linha}" fill="none" stroke="#216B50" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s+=`<polyline points="${linha}" fill="none" stroke="#2F6A54" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
     pts.forEach((p,i)=>{
       // "parcial" vai em linha própria: na mesma linha do ano ele estourava a
       // borda direita do quadro, porque o último ponto encosta em W-padR.
-      s+=`<text x="${x(i).toFixed(1)}" y="${base+28}" text-anchor="middle" font-size="16" font-weight="${p.ano===estado.ano?700:600}" fill="${p.ano===estado.ano?'#103E32':'#536B5F'}">${p.ano}</text>`;
+      s+=`<text x="${x(i).toFixed(1)}" y="${base+28}" text-anchor="middle" font-size="16" font-weight="${p.ano===estado.ano?700:600}" fill="${p.ano===estado.ano?'#1E5043':'#536B5F'}">${p.ano}</text>`;
       if(p.ano===DADOS.anoParcial)
         s+=`<text x="${x(i).toFixed(1)}" y="${base+44}" text-anchor="middle" font-size="12" font-weight="600" fill="#5E4219">parcial</text>`;
       if(p.v==null) return;
       const atual=p.ano===estado.ano;
-      s+=`<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${atual?7.5:5.5}" fill="${atual?'#216B50':'#fff'}" stroke="#216B50" stroke-width="2.6"><title>${p.ano}: ${fmt(p.v,casas)} ${esc(unidade)}</title></circle>`;
-      s+=`<text x="${x(i).toFixed(1)}" y="${(y(p.v)-16).toFixed(1)}" text-anchor="middle" font-size="${atual?18:16}" font-weight="700" fill="#103E32">${fmt(p.v,casas)}</text>`;
+      s+=`<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${atual?7.5:5.5}" fill="${atual?'#2F6A54':'#fff'}" stroke="#2F6A54" stroke-width="2.6"><title>${p.ano}: ${fmt(p.v,casas)} ${esc(unidade)}</title></circle>`;
+      s+=`<text x="${x(i).toFixed(1)}" y="${(y(p.v)-16).toFixed(1)}" text-anchor="middle" font-size="${atual?18:16}" font-weight="700" fill="#1E5043">${fmt(p.v,casas)}</text>`;
     });
     return `<svg id="serie" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
   }
@@ -1272,7 +1272,7 @@
     const docs = TODOS.filter(c=>c.estado==='semdados' && c.documental).length;
     const pedemDado = TODOS.filter(c=>c.estado==='semdados' && !c.documental).length;
     const FAT = [
-      {n:medidos,   l:'medidos — têm resposta',           cor:'#216B50'},
+      {n:medidos,   l:'medidos — têm resposta',           cor:'#2F6A54'},
       {n:docs,      l:'resposta institucional (sim/não)', cor:'#7FA898'},
       {n:pedemDado, l:'pedem dado que não reunimos',      cor:'#CFB17A'},
       {n:naoMens,   l:'não mensuráveis na fonte',         cor:'#A13232'},

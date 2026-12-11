@@ -144,11 +144,11 @@
   .kpi-hero .h-delta{display:inline-flex;align-items:center;gap:4px;color:var(--cds-gold);font-weight:700;font-size:17px;}
   .kpi-hero .h-delta.neg{color:#fff;}
   .kpi-hero .h-delta :is(i,svg){width:18px;height:18px;align-self:center;}
-  .kpi-hero .h-sub{font-weight:500;font-size:15px;color:#dbe8df;}
+  .kpi-hero .h-sub{font-weight:500;font-size:15px;color:#E1E6E2;}
   /* Rodapé como o do catálogo (pedido de 06/12/2026): uma linha só, sem
      ícones, com o filete dourado em cima. A frase é curta e termina antes de
      a trama ganhar força, então o grafismo segue por trás até o pé do cartão. */
-  .kpi-hero .h-foot{font-size:16px;font-weight:500;line-height:1.3;color:#dbe8df;padding-top:10px;margin-top:2px;border-top:1px solid #cfb17a55;}
+  .kpi-hero .h-foot{font-size:16px;font-weight:500;line-height:1.3;color:#E1E6E2;padding-top:10px;margin-top:2px;border-top:1px solid #cfb17a55;}
   .kpi-hero .h-foot .num{font-weight:600;color:#fff;}
 
   /* OITO CARTÕES de número: cinco modalidades em cima, três de alcance
@@ -190,7 +190,7 @@
   .mini.ext .m-num{color:var(--cds-external-text);}
   .mini.ext .m-ic{background:#F4EBDA;color:var(--cds-external-text);}
   .mini.terr .m-num{color:var(--cds-territory);}
-  .mini.terr .m-ic{background:#DDE7E8;color:var(--cds-territory);}
+  .mini.terr .m-ic{background:#E1E6E6;color:var(--cds-territory);}
   @media (max-width:999px){
     .kpis{grid-column:1 / -1;grid-template-rows:auto auto;}
     .kpi-mods{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -322,7 +322,7 @@
   .seg-terr button{font:inherit;font-size:14.5px;font-weight:600;color:var(--cds-muted);background:transparent;border:none;border-radius:4px;padding:5px 11px;cursor:pointer;white-space:nowrap;transition:background var(--cds-motion);}
   .seg-terr button.on{background:var(--cds-card);color:var(--cds-forest);font-weight:700;box-shadow:var(--shadow-sm);}
   .geo-legend{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--cds-muted);font-weight:500;}
-  .geo-legend .lg-bar{width:84px;height:9px;border-radius:2px;background:linear-gradient(90deg,#E5EEE6 0 16.6%,#B8D3C0 16.6% 33.3%,#78AA8E 33.3% 50%,#43896C 50% 66.6%,#216B50 66.6% 83.3%,#103E32 83.3% 100%);}
+  .geo-legend .lg-bar{width:84px;height:9px;border-radius:2px;background:linear-gradient(90deg,#E8EDE9 0 16.6%,#BED1C3 16.6% 33.3%,#78AA8E 33.3% 50%,#43896C 50% 66.6%,#2F6A54 66.6% 83.3%,#1E5043 83.3% 100%);}
 
   /* ---------- FAIXA DE COBERTURA ---------- */
   .cov-strip{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--cds-card);border:1px solid var(--cds-line);border-radius:var(--cds-radius);padding:9px 20px;box-shadow:var(--shadow-sm);flex:none;}
@@ -832,12 +832,12 @@
     const area = line+'L'+xs(meses.length-1).toFixed(1)+' '+(H-padBot)+' L'+xs(0).toFixed(1)+' '+(H-padBot)+' Z';
     let extra='';
     if (picoMes!=null){
-      extra = '<line x1="'+xs(picoMes).toFixed(1)+'" y1="'+ys(meses[picoMes]).toFixed(1)+'" x2="'+xs(picoMes).toFixed(1)+'" y2="'+(H-padBot)+'" stroke="#216B50" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>'+
-        '<circle cx="'+xs(picoMes).toFixed(1)+'" cy="'+ys(meses[picoMes]).toFixed(1)+'" r="4.5" fill="#103E32" stroke="#fff" stroke-width="2"/>';
+      extra = '<line x1="'+xs(picoMes).toFixed(1)+'" y1="'+ys(meses[picoMes]).toFixed(1)+'" x2="'+xs(picoMes).toFixed(1)+'" y2="'+(H-padBot)+'" stroke="#2F6A54" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>'+
+        '<circle cx="'+xs(picoMes).toFixed(1)+'" cy="'+ys(meses[picoMes]).toFixed(1)+'" r="4.5" fill="#1E5043" stroke="#fff" stroke-width="2"/>';
     }
     // Área chapada (sem degradê): o sistema não usa luz nem brilho nos gráficos.
-    $('spark').innerHTML = '<path d="'+area+'" fill="#216B50" fill-opacity="0.10"/>'+
-      '<path d="'+line+'" fill="none" stroke="#216B50" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'+extra;
+    $('spark').innerHTML = '<path d="'+area+'" fill="#2F6A54" fill-opacity="0.10"/>'+
+      '<path d="'+line+'" fill="none" stroke="#2F6A54" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'+extra;
   }
 
   function render(){
@@ -1061,17 +1061,17 @@
   // Contornos REAIS das 12 RIs (gerados do IBGE em site/observatorio/mapa-ri.js).
   // Escala relativa ao maior valor do filtro atual (faixas fixas apagariam o mapa ao filtrar)
   function geoColor(v, max){
-    if (!v || !max) return '#E5EEE6';                 // 0 ações = degrau mais claro da escala do sistema
+    if (!v || !max) return '#E8EDE9';                 // 0 ações = degrau mais claro da escala do sistema
     // Escala LOGARÍTMICA: a capital concentra muito volume; no linear o interior
     // (sul/oeste) ficava quase branco. O log levanta os valores baixos e dá cor
     // visível a todas as regiões com ações — o mapa deixa de parecer "vazio".
     const r = Math.log(v + 1) / Math.log(max + 1);
     // Escala cartográfica do Confluência: 5 degraus para quem tem ação.
-    if (r>=.90) return '#103E32';
-    if (r>=.72) return '#216B50';
+    if (r>=.90) return '#1E5043';
+    if (r>=.72) return '#2F6A54';
     if (r>=.52) return '#43896C';
     if (r>=.30) return '#78AA8E';
-    return '#B8D3C0';
+    return '#BED1C3';
   }
 
   if (typeof MAPA_RI !== 'undefined') $('paramap').setAttribute('viewBox', MAPA_RI.viewBox);

@@ -21,14 +21,14 @@
   /* As cores do menu vêm escritas aqui, e não só herdadas do confluencia.css,
      porque nem toda página carrega o sistema inteiro ainda. Os valores são os
      mesmos tokens do Confluência. */
-  --ml-forest:#103E32; --ml-hover:#32674f; --ml-gold:#CFB17A; --ml-ink:#20332D;
+  --ml-forest:#1E5043; --ml-hover:#32674f; --ml-gold:#CFB17A; --ml-ink:#2E4A41;
   --ml-motion:180ms; --ml-radius:7px; --ml-radius-control:6px;
   --ml-shadow-pop:0 10px 28px -14px rgba(32,51,45,.38);
   --ml-friso:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2222%22 height=%2210%22 viewBox=%220 0 22 10%22%3E%3Cpath d=%22M1 1h18v8h-18v-5.6h14v3.1h-10%22 fill=%22none%22 stroke=%22%23CFB17A%22 stroke-width=%221.1%22/%3E%3C/svg%3E");
 }
 :root{ --rail:88px; } /* largura do menu recolhido (trilho de ícones) */
 
-.nav-scrim{position:absolute;inset:0;background:#103e3280;opacity:0;visibility:hidden;transition:opacity var(--ml-motion) ease;z-index:40;}
+.nav-scrim{position:absolute;inset:0;background:#1E504380;opacity:0;visibility:hidden;transition:opacity var(--ml-motion) ease;z-index:40;}
 .nav-scrim.ml-fixo{position:fixed;}
 .nav-scrim.open{opacity:1;visibility:visible;}
 
@@ -36,7 +36,7 @@
 .sidenav *{box-sizing:border-box;margin:0;}
 .sidenav.ml-fixo{position:fixed;}
 /* A sombra só existe com a gaveta aberta: fechada, ela vazava na borda esquerda da tela. */
-.sidenav.open{transform:translateX(0);box-shadow:14px 0 40px -26px rgba(16,62,50,.75);}
+.sidenav.open{transform:translateX(0);box-shadow:14px 0 40px -26px rgba(30,80,67,.75);}
 .sidenav :focus-visible{outline:2px solid var(--ml-gold);outline-offset:2px;}
 
 /* Produto em cima (onde a pessoa está), assinatura da PROEX embaixo (quem
@@ -48,12 +48,12 @@
 .sidenav .nav-prod span{display:block;font:400 31px/1.05 'Source Serif 4',Georgia,serif;letter-spacing:-.02em;color:#fff;}
 .sidenav .nav-prod .ac{color:var(--ml-gold);}
 .sidenav .nav-prod .regua{width:100%;height:10px;margin-top:14px;border-radius:0;background:var(--ml-friso) repeat-x left center;opacity:.8;}
-.sidenav .nav-close{position:absolute;top:16px;right:14px;width:36px;height:36px;border-radius:var(--ml-radius-control);border:1px solid rgba(255,255,255,.22);background:transparent;color:#e2ece5;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--ml-motion);padding:0;}
+.sidenav .nav-close{position:absolute;top:16px;right:14px;width:36px;height:36px;border-radius:var(--ml-radius-control);border:1px solid rgba(255,255,255,.22);background:transparent;color:#E6EAE7;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--ml-motion);padding:0;}
 .sidenav .nav-close:hover{background:var(--ml-hover);}
 .sidenav .nav-close svg{width:19px;height:19px;}
 .sidenav .nav-list{flex:1;padding:4px 12px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;}
-.sidenav .nav-cap{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#d5e5da;font-weight:700;padding:14px 10px 6px;line-height:1.2;}
-.sidenav .nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:5px;color:#e2ece5;font-size:16.5px;font-weight:600;line-height:1.3;cursor:pointer;text-decoration:none;transition:background var(--ml-motion),color var(--ml-motion);position:relative;}
+.sidenav .nav-cap{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#DCE2DE;font-weight:700;padding:14px 10px 6px;line-height:1.2;}
+.sidenav .nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:5px;color:#E6EAE7;font-size:16.5px;font-weight:600;line-height:1.3;cursor:pointer;text-decoration:none;transition:background var(--ml-motion),color var(--ml-motion);position:relative;}
 .sidenav .nav-item svg{width:21px;height:21px;flex:none;color:rgba(255,255,255,.72);transition:color var(--ml-motion);}
 .sidenav .nav-item:hover{background:var(--ml-hover);color:#fff;}
 .sidenav .nav-item:hover svg{color:#fff;}
@@ -103,7 +103,7 @@
   .sidenav:not(.open) .nav-head{padding:16px 0 6px !important;display:flex;justify-content:center;}
   .sidenav:not(.open) .nav-list{padding:6px 16px 16px;overflow:visible;align-items:center;gap:4px;}
   .sidenav:not(.open) :is(.nav-list,.nav-group) > .nav-item{width:56px;height:56px;padding:0;justify-content:center;border-radius:var(--ml-radius-control);}
-  .sidenav:not(.open) :is(.nav-list,.nav-group) > .nav-item > svg{width:28px;height:28px;color:#e2ece5;}
+  .sidenav:not(.open) :is(.nav-list,.nav-group) > .nav-item > svg{width:28px;height:28px;color:#E6EAE7;}
   .sidenav:not(.open) .nav-list > .nav-item.active > svg,.sidenav:not(.open) .nav-list > .nav-item.disc > svg,.sidenav:not(.open) .nav-group.tem-ativa > .nav-item > svg:first-child{color:var(--ml-gold);}
   /* Numa página de modalidade, o item "Modalidades" é a página atual do trilho. */
   .sidenav:not(.open) .nav-group.tem-ativa > .nav-item{background:var(--ml-hover);box-shadow:inset 3px 0 var(--ml-gold);}
@@ -126,7 +126,7 @@
   /* O balão das modalidades, ao lado do trilho. */
   .sidenav:not(.open) .nav-group.aberto > .nav-item{background:var(--ml-hover);color:#fff;}
   .sidenav:not(.open) .nav-sub{position:absolute;left:calc(100% + 14px);top:-10px;width:276px;background:var(--ml-forest);border:1px solid #cfb17a55;border-radius:var(--ml-radius);padding:8px;box-shadow:var(--ml-shadow-pop);z-index:7;}
-  .sidenav:not(.open) .nav-sub-cap{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#d5e5da;font-weight:700;padding:6px 10px 6px;}
+  .sidenav:not(.open) .nav-sub-cap{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#DCE2DE;font-weight:700;padding:6px 10px 6px;}
 }
 @media print{
   .sidenav,.nav-scrim{display:none !important;}

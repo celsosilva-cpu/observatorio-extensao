@@ -117,8 +117,8 @@
   .kpi-hero .h-numwrap{display:flex;align-items:baseline;gap:12px;}
   .kpi-hero .h-num{font-size:46px;font-weight:750;letter-spacing:-.045em;line-height:.9;}
   .kpi-hero .h-level{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:6px;font-size:15px;font-weight:700;margin-top:10px;}
-  .kpi-hero .h-sub{font-weight:500;font-size:12.5px;color:#dbe8df;margin-top:7px;line-height:1.35;}
-  .kpi-hero .h-unit{font-size:14px;font-weight:600;color:#dbe8df;}
+  .kpi-hero .h-sub{font-weight:500;font-size:12.5px;color:#E1E6E2;margin-top:7px;line-height:1.35;}
+  .kpi-hero .h-unit{font-size:14px;font-weight:600;color:#E1E6E2;}
   /* A faixa das quatro situações, dentro do herói. O herói mostrava a REGRA
      ("10%") onde devia mostrar o RESULTADO — corrigido em 13/11/2026, quando a
      planilha da PROEX com os 44 PPCs entrou no painel. */
@@ -139,15 +139,15 @@
      matriz; o ponto traz a prática para a mesma linha, e as duas coisas
      andam bem menos juntas do que se imagina. */
   .rc-nome .rc-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;box-sizing:border-box;border:1.5px solid #87998D;background:#fff;}
-  .rc-nome .rc-dot.on{border-color:#216B50;background:#216B50;}
+  .rc-nome .rc-dot.on{border-color:#2F6A54;background:#2F6A54;}
   .rc-campus{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .rc-track{position:relative;height:9px;border-radius:5px;background:#EDF1EB;overflow:visible;}
   .rc-fill{height:100%;border-radius:5px;}
-  .rc-fill.ok{background:#216B50;}
+  .rc-fill.ok{background:#2F6A54;}
   .rc-fill.no{background:var(--amber,#CFB17A);}
   .rc-fill.warn{background:#805B24;}
-  .rc-mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:#103E32;opacity:.55;}
-  .rc-pct{font-size:12px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;color:var(--green-800,#103E32);}
+  .rc-mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:#1E5043;opacity:.55;}
+  .rc-pct{font-size:12px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;color:var(--green-800,#1E5043);}
   .rc-pct.no{color:#805B24;}
   .rc-pct.wait{color:var(--muted);font-weight:600;}
   .regua-nota{margin-top:12px;padding-top:11px;border-top:1px solid var(--line,#EDF1EB);font-size:12px;font-weight:500;color:var(--muted);line-height:1.5;}
@@ -296,10 +296,10 @@
   .mz-campus{display:block;margin-top:1px;font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;}
   .mz-n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
   .mz-bar{position:relative;height:7px;border-radius:4px;background:#EDF1EB;min-width:38px;}
-  .mz-bar span{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#216B50;}
+  .mz-bar span{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#2F6A54;}
   .mz-bar span.no{background:var(--amber);}
   .mz-bar span.warn{background:#805B24;}
-  .mz-bar i.mk{position:absolute;top:-3px;bottom:-3px;width:2px;background:#103E32;opacity:.5;}
+  .mz-bar i.mk{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1E5043;opacity:.5;}
   /* O selo e a barra cederam o que podiam (15/11/2026): a largura que sai
      daqui vai para o nome do curso. Com 200px de texto, 17 dos 21 nomes
      cabem numa linha so; os quatro que sobram sao longos de verdade
@@ -361,7 +361,7 @@
      Mesmo desenho do detalhe de evento (eventos.html): gaveta pela direita,
      fundo escurecido, fecha no X, no Esc, no botao e clicando fora. Quem ja
      abriu um reconhece o outro. */
-  .det-scrim{position:fixed;inset:0;background:rgba(16,62,50,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .24s ease;z-index:60;}
+  .det-scrim{position:fixed;inset:0;background:rgba(30,80,67,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .24s ease;z-index:60;}
   .det-scrim.open{opacity:1;visibility:visible;}
   .det{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:94vw;z-index:70;background:#fff;box-shadow:-26px 0 70px -30px rgba(0,0,0,.5);transform:translateX(102%);transition:transform .3s cubic-bezier(.4,0,.1,1);display:flex;flex-direction:column;}
   .det.open{transform:none;}
@@ -540,9 +540,9 @@
   /* — */
 
   /* ---------- OVERLAY: Curricularização por Curso ---------- */
-  .curso-scrim{position:fixed;inset:0;background:rgba(16,62,50,.42);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .28s ease;z-index:70;}
+  .curso-scrim{position:fixed;inset:0;background:rgba(30,80,67,.42);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .28s ease;z-index:70;}
   .curso-scrim.open{opacity:1;visibility:visible;}
-  .curso-panel{position:fixed;top:16px;right:16px;bottom:16px;left:calc(16px + var(--rail,0px) * var(--nav-z,1));z-index:80;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 30px 80px -30px rgba(16,62,50,.6);display:flex;flex-direction:column;padding:20px 24px 16px;transform:translateY(14px) scale(.99);opacity:0;visibility:hidden;transition:opacity .26s ease, transform .26s ease, visibility .26s;}
+  .curso-panel{position:fixed;top:16px;right:16px;bottom:16px;left:calc(16px + var(--rail,0px) * var(--nav-z,1));z-index:80;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 30px 80px -30px rgba(30,80,67,.6);display:flex;flex-direction:column;padding:20px 24px 16px;transform:translateY(14px) scale(.99);opacity:0;visibility:hidden;transition:opacity .26s ease, transform .26s ease, visibility .26s;}
   .curso-panel.open{transform:none;opacity:1;visibility:visible;}
   .cp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:13px;border-bottom:1px solid var(--line);}
   .cp-title{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;color:var(--green-900);letter-spacing:-.3px;}
@@ -1660,8 +1660,8 @@
       '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="A\u00e7\u00f5es ACE por ano, de '
         + esc(serie[0].ano) + ' a ' + esc(serie[serie.length-1].ano) + '">'
       + '<defs><linearGradient id="ckGrad" x1="0" y1="0" x2="0" y2="1">'
-      + '<stop offset="0%" stop-color="#216B50" stop-opacity=".20"/>'
-      + '<stop offset="100%" stop-color="#216B50" stop-opacity="0"/></linearGradient></defs>'
+      + '<stop offset="0%" stop-color="#2F6A54" stop-opacity=".20"/>'
+      + '<stop offset="100%" stop-color="#2F6A54" stop-opacity="0"/></linearGradient></defs>'
       + '<line x1="' + xIni + '" y1="' + yBase + '" x2="' + xFim + '" y2="' + yBase + '" stroke="var(--line-2)" stroke-width="1"/>'
       + marco
       + '<path d="' + area + '" fill="url(#ckGrad)"/>'
@@ -1830,7 +1830,7 @@
       // Nome, barra e numero lado a lado.
       return '<div class="cp-row">'
         + '<span class="cp-name" title="'+esc(nome)+'">'+esc(nome)+'</span>'
-        + '<div class="cp-track"><div class="cp-fill" style="width:'+pct.toFixed(1)+'%;background:'+(tudo?'#216B50':'#CFB17A')+'"></div></div>'
+        + '<div class="cp-track"><div class="cp-fill" style="width:'+pct.toFixed(1)+'%;background:'+(tudo?'#2F6A54':'#CFB17A')+'"></div></div>'
         + '<span class="cp-val num">'+v.ok+'/'+v.n+'</span>'
         + '</div>';
     }).join('') || '<div class="empty">Sem cursos.</div>';
@@ -1838,10 +1838,10 @@
     const elM = $('credModo');
     if (elM) elM.innerHTML = (dce+ace)
       ? '<div class="cm-barra">'
-        + '<div style="width:'+(dce/(dce+ace)*100).toFixed(1)+'%;background:#216B50;color:#fff">'+intBR(Math.round(dce))+'h</div>'
-        + '<div style="width:'+(ace/(dce+ace)*100).toFixed(1)+'%;background:#A7C2B5;color:#103E32">'+intBR(Math.round(ace))+'h</div>'
+        + '<div style="width:'+(dce/(dce+ace)*100).toFixed(1)+'%;background:#2F6A54;color:#fff">'+intBR(Math.round(dce))+'h</div>'
+        + '<div style="width:'+(ace/(dce+ace)*100).toFixed(1)+'%;background:#A7C2B5;color:#1E5043">'+intBR(Math.round(ace))+'h</div>'
         + '</div>'
-        + '<div class="cm-leg"><span><i style="background:#216B50"></i>Disciplina (DCE) \u00b7 '+pctBR(dce/(dce+ace)*100)+'</span>'
+        + '<div class="cm-leg"><span><i style="background:#2F6A54"></i>Disciplina (DCE) \u00b7 '+pctBR(dce/(dce+ace)*100)+'</span>'
         + '<span><i style="background:#A7C2B5"></i>Componente pr\u00f3prio (ACE) \u00b7 '+pctBR(ace/(dce+ace)*100)+'</span></div>'
       : '<div class="empty">Sem carga hor\u00e1ria creditada no recorte.</div>';
 
@@ -1873,13 +1873,13 @@
           + '<div class="cc-barra" title="' + esc(v.campus + ' \u00b7 disciplina (DCE) ' + intBR(Math.round(v.dce))
               + 'h \u00b7 componente pr\u00f3prio (ACE) ' + intBR(Math.round(v.ace)) + 'h \u00b7 '
               + v.n + (v.n===1 ? ' curso' : ' cursos')) + '">'
-          + '<div style="width:' + (v.dce/tot*100).toFixed(1) + '%;background:#216B50"></div>'
+          + '<div style="width:' + (v.dce/tot*100).toFixed(1) + '%;background:#2F6A54"></div>'
           + '<div style="width:' + (v.ace/tot*100).toFixed(1) + '%;background:#A7C2B5"></div>'
           + '</div>'
           + '<span class="cc-val">' + pctBR(v.dce/tot*100) + '</span>'
           + '</div>';
       }).join('')
-        + '<div class="cm-leg"><span><i style="background:#216B50"></i>Disciplina (DCE)</span>'
+        + '<div class="cm-leg"><span><i style="background:#2F6A54"></i>Disciplina (DCE)</span>'
         + '<span><i style="background:#A7C2B5"></i>Componente pr\u00f3prio (ACE)</span></div>')
         : '<div class="empty">Sem carga hor\u00e1ria creditada no recorte.</div>';
 

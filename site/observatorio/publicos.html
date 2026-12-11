@@ -11,14 +11,14 @@
 <style>
   /* ===== Redesenho v2 (Claude Design, 25/08/2026): documento corrido em seções numeradas ===== */
   :root{
-    --green-900:#0C3B24; --green-800:#0F4E2F; --green-700:#15683E; --green-600:#1B7A48; --green-500:#22965A;
-    --green-300:#7CC59C; --green-100:#E2F1E8; --green-50:#F0F8F3;
+    --green-900:#1E4E37; --green-800:#21583D; --green-700:#276746; --green-600:#357755; --green-500:#429269;
+    --green-300:#93C0A6; --green-100:#EBEFEC; --green-50:#F5F6F5;
     /* --muted era #8B9A93: 2,94:1 sobre branco, abaixo do mínimo de 4,5:1 da WCAG AA.
        Como é a cor de TODA a camada de ressalva metodológica — rodapés de cartão, notas
        de seção, legendas —, o painel escrevia as próprias limitações em tinta quase
        invisível. #5F6E68 dá 4,74:1 e mantém o cinza esverdeado. */
-    --ink:#16201C; --slate:#566761; --muted:#5F6E68; --line:#E7ECEA; --line-2:#EEF2F0; --line-3:#DCE4E0;
-    --bg:#EEF2F0; --amber:#C9A227; --amber-ink:#8A6A1E; --amber-bg:#FBF6EC; --amber-line:#EBDFC4; --amber-soft:#FDFBF5;
+    --ink:#2C4038; --slate:#566761; --muted:#5F6E68; --line:#E7ECEA; --line-2:#EFF2F0; --line-3:#DDE3E0;
+    --bg:#EFF2F0; --amber:#C9A227; --amber-ink:#8A6A1E; --amber-bg:#FBF6EC; --amber-line:#EBDFC4; --amber-soft:#FDFBF5;
     --shadow-sm:0 1px 2px rgba(12,40,28,.05);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
@@ -48,7 +48,7 @@
      -101% é da largura sem escala, e assim o menu fechado some por completo. */
 
   /* ---------- CABEÇALHO ---------- */
-  .topo{background:var(--bg);border-bottom:1px solid #E0E7E3;}
+  .topo{background:var(--bg);border-bottom:1px solid #E1E7E3;}
   .topo-in{padding:12px 26px 0;display:flex;flex-direction:column;gap:14px;}
   .topo-row{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;}
   .brand{display:flex;align-items:center;gap:14px;}
@@ -66,7 +66,7 @@
   .btn-export:hover{background:var(--green-50);}
 
   .ctl-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;position:relative;}
-  .seg{display:flex;align-items:center;gap:2px;background:#E4EBE7;border-radius:10px;padding:3px;}
+  .seg{display:flex;align-items:center;gap:2px;background:#E6EAE8;border-radius:10px;padding:3px;}
   .seg button{font-size:12.5px;font-weight:600;color:var(--slate);background:transparent;border:none;padding:7px 13px;border-radius:8px;cursor:pointer;white-space:nowrap;}
   .seg button.parcial{color:var(--slate);}
   .seg button.on{font-size:13px;font-weight:700;color:#fff;background:var(--green-800);padding:7px 15px;box-shadow:0 1px 3px rgba(12,40,28,.25);}
@@ -75,7 +75,7 @@
   .btn-recorte{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--green-700);background:#fff;border:1px dashed #B7CDBF;border-radius:9px;padding:7px 13px;cursor:pointer;}
   .btn-recorte:hover,.btn-recorte.on{border-color:var(--green-500);background:var(--green-50);}
   .recorte-hint{font-size:12px;color:var(--muted);font-weight:500;}
-  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--green-800);background:#fff;border:1px solid #C9E3D3;border-radius:20px;padding:5px 6px 5px 11px;}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--green-800);background:#fff;border:1px solid #D3E0D8;border-radius:20px;padding:5px 6px 5px 11px;}
   .chip b{font-weight:500;color:var(--muted);}
   .chip button{border:none;background:var(--green-50);color:var(--green-800);width:18px;height:18px;border-radius:50%;cursor:pointer;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;}
   .chip button:hover{background:var(--green-100);}
@@ -86,7 +86,7 @@
   .painel .acts{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:6px;border-top:1px solid var(--line-2);font-size:12px;color:var(--muted);}
   .painel .acts button{border:none;background:transparent;color:var(--green-700);font-weight:600;cursor:pointer;font-size:12.5px;}
   .cover{margin-left:auto;display:flex;align-items:center;gap:9px;}
-  .pill-base{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid #C9E3D3;border-radius:20px;padding:4px 10px;}
+  .pill-base{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid #D3E0D8;border-radius:20px;padding:4px 10px;}
   .pill-base.parcial{color:var(--amber-ink);background:var(--amber-bg);border-color:var(--amber-line);}
   /* Bloco de confiança: a cobertura tem DOIS níveis e exibir só o primeiro ("100% das
      ações detalhadas") dá selo de completude a um painel cujo indicador principal cobre
@@ -105,7 +105,7 @@
   section{display:flex;flex-direction:column;gap:16px;break-inside:avoid;}
   .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line-3);padding-bottom:10px;}
   .sec-head .tit{display:flex;align-items:baseline;gap:12px;}
-  /* era --green-300 (#7CC59C): 2,03:1 sobre o fundo claro. O número da seção é rótulo
+  /* era --green-300 (#93C0A6): 2,03:1 sobre o fundo claro. O número da seção é rótulo
      de navegação, não enfeite — passa a --green-600 (4,56:1). */
   .sec-num{font-family:'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif;font-size:13px;font-weight:700;color:var(--green-600);letter-spacing:1px;}
   .sec-num.ambar{color:#775A19;}
@@ -114,7 +114,7 @@
   .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;}
   .card-tt{font-size:15.5px;font-weight:700;color:var(--green-900);}
   .card-sub{font-size:12px;color:var(--slate);margin-top:2px;}
-  .tag{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--green-700);border:1px solid #C9E3D3;border-radius:5px;padding:2px 6px;}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--green-700);border:1px solid #D3E0D8;border-radius:5px;padding:2px 6px;}
   .tag.ambar{color:var(--amber-ink);border-color:#E3D3AE;}
   .pill{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid var(--green-100);border-radius:20px;padding:4px 9px;white-space:nowrap;}
   .pill.cinza{color:var(--slate);background:#F4F6F5;border-color:var(--line);}
@@ -154,7 +154,7 @@
   .hero .h-chip{font-size:11px;font-weight:600;color:rgba(255,255,255,.9);background:rgba(255,255,255,.13);padding:4px 10px;border-radius:20px;white-space:nowrap;}
   .hero .h-numwrap{display:flex;align-items:baseline;gap:12px;}
   .hero .h-num{font-size:52px;font-weight:700;letter-spacing:-2px;line-height:.9;}
-  .hero .h-delta{font-size:14px;font-weight:700;color:#BDEBD0;background:rgba(146,222,178,.18);padding:4px 10px;border-radius:9px;}
+  .hero .h-delta{font-size:14px;font-weight:700;color:#D7E4DC;background:rgba(146,222,178,.18);padding:4px 10px;border-radius:9px;}
   .hero .h-delta.neg{color:#F1C7C2;background:rgba(255,255,255,.13);}
   .hero .h-foot{margin-top:auto;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.66);padding-top:8px;border-top:1px solid rgba(255,255,255,.14);}
   /* Três, não quatro: "Eventos com público declarado" saiu em 09/11/2026 — a
@@ -217,7 +217,7 @@
   .evo-legend .sq{width:13px;height:9px;border-radius:2px;background:var(--green-700);}
   .evo-legend .ln{width:16px;height:2px;background:var(--amber);display:inline-block;}
   .evo-legend .dot{width:8px;height:8px;border-radius:50%;border:2px solid var(--amber);background:#fff;margin-left:-12px;}
-  .evo-legend .hat{width:13px;height:9px;border-radius:2px;background:repeating-linear-gradient(45deg,#DDE8E2,#DDE8E2 3px,#F4F8F6 3px,#F4F8F6 7px);}
+  .evo-legend .hat{width:13px;height:9px;border-radius:2px;background:repeating-linear-gradient(45deg,#E1E6E4,#E1E6E4 3px,#F6F8F7 3px,#F6F8F7 7px);}
   .evo-legend .mudo{color:var(--muted);}
   #evo{width:100%;height:auto;display:block;font-family:'IBM Plex Sans',sans-serif;}
 
@@ -255,8 +255,8 @@
   .quem .sub-bloco{border-top:1px solid var(--line);padding-top:11px;display:flex;flex-direction:column;gap:8px;}
   .gen-barra{display:flex;height:32px;border-radius:8px;overflow:hidden;background:#F4F6F5;}
   .gen-barra > div{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;padding:0 11px;min-width:0;letter-spacing:0;text-transform:none;}
-  .gen-barra .gen-f{background:#15683E;color:#fff;}
-  .gen-barra .gen-m{background:#7CC59C;color:#0C3B24;}
+  .gen-barra .gen-f{background:#276746;color:#fff;}
+  .gen-barra .gen-m{background:#93C0A6;color:#1E4E37;}
   .gen-barra span{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   /* O símbolo fica DENTRO da faixa, do lado do número, e herda a cor dela. */
   .gen-barra svg.sx{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.92;}
@@ -333,7 +333,7 @@
   #pd-blocos{flex:1;display:flex;flex-direction:column;}
   .pd-corpo{display:flex;flex-direction:column;gap:16px;flex:1;}
   .pd-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}  /* 3 colunas desde 15/11/2026: seis quadros em duas linhas, sem crescer o cartão */
-  .pd-tile{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:10px;background:#F4F8F6;border:1px solid var(--line-2);}
+  .pd-tile{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:10px;background:#F6F8F7;border:1px solid var(--line-2);}
   .pd-tile b{font-size:22px;font-weight:700;color:var(--green-800);letter-spacing:-.4px;font-variant-numeric:tabular-nums;line-height:1.1;}
   .pd-tile span{font-size:12px;font-weight:700;color:var(--ink);}
   .pd-tile i{font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.3;}
@@ -343,11 +343,11 @@
   .pd-classe .lin{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;}
   .pd-classe .lin span{font-weight:600;color:var(--ink);}
   .pd-classe .lin b{font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;white-space:nowrap;}
-  .pd-classe .pista{display:flex;height:11px;border-radius:4px;background:#F0F4F2;overflow:hidden;}
+  .pd-classe .pista{display:flex;height:11px;border-radius:4px;background:#F1F4F2;overflow:hidden;}
   .pd-classe .pista i{display:block;height:100%;}
   /* A parte DEDUZIDA da ampla concorrência é listrada: é dedução, não leitura,
      e a tela precisa mostrar a diferença sem texto. */
-  .pd-classe .pista i.ded{background:repeating-linear-gradient(135deg,#9ED3B5 0 4px,#E4F2EA 4px 7px);}
+  .pd-classe .pista i.ded{background:repeating-linear-gradient(135deg,#B6CCC0 0 4px,#ECF0EE 4px 7px);}
   .pf-aviso{font-size:11.5px;color:var(--muted);line-height:1.4;padding:6px 0;}
   /* Seção 02 mais baixa (15/11/2026): menos respiro dentro dos quatro cartões,
      a rosca e os quadros do perfil menores. "Por onde entraram" mantém o
@@ -453,7 +453,7 @@
   .decl .head{display:flex;flex-direction:column;gap:2px;min-height:22px;}
   .th{display:grid;gap:0 10px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px;}
   .th .r,.tr .r{text-align:right;}
-  .tr{display:grid;gap:0 10px;align-items:center;min-height:38px;padding:4px 0;border-bottom:1px solid #F4F7F5;}
+  .tr{display:grid;gap:0 10px;align-items:center;min-height:38px;padding:4px 0;border-bottom:1px solid #F5F7F5;}
   /* A altura da linha dos cartões é ditada pelas CINCO linhas das tabelas,
      não pela rosca — que é o cartão mais baixo e só parece alto por ser
      esticado até a altura dos vizinhos. 32px continua acima do alvo de
@@ -461,7 +461,7 @@
   .decl .tr{min-height:28px;}
   .tr .nm{font-size:12.5px;line-height:1.25;text-wrap:pretty;font-weight:600;color:var(--ink);}
   .tr .bar{height:7px;border-radius:4px;background:var(--green-50);overflow:hidden;}
-  .tr .bar span{display:block;height:100%;border-radius:4px;background:#0A5F38;}
+  .tr .bar span{display:block;height:100%;border-radius:4px;background:#245F44;}
   .tr .bar span.social{background:var(--amber);}
   .tr .n{text-align:right;font-weight:700;color:var(--green-800);font-size:12.5px;}
   .tr .n.ambar{color:var(--amber-ink);}
@@ -486,7 +486,7 @@
   .temas-grade .valor b{font-size:21px;font-weight:700;color:var(--green-800);letter-spacing:-.6px;line-height:1;}
   .temas-grade .valor span{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
   .temas-grade .bar{height:6px;border-radius:3px;background:var(--green-50);overflow:hidden;}
-  .temas-grade .bar span{display:block;height:100%;border-radius:3px;background:#0A5F38;}
+  .temas-grade .bar span{display:block;height:100%;border-radius:3px;background:#245F44;}
   .temas-grade .pe{font-size:11.5px;font-weight:600;color:var(--muted);}
   .temas-grade .pe b{color:var(--amber-ink);font-weight:700;}
   .cols-ods{grid-template-columns:22px minmax(0,1fr) 58px 34px;}
@@ -512,18 +512,18 @@
   .terr-faixa .tf-rot{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;}
   .terr-faixa .tf-rot b{color:var(--green-800);font-weight:700;margin-left:4px;}
   .terr-faixa .tf-rot.r b{color:var(--amber-ink);}
-  .terr-faixa .tf-barra{flex:1;display:flex;height:12px;border-radius:6px;overflow:hidden;background:#F0F4F2;gap:2px;min-width:120px;}
+  .terr-faixa .tf-barra{flex:1;display:flex;height:12px;border-radius:6px;overflow:hidden;background:#F1F4F2;gap:2px;min-width:120px;}
   .terr-faixa .tf-s{background:var(--green-700);}
-  .terr-faixa .tf-a{background:#9ED3B5;}
+  .terr-faixa .tf-a{background:#B6CCC0;}
   /* No pé do card de municípios a faixa deixa de ser um cartão e vira o
      fechamento da tabela — ela resume em uma linha as duas colunas que vêm
      acima (nas sedes × além das sedes). Cartão dentro de cartão duplicaria
      moldura; o fio em cima basta para separar. */
   .card.onde .terr-faixa{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:13px 0 0;margin:4px 0 0;}
-  .seg-terr{display:flex;gap:2px;background:#F0F4F2;border-radius:9px;padding:3px;flex:none;}
+  .seg-terr{display:flex;gap:2px;background:#F1F4F2;border-radius:9px;padding:3px;flex:none;}
   .seg-terr button{font-size:11.5px;font-weight:600;color:var(--slate);background:transparent;border:none;border-radius:7px;padding:5px 11px;cursor:pointer;white-space:nowrap;}
   .seg-terr button.on{background:#fff;color:var(--green-800);font-weight:700;box-shadow:var(--shadow-sm);}
-  .busca-mun{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:#FBFDFC;flex:none;}
+  .busca-mun{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:#FCFDFC;flex:none;}
   .busca-mun svg{width:14px;height:14px;color:var(--muted);flex:none;}
   .busca-mun input{border:none;background:transparent;font:inherit;font-size:12px;font-weight:600;color:var(--ink);width:128px;outline:none;}
   /* Os dois grupos lado a lado (13/11/2026). Um embaixo do outro, "além das
@@ -575,7 +575,7 @@
   .onde .head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
   .geo-leg{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted);flex:none;}
   .geo-leg span{display:flex;align-items:center;gap:6px;}
-  .geo-leg .dot{width:11px;height:11px;border-radius:50%;background:#0F4E2F;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--line);}
+  .geo-leg .dot{width:11px;height:11px;border-radius:50%;background:#21583D;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--line);}
   .geo-leg .ring{width:11px;height:11px;border-radius:50%;border:2.2px solid var(--green-800);background:#fff;}
   .geo-leg .geo-marcas{flex-wrap:wrap;gap:4px 16px;}
   /* Altura fixa, metade do que o mapa ocupava quando esticava até a coluna
@@ -590,7 +590,7 @@
   #paramap{width:100%;height:322px;flex:none;display:block;}
   /* A região deixou de ser só contorno em 13/11/2026: o tom diz quantos
      eventos aconteceram nela. Cinco degraus, do vazio ao mais intenso. */
-  #paramap path.ri{fill:#F2F6F4;stroke:#fff;stroke-width:2.4;stroke-linejoin:round;}
+  #paramap path.ri{fill:#F3F6F4;stroke:#fff;stroke-width:2.4;stroke-linejoin:round;}
   /* 144 areas no lugar de 12: com a borda de 2,4 do mapa de regioes o branco
      entre os municipios comia o desenho. Mesma rampa de tons (.i1 a .i4), que
      continua depois desta regra justamente para sobrepor o cinza de base. */
@@ -598,10 +598,10 @@
   /* Rampa própria, mais forte que a das regiões: Belém tem 144 eventos e a
      mediana tem 1, então 31 dos 37 municípios caem no degrau mais claro — com
      o tom das regiões ali, "1 evento" ficava igual a "nenhum evento". */
-  #paramap path.munarea.i1{fill:#C7E2D3;}
-  #paramap path.munarea.i2{fill:#9BCFB2;}
-  #paramap path.munarea.i3{fill:#6DB78F;}
-  #paramap path.munarea.i4{fill:#3F9A6A;}
+  #paramap path.munarea.i1{fill:#D1DFD8;}
+  #paramap path.munarea.i2{fill:#B2C9BC;}
+  #paramap path.munarea.i3{fill:#7EB497;}
+  #paramap path.munarea.i4{fill:#459A6D;}
   #paramap path.munarea:hover{fill:var(--amber);}
   /* A faixa de tons da legenda nunca teve regra: os <i> nasciam com 0x0 e a
      legenda aparecia como "menos    mais", sem cor nenhuma no meio. Vale para
@@ -609,13 +609,13 @@
   .geo-leg .ri-escala{flex-wrap:wrap;gap:4px;}
   .geo-leg .ri-escala i{width:17px;height:9px;border-radius:2px;display:block;flex:none;}
   .geo-leg .ri-escala b{font-weight:700;color:var(--slate);}
-  #paramap path.i1{fill:#DCEBE2;}
-  #paramap path.i2{fill:#B9DAC6;}
-  #paramap path.i3{fill:#8FC4A6;}
-  #paramap path.i4{fill:#56A47C;}
+  #paramap path.i1{fill:#E4E9E6;}
+  #paramap path.i2{fill:#C5D7CC;}
+  #paramap path.i3{fill:#A3BFAF;}
+  #paramap path.i4{fill:#61A281;}
   /* Escuro com anel branco: \u00e9 o \u00fanico par leg\u00edvel tanto sobre o tom mais
      claro da rampa quanto sobre o mais fechado. O ponto n\u00e3o carrega volume. */
-  #paramap circle.mun{fill:#0F4E2F;stroke:#fff;stroke-width:1.6;}
+  #paramap circle.mun{fill:#21583D;stroke:#fff;stroke-width:1.6;}
   #paramap circle.sede{fill:rgba(255,255,255,.6);stroke:var(--green-800);stroke-width:2.6;}
   #paramap circle:hover{fill:var(--amber);stroke:var(--amber-ink);}
   .mun-th,.mun-tr{display:grid;grid-template-columns:1fr 62px 84px 74px;gap:10px;}
@@ -627,7 +627,7 @@
   .mun-tr .ev{font-size:13.5px;font-weight:700;color:var(--green-800);}
   .mun-tr .pt{font-size:13px;font-weight:600;color:var(--slate);}
   .mun-tr .ex{font-size:13.5px;font-weight:700;color:var(--amber-ink);}
-  .alem{display:flex;flex-direction:column;gap:8px;background:#F6F9F7;border-radius:12px;padding:14px 16px;}
+  .alem{display:flex;flex-direction:column;gap:8px;background:#F7F8F8;border-radius:12px;padding:14px 16px;}
   .alem .cap{font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);}
   .alem .chips{display:flex;flex-wrap:wrap;gap:8px;}
   .alem .chips span{font-size:12px;font-weight:600;color:var(--green-800);background:#fff;border:1px solid var(--green-100);border-radius:20px;padding:5px 11px;}
@@ -637,7 +637,7 @@
   .dest{padding:20px 22px;gap:12px;}
   .dest .lista{display:flex;flex-direction:column;gap:6px;}
   .ev-row{display:grid;grid-template-columns:44px minmax(0,1fr) 86px 88px;gap:12px;align-items:center;padding:11px 12px;border-radius:11px;border:1px solid transparent;}
-  .ev-row.top{background:#F7FBF9;border-color:var(--green-100);}
+  .ev-row.top{background:#F9FAFA;border-color:var(--green-100);}
   .ev-row.top.ambar{background:var(--amber-soft);border-color:#EFE7D3;}
   .ev-row .rk{width:24px;height:24px;border-radius:8px;justify-self:center;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);background:#F0F3F1;}
   .ev-row.top .rk{color:#fff;background:var(--green-700);}
@@ -669,7 +669,7 @@
      já é anunciado — um leitor de tela diria a mesma pessoa duas vezes. */
   .ev-row .coord{font-size:12px;color:var(--slate);font-weight:500;display:flex;align-items:center;gap:10px;margin-top:3px;}
   .ev-row.top .coord{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:6px;}
-  .cav{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#EAF1ED;border:1.5px solid #fff;box-shadow:0 0 0 1.5px var(--green-100),0 2px 5px rgba(12,40,28,.14);}
+  .cav{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#EDF0EF;border:1.5px solid #fff;box-shadow:0 0 0 1.5px var(--green-100),0 2px 5px rgba(12,40,28,.14);}
   .cav img{width:100%;height:100%;object-fit:cover;display:block;}
   .cav.ini{font-size:14.5px;font-weight:700;color:var(--green-700);letter-spacing:.3px;}
   .ev-row.ambar .cav{background:#F6EFDF;box-shadow:0 0 0 1.5px #EBDFC4,0 2px 5px rgba(60,45,10,.14);}
@@ -764,7 +764,7 @@
      estava. Não há número novo aqui, só o que a base já tem sobre a ação. */
   .ev-row{font:inherit;text-align:left;width:100%;background:transparent;cursor:pointer;}
   .ev-row:hover{background:var(--green-50);border-color:var(--green-100);}
-  .ev-row.top:hover{background:#EDF7F1;}
+  .ev-row.top:hover{background:#F3F5F3;}
   .ev-row.ambar:hover{background:#FBF4E6;}
   .ev-row:focus-visible{outline:2px solid var(--green-500);outline-offset:2px;}
   .det-scrim{position:fixed;inset:0;background:rgba(8,30,20,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .24s ease;z-index:60;}
@@ -772,24 +772,24 @@
   .det{position:fixed;top:0;right:0;bottom:0;width:430px;max-width:94vw;z-index:70;background:#fff;box-shadow:-26px 0 70px -30px rgba(0,0,0,.5);transform:translateX(102%);transition:transform .3s cubic-bezier(.4,0,.1,1);display:flex;flex-direction:column;}
   .det.open{transform:none;}
   .det-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 12px;border-bottom:1px solid var(--line-2);}
-  .det-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid #DCEAE1;border-radius:20px;padding:5px 12px;}
+  .det-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--green-700);background:var(--green-50);border:1px solid #E3E8E4;border-radius:20px;padding:5px 12px;}
   .det-x{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--slate);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
   .det-x:hover{background:var(--green-50);color:var(--green-800);}
   .det-x svg{width:16px;height:16px;}
   .det-body{flex:1;overflow-y:auto;padding:18px 22px 10px;display:flex;flex-direction:column;gap:16px;}
   .det-tit{font-size:19px;font-weight:700;color:var(--green-900);line-height:1.22;letter-spacing:-.3px;}
-  .det-cod{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--green-800);background:var(--green-50);border:1px solid #CFE6D9;border-radius:20px;padding:4px 11px;}
+  .det-cod{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--green-800);background:var(--green-50);border:1px solid #DCE2DE;border-radius:20px;padding:4px 11px;}
   .det-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   /* Quem coordena, com a foto (15/11/2026): o mesmo avatar dos rankings,
      maior, porque aqui o detalhe é de UMA ação só. */
-  .det-coord{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line-2);border-radius:14px;background:#FAFCFB;}
+  .det-coord{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line-2);border-radius:14px;background:#FBFCFB;}
   .det-coord .cav{width:56px;height:56px;}
   .det-coord .cav.ini{font-size:18px;}
   .det-coord .tx{display:flex;flex-direction:column;gap:2px;min-width:0;}
   .det-coord .k{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);}
   .det-coord .nm{font-size:15px;font-weight:700;color:var(--green-900);line-height:1.25;}
   .det-coord .vc{font-size:12.5px;font-weight:600;color:var(--slate);}
-  .det-num{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#FBFDFC;}
+  .det-num{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#FCFDFC;}
   .det-num.amb{background:var(--amber-soft);border-color:var(--amber-line);}
   .det-num .lab{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);line-height:1.3;}
   .det-num .n{font-size:26px;font-weight:700;color:var(--green-900);letter-spacing:-.8px;line-height:1.1;margin-top:6px;display:block;}
@@ -809,9 +809,9 @@
   .det-campo .v{font-weight:600;color:var(--ink);}
   .det-campo .v.mudo{font-weight:500;color:var(--muted);}
   .det-tags{display:flex;flex-wrap:wrap;gap:6px;}
-  .det-tags span{font-size:11.5px;font-weight:600;color:var(--green-800);background:var(--green-50);border:1px solid #CFE6D9;border-radius:20px;padding:4px 10px;}
+  .det-tags span{font-size:11.5px;font-weight:600;color:var(--green-800);background:var(--green-50);border:1px solid #DCE2DE;border-radius:20px;padding:4px 10px;}
   /* Resumo da ação, no lugar do antigo "Como ler" (15/11/2026). */
-  .det-resumo-tx{padding-top:10px;font-size:13px;color:#33463E;font-weight:500;line-height:1.6;white-space:pre-line;text-wrap:pretty;}
+  .det-resumo-tx{padding-top:10px;font-size:13px;color:#3B5148;font-weight:500;line-height:1.6;white-space:pre-line;text-wrap:pretty;}
   .det-resumo-tx.mudo{color:var(--muted);font-style:italic;}
   .det-foot{padding:12px 22px 16px;border-top:1px solid var(--line-2);}
   .det-voltar{width:100%;background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);border-radius:11px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;}
@@ -867,7 +867,7 @@
      Decoração com função: num bloco de oito números parecidos, o ícone é o que
      deixa o olho reencontrar o cartão certo sem reler os rótulos. Ficam
      aria-hidden porque não acrescentam informação — o rótulo ao lado já diz. */
-  .ic-tile{width:30px;height:30px;border-radius:9px;background:var(--green-50);border:1px solid #DCEAE1;display:flex;align-items:center;justify-content:center;flex:none;}
+  .ic-tile{width:30px;height:30px;border-radius:9px;background:var(--green-50);border:1px solid #E3E8E4;display:flex;align-items:center;justify-content:center;flex:none;}
   .ic-tile svg{width:16px;height:16px;fill:none;stroke:var(--green-700);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
   .kpi.ambar .ic-tile{background:rgba(201,162,39,.13);border-color:var(--amber-line);}
   .kpi.ambar .ic-tile svg{stroke:var(--amber-ink);}
@@ -879,7 +879,7 @@
      porque valem para a página inteira e o leitor pode querer mudar de ano
      estando na seção 05. Antes, para trocar o ano lá embaixo, era preciso
      voltar ao começo. */
-  .capa{background:linear-gradient(118deg,#0E4A2E 0%,#0C3B24 58%,#07301D 100%);color:#fff;position:relative;overflow:hidden;}
+  .capa{background:linear-gradient(118deg,#20553D 0%,#1E4E37 58%,#1C4A34 100%);color:#fff;position:relative;overflow:hidden;}
   .capa::after{content:'';position:absolute;right:-90px;top:-150px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(143,227,180,.16),rgba(143,227,180,0) 68%);pointer-events:none;}
   .capa-in{padding:18px 26px 18px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;z-index:1;}
   .capa h1{font-size:27px;color:#fff;letter-spacing:-.5px;}
@@ -941,7 +941,7 @@
 .vinc-topo b{font-size:34px;font-weight:700;color:var(--green-900);letter-spacing:-1.2px;line-height:1;}
 .vinc-topo span{font-size:13px;font-weight:600;color:var(--slate);}
 .vinc-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px;}
-.vinc-nums div{background:#F4F8F6;border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;}
+.vinc-nums div{background:#F6F8F7;border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;}
 .vinc-nums b{display:block;font-size:19px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;}
 .vinc-nums span{font-size:11.5px;font-weight:600;color:var(--muted);}
 .vinc-avulsa{margin-top:auto;padding-top:10px;border-top:1px solid var(--line-2);font-size:12.5px;font-weight:600;color:var(--slate);line-height:1.45;}
@@ -954,10 +954,10 @@
 .lt .rot{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}
 .lt .rot:hover{color:var(--green-700);text-decoration:underline;}
 .lt .rot i{font-style:normal;color:var(--muted);font-weight:500;margin-right:6px;font-variant-numeric:tabular-nums;}
-.lt .trilho{position:relative;height:16px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--passo) - 1px),#EEF2F0 calc(var(--passo) - 1px),#EEF2F0 var(--passo));border-radius:4px;}
+.lt .trilho{position:relative;height:16px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--passo) - 1px),#EFF2F0 calc(var(--passo) - 1px),#EFF2F0 var(--passo));border-radius:4px;}
 .lt .barra{position:absolute;top:3px;height:10px;border-radius:5px;background:var(--green-700);}
-.lt .barra.concl{background:#9ED3B5;}
-.lt .barra.futuro{background:repeating-linear-gradient(45deg,var(--green-700) 0 4px,#7CC59C 4px 7px);}
+.lt .barra.concl{background:#B6CCC0;}
+.lt .barra.futuro{background:repeating-linear-gradient(45deg,var(--green-700) 0 4px,#93C0A6 4px 7px);}
 .lt .marca{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--amber);border-radius:1px;}
 .lt-leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--slate);}
 .lt-leg span{display:inline-flex;align-items:center;gap:7px;}
@@ -1003,7 +1003,7 @@
 .fichas-ctl select{font:inherit;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:#fff;text-transform:none;letter-spacing:0;}
 .fichas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
 .pficha{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow-sm);min-width:0;}
-.pficha:hover{border-color:var(--green-100);background:#FAFCFB;}
+.pficha:hover{border-color:var(--green-100);background:#FBFCFB;}
 .pficha:focus-visible{outline:2px solid var(--green-500);outline-offset:2px;}
 .pficha .cab{display:flex;align-items:center;gap:10px;min-width:0;}
 .pficha .cab .cav{width:40px;height:40px;}
@@ -1011,14 +1011,14 @@
 .pficha .resp b{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pficha .resp span{font-size:11.5px;font-weight:600;color:var(--muted);}
 .pficha .st{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border-radius:20px;padding:3px 9px;white-space:nowrap;}
-.pficha .st.exec{background:#E3F2E9;color:var(--green-800);}
+.pficha .st.exec{background:#ECEFED;color:var(--green-800);}
 .pficha .st.concl{background:#F0F3F1;color:var(--slate);}
 .pficha .tit{font-size:14px;font-weight:700;color:var(--green-900);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;}
 .pficha .meta{font-size:12px;font-weight:500;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pficha .vig{display:flex;flex-direction:column;gap:4px;}
-.pficha .vig .trilho{position:relative;height:8px;background:#EEF2F0;border-radius:4px;}
+.pficha .vig .trilho{position:relative;height:8px;background:#EFF2F0;border-radius:4px;}
 .pficha .vig .barra{position:absolute;top:0;height:8px;border-radius:4px;background:var(--green-700);}
-.pficha .vig .barra.concl{background:#9ED3B5;}
+.pficha .vig .barra.concl{background:#B6CCC0;}
 .pficha .vig .marca{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--amber);}
 .pficha .vig .datas{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--muted);}
 .pficha .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border-top:1px solid var(--line-2);padding-top:9px;}
@@ -1037,7 +1037,7 @@
 .def-linha:last-child{border-bottom:0;}
 .def-linha .st{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;}
 .def-linha .st svg{width:17px;height:17px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
-.def-linha .st.ok{background:#E3F2E9;}
+.def-linha .st.ok{background:#ECEFED;}
 .def-linha .st.ok svg{stroke:var(--green-700);}
 .def-linha .st.parte{background:var(--amber-soft);}
 .def-linha .st.parte svg{stroke:var(--amber-ink);}
@@ -1048,7 +1048,7 @@
 .def-linha .pista{height:10px;border-radius:5px;background:var(--green-50);overflow:hidden;}
 .def-linha .pista span{display:block;height:100%;border-radius:5px;background:var(--green-700);}
 .def-linha .pista.parte span{background:var(--amber);}
-.def-linha .pista.vazia{background:repeating-linear-gradient(45deg,#EEF2F0,#EEF2F0 4px,#F8FAF9 4px,#F8FAF9 8px);}
+.def-linha .pista.vazia{background:repeating-linear-gradient(45deg,#EFF2F0,#EFF2F0 4px,#F8FAF9 4px,#F8FAF9 8px);}
 .def-linha .vl{text-align:right;font-size:17px;font-weight:700;color:var(--green-800);font-variant-numeric:tabular-nums;letter-spacing:-.3px;}
 .def-linha .vl.parte{color:var(--amber-ink);}
 .def-linha .vl.nm{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0;}
@@ -1088,8 +1088,8 @@
 /* ═══ SÓ DA PÁGINA QUEM FAZ E PARA QUEM (16/11/2026) ═══ */
 /* 01 · pessoas × registros */
 .qf-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;}
-.qf-duo > div{background:var(--green-50,#F2F8F4);border:1px solid var(--line-2);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:1px;}
-.qf-duo b{font-size:25px;font-weight:800;color:var(--green-900,#0C3B24);line-height:1;letter-spacing:-.6px;}
+.qf-duo > div{background:var(--green-50,#F5F7F5);border:1px solid var(--line-2);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:1px;}
+.qf-duo b{font-size:25px;font-weight:800;color:var(--green-900,#1E4E37);line-height:1;letter-spacing:-.6px;}
 /* 17/11/2026: três quadros no cartão de coordenação. Com dois, cada um tinha
    230px de largura para "55,1% mulheres" e sobrava branco dentro — o cartão
    parecia mal ocupado. O terceiro traz a fatia de AÇÕES, maior que a de
@@ -1107,18 +1107,18 @@
 /* 02 · inclusão */
 .g-inc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch;}
 .inc-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:4px;}
-.inc-t{background:#F4F8F6;border:1px solid var(--line-2);border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;}
-.inc-t b{font-size:22px;font-weight:800;color:var(--green-800,#15683E);line-height:1.05;letter-spacing:-.5px;}
+.inc-t{background:#F6F8F7;border:1px solid var(--line-2);border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;}
+.inc-t b{font-size:22px;font-weight:800;color:var(--green-800,#276746);line-height:1.05;letter-spacing:-.5px;}
 .inc-t > span{font-size:12px;font-weight:700;color:var(--ink);}
 .inc-t i{font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.3;min-height:14px;}
-.inc-pista{display:block;height:4px;border-radius:3px;background:#E1EAE5;overflow:hidden;margin-top:5px;}
-.inc-pista > span{display:block;height:100%;border-radius:3px;background:var(--green-600,#22965A);}
+.inc-pista{display:block;height:4px;border-radius:3px;background:#E4E9E6;overflow:hidden;margin-top:5px;}
+.inc-pista > span{display:block;height:100%;border-radius:3px;background:var(--green-600,#429269);}
 .pf-aviso{font-size:12.5px;color:var(--muted);line-height:1.5;padding:10px 2px;}
 /* 03 · públicos */
 .pub-card{padding:16px 20px;}
 .pub-eixo{display:flex;gap:14px;font-size:11.5px;color:var(--slate);font-weight:600;}
 .pub-eixo b{font-size:15px;color:var(--ink);margin-right:3px;}
-.pub-eixo .pe-s b{color:var(--green-800,#15683E);}
+.pub-eixo .pe-s b{color:var(--green-800,#276746);}
 .pub-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;margin-top:10px;}
 .pub-l{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line-2);}
 .pub-l .nm{font-size:12.5px;font-weight:600;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -1127,27 +1127,27 @@
 
 .ponte-pos{display:flex;align-items:center;gap:12px;margin-top:14px;padding:11px 16px;border:1px solid var(--line-2);border-radius:10px;background:var(--green-50);font-size:12.5px;line-height:1.45;color:var(--slate);text-decoration:none;}
 .ponte-pos span:first-child{flex:1;min-width:0;}
-.ponte-pos b{color:var(--green-800,#15683E);font-weight:700;}
-.ponte-pos .seta{font-size:16px;color:var(--green-700,#15683E);}
+.ponte-pos b{color:var(--green-800,#276746);font-weight:700;}
+.ponte-pos .seta{font-size:16px;color:var(--green-700,#276746);}
 .ponte-pos:hover{border-color:var(--green-600);}
 .pub-mais{margin-top:10px;align-self:flex-start;background:none;border:0;padding:4px 0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--green-600);text-decoration:underline;text-underline-offset:3px;}
 .pub-mais:hover{color:var(--ink);}
-.pub-l .bar{height:8px;border-radius:4px;background:#EEF3F0;overflow:hidden;}
-.pub-l .bar > span{display:block;height:100%;border-radius:4px;background:#9ED3B5;}
-.pub-l.social .bar > span{background:var(--green-700,#15683E);}
+.pub-l .bar{height:8px;border-radius:4px;background:#F0F3F1;overflow:hidden;}
+.pub-l .bar > span{display:block;height:100%;border-radius:4px;background:#B6CCC0;}
+.pub-l.social .bar > span{background:var(--green-700,#276746);}
 .pub-l .n{font-size:12.5px;font-weight:700;color:var(--ink);text-align:right;}
 /* 04 · vulnerável + degraus */
 .g-vul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch;}
 .ch-linha.zero .rot,.ch-linha.zero .vl{color:#9AA8A2;}
 .deg{display:flex;flex-direction:column;gap:2px;margin-top:4px;}
-.deg-n{display:grid;grid-template-columns:minmax(0,1fr) 68px;grid-template-areas:'cap val' 'sub val';align-items:center;padding:9px 12px;border-radius:11px;background:#F4F8F6;border:1px solid var(--line-2);}
+.deg-n{display:grid;grid-template-columns:minmax(0,1fr) 68px;grid-template-areas:'cap val' 'sub val';align-items:center;padding:9px 12px;border-radius:11px;background:#F6F8F7;border:1px solid var(--line-2);}
 .deg-n.alerta{background:#FDF4F2;border-color:#F0CFC8;}
 .deg-cap{grid-area:cap;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);}
-.deg-val{grid-area:val;font-size:23px;font-weight:800;color:var(--green-900,#0C3B24);text-align:right;line-height:1;}
+.deg-val{grid-area:val;font-size:23px;font-weight:800;color:var(--green-900,#1E4E37);text-align:right;line-height:1;}
 .deg-n.alerta .deg-val{color:#8A3327;}
 .deg-sub{grid-area:sub;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--slate);min-width:0;}
 .deg-sub > span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.deg-tag{font-size:9px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--green-700);background:var(--green-50,#F2F8F4);border:1px solid #DCEAE1;border-radius:5px;padding:1px 6px;flex:none;}
+.deg-tag{font-size:9px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--green-700);background:var(--green-50,#F5F7F5);border:1px solid #E3E8E4;border-radius:5px;padding:1px 6px;flex:none;}
 .deg-n.alerta .deg-tag{color:#8A3327;background:#fff;border-color:#F0CFC8;}
 /* 06 · a assimetria */
 .as-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:2px 12px;margin-top:4px;}
@@ -1155,13 +1155,13 @@
 .as-k{font-size:12.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-2);}
 .as-c{display:flex;flex-direction:column;gap:1px;padding:9px 0;border-bottom:1px solid var(--line-2);}
 .as-c i{font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.3;}
-.as-s{font-size:12px;font-weight:800;color:var(--green-700,#15683E);}
+.as-s{font-size:12px;font-weight:800;color:var(--green-700,#276746);}
 .as-n{font-size:12px;font-weight:800;color:#8A3327;}
 .as-p{font-size:12px;font-weight:800;color:#8A6A00;}
 .lacuna{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;line-height:1.45;color:var(--slate);}
 .lacuna b{color:var(--ink);}
 .lacuna-p{margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--slate);}
-.base-nota a{color:var(--green-700,#15683E);font-weight:700;text-decoration:none;}
+.base-nota a{color:var(--green-700,#276746);font-weight:700;text-decoration:none;}
 .base-nota a:hover{text-decoration:underline;}
 @media (max-width: 1100px){
   .g-inc{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -1218,7 +1218,7 @@
   <div class="capa">
     <div class="capa-in">
       <div class="brand">
-        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4E2F" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#21583D" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
         <div>
           <div class="title-row"><h1>Quem Faz e Para Quem</h1><span class="pill-dev">EM DESENVOLVIMENTO</span></div>
         </div>
@@ -1496,7 +1496,7 @@
   const tipoEspTxt = t => t ? titulo(t) : '';
   const taxaDe = ev => null;  // projeto não tem lista de participantes
   const NOME_TIPO = { 'EVENTO':'eventos', 'CURSO':'cursos', 'PROJETO':'projetos', 'PRESTAÇÃO DE SERVIÇOS':'prestações de serviço', 'PRODUTO':'produtos', 'PROGRAMA':'programas', 'OUTRO':'outras' };
-  const COR_TIPO = { 'PROJETO':'#15683E', 'EVENTO':'#22965A', 'CURSO':'#7CC59C', 'PRESTAÇÃO DE SERVIÇOS':'#4E7D96', 'PRODUTO':'#C9A227', 'PROGRAMA':'#0C3B24', 'OUTRO':'#C7D3CD' };
+  const COR_TIPO = { 'PROJETO':'#276746', 'EVENTO':'#429269', 'CURSO':'#93C0A6', 'PRESTAÇÃO DE SERVIÇOS':'#4E7D96', 'PRODUTO':'#C9A227', 'PROGRAMA':'#1E4E37', 'OUTRO':'#C7D3CD' };
   const ORDEM_TIPO = ['PROJETO','EVENTO','CURSO','PRESTAÇÃO DE SERVIÇOS','PRODUTO','PROGRAMA','OUTRO'];
   let TIPOS_DE = {};          // código → tipo, de todas as ações do painel
   let ACAO_DE = {};           // código → ação (para abrir o detalhe)
@@ -1839,21 +1839,21 @@
     // As duas legendas moram no canto superior direito, empilhadas: é a única
     // faixa vertical livre em qualquer recorte.
     const cap=(y,txt,cor)=>`<text x="${W-padR}" y="${y}" text-anchor="end" font-size="15" font-weight="700" letter-spacing="1" fill="${cor}">${txt}</text>`;
-    let s=`<defs><pattern id="hachura" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#F4F8F6"/><rect width="3.4" height="8" fill="#DDE8E2"/></pattern></defs>`;
+    let s=`<defs><pattern id="hachura" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#F6F8F7"/><rect width="3.4" height="8" fill="#E1E6E4"/></pattern></defs>`;
     s+=cap(16,'PARTICIPAÇÕES REGISTRADAS','#A0885F');
     s+=cap(33,'EVENTOS REALIZADOS','#7D8F87');
 
     // chão
-    s+=`<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#DCE4E0" stroke-width="2"/>`;
+    s+=`<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#DDE3E0" stroke-width="2"/>`;
 
     // as barras entram ANTES da linha para ficarem por baixo dela
     serie.forEach((p,i)=>{
       const sel=p.ano===anoSel, parcial=p.ano===DADOS.anoParcial;
       const h=hEv(p.eventos), yt=BASE-h;
-      const fill = parcial ? 'url(#hachura)' : (sel ? '#15683E' : '#CFE5D8');
-      s+=`<rect x="${(x(i)-bw/2).toFixed(1)}" y="${yt.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="8" fill="${fill}"${parcial?' stroke="#DDE8E2" stroke-width="1.5"':''}><title>${p.ano}: ${fmt(p.eventos)} projetos</title></rect>`;
+      const fill = parcial ? 'url(#hachura)' : (sel ? '#276746' : '#DBE1DE');
+      s+=`<rect x="${(x(i)-bw/2).toFixed(1)}" y="${yt.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="8" fill="${fill}"${parcial?' stroke="#E1E6E4" stroke-width="1.5"':''}><title>${p.ano}: ${fmt(p.eventos)} projetos</title></rect>`;
       const dentro = h>32;
-      s+=`<text x="${x(i).toFixed(1)}" y="${(dentro? yt+24 : yt-9).toFixed(1)}" text-anchor="middle" font-size="${sel?25:21}" font-weight="700" fill="${parcial?'#5F6E68':(sel&&dentro?'#fff':'#0F4E2F')}">${fmt(p.eventos)}</text>`;
+      s+=`<text x="${x(i).toFixed(1)}" y="${(dentro? yt+24 : yt-9).toFixed(1)}" text-anchor="middle" font-size="${sel?25:21}" font-weight="700" fill="${parcial?'#5F6E68':(sel&&dentro?'#fff':'#21583D')}">${fmt(p.eventos)}</text>`;
     });
 
     // a linha por cima
@@ -1872,7 +1872,7 @@
     // eixo de anos
     serie.forEach((p,i)=>{
       const sel=p.ano===anoSel, parcial=p.ano===DADOS.anoParcial;
-      s+=`<text x="${x(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${sel?18:17}" font-weight="${sel?700:600}" fill="${sel?'#0C3B24':'#5F6E68'}">${p.ano}</text>`;
+      s+=`<text x="${x(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${sel?18:17}" font-weight="${sel?700:600}" fill="${sel?'#1E4E37':'#5F6E68'}">${p.ano}</text>`;
       if (parcial) s+=`<text x="${x(i).toFixed(1)}" y="${Y_ANO+16}" text-anchor="middle" font-size="14" font-weight="600" fill="#7D8F87">parcial</text>`;
     });
     svg.innerHTML=s;
@@ -1905,26 +1905,26 @@
     const n = serie.length, faixa = (W - padL - padR) / n, cx = i => padL + faixa * (i + 0.5);
     const y = v => (v / max) * (BASE - TOPO);
     $('serie-leg').innerHTML = `<span><span class="sq" style="background:var(--green-700)"></span>cadastrados no ano</span>`
-      + (DADOS.anoParcial ? `<span><span class="sq" style="background:#9ED3B5"></span>em execução no ano</span>` : '');
+      + (DADOS.anoParcial ? `<span><span class="sq" style="background:#B6CCC0"></span>em execução no ano</span>` : '');
     setText('serie-metodo', 'Em cada ano, duas barras: a escura conta os projetos pelo ano do CADASTRO, o do código; a clara, os projetos EM EXECUÇÃO naquele ano — vigência cruzando o ano, cadastrados em qualquer ano. A clara é o estoque de projetos vivos. Os recortes de campus, área, público e ODS valem para a série toda.');
-    let s = `<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#DCE4E0" stroke-width="2"/>`;
+    let s = `<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#DDE3E0" stroke-width="2"/>`;
     serie.forEach((p, i) => {
       const on = p.ano === d.ano, dupla = p.exec != null;
       const bw = Math.min(64, faixa * (dupla ? 0.3 : 0.46));
       const barra = (x, v, cor, rot, destaque) => {
         const h = y(v);
         let t = `<rect x="${(x - bw/2).toFixed(1)}" y="${(BASE-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h, v ? 2 : 0).toFixed(1)}" rx="5" fill="${cor}"><title>${p.ano}: ${plural(v,'projeto','projetos')} ${rot}</title></rect>`;
-        t += `<text x="${x.toFixed(1)}" y="${(BASE-h-8).toFixed(1)}" text-anchor="middle" font-size="${destaque?20:16}" font-weight="700" fill="${destaque?'#0C3B24':'#5F6E68'}">${fmt(v)}</text>`;
+        t += `<text x="${x.toFixed(1)}" y="${(BASE-h-8).toFixed(1)}" text-anchor="middle" font-size="${destaque?20:16}" font-weight="700" fill="${destaque?'#1E4E37':'#5F6E68'}">${fmt(v)}</text>`;
         return t;
       };
       if (dupla){
         const gap = bw * 0.6;
-        s += barra(cx(i) - gap, p.cadastrados, on && d.modo==='cad' ? '#15683E' : '#5E9C7B', 'cadastrados', on && d.modo==='cad');
-        s += barra(cx(i) + gap, p.exec, on && d.modo==='exec' ? '#7CC59C' : '#C7E2D3', 'em execução', on && d.modo==='exec');
+        s += barra(cx(i) - gap, p.cadastrados, on && d.modo==='cad' ? '#276746' : '#5E9C7B', 'cadastrados', on && d.modo==='cad');
+        s += barra(cx(i) + gap, p.exec, on && d.modo==='exec' ? '#93C0A6' : '#D1DFD8', 'em execução', on && d.modo==='exec');
       } else {
-        s += barra(cx(i), p.cadastrados, on ? '#15683E' : '#CFE5D8', 'cadastrados', on);
+        s += barra(cx(i), p.cadastrados, on ? '#276746' : '#DBE1DE', 'cadastrados', on);
       }
-      s += `<text x="${cx(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${on?17:16}" font-weight="${on?700:600}" fill="${on?'#0C3B24':'#5F6E68'}">${p.ano}</text>`;
+      s += `<text x="${cx(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${on?17:16}" font-weight="${on?700:600}" fill="${on?'#1E4E37':'#5F6E68'}">${p.ano}</text>`;
       if (p.ano === DADOS.anoParcial) s += `<text x="${cx(i).toFixed(1)}" y="${Y_SUB}" text-anchor="middle" font-size="13" font-weight="600" fill="#7D8F87">em andamento</text>`;
     });
     svg.innerHTML = s;
@@ -1935,7 +1935,7 @@
     const body = $('qp-body');
     setText('note-02', 'O projeto não tem lista de participantes no SIGAA: quem aparece aqui é quem o conduz. Membros de equipe vêm da tela “Selecionar Membros da Ação”.<br><br>“Técnicos” é a categoria que o SIGAA chama de <strong>Servidor/TAE</strong>.');
     if (!ev.total){ body.innerHTML = '<div class="empty">Sem projetos no recorte.</div>'; setText('qp-base',''); setText('qp-metodo',''); return; }
-    const e = ev.equipe, CORES = ['#7CC59C', '#22965A', '#15683E', '#0C3B24'];
+    const e = ev.equipe, CORES = ['#93C0A6', '#429269', '#276746', '#1E4E37'];
     body.innerHTML = `<div class="eq-topo"><b class="num">${fmt(e.mediana)}</b><span>pessoas por projeto (mediana) · a maior equipe tem ${fmt(e.maior)}</span></div>`
       + '<div class="pirulito">'
       + e.faixas.map((f, i) => { const pc = ev.total ? f.n / ev.total * 100 : 0;
@@ -1957,7 +1957,7 @@
   function renderSituacao(ev){
     const el = $('sit-body');
     if (!ev.total){ el.innerHTML = '<div class="empty">Sem projetos no recorte.</div>'; return; }
-    const s = ev.situacao, cats = [['execucao','Em execução','#15683E','#fff'],['concluida','Concluído','#9ED3B5','#0C3B24']];
+    const s = ev.situacao, cats = [['execucao','Em execução','#276746','#fff'],['concluida','Concluído','#B6CCC0','#1E4E37']];
     el.innerHTML = `<div class="fmt-barra">${cats.filter(c=>s[c[0]]).map(c=>{ const pc=s[c[0]]/ev.total*100; return `<div style="width:${pc.toFixed(1)}%;background:${c[2]};color:${c[3]}">${pc>=12?'<span>'+pctBR(pc)+'</span>':''}</div>`; }).join('')}</div>`
       + `<div class="fmt-lista">${cats.map(c=>`<div class="fmt-linha"><span class="sq" style="background:${c[2]}"></span><span class="nm">${c[1]}<i>${pctBR(s[c[0]]/ev.total*100)} dos projetos</i></span><span class="qt num">${plural(s[c[0]],'projeto','projetos')}</span></div>`).join('')}</div>`;
     cortarRotulosQueNaoCabem(el);
@@ -1990,7 +1990,7 @@
     const progs = {}; d.dentro.forEach(a => (PROGRAMA_DE[a.cod] || []).forEach(p => { progs[p] = (progs[p] || 0) + 1; }));
     const lista = Object.entries(progs).sort((x, y) => y[1] - x[1]).slice(0, 4);
     el.innerHTML = `<div class="vinc-topo"><b class="num">${pctBR(pc)}</b><span>${fmt(n)} de ${plural(ev.total, 'projeto faz', 'projetos fazem')} parte de algum programa</span></div>`
-      + `<div class="fmt-barra"><div style="width:${pc.toFixed(1)}%;background:#0C3B24;color:#fff">${pc >= 12 ? '<span>' + pctBR(pc) + '</span>' : ''}</div><div style="width:${(100 - pc).toFixed(1)}%;background:#DCE4E0;color:#3F4F49">${100 - pc >= 12 ? '<span>isolados ' + pctBR(100 - pc) + '</span>' : ''}</div></div>`
+      + `<div class="fmt-barra"><div style="width:${pc.toFixed(1)}%;background:#1E4E37;color:#fff">${pc >= 12 ? '<span>' + pctBR(pc) + '</span>' : ''}</div><div style="width:${(100 - pc).toFixed(1)}%;background:#DDE3E0;color:#43544E">${100 - pc >= 12 ? '<span>isolados ' + pctBR(100 - pc) + '</span>' : ''}</div></div>`
       + (lista.length ? `<div class="vinc-nums">${lista.slice(0, 3).map(([p, k]) => { const a = ACAO_DE[p]; return `<div title="${esc(a ? a.tit : p)}"><b class="num">${fmt(k)}</b><span>${esc(p)} · ${esc(a ? a.tit.slice(0, 40) + (a.tit.length > 40 ? '…' : '') : '')}</span></div>`; }).join('')}</div>` : '')
       + `<div class="vinc-avulsa">O resto é <b>projeto isolado</b>, como a definição permite. A lista vem da tela de cada programa no SIGAA ("Ações Vinculadas ao PROGRAMA").</div>`;
     cortarRotulosQueNaoCabem(el);
@@ -2061,7 +2061,7 @@
     setText('def-base', `Total: ${plural(ev.total,'projeto','projetos')} ${d.modo==='exec'?'em execução em':'cadastrados em'} ${d.ano}${temRecorte()?' no recorte':''}. Verde = presente em 95% ou mais; âmbar = presente, mas não em todos. Tela do SIGAA lida para ${fmt(pu.lidos)} deles.`);
 
     const F = ev.fin, nF = ev.total, B = ev.bolsas;
-    const cats = [['E','Recurso externo','#15683E','#fff'],['IE','Interno e externo','#2E9F64','#fff'],['I','Recurso interno','#7CC59C','#0C3B24'],['A','Autofinanciado','#DCE4E0','#3F4F49'],['ni','Não informado','#F0F3F1','#566761']];
+    const cats = [['E','Recurso externo','#276746','#fff'],['IE','Interno e externo','#469C6F','#fff'],['I','Recurso interno','#93C0A6','#1E4E37'],['A','Autofinanciado','#DDE3E0','#43544E'],['ni','Não informado','#F0F3F1','#566761']];
     $('fin-body').innerHTML = `<div class="def-big"><b class="num">${pctBR(F.A/nF*100)}</b><span>autofinanciados · ${fmt(F.A)} de ${plural(nF,'projeto','projetos')}</span></div>`
       + `<div class="fmt-barra">${cats.filter(c=>F[c[0]]>0).map(c=>{ const pc=F[c[0]]/nF*100; return `<div style="width:${pc.toFixed(1)}%;background:${c[2]};color:${c[3]}">${pc>=12?'<span>'+pctBR(pc)+'</span>':''}</div>`; }).join('')}</div>`
       + `<div class="faixa-leg">${cats.filter(c=>F[c[0]]>0).map(c=>`<span><span class="sq" style="background:${c[2]}"></span>${c[1]} ${fmt(F[c[0]])}</span>`).join('')}</div>`
@@ -2101,11 +2101,11 @@
     ['pcd', 'PcD', 'pessoas com deficiência'],
   ];
   const PD_INGRESSO = [
-    ['renda', 'Cota de renda', '#15683E'],
-    ['ep', 'Cota de escola pública', '#9ED3B5'],
-    ['ampla', 'Ampla concorrência', '#9ED3B5'],
-    ['forma_para', 'Forma Pará', '#9ED3B5'],
-    ['pse', 'Processo Seletivo Especial', '#9ED3B5'],
+    ['renda', 'Cota de renda', '#276746'],
+    ['ep', 'Cota de escola pública', '#B6CCC0'],
+    ['ampla', 'Ampla concorrência', '#B6CCC0'],
+    ['forma_para', 'Forma Pará', '#B6CCC0'],
+    ['pse', 'Processo Seletivo Especial', '#B6CCC0'],
     // "Outros" junta seleção específica (e programas especiais, Promover) com
     // "sem registro" — pedido de 15/11/2026, para o cartão ficar mais baixo.
     // As duas classes seguem separadas no perfil-equipes.json.
@@ -2253,7 +2253,7 @@
     // A barra mede FATIA DO TOTAL, como as do cartão ao lado: a contagem fica
     // na coluna "Coord." e o percentual na coluna "%", nessa ordem — primeiro
     // quantos, depois quanto é isso do todo.
-    const CORES = ['#7CC59C', '#22965A', '#15683E'];
+    const CORES = ['#93C0A6', '#429269', '#276746'];
     const TICKS = [0, 20, 40, 60, 80, 100];
     corpo.innerHTML = '<div class="pirulito">'
       + c.faixas.map((f, i) => {
@@ -2290,13 +2290,13 @@
     const faixa = (largura, cor, tinta, texto) => largura <= 0.0001 ? ''
       : `<div style="width:${largura.toFixed(1)}%;background:${cor};color:${tinta}${largura >= 7 ? '' : ';padding:0'}">${largura >= 7 ? '<span>'+texto+'</span>' : ''}</div>`;
     $('qc-conc').innerHTML = `<div class="conc-barra">`
-      + faixa(pD, '#15683E', '#fff', pctBR(pD))
-      + faixa(pT, '#7CC59C', '#0C3B24', pctBR(pT))
-      + faixa(pN, '#E4EBE7', '#566761', pctBR(pN))
+      + faixa(pD, '#276746', '#fff', pctBR(pD))
+      + faixa(pT, '#93C0A6', '#1E4E37', pctBR(pT))
+      + faixa(pN, '#E6EAE8', '#566761', pctBR(pN))
       + `</div>`
-      + `<div class="faixa-leg"><span><span class="sq" style="background:#15683E"></span>Docentes ${fmt(v.docente)} <i>(${pctBR(pD)})</i></span>`
-      + `<span><span class="sq" style="background:#7CC59C"></span>Técnicos ${fmt(v.tecnico)} <i>(${pctBR(pT)})</i></span>`
-      + (v.naoIdent ? `<span><span class="sq" style="background:#E4EBE7"></span>Não identificados ${fmt(v.naoIdent)} <i>(${pctBR(pN)})</i></span>` : '')
+      + `<div class="faixa-leg"><span><span class="sq" style="background:#276746"></span>Docentes ${fmt(v.docente)} <i>(${pctBR(pD)})</i></span>`
+      + `<span><span class="sq" style="background:#93C0A6"></span>Técnicos ${fmt(v.tecnico)} <i>(${pctBR(pT)})</i></span>`
+      + (v.naoIdent ? `<span><span class="sq" style="background:#E6EAE8"></span>Não identificados ${fmt(v.naoIdent)} <i>(${pctBR(pN)})</i></span>` : '')
       + `</div>`;
     cortarRotulosQueNaoCabem($('qc-conc'));
     setText('qc-conc-metodo', `Vínculo de quem coordena, conferido NOME a NOME contra as duas bases do RH da UFRA — docentes e técnicos (TAE). Conta PESSOAS: ${plural(v.docente,'docente','docentes')}, ${plural(v.tecnico,'técnico','técnicos')}`
@@ -2336,8 +2336,8 @@
         <div class="gen-m" style="width:${pm.toFixed(1)}%"><span>${pctBR(pm)}</span></div>
       </div>
       <div class="gen-leg">
-        <span><span class="sq" style="background:#15683E"></span>${SX_F}Mulheres ${fmt(g.f)} <i>(${pctBR(pf)})</i></span>
-        <span><span class="sq" style="background:#7CC59C"></span>${SX_M}Homens ${fmt(g.m)} <i>(${pctBR(pm)})</i></span>
+        <span><span class="sq" style="background:#276746"></span>${SX_F}Mulheres ${fmt(g.f)} <i>(${pctBR(pf)})</i></span>
+        <span><span class="sq" style="background:#93C0A6"></span>${SX_M}Homens ${fmt(g.m)} <i>(${pctBR(pm)})</i></span>
       </div>`;
     cortarRotulosQueNaoCabem(b);
     setText('qg-base', `· Total: ${plural(g.classificados,'registro','registros')}`);
@@ -2354,7 +2354,7 @@
     setText('qm-metodo', ev.mem.total ? `${fmt(ev.mem.total)} registros em “Membro de Equipe Organizadora” nos ${plural(ev.total,'projeto','projetos')}` : '—');
     if (!ev.mem.total){ setText('qm-total','—'); qm.innerHTML='<div class="empty">Sem equipe cadastrada para os recortes selecionados.</div>'; return; }
     setText('qm-total', `Distribuição de ${fmt(ev.mem.total)} registros de equipe`);
-    const cats=[['Discentes',ev.mem.dis,'#15683E'],['Docentes',ev.mem.doc,'#22965A'],['Técnicos',ev.mem.serv,'#7CC59C'],['Externos',ev.mem.ext,'#C9A227']];
+    const cats=[['Discentes',ev.mem.dis,'#276746'],['Docentes',ev.mem.doc,'#429269'],['Técnicos',ev.mem.serv,'#93C0A6'],['Externos',ev.mem.ext,'#C9A227']];
     // COLUNAS com eixo de 0 a 100%: a altura da coluna e a propria fatia, e o
     // eixo diz de quanto. Sem o eixo, "76,1%" seria so um texto ao lado de um
     // retangulo de tamanho arbitrario.
@@ -2468,7 +2468,7 @@
   // gráfico, seria um confete: cortamos nos 6 maiores e somamos o resto em
   // "Outros", dizendo no rodapé quantos tipos foram somados — senão o corte
   // vira apagamento.
-  const CORES_TIPO = ['#0C3B24','#0E492C','#125B37','#176D41','#1B7A48','#208F56','#2E9F64','#41AB74','#56B886','#6CC397','#83CFA9','#9BDABA','#B4E4CB'];
+  const CORES_TIPO = ['#1E4E37','#20563B','#235C40','#306A4C','#357755','#3F8B64','#469C6F','#67A585','#7BB296','#8EBDA5','#ACC6B9','#BED1C7','#CEDDD5'];
   const COR_OUTROS = '#C7D3CD'; // cinza: "Outros" não é um tipo, é o resto.
   // Corte em 13. O teste é um só: "Outros" não pode ser a maior fatia, senão o
   // gráfico diz que o evento mais comum da UFRA é "outro". Em 2025 (437
@@ -2782,9 +2782,9 @@
       + '<span><span class="dot"></span>Demais munic\u00edpios com projeto</span>'
       + '</span>';
     $('geo-leg').innerHTML = terrModo==='mun'
-      ? '<span class="ri-escala"><b>menos</b><i style="background:#EFF2F0;box-shadow:inset 0 0 0 1px var(--line)"></i><i style="background:#C7E2D3"></i><i style="background:#9BCFB2"></i><i style="background:#6DB78F"></i><i style="background:#3F9A6A"></i><b>mais projetos por munic\u00edpio</b></span>'
+      ? '<span class="ri-escala"><b>menos</b><i style="background:#EFF2F0;box-shadow:inset 0 0 0 1px var(--line)"></i><i style="background:#D1DFD8"></i><i style="background:#B2C9BC"></i><i style="background:#7EB497"></i><i style="background:#459A6D"></i><b>mais projetos por munic\u00edpio</b></span>'
         + MARCAS
-      : '<span class="ri-escala"><b>menos</b><i style="background:#F2F6F4;box-shadow:inset 0 0 0 1px var(--line)"></i><i style="background:#DCEBE2"></i><i style="background:#B9DAC6"></i><i style="background:#8FC4A6"></i><i style="background:#56A47C"></i><b>mais projetos por regi\u00e3o</b></span>'
+      : '<span class="ri-escala"><b>menos</b><i style="background:#F3F6F4;box-shadow:inset 0 0 0 1px var(--line)"></i><i style="background:#E4E9E6"></i><i style="background:#C5D7CC"></i><i style="background:#A3BFAF"></i><i style="background:#61A281"></i><b>mais projetos por regi\u00e3o</b></span>'
         + MARCAS;
     if (typeof MAPA_RI !== 'undefined'){
       const svg=$('paramap'); svg.setAttribute('viewBox', MAPA_RI.viewBox);
@@ -2858,7 +2858,7 @@
     const corpo = (sedes.length || alem.length)
       ? coluna('Nas sedes', sedes.length, sedes.length ? sedes.map(linha).join('') : '<div class="empty">Nenhuma sede no recorte.</div>', 'var(--green-700)')
         + '<div class="mun-divisor" aria-hidden="true"></div>'
-        + coluna('Além das sedes', alem.length, alem.length ? alemVis.map(linha).join('') : '<div class="empty">Nenhum município além das sedes.</div>', '#9ED3B5')
+        + coluna('Além das sedes', alem.length, alem.length ? alemVis.map(linha).join('') : '<div class="empty">Nenhum município além das sedes.</div>', '#B6CCC0')
       : '';
     $('mun-rows').innerHTML = corpo || '<div class="empty">Nenhum munic\u00edpio encontrado.</div>';
     setText('mun-resto', resto > 0 ? `${plural(resto,'outro munic\u00edpio','outros munic\u00edpios')} \u00b7 ${plural(alem.slice(LIMITE).reduce((a,m)=>a+m.eventos,0),'projeto','projetos')}` : '');
@@ -3061,15 +3061,15 @@
     ['pcd', 'PcD', 'pessoas com deficiência'],
   ];
   const INGRESSO = [
-    ['renda', 'Cota de renda', '#15683E'],
-    ['ep', 'Cota de escola pública', '#9ED3B5'],
-    ['ampla', 'Ampla concorrência', '#9ED3B5'],
-    ['forma_para', 'Forma Pará', '#9ED3B5'],
-    ['pse', 'Processo Seletivo Especial', '#9ED3B5'],
+    ['renda', 'Cota de renda', '#276746'],
+    ['ep', 'Cota de escola pública', '#B6CCC0'],
+    ['ampla', 'Ampla concorrência', '#B6CCC0'],
+    ['forma_para', 'Forma Pará', '#B6CCC0'],
+    ['pse', 'Processo Seletivo Especial', '#B6CCC0'],
     ['outros', 'Outros', '#C7D3CD'],
   ];
   const OUTROS_ING = ['especifico', 'sem_registro'];
-  const RACAS = [['Preta', '#15683E'], ['Parda', '#7CC59C'], ['Branca', '#DCE4E0'], ['Amarela', '#C9A227'], ['Indígena', '#4E7D96'], ['Não informado', '#F0F3F1']];
+  const RACAS = [['Preta', '#276746'], ['Parda', '#93C0A6'], ['Branca', '#DDE3E0'], ['Amarela', '#C9A227'], ['Indígena', '#4E7D96'], ['Não informado', '#F0F3F1']];
 
   let COORD = null;   // coordenacao.json, carregado à parte (como em Quem Conduz)
   (async () => {
@@ -3280,27 +3280,27 @@
     const serie = d.serie, max = Math.max(1, ...serie.map(x => x.n));
     const nA = serie.length, faixa = (W - padL - padR) / nA, cx = i => padL + faixa * (i + 0.5);
     const bw = Math.min(58, faixa * 0.46);
-    let s = `<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#DCE4E0" stroke-width="2"/>`;
+    let s = `<line x1="${padL}" y1="${BASE}" x2="${W-padR}" y2="${BASE}" stroke="#DDE3E0" stroke-width="2"/>`;
     serie.forEach((x, i) => {
       const on = x.ano === d.ano, h = (x.n / max) * (BASE - TOPO);
-      s += `<rect x="${(cx(i) - bw/2).toFixed(1)}" y="${(BASE - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h, x.n ? 2 : 0).toFixed(1)}" rx="5" fill="${on ? '#15683E' : '#CFE5D8'}"><title>${x.ano}: ${plural(x.n, 'estudante', 'estudantes')}</title></rect>`;
-      s += `<text x="${cx(i).toFixed(1)}" y="${(BASE - h - 8).toFixed(1)}" text-anchor="middle" font-size="${on?20:16}" font-weight="700" fill="${on?'#0C3B24':'#5F6E68'}">${fmt(x.n)}</text>`;
-      s += `<text x="${cx(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${on?17:16}" font-weight="${on?700:600}" fill="${on?'#0C3B24':'#5F6E68'}">${x.ano}</text>`;
+      s += `<rect x="${(cx(i) - bw/2).toFixed(1)}" y="${(BASE - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h, x.n ? 2 : 0).toFixed(1)}" rx="5" fill="${on ? '#276746' : '#DBE1DE'}"><title>${x.ano}: ${plural(x.n, 'estudante', 'estudantes')}</title></rect>`;
+      s += `<text x="${cx(i).toFixed(1)}" y="${(BASE - h - 8).toFixed(1)}" text-anchor="middle" font-size="${on?20:16}" font-weight="700" fill="${on?'#1E4E37':'#5F6E68'}">${fmt(x.n)}</text>`;
+      s += `<text x="${cx(i).toFixed(1)}" y="${Y_ANO}" text-anchor="middle" font-size="${on?17:16}" font-weight="${on?700:600}" fill="${on?'#1E4E37':'#5F6E68'}">${x.ano}</text>`;
       if (x.ano === DADOS.anoParcial) s += `<text x="${cx(i).toFixed(1)}" y="${Y_SUB}" text-anchor="middle" font-size="13" font-weight="600" fill="#7D8F87">em andamento</text>`;
     });
     svg.innerHTML = s;
-    $('serie-leg').innerHTML = '<span><span class="sq" style="background:#15683E"></span>estudantes distintos na equipe executora</span>';
+    $('serie-leg').innerHTML = '<span><span class="sq" style="background:#276746"></span>estudantes distintos na equipe executora</span>';
     setText('serie-metodo', 'São os estudantes que EXECUTAM a extensão: estão na equipe da ação, não na plateia. Quem apenas assistiu ou recebeu a ação NÃO entra aqui — isso é a seção \"Para quem\". Nem toda pessoa que o SIGAA lista como membro executa: OUVINTE e EXPOSITOR ficam fora, porque a tela de membros mistura plateia com execução (em 2025 eram 425 ouvintes e 826 expositores entre os registros de discente). Cada barra conta as pessoas, não os registros: quem esteve em cinco equipes conta uma vez. Soma todas as modalidades, e a pós-graduação fica fora — o denominador do indicador é a população de graduação. A série não acompanha os recortes da página: o perfil é anual e da UFRA inteira.');
 
     // a equipe: pessoas distintas (estudantes e coordenação) e registros por categoria
     const t = d.t, m = t.mem, p = d.perfil;
-    const cats = [['dis', 'Discentes', '#15683E'], ['doc', 'Docentes', '#2E9F64'], ['serv', 'Técnicos', '#7CC59C'], ['ext', 'Externos', '#C9A227']];
+    const cats = [['dis', 'Discentes', '#276746'], ['doc', 'Docentes', '#469C6F'], ['serv', 'Técnicos', '#93C0A6'], ['ext', 'Externos', '#C9A227']];
     $('qf-pessoas').innerHTML = `<div class="qf-duo">`
       + `<div><b class="num">${p ? fmt(p.base) : '—'}</b><span>estudantes</span><i>pessoas distintas</i></div>`
       + `<div><b class="num">${d.co ? fmt(d.co.coordenadores) : '—'}</b><span>coordenações</span><i>pessoas distintas</i></div>`
       + `</div>`
       + `<div class="qf-sec">Registros de equipe no recorte</div>`
-      + `<div class="fmt-barra">${cats.filter(c => m[c[0]]).map(c => { const pc = m[c[0]] / m.total * 100; return `<div style="width:${pc.toFixed(1)}%;background:${c[2]};color:${c[0]==='serv'||c[0]==='ext'?'#0C3B24':'#fff'}">${pc >= 12 ? '<span>' + pctBR(pc) + '</span>' : ''}</div>`; }).join('')}</div>`
+      + `<div class="fmt-barra">${cats.filter(c => m[c[0]]).map(c => { const pc = m[c[0]] / m.total * 100; return `<div style="width:${pc.toFixed(1)}%;background:${c[2]};color:${c[0]==='serv'||c[0]==='ext'?'#1E4E37':'#fff'}">${pc >= 12 ? '<span>' + pctBR(pc) + '</span>' : ''}</div>`; }).join('')}</div>`
       + `<div class="faixa-leg">${cats.filter(c => m[c[0]]).map(c => `<span><span class="sq" style="background:${c[2]}"></span>${c[1]} ${fmt(m[c[0]])}</span>`).join('')}</div>`
       + `<div class="qf-nota"><b class="num">${fmt(m.total)}</b> registros ao todo: a mesma pessoa conta em cada ação de que participa. Por isso os registros de discentes (${fmt(m.dis)}) são mais que os estudantes distintos${p ? ' (' + fmt(p.base) + ')' : ''}.</div>`;
     cortarRotulosQueNaoCabem($('qf-pessoas'));
@@ -3349,7 +3349,7 @@
       + `<div><b class="num">${totAc ? pctBR((ac.F || 0) / totAc * 100) : '—'}</b><span>ações por mulheres</span><i>${fmt(ac.F || 0)} de ${fmt(totAc)}</i></div>`
       + `</div>`
       + `<div class="qf-sec">Cor/raça de quem coordena</div>`
-      + `<div class="fmt-barra">${RACAS.filter(([k]) => raca[k]).map(([k, cor]) => { const pc = raca[k] / totR * 100; return `<div style="width:${pc.toFixed(1)}%;background:${cor};color:${k === 'Preta' || k === 'Indígena' ? '#fff' : '#0C3B24'}">${pc >= 12 ? '<span>' + pctBR(pc) + '</span>' : ''}</div>`; }).join('')}</div>`
+      + `<div class="fmt-barra">${RACAS.filter(([k]) => raca[k]).map(([k, cor]) => { const pc = raca[k] / totR * 100; return `<div style="width:${pc.toFixed(1)}%;background:${cor};color:${k === 'Preta' || k === 'Indígena' ? '#fff' : '#1E4E37'}">${pc >= 12 ? '<span>' + pctBR(pc) + '</span>' : ''}</div>`; }).join('')}</div>`
       + `<div class="faixa-leg">${RACAS.filter(([k]) => raca[k]).map(([k, cor]) => `<span><span class="sq" style="background:${cor}"></span>${k} ${fmt(raca[k])}</span>`).join('')}</div>`;
     cortarRotulosQueNaoCabem($('coord-resumo'));
   }
@@ -3425,7 +3425,7 @@
       $('part-body').innerHTML = `<div class="pf-aviso">As listas de participantes de ${d.ano} ainda não foram classificadas por CPF.</div>`;
       setText('part-sub', '—'); setText('part-foot', ''); return;
     }
-    const cats = [['dis', 'Discentes', '#15683E'], ['ext', 'Externos', '#C9A227'], ['doc', 'Docentes', '#2E9F64'], ['serv', 'Técnicos', '#7CC59C']];
+    const cats = [['dis', 'Discentes', '#276746'], ['ext', 'Externos', '#C9A227'], ['doc', 'Docentes', '#469C6F'], ['serv', 'Técnicos', '#93C0A6']];
     setText('part-sub', `${fmt(pt.total)} participações em ${plural(t.comLista, 'ação com lista', 'ações com lista')} · ${pctBR(t.comLista / d.filt.length * 100)} das ações do recorte`);
     $('part-body').innerHTML = `<div class="qf-duo">`
       // Estudantes primeiro, porque a barra logo abaixo começa por discentes: os
@@ -3434,7 +3434,7 @@
       + `<div><b class="num">${fmt(pt.dis)}</b><span>estudantes</span><i>${pctBR(pt.dis / pt.total * 100)} das participações</i></div>`
       + `<div><b class="num">${fmt(pt.ext)}</b><span>de fora da universidade</span><i>${pctBR(pt.ext / pt.total * 100)} das participações</i></div>`
       + `</div>`
-      + `<div class="fmt-barra">${cats.filter(c => pt[c[0]]).map(c => { const pc = pt[c[0]] / pt.total * 100; return `<div style="width:${pc.toFixed(1)}%;background:${c[2]};color:${c[0]==='dis'||c[0]==='doc'?'#fff':'#0C3B24'}">${pc >= 12 ? '<span>' + pctBR(pc) + '</span>' : ''}</div>`; }).join('')}</div>`
+      + `<div class="fmt-barra">${cats.filter(c => pt[c[0]]).map(c => { const pc = pt[c[0]] / pt.total * 100; return `<div style="width:${pc.toFixed(1)}%;background:${c[2]};color:${c[0]==='dis'||c[0]==='doc'?'#fff':'#1E4E37'}">${pc >= 12 ? '<span>' + pctBR(pc) + '</span>' : ''}</div>`; }).join('')}</div>`
       + `<div class="faixa-leg">${cats.filter(c => pt[c[0]]).map(c => `<span><span class="sq" style="background:${c[2]}"></span>${c[1]} ${fmt(pt[c[0]])}</span>`).join('')}</div>`;
     cortarRotulosQueNaoCabem($('part-body'));
     setText('part-foot', 'São participações, não pessoas: quem foi a três eventos conta três vezes. Contar pessoas diferentes exigiria guardar um código cifrado do CPF por ação — o SIGAA tem o dado, o painel ainda não o guarda.');
