@@ -1148,6 +1148,10 @@
      desaparece sobre o verde fechado. */
   #fpMapa circle.polo.tem{fill:var(--gold);}
   #fpMapa text.rot.tem{font-weight:700;}
+  /* Esmaecer, não esconder: o polo de fora do campus escolhido continua no
+     lugar — tirar pontos mudaria a forma do estado e enganaria o olho. */
+  #fpMapa [data-campus]{transition:opacity var(--cds-motion);}
+  #fpMapa.filtrado [data-campus].fora{opacity:.17;}
   .fp-marc{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:var(--slate);margin-top:9px;}
   .fp-marc i{width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #fff;flex:none;}
   .fp-marc b{color:var(--green-900);font-variant-numeric:tabular-nums;}
@@ -1209,17 +1213,26 @@
    largo, o SVG (viewBox 1620×980) encolhia pela altura e deixava centenas de
    pixels de branco nas laterais. A lista de ações é a única peça que rola por
    dentro; as quatro pequenas são leitura de relance. */
-.fp-grade{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.92fr) minmax(0,.98fr);grid-template-rows:auto auto minmax(0,1fr);gap:12px;align-items:stretch;}
+.fp-grade{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.82fr) minmax(0,1.06fr);grid-template-rows:auto minmax(0,1fr);gap:12px;align-items:stretch;}
 .fp-grade > .card{min-height:0;}
 /* As duas colunas altas vão de ponta a ponta: o mapa porque quanto mais
    altura, mais legível fica o nome dos polos, e a lista porque é ela que
    rola — toda linha a mais na tela é uma rolagem a menos. As quatro de
    leitura rápida se empilham no meio, cada uma do tamanho do seu conteúdo. */
-.fp-grade > .c-mapa{grid-column:1;grid-row:1 / span 3;display:flex;flex-direction:column;}
+.fp-grade > .c-mapa{grid-column:1;grid-row:1 / span 2;display:flex;flex-direction:column;}
+/* Os dois cartões baixos ficam LADO A LADO em cima. Empilhados numa coluna só,
+   ao lado de um mapa e de uma lista altos, sobravam 160px de vazio — e foi
+   para tapar esse vazio que o gráfico ficou alto demais. Barra que cresce com
+   o cartão deixa de ser medida e vira enfeite. */
 .fp-grade > .c-polos{grid-column:2;grid-row:1;}
-.fp-grade > .c-ano{grid-column:2;grid-row:2;}
-.fp-grade > .c-campus{grid-column:2;grid-row:3;display:flex;flex-direction:column;overflow:hidden;}
-.fp-grade > .c-lista{grid-column:3;grid-row:1 / span 3;display:flex;flex-direction:column;}
+.fp-grade > .c-ano{grid-column:3;grid-row:1;}
+/* E o cartão das ações toma a faixa inteira embaixo: assim as barras por
+   campus ganham coluna própria, em vez de comerem a altura da lista. */
+.fp-grade > .c-lista{grid-column:2 / span 2;grid-row:2;display:grid;grid-template-columns:minmax(0,218px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:16px;align-content:start;overflow:hidden;}
+.fp-grade > .c-lista > .head{grid-column:1 / span 2;}
+.fp-grade > .c-lista > .fp-lado{grid-column:1;grid-row:2;align-self:start;}
+.fp-grade > .c-lista > .fp-corpo{grid-column:2;grid-row:2;min-height:0;display:flex;flex-direction:column;}
+.fp-grade > .c-lista > .fp-corpo #fpAcoes{flex:1;min-height:0;overflow:auto;}
 /* Os três números do programa, lado a lado dentro do cartão. */
 /* O KPI DE POLOS: número, régua e ressalva — nessa ordem, porque é a ordem em
    que se lê. A régua não tem escala escrita: ela só compara o cheio com o todo. */
@@ -1232,23 +1245,42 @@
 .fp-kpi .k-pe{margin-top:8px;font-size:11.5px;line-height:1.45;color:var(--slate);}
 .fp-kpi .k-pe b{color:var(--cds-forest);font-weight:700;}
 
-/* AS COLUNAS POR ANO: altura proporcional ao maior ano, valor em cima, ano
-   embaixo. align-items:end faz a coluna crescer a partir da base, que é de onde
-   uma série temporal cresce. */
-.fp-colunas{display:flex;align-items:end;gap:8px;margin-top:10px;height:58px;}
-.fp-colunas .col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:4px;}
-.fp-colunas .col b{font-size:12.5px;font-weight:700;color:var(--cds-forest);line-height:1;}
-.fp-colunas .col i{width:100%;max-width:30px;border-radius:3px 3px 0 0;background:var(--cds-green);}
-.fp-colunas .col span{font-size:11px;font-weight:600;color:var(--slate);line-height:1;}
+/* O GRÁFICO POR ANO (10/12/2026) — é o mesmo desenho da série de Cursos, e de
+   propósito: duas páginas do mesmo site contando a mesma coisa (quantos por
+   ano) não podem usar duas linguagens. De lá vêm a barra arredondada, o verde
+   claro para os anos fechados, o verde cheio para o ano escolhido, a hachura
+   do ciclo em andamento com o "parcial" embaixo, e o chão de uma linha só.
+   A barra antiga era alta, quadrada e sem chão — crescia junto com o cartão. */
+#fpAno{width:100%;height:auto;display:block;margin-top:8px;font-family:var(--cds-font-ui);}
 
 /* AS BARRAS POR CAMPUS: nome à esquerda com largura fixa para os nomes
    alinharem, pista no meio, número à direita. Três colunas, não um amontoado. */
-.fp-barras{display:flex;flex-direction:column;gap:5px;margin-top:8px;flex:1;min-height:0;overflow:auto;}
-.fp-barras .bar{display:grid;grid-template-columns:92px minmax(0,1fr) 22px;align-items:center;gap:9px;}
+/* AS BARRAS POR CAMPUS, que agora são BOTÕES: cada uma filtra a lista de
+   baixo. Quatro colunas — nome, pista, ações, polos — com um cabeçalho de uma
+   linha, porque sem ele os dois números viram adivinhação. */
+.fp-barras-cab{display:grid;grid-template-columns:84px minmax(0,1fr) 24px 26px;align-items:end;gap:9px;margin-top:10px;padding:0 6px 4px;}
+.fp-barras-cab span,.fp-barras-cab b{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--slate);}
+.fp-barras-cab b{text-align:right;}
+.fp-barras{display:flex;flex-direction:column;gap:2px;}
+.fp-barras .bar{display:grid;grid-template-columns:84px minmax(0,1fr) 24px 26px;align-items:center;gap:9px;
+  width:100%;text-align:left;font-family:inherit;background:transparent;border:1px solid transparent;border-radius:6px;
+  padding:2px 6px;cursor:pointer;transition:background-color var(--cds-motion),border-color var(--cds-motion);}
+.fp-barras .bar:hover{background:color-mix(in srgb, var(--cds-green) 7%, transparent);}
+.fp-barras .bar:focus-visible{outline:2px solid var(--cds-green);outline-offset:1px;}
+/* A barra escolhida fica marcada pela MOLDURA e pelo fundo, não só pela cor da
+   pista: quem enxerga pouca cor também precisa ver qual está ligada. */
+.fp-barras .bar.on{background:color-mix(in srgb, var(--cds-green) 11%, transparent);border-color:color-mix(in srgb, var(--cds-green) 38%, transparent);}
 .fp-barras .b-rot{font-size:12px;line-height:1.25;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fp-barras .bar.on .b-rot{font-weight:700;color:var(--cds-forest);}
 .fp-barras .b-pista{height:9px;border-radius:4px;background:var(--line-2);overflow:hidden;}
-.fp-barras .b-pista i{display:block;height:100%;border-radius:4px;background:var(--cds-green);}
+.fp-barras .b-pista i{display:block;height:100%;border-radius:4px;background:var(--cds-green);transition:width var(--cds-motion);}
 .fp-barras .bar b{font-size:12px;font-weight:700;color:var(--cds-forest);text-align:right;}
+.fp-barras .bar em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--slate);text-align:right;}
+/* "Polo não identificado" não é campus: fica em cinza e sem contagem de polos,
+   para ninguém somar essa linha com as outras. */
+.fp-barras .bar.orfa .b-rot{color:var(--slate);font-weight:500;font-style:italic;}
+.fp-barras .bar.orfa .b-pista i{background:var(--slate);opacity:.45;}
+.fp-limpa{font-family:inherit;font-size:inherit;font-weight:700;color:var(--cds-green);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;}
 .fp-vazio{font-size:12px;color:var(--slate);margin-top:10px;}
 .g-pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-auto-rows:minmax(0,1fr);gap:14px;align-items:stretch;}
 .campi{display:flex;flex-wrap:wrap;gap:6px;}
@@ -1461,18 +1493,22 @@
 
         <div class="card c-ano">
           <div class="head"><div><div class="card-tt">Ações por ano</div><div class="card-sub">Somando todos os ciclos, sem depender do filtro</div></div></div>
-          <div class="fp-colunas" id="fpAno"></div>
-        </div>
-
-        <div class="card c-campus">
-          <div class="head"><div><div class="card-tt">Oferta por campus</div><div class="card-sub">Quem oferta os cursos dos polos</div></div></div>
-          <div class="fp-barras" id="fpCampus"></div>
+          <svg id="fpAno" viewBox="0 0 700 128" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ações do Forma Pará por ano"></svg>
         </div>
 
         <div class="card c-lista">
-          <div class="head"><div><div class="card-tt">As ações de extensão do programa</div><div class="card-sub" id="fpAcDesc">—</div></div></div>
-          <div class="fp-cap" id="fpAcCap">As ações, da mais recente para a mais antiga</div>
-          <div class="fp-acoes" id="fpAcoes"></div>
+          <div class="head"><div><div class="card-tt">As ações de extensão, por campus</div><div class="card-sub" id="fpAcDesc">—</div></div></div>
+          <!-- As barras por campus eram um cartão à parte até 10/12/2026. Elas
+               e a lista falavam da mesma coisa separadas: aqui a barra é o
+               CAMINHO para a lista, e não mais um número ao lado dela. -->
+          <div class="fp-lado">
+            <div class="fp-barras-cab"><span>Campus</span><span></span><b>Ações</b><b>Polos</b></div>
+            <div class="fp-barras" id="fpCampus" role="group" aria-label="Filtrar as ações por campus"></div>
+          </div>
+          <div class="fp-corpo">
+            <div class="fp-cap" id="fpAcCap">As ações, da mais recente para a mais antiga</div>
+            <div class="fp-acoes" id="fpAcoes"></div>
+          </div>
         </div>
     </section>
 
@@ -1693,6 +1729,71 @@
   // cartao do alcance, a fileira passou dos 800px e o mapa ia junto, cobrindo
   // metade da tela.
 
+  // O FILTRO POR CAMPUS mora fora da função que desenha, porque ele sobrevive
+  // a um redesenho: quem clicou em Belém continua em Belém.
+  let FP_CAMPUS = null, FP_REDESENHA = () => {};
+  // Um ouvinte só, no contêiner, em vez de um por barra: as barras são
+  // redesenhadas a cada clique, e ouvinte preso na barra morreria junto.
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('#fpCampus .bar');
+    if (!b) return;
+    const c = b.dataset.campus || '';
+    FP_CAMPUS = (FP_CAMPUS === c) ? null : c;   // clicar de novo no mesmo desliga
+    FP_REDESENHA();
+  });
+
+  // ───── O GRÁFICO DE AÇÕES POR ANO ─────
+  // Tirado da série de Cursos (renderEvolucao), encolhido: aqui há uma grandeza
+  // só, então some a linha de cima e o gráfico cabe em 128 de altura, contra
+  // 242 de lá. Tudo mais é igual de propósito — mesma barra arredondada, mesmo
+  // verde, mesma hachura de ciclo em andamento, mesmo chão.
+  const FP_ESCALA = 0.8;   // pixels de desenho por unidade do viewBox (régua de 10/11/2026)
+  function desenhaAnoFP(porAno){
+    const svg = $('fpAno'); if (!svg) return;
+    const serie = (porAno || []).map((x) => ({ ano: String(x[0]), n: +x[1] || 0 }));
+    const W = Math.max(380, Math.round((svg.clientWidth || 380) / FP_ESCALA));
+    svg.setAttribute('viewBox', '0 0 ' + W + ' 128');
+    if (!serie.length) { svg.innerHTML = '<text x="' + (W / 2) + '" y="64" text-anchor="middle" font-size="17" fill="#536B5F">Sem ações datadas.</text>'; return; }
+
+    const padL = 10, padR = 10, BASE = 84, ALT = 56, Y_ANO = 106;
+    const n = serie.length, slot = (W - padL - padR) / n;
+    const bw = Math.min(W * 0.115, slot * 0.56);
+    const topo = Math.max(1, ...serie.map((x) => x.n));
+    const x = (i) => padL + slot * i + slot / 2;
+    const parcialDe = (DADOS && DADOS.anoParcial) ? String(DADOS.anoParcial) : '';
+    // O ano em destaque é o ÚLTIMO FECHADO, não o maior nem o corrente: o ciclo
+    // em andamento ainda vai crescer, e pintá-lo de cheio sugeriria que acabou.
+    const fechados = serie.filter((p) => p.ano !== parcialDe);
+    const destaque = fechados.length ? fechados[fechados.length - 1].ano : '';
+
+    let g = '<defs><pattern id="fpHachura" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">'
+      + '<rect width="8" height="8" fill="#F7F8F5"/><rect width="3.4" height="8" fill="#E9EEE6"/></pattern></defs>';
+    g += '<line x1="' + padL + '" y1="' + BASE + '" x2="' + (W - padR) + '" y2="' + BASE + '" stroke="#DDD5C8" stroke-width="2"/>';
+
+    serie.forEach((p, i) => {
+      const sel = p.ano === destaque, parcial = p.ano === parcialDe;
+      // Piso de 7: ano com 1 ação precisa aparecer como barra, e não como risco.
+      const h = Math.max(7, p.n / topo * ALT), yt = BASE - h;
+      const fill = parcial ? 'url(#fpHachura)' : (sel ? '#2F6A54' : '#CFDDD5');
+      g += '<rect x="' + (x(i) - bw / 2).toFixed(1) + '" y="' + yt.toFixed(1) + '" width="' + bw.toFixed(1)
+        + '" height="' + h.toFixed(1) + '" rx="8" fill="' + fill + '"' + (parcial ? ' stroke="#E9EEE6" stroke-width="1.5"' : '')
+        + '><title>' + esc(p.ano) + ': ' + intBR(p.n) + ' ação(ões)</title></rect>';
+      // O número entra DENTRO da barra quando ela comporta; senão sobe para fora.
+      const dentro = h > 30;
+      g += '<text x="' + x(i).toFixed(1) + '" y="' + (dentro ? yt + 22 : yt - 8).toFixed(1) + '" text-anchor="middle" font-size="'
+        + (sel ? 23 : 20) + '" font-weight="700" fill="' + (parcial ? '#536B5F' : (sel && dentro ? '#fff' : '#1E5043')) + '">'
+        + intBR(p.n) + '</text>';
+    });
+
+    serie.forEach((p, i) => {
+      const sel = p.ano === destaque, parcial = p.ano === parcialDe;
+      g += '<text x="' + x(i).toFixed(1) + '" y="' + Y_ANO + '" text-anchor="middle" font-size="' + (sel ? 17 : 16)
+        + '" font-weight="' + (sel ? 700 : 600) + '" fill="' + (sel ? '#1E5043' : '#536B5F') + '">' + esc(p.ano) + '</text>';
+      if (parcial) g += '<text x="' + x(i).toFixed(1) + '" y="' + (Y_ANO + 15) + '" text-anchor="middle" font-size="13" font-weight="600" fill="#87998D">parcial</text>';
+    });
+    svg.innerHTML = g;
+  }
+
   function renderFormaPara(){
     const f = CURR.formaPara;
     if (!f || !$('fpAcoes')) return;
@@ -1719,39 +1820,49 @@
           + ((SING[x[0]] || [x[0].toLowerCase(), x[0].toLowerCase()])[x[1] === 1 ? 0 : 1])).join(' · ')
       : 'Nenhuma ação identificada');
 
-    // Colunas, e não cinco números numa linha (10/12/2026). A série é uma CURVA
-    // — 1, 3, 11, 12, 18 — e número escrito não mostra curva: obriga o leitor a
-    // comparar de cabeça. A coluna mostra de uma vez que 2026 é dezoito vezes
-    // 2022. Altura proporcional ao maior, valor em cima, ano embaixo.
-    const serieAno = (ac.porAno || []).map((x) => ({ ano: x[0], n: +x[1] || 0 }));
-    const topoAno = Math.max(1, ...serieAno.map((x) => x.n));
-    setHTML('fpAno', serieAno.length
-      ? serieAno.map((x) =>
-          '<div class="col"><b>' + intBR(x.n) + '</b>'
-          + '<i style="height:' + Math.max(3, x.n / topoAno * 100).toFixed(1) + '%"></i>'
-          + '<span>' + esc(x.ano) + '</span></div>').join('')
-      : '<div class="fp-vazio">Sem ações datadas</div>');
+    // O MESMO DESENHO DA SÉRIE DE CURSOS. A régua de 0,8 vem de lá: ela fixa o
+    // tamanho do texto do gráfico em pixels de desenho, para a letra não
+    // crescer junto com o cartão — quem acompanha a largura é o viewBox.
+    desenhaAnoFP(ac.porAno || []);
 
-    // A legenda do ponto fica no título da lista, e não numa quarta faixa: é
-    // uma frase curta e só faz sentido coladinha nas linhas que ela explica.
-    setHTML('fpAcCap', 'As ações, da mais recente para a mais antiga'
-      + ((ac.comSistema || 0) ? ' · <span style="color:var(--amber-ink)">●</span> amarrada a uma disciplina no SIGAA' : ''));
+    // A LISTA VIROU FUNÇÃO para o clique na barra poder repeti-la com outro
+    // filtro. Ela fecha sobre os dados desta passada; o clique chama
+    // FP_REDESENHA, que é só ela amarrada a esses dados.
+    const renderAcoesFP = (camposDaAcao) => {
+      const todas = ac.lista || [];
+      const vis = FP_CAMPUS
+        ? todas.filter((x) => (FP_CAMPUS === 'Polo não identificado'
+            ? !camposDaAcao(x).length
+            : camposDaAcao(x).includes(FP_CAMPUS)))
+        : todas;
 
-    setHTML('fpAcoes', (ac.lista || []).length
-      ? (ac.lista || []).map((x) => {
-          const onde = (x.polos || []).join(', ');
-          const tp = tipoDe(x), tipo = SING[tp] ? SING[tp][0] : tp.toLowerCase();
-          return '<div class="fa-row' + (x.sis ? ' sis' : '') + '" title="' + esc(x.titulo || '') + '">'
-            + '<i class="pin"></i>'
-            + '<div><div class="fa-tit">' + esc(x.titulo || '(sem título)') + '</div>'
-            + '<div class="fa-meta"><b>' + esc(x.codigo) + '</b>'
-            + (tipo ? ' · ' + esc(tipo) : '')
-            // O polo vem do texto; quando ninguém escreveu, dizer "não
-            // identificado" é mais honesto do que deixar a linha muda.
-            + ' · ' + (onde ? esc(onde) : 'polo não identificado')
-            + '</div></div></div>';
-        }).join('')
-      : '<div class="empty">Nenhuma ação do programa identificada.</div>');
+      // A legenda diz O QUE ESTÁ NA TELA. Com filtro ligado ela também é o
+      // caminho de volta: sem isso, quem clica fica preso num campus sem
+      // perceber que a lista encolheu.
+      setHTML('fpAcCap', (FP_CAMPUS
+          ? intBR(vis.length) + ' de ' + intBR(todas.length) + ' ações · <b>' + esc(FP_CAMPUS)
+            + '</b> · <button type="button" class="fp-limpa" id="fpLimpa">ver todas</button>'
+          : 'As ações, da mais recente para a mais antiga')
+        + ((ac.comSistema || 0) ? ' · <span style="color:var(--amber-ink)">●</span> amarrada a uma disciplina no SIGAA' : ''));
+      const bt = $('fpLimpa');
+      if (bt) bt.addEventListener('click', () => { FP_CAMPUS = null; FP_REDESENHA(); });
+
+      setHTML('fpAcoes', vis.length
+        ? vis.map((x) => {
+            const onde = (x.polos || []).join(', ');
+            const tp = tipoDe(x), tipo = SING[tp] ? SING[tp][0] : tp.toLowerCase();
+            return '<div class="fa-row' + (x.sis ? ' sis' : '') + '" title="' + esc(x.titulo || '') + '">'
+              + '<i class="pin"></i>'
+              + '<div><div class="fa-tit">' + esc(x.titulo || '(sem título)') + '</div>'
+              + '<div class="fa-meta"><b>' + esc(x.codigo) + '</b>'
+              + (tipo ? ' · ' + esc(tipo) : '')
+              // O polo vem do texto; quando ninguém escreveu, dizer "não
+              // identificado" é mais honesto do que deixar a linha muda.
+              + ' · ' + (onde ? esc(onde) : 'polo não identificado')
+              + '</div></div></div>';
+          }).join('')
+        : '<div class="empty">Nenhuma ação registrada neste campus.</div>');
+    };
 
     // A NOTA DIZ DE ONDE VEM CADA LIGAÇÃO, e isso não é preciosismo: uma das
     // 44 está amarrada a uma disciplina do programa no SIGAA (prova de
@@ -1775,17 +1886,53 @@
     // A oferta por campus mora embaixo do mapa desde 14/11/2026: ela fala dos
     // polos, que é o que o mapa desenha. Sem bolinha de cor — a cor ali é da
     // área e diz quantidade, não campus.
-    // Barras, e não fichas soltas (10/12/2026). Seis campi com 11, 8, 6, 5, 5 e 3
-    // polos: o que se quer saber é quanto Belém pesa em relação aos outros, e
-    // isso é comprimento, não algarismo. Ordenado do maior para o menor.
-    const campi = (f.porCampus || []).slice().sort((a, b) => b[1] - a[1]);
-    const topoC = Math.max(1, ...campi.map((x) => +x[1] || 0));
-    setHTML('fpCampus', campi.length
-      ? campi.map((x) =>
-          '<div class="bar"><span class="b-rot">' + esc(x[0]) + '</span>'
-          + '<span class="b-pista"><i style="width:' + ((+x[1] || 0) / topoC * 100).toFixed(1) + '%"></i></span>'
-          + '<b>' + intBR(x[1]) + '</b></div>').join('')
+    // AS BARRAS SÃO O CAMINHO PARA A LISTA, não um número ao lado dela.
+    // Cada polo pertence a UM campus (conferido: nenhum dos 38 aparece em
+    // dois), e todo polo citado numa ação existe na lista de polos — então
+    // ação → polo → campus fecha sem buraco.
+    //
+    // DUAS CONTAS, E ELAS NÃO SOMAM IGUAL, de propósito:
+    // "Polos" é quantos polos o campus oferta (11 em Belém). "Ações" é quantas
+    // ações alcançaram polos daquele campus (19). As barras somam 48 e as ações
+    // são 45 porque TRÊS ações pegam polos de dois campi — elas aparecem nos
+    // dois, e é assim que tem que ser: a ação alcançou os dois mesmo.
+    // Campus sem nenhuma ação continua na lista (Capitão Poço, 3 polos e zero):
+    // tirar o zero da tela é esconder exatamente o que falta fazer.
+    const campusDoPolo = new Map();
+    (f.lista || []).forEach((p) => { if (p.polo && p.campus) campusDoPolo.set(p.polo, p.campus); });
+    const camposDaAcao = (x) => [...new Set((x.polos || []).map((p) => campusDoPolo.get(p)).filter(Boolean))];
+    const nAcoes = {};
+    (ac.lista || []).forEach((x) => { camposDaAcao(x).forEach((c) => { nAcoes[c] = (nAcoes[c] || 0) + 1; }); });
+    const semPolo = (ac.lista || []).filter((x) => !camposDaAcao(x).length).length;
+
+    const linhas = (f.porCampus || []).map((x) => ({ nome: x[0], polos: +x[1] || 0, acoes: nAcoes[x[0]] || 0 }))
+      .sort((a, b) => b.acoes - a.acoes || b.polos - a.polos);
+    if (semPolo) linhas.push({ nome: 'Polo não identificado', polos: 0, acoes: semPolo, orfa: true });
+    const topoC = Math.max(1, ...linhas.map((x) => x.acoes));
+
+    const renderBarrasFP = () => setHTML('fpCampus', linhas.length
+      ? linhas.map((x) =>
+          '<button type="button" class="bar' + (x.orfa ? ' orfa' : '') + (FP_CAMPUS === x.nome ? ' on' : '') + '"'
+          + ' data-campus="' + esc(x.nome) + '" aria-pressed="' + (FP_CAMPUS === x.nome ? 'true' : 'false') + '"'
+          + ' title="' + esc(x.nome) + ' — ' + intBR(x.acoes) + ' ação(ões) · ' + intBR(x.polos) + ' polo(s) ofertado(s)">'
+          + '<span class="b-rot">' + esc(x.nome) + '</span>'
+          + '<span class="b-pista"><i style="width:' + (x.acoes / topoC * 100).toFixed(1) + '%"></i></span>'
+          + '<b>' + intBR(x.acoes) + '</b><em>' + (x.orfa ? '—' : intBR(x.polos)) + '</em></button>').join('')
       : '<div class="fp-vazio">Sem oferta registrada</div>');
+    renderBarrasFP();
+
+    // O MAPA RESPONDE AO FILTRO. Sem isso ele fica inerte do lado: a pessoa
+    // clica em Capanema, a lista muda, e o desenho que deveria mostrar ONDE
+    // fica Capanema não se mexe. Os polos do campus escolhido continuam cheios
+    // e o resto esmaece — ninguém some, porque sumir muda a forma do estado.
+    const acendeMapa = () => {
+      const svg = $('fpMapa'); if (!svg) return;
+      svg.classList.toggle('filtrado', !!FP_CAMPUS);
+      svg.querySelectorAll('[data-campus]').forEach((el) =>
+        el.classList.toggle('fora', !!FP_CAMPUS && el.getAttribute('data-campus') !== FP_CAMPUS));
+    };
+    FP_REDESENHA = () => { renderBarrasFP(); renderAcoesFP(camposDaAcao); acendeMapa(); };
+    renderAcoesFP(camposDaAcao);
 
     desenharMapaFP(f.lista || []);
   }
@@ -1915,9 +2062,9 @@
     const quantas = (x) => x.acoes
       ? intBR(x.acoes) + (x.acoes === 1 ? ' ação' : ' ações') + ' de extensão'
       : 'sem ação de extensão registrada';
-    const rotulos = dir.map((x) => '<text class="rot' + marca(x) + '" x="' + DIR + '" y="' + x.ly + '" dominant-baseline="middle">' + esc(x.nome) + '</text>').join('')
-      + esq.map((x) => '<text class="rot' + marca(x) + '" x="' + ESQ + '" y="' + x.ly + '" text-anchor="end" dominant-baseline="middle">' + esc(x.nome) + '</text>').join('');
-    const pontos = pts.map((x) => '<circle class="polo' + marca(x) + '" cx="' + x.x + '" cy="' + x.y + '" r="9">'
+    const rotulos = dir.map((x) => '<text class="rot' + marca(x) + '" data-campus="' + esc(x.campus || '') + '" x="' + DIR + '" y="' + x.ly + '" dominant-baseline="middle">' + esc(x.nome) + '</text>').join('')
+      + esq.map((x) => '<text class="rot' + marca(x) + '" data-campus="' + esc(x.campus || '') + '" x="' + ESQ + '" y="' + x.ly + '" text-anchor="end" dominant-baseline="middle">' + esc(x.nome) + '</text>').join('');
+    const pontos = pts.map((x) => '<circle class="polo' + marca(x) + '" data-campus="' + esc(x.campus || '') + '" cx="' + x.x + '" cy="' + x.y + '" r="9">'
       + '<title>' + esc(x.nome + ' — ofertado por ' + x.campus + ' · ' + quantas(x)) + '</title></circle>').join('');
     svg.innerHTML = regioes + guias + pontos + rotulos;
 
