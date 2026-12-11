@@ -780,7 +780,7 @@
     .sidenav,.nav-scrim,.menu-btn,.btn-export,.btn-recorte,.painel,.recorte-hint,.det,.det-scrim{display:none !important;}
     .nota-bt{display:none !important;}
     .nota{display:block;margin:6px 0 0;}
-    .nota-balao{position:static;opacity:1;visibility:visible;width:auto;max-width:72ch;border:none;box-shadow:none;padding:0;background:transparent;}
+    .nota-balao{display:block;position:static;opacity:1;visibility:visible;width:auto;max-width:72ch;border:none;box-shadow:none;padding:0;background:transparent;}
     .sec-quebra{break-before:page;padding-top:8px;}
   }
   /* ---------- marca da PROEX no topo do menu (08/11/2026) ----------
@@ -876,10 +876,15 @@
   .nota-bt svg{width:12px;height:12px;}
   .nota-bt:hover,.nota:focus-within .nota-bt,.nota.aberta .nota-bt{border-color:var(--green-500);background:var(--green-50);color:var(--green-700);}
   .nota-bt:focus-visible{outline:2px solid var(--green-500);outline-offset:2px;}
-  .nota-balao{position:absolute;top:calc(100% + 9px);left:-8px;z-index:45;width:min(380px,76vw);background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:0 18px 44px -18px rgba(12,40,28,.42);padding:12px 15px;font-size:12.5px;font-weight:500;line-height:1.52;color:var(--slate);text-align:left;opacity:0;visibility:hidden;transition:opacity .16s ease;pointer-events:none;}
+  .nota-balao{position:absolute;top:calc(100% + 9px);left:-8px;z-index:45;width:min(380px,76vw);background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:0 18px 44px -18px rgba(12,40,28,.42);padding:12px 15px;font-size:12.5px;font-weight:500;line-height:1.52;color:var(--slate);text-align:left;opacity:0;visibility:hidden;transition:opacity .16s ease;pointer-events:none;
+    /* display:none, e não só invisível: mesmo escondido o balão continuava
+       ocupando ~90px DENTRO do cartão, e um cartão baixo ganhava barra de
+       rolagem por causa de um texto que ninguém está vendo (11/12/2026). */
+    display:none;}
   .nota-balao.esq{left:auto;right:-8px;}
   .nota-balao strong{color:var(--ink);font-weight:600;}
-  .nota:hover .nota-balao,.nota:focus-within .nota-balao,.nota.aberta .nota-balao{opacity:1;visibility:visible;pointer-events:auto;}
+  .nota:hover .nota-balao,.nota:focus-within .nota-balao,.nota.aberta .nota-balao{display:block;opacity:1;visibility:visible;pointer-events:auto;}
+  .nota:hover .nota-balao.ficha-nota,.nota:focus-within .nota-balao.ficha-nota,.nota.aberta .nota-balao.ficha-nota{display:flex;}
   /* Ficha metodológica dentro do balão — mesma peça da página de Indicadores,
      para que o leitor encontre objetivo, unidade, fórmula e fonte sempre no
      mesmo lugar, em vez de um parágrafo corrido diferente a cada cartão. */
@@ -1184,18 +1189,101 @@
   /* A lista vale toda a altura que sobra no cartao (nao mais 152px fixos) e
      rola por dentro quando nao cabe. */
   .fp-cursos{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:0 18px;margin-top:4px;flex:1;min-height:0;align-content:start;overflow:auto;padding-right:4px;}
-  .fp-acoes{margin-top:4px;flex:1;min-height:0;overflow:auto;padding-right:4px;}
-  .fa-row{display:grid;grid-template-columns:10px minmax(0,1fr);gap:9px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line-2);}
+  /* A LISTA DAS AÇÕES (11/12/2026) — duas coisas saíram e duas entraram.
+     SAIU a bolinha à esquerda de TODAS as linhas. Ela era a mesma nas que se
+     reconhecem pelo relato do coordenador e só trocava de cor nas poucas
+     amarradas a uma disciplina no SIGAA (duas, na coleta de hoje): marcador
+     que não distingue quase nada ocupa coluna e informa pouco. Aqui custava
+     19px de título, numa coluna em que
+     metade dos títulos já quebrava em duas linhas. A marca da exceção virou
+     um ponto dourado colado ao código, que é onde se procura procedência.
+     SAIU a legenda de dentro do rótulo do bloco, onde virava uma segunda
+     linha de caixa alta; agora é rodapé miúdo, e só aparece quando há mesmo
+     uma ação marcada na tela.
+     ENTROU a faixa de passagem do mouse, que é o que faz lista comprida se
+     ler linha a linha, e a barra de rolagem fina na cor da casa, no lugar da
+     barra cinza do navegador. */
+  .fp-acoes{margin-top:4px;flex:1;min-height:0;overflow:auto;padding:0 7px;
+    scrollbar-width:thin;scrollbar-color:var(--green-300) transparent;}
+  .fp-acoes::-webkit-scrollbar{width:9px;}
+  .fp-acoes::-webkit-scrollbar-track{background:transparent;}
+  .fp-acoes::-webkit-scrollbar-thumb{background:var(--green-300);border-radius:5px;
+    border:3px solid transparent;background-clip:content-box;}
+  .fa-row{margin:0 -7px;padding:8px 7px;border-radius:7px;border-bottom:1px solid var(--line-2);
+    transition:background-color var(--cds-motion);}
   .fa-row:last-child{border-bottom:0;}
-  .fa-row .pin{width:9px;height:9px;border-radius:50%;background:var(--green-300);margin-top:4px;}
-  .fa-row.sis .pin{background:var(--gold);box-shadow:0 0 0 2px var(--amber-bg);}
-  .fa-tit{font-size:12px;font-weight:600;color:var(--ink);line-height:1.35;
+  .fa-row:hover{background:color-mix(in srgb, var(--cds-green) 6%, transparent);}
+  .fa-tit{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.35;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-  .fa-meta{font-size:11px;color:var(--muted);font-weight:500;margin-top:3px;}
+  .fa-meta{font-size:11px;color:var(--muted);font-weight:500;margin-top:4px;}
   .fa-meta b{color:var(--green-800);font-weight:700;font-variant-numeric:tabular-nums;}
+  .fa-selo{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 0 2px var(--amber-bg);margin-right:7px;vertical-align:1px;}
+  .fa-pe{margin-top:9px;padding:9px 7px 0;border-top:1px solid var(--line-2);
+    font-size:10.5px;color:var(--muted);}
+  .fp-corpo > .fp-cap{padding-left:7px;}
 
 .pos-campi-tit{margin:14px 0 4px;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);}
+/* A FAIXA DE NÚMEROS DA PÓS (11/12/2026). O painel abria direto em quatro
+   cartões de detalhe e não dava de onde partir.
+   NÃO HÁ "total do ano" aqui, e isso não é esquecimento: cada modalidade conta
+   pessoas DISTINTAS dentro de si, então quem está numa equipe de evento e numa
+   de projeto seria contado duas vezes se as linhas fossem somadas. O porAno do
+   arquivo também não serve de atalho — ele só tem eventos, e já enganou antes.
+   Os totais que existem de verdade são de PESSOAS, sem recorte de ano, e são
+   esses que a faixa mostra; o número do ano escolhido continua nos cartões. */
+/* O número fica AO LADO do rótulo, não em cima: o painel já ocupava a tela
+   inteira, e uma faixa empilhada de 90px tirava 40px de cada um dos quatro
+   cartões, que passavam a rolar por dentro. Deitada, ela custa 58. */
+.pos-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px;}
+.pk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:13px;align-items:center;padding:9px 15px;}
+/* Os dois últimos são de OUTRA porta — quem está na equipe, não quem
+   participou. O fundo verde-claro agrupa os dois, para ninguém ler o 134
+   contra o 262. É também por isso que o par com/sem repetição tinha de sair
+   todo da mesma porta: 262 pessoas "aparecendo 134 vezes" seria mentira. */
+.pk.eq{background:var(--green-50);border-color:var(--green-300);}
+.pk-num{font-size:26px;font-weight:750;letter-spacing:-.02em;color:var(--cds-forest);line-height:1;font-variant-numeric:tabular-nums;}
+.pk-rot{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.25;}
+@media (max-width:1100px){.pos-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:620px){.pos-kpis{grid-template-columns:minmax(0,1fr);}}
+
+/* A SÉRIE "ANO A ANO" deixou de ser tabela de números (11/12/2026). Duas das
+   sete linhas eram "em execução" e só existem para o ano corrente: na tabela
+   viravam cinco traços e um número, que é ruído com cara de dado faltando.
+   Saíram da série (o cartão do ano ao lado continua mostrando-as quando elas
+   existem), e o que ficou virou desenho: barra por ano, altura comparável
+   entre TODAS as linhas, para a subida de 2024 aparecer em vez de ter de ser
+   procurada numa grade de algarismos. */
+/* POR QUE INTENSIDADE E NÃO BARRA. A primeira versão tinha barrinha em pé com
+   o número embaixo, e era o desenho certo — mas não cabia: cinco linhas de
+   barra mais número pedem 210px de altura, e o cartão tem 147 no modo painel.
+   Barra que encolhe até caber deixa de medir, e cartão que rola por dentro é o
+   que o Celso pediu para acabar. Então a quantidade virou TOM: a mesma escala
+   para todas as linhas, o número continua escrito em cada ano, e a linha
+   inteira cabe em 24px. Quem procura "onde isso cresceu" acha pela mancha;
+   quem precisa do valor exato continua lendo-o. */
+.pos-serie-wrap{margin-top:9px;--ps-n:6;}
+.ps-cab,.ps-l{display:grid;grid-template-columns:106px repeat(var(--ps-n),minmax(0,1fr));gap:5px;}
+.ps-cab{font-size:10px;font-weight:700;letter-spacing:.4px;color:var(--muted);text-align:center;
+  padding-bottom:5px;margin-bottom:3px;border-bottom:1px solid var(--line-2);}
+.ps-cab span.on{color:var(--cds-forest);}
+.ps-cab i{font-style:normal;font-weight:600;opacity:.75;}
+.ps-l{align-items:center;margin-bottom:3px;}
+.ps-rot{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ps-c{display:flex;align-items:center;justify-content:center;height:24px;border-radius:6px;
+  font-size:11.5px;font-weight:700;color:var(--cds-forest);font-variant-numeric:tabular-nums;
+  background:var(--green-50);border:1px solid transparent;}
+.ps-c.vazio{background:transparent;color:var(--muted);font-weight:600;}
+.ps-c.on{border-color:color-mix(in srgb, var(--cds-green) 45%, transparent);}
+
+/* O RANQUE DOS PROGRAMAS (11/12/2026) ganhou número de posição e passou a
+   correr POR COLUNA. Em duas colunas corridas por linha, quem lê a coluna da
+   esquerda de cima para baixo via 72, 31, 15... e a ordem sumia, embora a
+   lista estivesse ordenada. Agora a esquerda é do 1º ao 6º e a direita segue
+   dali — e o número diz a posição, sem depender de onde o olho entra. */
 .prog-g{display:flex;flex-direction:column;gap:10px;margin-top:2px;}
+.pg-n{font-style:normal;display:inline-block;min-width:18px;margin-right:9px;font-size:11px;font-weight:800;
+  color:var(--muted);font-variant-numeric:tabular-nums;vertical-align:2px;}
 .pg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;}
 .pg .sig{font-size:13px;font-weight:800;color:var(--ink);}
 .pg .tot{grid-row:1 / span 2;align-self:center;font-size:19px;font-weight:800;color:var(--ink);}
@@ -1338,18 +1426,29 @@
   #fpMapa text.rot{font-family:Manrope,sans-serif;}
   /* As duas grades da pós viraram uma só (.g-pos) em 10/12/2026. */
   .g-pos > .card,.g-met > .card{padding:16px 20px 14px;}
+  /* MODO PAINEL: o painel inteiro tem de caber na tela, e os quatro cartões
+     dividem uma altura fixa. Em 11/12/2026 três deles rolavam por dentro — o
+     Celso pediu que só o ranque role, porque só ele tem lista longa de
+     verdade (onze programas). Então aqui, e só aqui, as peças apertam: menos
+     respiro entre as linhas, número um ponto menor, rodapé mais curto. Na
+     página que rola o desenho folgado continua valendo. */
+  /* A FILEIRA DE CIMA PASSA A TER A ALTURA DO QUE ELA CONTÉM, e a de baixo
+     fica com o resto (11/12/2026). Com as duas iguais, o cartão de modalidades
+     — que tem cinco linhas fixas e não dá para encurtar — ficava 53px curto e
+     rolava, enquanto o do ano a ano sobrava espaço. Embaixo ficam os dois que
+     aguentam: o dos campi é pequeno, e o ranque é o único que pode rolar. */
+  .g-pos{grid-template-rows:auto minmax(0,1fr);grid-auto-rows:auto;}
+  .g-pos .deg{gap:3px;}
+  .g-pos .deg-n{padding:6px 12px;}
+  .g-pos .deg-val{font-size:20px;}
+  .g-pos .pos-campi-tit{margin:10px 0 3px;}
   .sec-head .seg{margin-left:auto;}
-  .prog-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px;margin-top:10px;}
-  .pos-serie{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;margin-top:8px;}
-  .pos-serie th{font-size:11px;font-weight:700;color:var(--cds-muted);text-align:right;padding:6px 8px;border-bottom:1px solid var(--cds-line);white-space:nowrap;}
-  .pos-serie th:first-child,.pos-serie td:first-child{text-align:left;font-weight:600;}
-  .pos-serie td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--cds-sub);color:var(--cds-ink);}
-  .pos-serie td small{display:inline-block;min-width:38px;margin-left:6px;font-size:10.5px;font-weight:500;color:var(--cds-muted);}
-  /* conteúdo no topo, sobra no pé: a nota vem logo depois das linhas */
-  .g-pos .base-nota{margin-top:12px;}
+  .prog-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:repeat(var(--pg-linhas,6),auto);grid-auto-flow:column;gap:14px 26px;margin-top:10px;}
+  /* A série do ano a ano era uma TABELA (.pos-serie) até 11/12/2026, quando
+     virou faixa de intensidade. As regras da tabela morreram com ela; saíram
+     daqui junto, senão viram armadilha para quem for mexer depois. */
   .g-pos .pos-l{padding:8px 0;}
-  .pos-serie .on{background:var(--cds-sub);font-weight:750;}
-  .pos-serie td.vazio{color:var(--cds-control);}
   .pos-serie-wrap{overflow-x:auto;}
   .g-met{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;margin-bottom:14px;}
   .met dt{font-size:13px;font-weight:750;color:var(--cds-forest);margin-top:12px;}
@@ -1397,7 +1496,16 @@
     .fp-wrap .head{flex-wrap:wrap;}
     .pos-serie td small{display:block;margin-left:0;min-width:0;}
     .fp-acoes{max-height:420px;}
-    .prog-g{grid-template-columns:minmax(0,1fr);}
+    /* Numa coluna só, correr "por coluna" criaria uma segunda coluna invisível
+       e jogaria metade do ranque para fora da tela. Volta a correr por linha. */
+    .prog-g{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none;}
+    /* No celular a série cabia só rolando de lado. Nome da modalidade mais
+       curto e colunas mais estreitas, e ela cabe inteira na tela. */
+    .ps-cab,.ps-l{grid-template-columns:68px repeat(var(--ps-n),minmax(0,1fr));gap:5px;}
+    .ps-cab{font-size:9px;letter-spacing:0;}
+    .ps-cab i{display:block;}
+    .ps-rot{font-size:11px;}
+    .ps-c{font-size:10.5px;height:22px;}
     .sec-head .seg{margin-left:0;overflow-x:auto;max-width:100%;}
   }
 </style>
@@ -1422,7 +1530,6 @@
         <div class="brand-bar"></div>
         <div>
           <div class="title-row"><h1>Forma Pará e Pós-Graduação</h1><span class="pill-dev">EM DESENVOLVIMENTO</span></div>
-          <div class="sub">Duas frentes da UFRA que ficam fora das réguas da graduação regular: o que a extensão registra em cada uma</div>
         </div>
       </div>
       <div class="topo-right">
@@ -1530,6 +1637,7 @@
           <div class="fp-corpo">
             <div class="fp-cap" id="fpAcCap">As ações, da mais recente para a mais antiga</div>
             <div class="fp-acoes" id="fpAcoes"></div>
+            <div class="fa-pe" id="fpAcPe" hidden></div>
           </div>
         </div>
     </section>
@@ -1540,21 +1648,30 @@
         <div class="tit"><span class="sec-num">02</span><h2>A pós-graduação na extensão</h2><span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip" id="nota-pos"></span></span></div>
         <div class="seg" id="seg-anos" role="group" aria-label="Ano"></div>
       </div>
+      <div class="pos-kpis" id="pos-kpis"></div>
       <div class="g-pos">
         <div class="card">
           <div class="head"><div><div class="card-tt">Quem organiza, por modalidade</div><div class="card-sub" id="pos-sub">—</div></div></div>
+          <!-- O rodapé "as linhas não se somam" saiu em 11/12/2026, e o espaço
+               dele foi para os cartões de baixo, que estavam apertados. O
+               aviso não se perdeu: a faixa do topo passou a dizer a mesma
+               coisa com números — 90 pessoas contra 131 entradas — e a ficha
+               do ⓘ do capítulo explica por extenso. -->
           <div id="pos-rows"></div>
-          <div class="base-nota">Pessoas distintas dentro de cada modalidade: as linhas não se somam. A porcentagem é sobre os estudantes da equipe.</div>
         </div>
         <div class="card">
           <div class="head"><div><div class="card-tt">Ano a ano</div><div class="card-sub">Estudantes de pós nas equipes, e quanto isso é da equipe de estudantes</div></div></div>
           <div class="pos-serie-wrap" id="pos-serie"></div>
         </div>
         <div class="card">
-          <div class="head"><div><div class="card-tt">Mestrado e doutorado<span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">Quem recebeu certificado de participante e, conferido um a um no módulo Stricto Sensu do SIGAA, é aluno da pós da UFRA. Até 03/12/2026 essas pessoas contavam como comunidade externa.<br><br>São <strong>pessoas</strong>, não participações, e <strong>não há recorte por ano</strong>: a varredura guarda quem é a pessoa, não em que lista ela apareceu. O ano escolhido no capítulo 02 não vale aqui.<br><br>A ficha completa do método está no ⓘ do capítulo 02.</span></span></div><div class="card-sub">Estudantes de pós achados nas listas de participantes</div></div></div>
-          <div class="deg" id="pos-niveis"></div>
-          <div class="pos-campi-tit">De que campus vêm</div>
+          <div class="head"><div><div class="card-tt">De que campus vêm<span class="nota"><button class="nota-bt" type="button" aria-expanded="false" aria-label="Como ler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="nota-balao" role="tooltip">Quem recebeu certificado de participante e, conferido um a um no módulo Stricto Sensu do SIGAA, é aluno da pós da UFRA. Até 03/12/2026 essas pessoas contavam como comunidade externa.<br><br>São <strong>pessoas</strong>, não participações, e <strong>não há recorte por ano</strong>: a varredura guarda quem é a pessoa, não em que lista ela apareceu. O ano escolhido no capítulo 02 não vale aqui.<br><br>A ficha completa do método está no ⓘ do capítulo 02.</span></span></div><div class="card-sub">Estudantes de pós achados nas listas de participantes</div></div></div>
+          <!-- Mestrado e doutorado subiram para a faixa do topo em 11/12/2026.
+               Repeti-los aqui, grandes, a um palmo de distância, era eco: duas
+               vezes o mesmo 162 e o mesmo 90 na mesma tela. O cartão ficou com
+               o que só ele tem — de que campus vêm — e com a lacuna, que é
+               informação, não repetição. -->
           <div class="campi" id="pos-campi"></div>
+          <div class="deg" id="pos-niveis"></div>
         </div>
         <div class="card">
           <div class="head"><div><div class="card-tt">De que programas vêm</div><div class="card-sub" id="pos-prog-sub">—</div></div></div>
@@ -1707,6 +1824,11 @@
       </div>`
       + (c.metodo ? `<div class="metodo"><h3>Como medimos, e com que limite</h3>${c.metodo}</div>` : '')
       + (c.alerta ? `<div class="metodo alerta"><h3>Leia antes de citar</h3>${c.alerta}</div>` : '');
+    // O ⓘ some quando o balão está vazio, e essa conferência corria UMA vez, no
+    // fim do arquivo — antes desta ficha ser escrita. Resultado: o ⓘ do
+    // capítulo 02 nunca aparecia, embora tivesse quase três mil caracteres
+    // dentro. Refeita aqui, depois de encher (11/12/2026).
+    if (window.ajustarNotas) window.ajustarNotas();
   }
 
 
@@ -1871,8 +1993,16 @@
       setHTML('fpAcCap', (FP_CAMPUS
           ? intBR(vis.length) + ' de ' + intBR(todas.length) + ' ações · <b>' + esc(FP_CAMPUS)
             + '</b> · <button type="button" class="fp-limpa" id="fpLimpa">ver todas</button>'
-          : 'As ações, da mais recente para a mais antiga')
-        + ((ac.comSistema || 0) ? ' · <span style="color:var(--amber-ink)">●</span> amarrada a uma disciplina no SIGAA' : ''));
+          : 'As ações, da mais recente para a mais antiga'));
+      // A legenda só aparece se houver mesmo uma ação marcada NA TELA. Com um
+      // campus filtrado, quase nunca há — e legenda de coisa que não está ali
+      // é sujeira que o leitor fica procurando.
+      const pe = $('fpAcPe');
+      if (pe) {
+        const temSelo = vis.some((x) => x.sis);
+        pe.hidden = !temSelo;
+        pe.innerHTML = temSelo ? '<i class="fa-selo"></i>amarrada a uma disciplina no SIGAA' : '';
+      }
       const bt = $('fpLimpa');
       if (bt) bt.addEventListener('click', () => { FP_CAMPUS = null; FP_REDESENHA(); });
 
@@ -1881,22 +2011,23 @@
             const onde = (x.polos || []).join(', ');
             const tp = tipoDe(x), tipo = SING[tp] ? SING[tp][0] : tp.toLowerCase();
             return '<div class="fa-row' + (x.sis ? ' sis' : '') + '" title="' + esc(x.titulo || '') + '">'
-              + '<i class="pin"></i>'
-              + '<div><div class="fa-tit">' + esc(x.titulo || '(sem título)') + '</div>'
-              + '<div class="fa-meta"><b>' + esc(x.codigo) + '</b>'
+              + '<div class="fa-tit">' + esc(x.titulo || '(sem título)') + '</div>'
+              + '<div class="fa-meta">' + (x.sis ? '<i class="fa-selo"></i>' : '') + '<b>' + esc(x.codigo) + '</b>'
               + (tipo ? ' · ' + esc(tipo) : '')
               // O polo vem do texto; quando ninguém escreveu, dizer "não
               // identificado" é mais honesto do que deixar a linha muda.
               + ' · ' + (onde ? esc(onde) : 'polo não identificado')
-              + '</div></div></div>';
+              + '</div></div>';
           }).join('')
         : '<div class="empty">Nenhuma ação registrada neste campus.</div>');
     };
 
-    // A NOTA DIZ DE ONDE VEM CADA LIGAÇÃO, e isso não é preciosismo: uma das
-    // 44 está amarrada a uma disciplina do programa no SIGAA (prova de
-    // sistema) e as outras se reconhecem pelo resumo escrito pelo coordenador
-    // (relato). Quem lê um número só supõe que o sistema sabe — e ele não sabe.
+    // A NOTA DIZ DE ONDE VEM CADA LIGAÇÃO, e isso não é preciosismo: umas
+    // poucas estão amarradas a uma disciplina do programa no SIGAA (prova de
+    // sistema, duas na coleta de hoje) e as outras se reconhecem pelo resumo
+    // escrito pelo coordenador (relato). Quem lê um número só supõe que o
+    // sistema sabe — e ele não sabe. Os números do texto saem dos dados, não
+    // daqui: a cada coleta eles mudam.
     const sis = (ac.lista || []).filter((x) => x.sis);
     const resto = (ac.total || 0) - sis.length;
     setHTML('fpNota', !ac.total ? '' :
@@ -2184,6 +2315,10 @@
     ['projetosExec', 'Projetos em execução'], ['programas', 'Programas'],
     ['programasExec', 'Programas em execução'], ['servicos', 'Prestação de serviços'],
   ];
+  // "Em execução" só existe para o ano corrente — nos anos fechados a ação já
+  // acabou. No cartão do ano isso é informação; numa série de seis anos vira
+  // uma fileira de traços. A série usa esta lista menor.
+  var POS_SERIE_MODALIDADES = POS_MODALIDADES.filter(function (p) { return !/Exec$/.test(p[0]); });
 
   function renderPos(d) {
     var ano = String(d.ano);
@@ -2195,6 +2330,7 @@
       })
       .filter(Boolean);
 
+    renderPosKpis();
     renderPosNivel();
     renderPosProgramas();
     fichaDaPos(raiz);
@@ -2286,10 +2422,28 @@
     // é no ícone de informação, não ao lado do número.
     var especiais = POSX && POSX.pessoas ? (POSX.pessoas.especiais || 0) : 0;
 
+    // ENTRADAS FORA DO QUADRO. A faixa mostra "pessoas na equipe" (todos os
+    // anos) ao lado de "entradas" (só os anos que o quadro desenha). Quem
+    // somar as casas do quadro tem de encontrar o número da faixa — e vai
+    // encontrar; mas se houver ano com dado fora do recorte da página, a ficha
+    // precisa dizer quantas entradas ficaram de fora, senão o 90 e a soma
+    // parecem brigar.
+    var mods = ((raiz || {}).porModalidade) || {};
+    var noQuadro = {}; (DADOS.anos || []).forEach(function (a) { noQuadro[a] = true; });
+    var foraDoQuadro = 0, anosFora = {};
+    Object.keys(mods).forEach(function (k) {
+      if (/Exec$/.test(k)) return;
+      var pos = (mods[k] || {}).pos || {};
+      Object.keys(pos).forEach(function (a) {
+        if (!noQuadro[a] && pos[a]) { foraDoQuadro += pos[a]; anosFora[a] = true; }
+      });
+    });
+    var listaAnosFora = Object.keys(anosFora).sort();
+
     fichaNota('nota-pos', {
       objetivo: 'Mostrar a presença da pós-graduação na extensão pelas <b>duas portas</b> por onde ela entra: '
         + 'quem <b>organiza</b>, dentro da equipe que executa a ação, e quem <b>participa</b>, na lista de quem recebeu certificado.',
-      unidade: 'pessoas distintas — nunca participações',
+      unidade: 'pessoas distintas — e, em um cartão só, entradas em equipe',
       formula: 'Duas contagens separadas, que <b>não se somam</b>. Na equipe: cada nome da equipe procurado nos dois módulos do SIGAA, '
         + 'contado uma vez por modalidade e por ano. Participando: cada participante que ESTAVA marcado "Externo" procurado no módulo Stricto, '
         + 'contado uma vez no conjunto.',
@@ -2297,6 +2451,15 @@
         + '<br>SIGAA · listas de certificação, conferidas por CPF no módulo Stricto',
       metodo: '<p><b>As duas portas não se somam.</b> São populações diferentes, medidas por caminhos diferentes: somar quem organiza '
         + 'com quem participa contaria a mesma extensão duas vezes, por réguas que não combinam.</p>'
+        + '<p><b>Os dois números da esquerda são o mesmo fato contado de dois jeitos.</b> '
+        + '<i>Pessoas distintas</i> conta cada estudante uma vez, aconteça o que acontecer. '
+        + '<i>Entradas</i> soma as casas do quadro "Ano a ano": quem esteve em dois eventos do mesmo ano conta uma vez, '
+        + 'mas quem voltou no ano seguinte, ou esteve num evento <b>e</b> num curso, conta de novo. '
+        + 'A diferença entre os dois é, exatamente, a extensão que se repete.'
+        + (foraDoQuadro ? ' O quadro desenha ' + (DADOS.anos || []).join(', ') + '; há ainda <b>' + fmt(foraDoQuadro)
+            + '</b> entrada' + (foraDoQuadro > 1 ? 's' : '') + ' em ' + listaAnosFora.join(' e ')
+            + ', que o número de pessoas inclui e a soma das casas não.' : '')
+        + '</p>'
         + '<p><b>Na equipe, as modalidades também não se somam.</b> A contagem é de pessoas distintas dentro de cada uma, '
         + 'então quem está numa equipe de evento e numa de projeto aparece nas duas linhas. Por isso este cartão não divide as barras '
         + 'do cartão de equipe das outras seções, que conta registros.</p>'
@@ -2322,18 +2485,65 @@
     });
   }
 
+  // A faixa de números do painel. Só fala da porta de QUEM PARTICIPA, que é a
+  // única com totais de pessoas distintas; o número do ano escolhido continua
+  // nos cartões, porque ele é por modalidade e não existe somado.
+  function renderPosKpis() {
+    var el = $('pos-kpis'); if (!el) return;
+    if (!POSX || !POSX.porNivel) { el.innerHTML = ''; return; }
+    var nv = POSX.porNivel;
+    var mestr = Number(nv.Mestrado) || 0, dout = Number(nv.Doutorado) || 0, sem = Number(nv.semInformacao) || 0;
+    var daPos = Number((POSX.pessoas || {}).daPos) || (mestr + dout + sem);
+    // Sem linha de explicação embaixo: o que cada número é, o rótulo já diz, e
+    // o resto (de onde vem, por que não há recorte por ano) está no ⓘ da seção
+    // e no rodapé dos cartões. Faixa é para ser lida de relance.
+    var bloco = function (n, rot, eq) {
+      return '<div class="card pk' + (eq ? ' eq' : '') + '"><div class="pk-num">' + n + '</div>'
+        + '<div class="pk-rot">' + rot + '</div></div>';
+    };
+
+    // COM REPETIÇÃO × SEM REPETIÇÃO — e por que os dois saem da MESMA porta.
+    //
+    // "Entradas" soma as mesmas células que o quadro Ano a ano desenha: a
+    // pessoa que esteve em dois eventos de 2025 conta uma vez (a modalidade já
+    // conta pessoas distintas dentro dela), mas quem voltou em 2026, ou quem
+    // esteve num evento E num curso, conta de novo. É isso que separa esse
+    // número do de pessoas — e é o que explica a frase "as linhas não se
+    // somam" do quadro ao lado.
+    //
+    // Soma pelas MESMAS modalidades e MESMOS anos do quadro, nunca por uma
+    // conta à parte: se um dia a página passar a mostrar outra linha, os dois
+    // números continuam concordando sozinhos.
+    var entradas = 0, temEntradas = false;
+    (DADOS.anos || []).forEach(function (a) {
+      POS_SERIE_MODALIDADES.forEach(function (par) {
+        var c = posDaModalidade(DADOS, par[0], a);
+        if (c) { entradas += c.pos || 0; temEntradas = true; }
+      });
+    });
+    var naEquipe = Number((((DADOS.posEmEquipes || {}).pessoas) || {}).posGraduacao) || 0;
+
+    // O par das equipes vem PRIMEIRO porque os dois quadros logo abaixo são
+    // dele; e porque, por azar, "90 no doutorado" e "90 na equipe" são o mesmo
+    // número de portas diferentes — lado a lado, pareceriam o mesmo dado.
+    el.innerHTML =
+        bloco(naEquipe ? fmt(naEquipe) : '—', 'Na equipe, pessoas distintas', true)
+      + bloco(temEntradas ? fmt(entradas) : '—', 'Entradas em equipes, com repetição', true)
+      + bloco(fmt(daPos), 'Participaram, pessoas distintas')
+      + bloco(fmt(mestr), 'No mestrado')
+      + bloco(fmt(dout), 'No doutorado');
+  }
+
   function renderPosNivel() {
     if (!POSX || !POSX.porNivel) { semPosx(['pos-niveis', 'pos-campi']); return; }
     var nv = POSX.porNivel, pes = POSX.pessoas || {}, campi = POSX.campi || [];
 
     var total = (nv.Mestrado || 0) + (nv.Doutorado || 0) + (nv.semInformacao || 0);
-    var blocos = [
-      ['Mestrado', nv.Mestrado || 0, 'inclui mestrado profissional e integrado', false],
-      ['Doutorado', nv.Doutorado || 0, 'inclui doutorado integrado', false],
-    ];
-    // O bloco de lacuna só aparece quando há lacuna: mostrar "0" com cara de
-    // alerta apontaria um problema que já não existe.
-    if (nv.semInformacao) blocos.push(['Sem informação', nv.semInformacao, 'a ficha veio sem o campo do curso', true]);
+    // Só a lacuna fica neste cartão: mestrado e doutorado agora abrem a seção,
+    // na faixa de números gerais. E ela só aparece quando existe — mostrar "0"
+    // com cara de alerta apontaria um problema que já não existe.
+    var blocos = [];
+    if (nv.semInformacao) blocos.push(['Sem informação', nv.semInformacao, 'a ficha veio sem o campo do curso, então não tem campus', true]);
 
     $('pos-niveis').innerHTML = blocos.map(function (b) {
       return '<div class="deg-n' + (b[3] ? ' alerta' : '') + '">'
@@ -2369,7 +2579,10 @@
     // dito no rodapé, para ninguém pensar que são só estes.
     // Nesta página o cartão tem a largura para todos (em Comunidade e Alcance eram só os três maiores).
     var MOSTRADOS = POSX.programas.length;
-    var progs = POSX.programas;
+    // Ordena aqui, e não confia na ordem do arquivo: o número de posição ao
+    // lado da sigla é uma afirmação, e afirmação que depende de o gerador ter
+    // ordenado quebra calada no dia em que ele mudar.
+    var progs = POSX.programas.slice().sort(function (a2, b2) { return (b2.pessoas || 0) - (a2.pessoas || 0); });
     var max = Math.max(1, ...progs.map(function (p) { return p.pessoas; }));
     var maior = progs[0];
     setText('pos-prog-sub', progs.length + ' programas, o maior deles o ' + maior.sigla + ', com ' + fmt(maior.pessoas) + ' pessoas');
@@ -2377,7 +2590,8 @@
     // A barra é bipartida: a parte escura é mestrado, a clara é doutorado, e as
     // duas juntas medem o programa contra o MAIOR — assim a mesma barra compara
     // programas e mostra a composição de cada um.
-    $('pos-prog-rows').innerHTML = '<div class="prog-g">' + progs.slice(0, MOSTRADOS).map(function (p) {
+    $('pos-prog-rows').innerHTML = '<div class="prog-g" style="--pg-linhas:'
+      + Math.ceil(MOSTRADOS / 2) + '">' + progs.slice(0, MOSTRADOS).map(function (p, i) {
       var m = Number(p.mestrado) || 0, d = Number(p.doutorado) || 0, sn = Number(p.semNivel) || 0;
       var fatia = function (v) { return v / max * 100; };
       var legenda = [];
@@ -2387,7 +2601,7 @@
       return '<div class="pg" title="' + esc(p.sigla) + (p.nome ? ' — ' + esc(p.nome) : '')
         + (p.campus ? ' (' + esc(p.campus) + ')' : '') + ': ' + fmt(p.pessoas) + ' estudantes">'
         + '<span class="sig">' + esc(p.sigla) + '</span>'
-        + '<span class="tot">' + fmt(p.pessoas) + '</span>'
+        + '<span class="tot"><em class="pg-n">' + (i + 1) + 'º</em>' + fmt(p.pessoas) + '</span>'
         + '<span class="nm">' + esc(p.nome || '') + (p.campus && p.campus !== 'BELÉM' ? ' · ' + esc(p.campus) : '') + '</span>'
         + '<span class="pista">'
           + (m ? '<span class="m" style="width:' + fatia(m) + '%"></span>' : '')
@@ -2407,16 +2621,34 @@
   // em todos os anos. Traço = sem contagem naquele ano, que é diferente de zero.
   function renderPosSerie(){
     const anos = DADOS.anos || [];
-    const linhas = POS_MODALIDADES.map((par) => ({ nome: par[1], cel: anos.map((a) => posDaModalidade(DADOS, par[0], a)) }))
+    const linhas = POS_SERIE_MODALIDADES.map((par) => ({ nome: par[1], cel: anos.map((a) => posDaModalidade(DADOS, par[0], a)) }))
       .filter((l) => l.cel.some(Boolean));
+    const caixa = $('pos-serie'); if (!caixa) return;
     if (!linhas.length) { setHTML('pos-serie', '<div class="empty">Sem contagem de pós-graduação nas equipes.</div>'); return; }
-    const on = (a) => (a === anoSel ? ' class="on"' : '');
-    setHTML('pos-serie', '<table class="pos-serie"><thead><tr><th>Modalidade</th>'
-      + anos.map((a) => '<th' + on(a) + '>' + a + (a === DADOS.anoParcial ? ' · parcial' : '') + '</th>').join('') + '</tr></thead><tbody>'
-      + linhas.map((l) => '<tr><td>' + esc(l.nome) + '</td>' + l.cel.map((v, i) => v
-          ? '<td' + on(anos[i]) + '>' + fmt(v.pos) + '<small>' + (v.total ? pctBR(v.pos / v.total * 100) : '—') + '</small></td>'
-          : '<td class="vazio' + (anos[i] === anoSel ? ' on' : '') + '">—</td>').join('') + '</tr>').join('')
-      + '</tbody></table>');
+    caixa.style.setProperty('--ps-n', anos.length);
+
+    // O TOM SAI DO MAIOR NÚMERO DE TODAS AS LINHAS, não do maior de cada uma.
+    // Escala por linha pintaria "3 cursos" tão forte quanto "26 eventos", e o
+    // cartão passaria a comparar o que não se compara. O teto de 52% é para a
+    // casa mais escura ainda aceitar texto verde por cima.
+    const topo = Math.max(1, ...linhas.map((l) => Math.max(0, ...l.cel.map((v) => (v ? v.pos : 0)))));
+    const tom = (n) => 'background:color-mix(in srgb, var(--cds-green) '
+      + (n ? (6 + Math.round(n / topo * 46)) : 0) + '%, #F4F7F3)';
+    const marca = (a) => (a === anoSel ? ' on' : '');
+    setHTML('pos-serie',
+      '<div class="ps-cab"><span></span>'
+      + anos.map((a) => '<span class="' + marca(a).trim() + '">' + a + (a === DADOS.anoParcial ? ' <i>parcial</i>' : '') + '</span>').join('')
+      + '</div>'
+      + linhas.map((l) => '<div class="ps-l"><span class="ps-rot" title="' + esc(l.nome) + '">' + esc(l.nome) + '</span>'
+          + l.cel.map((v, i) => {
+              if (!v) return '<span class="ps-c vazio' + marca(anos[i]) + '" title="'
+                + esc(l.nome) + ' em ' + anos[i] + ': sem contagem (diferente de zero)">—</span>';
+              return '<span class="ps-c' + marca(anos[i]) + '" style="' + tom(v.pos) + '" title="'
+                + esc(l.nome) + ' em ' + anos[i] + ': ' + fmt(v.pos) + ' de ' + fmt(v.total) + ' estudantes na equipe'
+                + (v.total ? ' (' + pctBR(v.pos / v.total * 100) + ')' : '') + '">' + fmt(v.pos) + '</span>';
+            }).join('')
+        + '</div>').join('')
+    );
   }
 
   function renderAnos(){
