@@ -1,9 +1,9 @@
 /* Confluência Design System 1.2 — Marajoara Contemporânea */
 :root {
- --cds-forest:#103E32; --cds-green:#216B50; --cds-river:#315D65;
+ --cds-forest:#1E5043; --cds-green:#2F6A54; --cds-river:#315D65;
  --cds-gold:#CFB17A; --cds-ochre:#805B24; --cds-clay:#8D553C;
  --cds-sand:#DFD6C6; --cds-ivory:#F5F3EB; --cds-scientific:#F7F8F5;
- --cds-white:#FFFFFF; --cds-ink:#20332D; --cds-muted:#536B5F;
+ --cds-white:#FFFFFF; --cds-ink:#2E4A41; --cds-muted:#536B5F;
  --cds-line:#DDD5C8; --cds-sub:#E9EEE6; --cds-control:#87998D;
  --cds-history:#A7C2B5; --cds-error:#A13232; --cds-warning:#805B24; --cds-info:#205F93;
  --cds-page:var(--cds-ivory); --cds-card:var(--cds-white); --cds-primary:var(--cds-forest);
@@ -16,13 +16,24 @@
  --cds-space-5:1.25rem; --cds-space-6:1.5rem; --cds-space-8:2rem; --cds-space-12:3rem;
  --cds-radius:7px; --cds-radius-control:6px; --cds-radius-editorial:12px;
  --cds-motion:180ms; --cds-trama-opacity:.55; --cds-trama-width:49%;
- --cds-trama: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22126%22%20height%3D%22134%22%20viewBox%3D%220%200%20126%20134%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23CFB17A%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M-126%205%20h111%20v54%20h-111%20v-37%20h86%20v20%20h-62%22%2F%3E%3Cpath%20d%3D%22M0%205%20h111%20v54%20h-111%20v-37%20h86%20v20%20h-62%22%2F%3E%3Cpath%20d%3D%22M126%205%20h111%20v54%20h-111%20v-37%20h86%20v20%20h-62%22%2F%3E%3Cpath%20d%3D%22M-71%2072%20h111%20v54%20h-111%20v-37%20h86%20v20%20h-62%22%2F%3E%3Cpath%20d%3D%22M55%2072%20h111%20v54%20h-111%20v-37%20h86%20v20%20h-62%22%2F%3E%3Cpath%20d%3D%22M181%2072%20h111%20v54%20h-111%20v-37%20h86%20v20%20h-62%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  /* A GRECA (10/12/2026) — a trama do bloco escuro deixou de ser um
+    retângulo achatado genérico e passou a ser a greca, que é o grafismo pelo
+    qual a UFRA se reconhece. Mesmo lugar, mesmo ouro, mesma opacidade: não
+    custa um pixel de espaço, porque o desenho já estava ali.
+    A DISPOSIÇÃO é a mesma de antes, e isso é de propósito: a mesma pegada de
+    111x54, as mesmas duas fileiras por ladrilho, a de baixo deslocada meio
+    módulo. O deslocamento é o que impede o fundo de virar uma grade rígida —
+    e uma greca por ladrilho, grande e sozinha, virava exatamente isso.
+    O que mudou dentro da pegada: três voltas em vez de uma e meia, e a linha
+    de volta PARA NO MEIO em vez de fechar o retângulo. É esse corte que faz a
+    espiral ler como greca, e não como caixa. Traço de 2,5, braços a 13. */
+ --cds-trama:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='126' height='134' viewBox='0 0 126 134'%3E%3Cg fill='none' stroke='%23CFB17A' stroke-width='2.5' stroke-linejoin='miter' stroke-linecap='butt'%3E%3Cpath d='M -124 7 L -17 7 L -17 57 L -124 57 L -124 20 L -30 20 L -30 44 L -111 44 L -111 33 L -43 33'/%3E%3Cpath d='M 2 7 L 109 7 L 109 57 L 2 57 L 2 20 L 96 20 L 96 44 L 15 44 L 15 33 L 83 33'/%3E%3Cpath d='M 128 7 L 235 7 L 235 57 L 128 57 L 128 20 L 222 20 L 222 44 L 141 44 L 141 33 L 209 33'/%3E%3Cpath d='M -69 74 L 38 74 L 38 124 L -69 124 L -69 87 L 25 87 L 25 111 L -56 111 L -56 100 L 12 100'/%3E%3Cpath d='M 57 74 L 164 74 L 164 124 L 57 124 L 57 87 L 151 87 L 151 111 L 70 111 L 70 100 L 138 100'/%3E%3Cpath d='M 183 74 L 290 74 L 290 124 L 183 124 L 183 87 L 277 87 L 277 111 L 196 111 L 196 100 L 264 100'/%3E%3C/g%3E%3C/svg%3E");
 }
 .cds-card{min-width:0;background:var(--cds-card);border:1px solid var(--cds-line);border-radius:var(--cds-radius);padding:16px;box-shadow:0 1px 1px #513e2810}
 .cds-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--cds-forest);color:white;border:0;border-bottom:3px solid var(--cds-gold);padding:20px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .cds-hero::after{content:'';position:absolute;z-index:-1;inset:0 0 0 auto;width:var(--cds-trama-width);background:var(--cds-trama) repeat;background-size:126px 134px;background-position:right -13px top -10px;opacity:var(--cds-trama-opacity);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 45%,#000 100%);pointer-events:none}
 .cds-hero .cds-kpi,.cds-hero .cds-label{color:white}.cds-hero .cds-eyebrow,.cds-hero .cds-delta{color:var(--cds-gold)}
-.cds-hero .cds-foot{border-top:1px solid #cfb17a55;padding-top:10px;margin-top:8px;color:#dbe8df;font-size:.875rem}
+.cds-hero .cds-foot{border-top:1px solid #cfb17a55;padding-top:10px;margin-top:8px;color:#E1E6E2;font-size:.875rem}
 .cds-eyebrow{font-size:.75rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase;color:var(--cds-muted)}
 .cds-kpi{font-size:2rem;line-height:1.1;letter-spacing:-.045em;font-weight:750;color:var(--cds-forest);font-variant-numeric:tabular-nums}
 .cds-hero .cds-kpi{font-size:clamp(2.75rem,5vw,4.25rem)}.cds-label{font-size:1rem;font-weight:650;color:var(--cds-ink)}
