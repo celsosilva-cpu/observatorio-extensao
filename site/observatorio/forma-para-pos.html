@@ -1109,19 +1109,24 @@
      fora do fluxo. É a moldura que dá a altura do cartão: largura ÷ 1,653.
      Antes era o contrário — a altura da fileira mandava, e a largura era
      calculada a cada volta para o desenho preencher. */
-  .fp-mapa{margin-top:12px;flex:none;aspect-ratio:1620 / 980;position:relative;}
+  .fp-mapa{margin-top:12px;flex:none;aspect-ratio:1620 / 1280;position:relative;}
   #fpMapa{position:absolute;inset:0;width:100%;height:100%;}
   /* A linha-guia e fina de proposito: 38 delas num desenho so, e qualquer
      peso a mais vira emaranhado. */
   #fpMapa .guia{fill:none;stroke:#CFDDD5;stroke-width:1.8;stroke-linejoin:round;}
   /* `paint-order:stroke` desenha o contorno branco ANTES da letra: o nome
      continua legivel quando a linha-guia passa por tras dele. */
-  /* 22px era o tamanho de antes, e com o mapa desenhado em 387px de largura
-     isso chegava na tela com 5 pixels — ilegível. Agora 28, que dá 6,7, e a
-     entrelinha (VAO) sobe junto, senão os nomes se encostam. O halo branco
-     engrossa na mesma proporção, para o nome continuar lendo por cima do
-     desenho do estado. */
-  #fpMapa text.rot{font-size:28px;font-weight:600;fill:#2E4A41;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;}
+  /* A LETRA DOS NOMES, TERCEIRA PASSADA (11/12/2026). Foi 22px (5 na tela),
+     depois 28 (6,6), e 6,6 continuava miúdo. Agora 36, que chega a 8,5 —
+     quase o corpo do texto comum dos cartões.
+     O tamanho na tela é o corpo da letra VEZES a escala do desenho, e a
+     escala só cresce se o cartão ficar mais largo — largura que teria de sair
+     da lista de ações ao lado. Então o aumento veio da ALTURA, que estava
+     sobrando: o viewBox era 1620x980 dentro de uma moldura de proporção 1,2,
+     e o desenho ficava com uma tarja vazia em cima e outra embaixo. Esticado
+     para 1620x1280, essa sobra virou entrelinha (VAO de 38 para 52), e com
+     entrelinha maior cabe letra maior. O halo branco engrossa junto. */
+  #fpMapa text.rot{font-size:36px;font-weight:600;fill:#2E4A41;paint-order:stroke;stroke:#fff;stroke-width:6.5px;stroke-linejoin:round;}
   #fpMapa path.ri{stroke:#fff;stroke-width:2.6;stroke-linejoin:round;}
   /* Divisa de município é mais fina que divisa de região: são 144 contornos
      em vez de 12, e o traço grosso fecharia o desenho. */
@@ -1228,7 +1233,7 @@
 .fp-grade > .c-ano{grid-column:3;grid-row:1;}
 /* E o cartão das ações toma a faixa inteira embaixo: assim as barras por
    campus ganham coluna própria, em vez de comerem a altura da lista. */
-.fp-grade > .c-lista{grid-column:2 / span 2;grid-row:2;display:grid;grid-template-columns:minmax(0,218px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:16px;align-content:start;overflow:hidden;}
+.fp-grade > .c-lista{grid-column:2 / span 2;grid-row:2;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:16px;align-content:start;overflow:hidden;}
 .fp-grade > .c-lista > .head{grid-column:1 / span 2;}
 .fp-grade > .c-lista > .fp-lado{grid-column:1;grid-row:2;align-self:start;}
 .fp-grade > .c-lista > .fp-corpo{grid-column:2;grid-row:2;min-height:0;display:flex;flex-direction:column;}
@@ -1258,24 +1263,35 @@
 /* AS BARRAS POR CAMPUS, que agora são BOTÕES: cada uma filtra a lista de
    baixo. Quatro colunas — nome, pista, ações, polos — com um cabeçalho de uma
    linha, porque sem ele os dois números viram adivinhação. */
-.fp-barras-cab{display:grid;grid-template-columns:84px minmax(0,1fr) 24px 26px;align-items:end;gap:9px;margin-top:10px;padding:0 6px 4px;}
-.fp-barras-cab span,.fp-barras-cab b{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--slate);}
+/* 11/12/2026 — AS LINHAS CRESCERAM ATE O PE DO CARTAO. Elas ocupavam 150 de
+   uma faixa de 290 e deixavam quase metade em branco embaixo; o espaco estava
+   ali, parado, enquanto a letra ficava em 12px. Agora a linha tem 32 de
+   altura em vez de 17, a letra 13,5 e a pista 11 de grossura. A sobra que
+   restar continua no PE, junta — nunca repartida entre as linhas.
+   E A PISTA FICOU LARGA: a coluna dos campi passou de 218 para 360, tirados
+   da lista ao lado. Com 54px de pista, a linha de Tome-Acu (2 acoes contra as
+   19 de Belem) saia com 6 pixels — um cisco, que nao da para comparar com
+   nada. Com 146 ela sai com 15 e a comparacao volta a existir, que e a unica
+   razao de a barra estar ali. A lista perde um quarto da largura e passa a
+   quebrar mais titulos em duas linhas; foi uma troca escolhida. */
+.fp-barras-cab{display:grid;grid-template-columns:100px minmax(0,1fr) 34px 36px;align-items:end;gap:10px;margin-top:10px;padding:0 7px 5px;}
+.fp-barras-cab span,.fp-barras-cab b{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--slate);}
 .fp-barras-cab b{text-align:right;}
-.fp-barras{display:flex;flex-direction:column;gap:2px;}
-.fp-barras .bar{display:grid;grid-template-columns:84px minmax(0,1fr) 24px 26px;align-items:center;gap:9px;
-  width:100%;text-align:left;font-family:inherit;background:transparent;border:1px solid transparent;border-radius:6px;
-  padding:2px 6px;cursor:pointer;transition:background-color var(--cds-motion),border-color var(--cds-motion);}
+.fp-barras{display:flex;flex-direction:column;gap:3px;}
+.fp-barras .bar{display:grid;grid-template-columns:100px minmax(0,1fr) 34px 36px;align-items:center;gap:10px;
+  width:100%;text-align:left;font-family:inherit;background:transparent;border:1px solid transparent;border-radius:7px;
+  padding:7px;cursor:pointer;transition:background-color var(--cds-motion),border-color var(--cds-motion);}
 .fp-barras .bar:hover{background:color-mix(in srgb, var(--cds-green) 7%, transparent);}
 .fp-barras .bar:focus-visible{outline:2px solid var(--cds-green);outline-offset:1px;}
 /* A barra escolhida fica marcada pela MOLDURA e pelo fundo, não só pela cor da
    pista: quem enxerga pouca cor também precisa ver qual está ligada. */
 .fp-barras .bar.on{background:color-mix(in srgb, var(--cds-green) 11%, transparent);border-color:color-mix(in srgb, var(--cds-green) 38%, transparent);}
-.fp-barras .b-rot{font-size:12px;line-height:1.25;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fp-barras .b-rot{font-size:13.5px;line-height:1.2;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .fp-barras .bar.on .b-rot{font-weight:700;color:var(--cds-forest);}
-.fp-barras .b-pista{height:9px;border-radius:4px;background:var(--line-2);overflow:hidden;}
-.fp-barras .b-pista i{display:block;height:100%;border-radius:4px;background:var(--cds-green);transition:width var(--cds-motion);}
-.fp-barras .bar b{font-size:12px;font-weight:700;color:var(--cds-forest);text-align:right;}
-.fp-barras .bar em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--slate);text-align:right;}
+.fp-barras .b-pista{height:11px;border-radius:5px;background:var(--line-2);overflow:hidden;}
+.fp-barras .b-pista i{display:block;height:100%;border-radius:5px;background:var(--cds-green);transition:width var(--cds-motion);}
+.fp-barras .bar b{font-size:13.5px;font-weight:700;color:var(--cds-forest);text-align:right;}
+.fp-barras .bar em{font-style:normal;font-size:13px;font-weight:600;color:var(--slate);text-align:right;}
 /* "Polo não identificado" não é campus: fica em cinza e sem contagem de polos,
    para ninguém somar essa linha com as outras. */
 .fp-barras .bar.orfa .b-rot{color:var(--slate);font-weight:500;font-style:italic;}
@@ -1372,6 +1388,12 @@
     .fp-grade,.g-pos,.g-met{grid-template-columns:minmax(0,1fr);grid-template-rows:none;}
     .fp-grade > .card{grid-column:auto !important;grid-row:auto !important;}
     .fp-lado > .card{position:static;}
+    /* O cartão das ações tem DUAS COLUNAS na tela larga: campi à esquerda,
+       lista à direita. Em tela estreita não há largura para duas — a coluna
+       da lista era espremida até 0px e as 45 ações simplesmente sumiam, sem
+       nenhum aviso. Aqui ele deixa de ser grade e vira bloco: cabeçalho,
+       campi e lista se empilham, cada um com a largura inteira do cartão. */
+    .fp-grade > .c-lista{display:block;overflow:visible;}
     .fp-wrap .head{flex-wrap:wrap;}
     .pos-serie td small{display:block;margin-left:0;min-width:0;}
     .fp-acoes{max-height:420px;}
@@ -1480,7 +1502,7 @@
             </div>
           </div>
           <div class="fp-mapa">
-            <svg id="fpMapa" viewBox="0 0 1620 980" preserveAspectRatio="xMidYMid meet" role="img"
+            <svg id="fpMapa" viewBox="0 0 1620 1280" preserveAspectRatio="xMidYMid meet" role="img"
                  aria-label="Mapa do Pará com os 38 polos do Programa Forma Pará; o tom da área indica quantos polos ela tem. O nome de cada polo está escrito na margem, ligado ao seu ponto por uma linha."></svg>
           </div>
           <div class="fp-regua" id="fpRegua"><span>Menos</span><i></i><span>Mais polos na área</span></div>
@@ -1753,6 +1775,13 @@
     const serie = (porAno || []).map((x) => ({ ano: String(x[0]), n: +x[1] || 0 }));
     const W = Math.max(380, Math.round((svg.clientWidth || 380) / FP_ESCALA));
     svg.setAttribute('viewBox', '0 0 ' + W + ' 128');
+    // A ALTURA FICA CRAVADA, e não sai do viewBox (11/12/2026). Com `height:auto`
+    // ela saía da largura medida no instante do desenho — e esse instante varia,
+    // porque a página ainda está se ajustando à tela. Num desses instantes o
+    // gráfico saiu 50px mais alto, empurrou a fileira de cima e comeu a altura
+    // do cartão de baixo, que então cortou linhas. 128 unidades a 0,8 são 102px,
+    // sempre: o desenho pode esticar na largura, a fileira não se mexe.
+    svg.style.height = Math.round(128 * FP_ESCALA) + 'px';
     if (!serie.length) { svg.innerHTML = '<text x="' + (W / 2) + '" y="64" text-anchor="middle" font-size="17" fill="#536B5F">Sem ações datadas.</text>'; return; }
 
     const padL = 10, padR = 10, BASE = 84, ALT = 56, Y_ANO = 106;
@@ -1966,7 +1995,10 @@
     // nome vai para a margem mais perto dele. Equilibrando (19 e 19), cidades
     // do nordeste iam parar na margem esquerda e a linha cruzava o estado
     // inteiro. Desigual, porem com as linhas curtas.
-    const DESLOC = 300, ALTURA = 980, ESQ = 282, DIR = 1318, VAO = 38;
+    // O viewBox ficou mais alto que o desenho do estado (1280 contra 980) para
+    // dar entrelinha aos nomes. DESCE centra o desenho nessa altura nova: sem
+    // ele o Pará encostaria no topo e a sobra toda cairia no pé.
+    const DESLOC = 300, ALTURA = 1280, DESCE = 150, ESQ = 282, DIR = 1318, VAO = 52;
     const vistos = {};
     const pts = lista.map((p) => {
       const c = cent[semAcento(p.distrito || p.polo)];
@@ -1981,7 +2013,7 @@
       // E por ele que o mapa por municipio pinta.
       return { nome: p.polo, mun: p.distrito || p.polo, campus: p.campus,
                acoes: acPolo[p.polo] || 0,
-               mx: c[0] + dx, x: c[0] + dx + DESLOC, y: c[1] };
+               mx: c[0] + dx, x: c[0] + dx + DESLOC, y: c[1] + DESCE };
     }).filter(Boolean);
 
     const CORTE = 760;
@@ -2046,7 +2078,7 @@
           + '<title>' + esc(nome) + ' — ' + (n ? plural(n) : 'sem polo') + '</title></path>';
       }).join('');
     }
-    const regioes = '<g transform="translate(' + DESLOC + ',0)">' + fundo + '</g>';
+    const regioes = '<g transform="translate(' + DESLOC + ',' + DESCE + ')">' + fundo + '</g>';
     // A bolinha n\u00e3o carrega mais cor: quem fala \u00e9 a \u00e1rea. Ela \u00e9 escura com anel
     // branco, que \u00e9 o \u00fanico par que se l\u00ea tanto sobre o tom mais claro quanto
     // sobre o mais fechado da rampa. Menor tamb\u00e9m \u2014 marcador, n\u00e3o protagonista.
@@ -2068,19 +2100,42 @@
       + '<title>' + esc(x.nome + ' — ofertado por ' + x.campus + ' · ' + quantas(x)) + '</title></circle>').join('');
     svg.innerHTML = regioes + guias + pontos + rotulos;
 
-    // COM A LETRA MAIOR, DOIS NOMES NAO CABEM NA MARGEM.
-    // "Sao Domingos do Capim" e "Santana do Araguaia" medem 332 de desenho, e a
-    // margem direita tem 302. Diminuir a letra dos 38 por causa de 2 seria pagar
-    // caro: a saida e condensar SO esses dois, que e o que um atlas faz. O
-    // textLength com lengthAdjust aperta o espacamento das letras ate caber,
-    // sem mudar o corpo da fonte — ao lado dos outros, mal se nota.
-    const LARG = 1620;
-    svg.querySelectorAll('text.rot').forEach((t) => {
-      const b = t.getBBox();
-      const folga = t.getAttribute('text-anchor') === 'end' ? b.x + b.width : LARG - b.x;
-      if (b.width > folga - 6) t.setAttribute('textLength', Math.max(40, folga - 8)),
-        t.setAttribute('lengthAdjust', 'spacingAndGlyphs');
-    });
+    // OS NOMES COMPRIDOS NAO CABEM NA MARGEM, E AGORA SAO MAIS DE DOIS.
+    // A calha tem 294 unidades de largura; com a letra em 36, todo nome acima
+    // de uns 17 caracteres passa disso ("Sao Domingos do Capim", "Floresta do
+    // Araguaia", "Santa Cruz do Arari"...). Sao duas saidas, nesta ordem:
+    //   1. DIMINUIR A LETRA so daquele nome, ate ele caber — mas nunca abaixo
+    //      de 28, que era o tamanho de todos ate ontem. Assim nenhum nome fica
+    //      menor do que ja estava, e a maioria ainda cresce.
+    //   2. Se nem a 28 couber, CONDENSAR: textLength com lengthAdjust aperta o
+    //      espacamento das letras sem mexer no corpo da fonte. E o que um atlas
+    //      faz, e e o que esses mesmos nomes ja sofriam antes.
+    // Mexer na letra dos 38 por causa de meia duzia seria pagar caro demais.
+    // MARGEM e o respiro ate a borda do cartao. Com 8 unidades (2px na tela) os
+    // onze nomes compridos encostavam na moldura e o bloco parecia vazar; 24
+    // deixa quase 6px de ar, ao preco de um tico a mais de aperto neles.
+    const LARG = 1620, PISO = 28, MARGEM = 24;
+    const ajustaRotulos = () => {
+      svg.querySelectorAll('text.rot').forEach((t) => {
+        t.removeAttribute('textLength'); t.removeAttribute('lengthAdjust'); t.removeAttribute('font-size');
+        const b = t.getBBox();
+        const cabe = (t.getAttribute('text-anchor') === 'end' ? b.x + b.width : LARG - b.x) - MARGEM;
+        if (b.width <= cabe) return;
+        const corpo = parseFloat(getComputedStyle(t).fontSize) || 36;
+        const menor = Math.max(PISO, corpo * cabe / b.width);
+        if (menor < corpo) t.setAttribute('font-size', menor.toFixed(1));
+        if (t.getBBox().width > cabe) {
+          t.setAttribute('textLength', Math.max(40, cabe));
+          t.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+        }
+      });
+    };
+    ajustaRotulos();
+    // A conta acima mede a letra NA TELA. Se a fonte da casa ainda estiver
+    // carregando, a medida sai da fonte de reserva, que e mais estreita, e os
+    // nomes passam da margem quando a Manrope chega. Entao refaz a conta
+    // quando ela chegar.
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(ajustaRotulos);
 
     // A legenda da marcacao fica FORA do mapa, embaixo da regua de tons: sao
     // duas leituras diferentes no mesmo desenho (o tom diz quantos polos a
