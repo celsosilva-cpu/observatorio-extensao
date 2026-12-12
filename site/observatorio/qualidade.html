@@ -62,11 +62,12 @@
 
   /* Resumo + quadro-síntese. */
   .abre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:16px;row-gap:10px;align-items:stretch;}
-  /* O Resumo e o Quadro 1 começam e terminam na mesma linha: o título do
-     quadro fica acima dos dois, e a fonte abaixo. */
+  /* O Resumo e o Quadro 1 começam na mesma linha: o título do
+     quadro fica acima dos dois, e a fonte abaixo. O Resumo tem a altura
+     do próprio texto: esticado até a base do quadro, sobrava um terço vazio. */
   .abre figure.tab{display:contents;}
   .abre figure.tab > figcaption{grid-column:2;grid-row:1;}
-  .abre > .cds-hero{grid-column:1;grid-row:2;}
+  .abre > .cds-hero{grid-column:1;grid-row:2;align-self:start;}
   .abre figure.tab > .cds-card{grid-column:2;grid-row:2;}
   .abre figure.tab > .fonte{grid-column:2;grid-row:3;}
   .abre .cds-hero{min-height:0;justify-content:flex-start;gap:12px;padding:22px 24px 24px;}
@@ -111,9 +112,9 @@
   details.numeros table.med{font-size:13px;margin-top:8px;min-width:0;}
   .docs{display:flex;flex-direction:column;gap:0;}
   .docs h3{font-size:15.5px;font-weight:750;color:var(--cds-forest);margin-bottom:3px;line-height:1.25;}
-  .docs a{display:flex;align-items:flex-start;gap:10px;padding:4px 0;border-top:1px solid var(--cds-sub);text-decoration:none;color:var(--cds-ink);font-size:14.5px;font-weight:600;line-height:1.3;}
+  .docs a{display:flex;flex:1 1 0;align-items:center;gap:10px;padding:4px 0;border-top:1px solid var(--cds-sub);text-decoration:none;color:var(--cds-ink);font-size:14.5px;font-weight:600;line-height:1.3;}
   .docs a:hover{color:var(--cds-green);}
-  .docs a svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--cds-green);}
+  .docs a svg{width:16px;height:16px;flex:none;margin-top:0;color:var(--cds-green);}
   .docs a span{display:block;font-size:12.5px;font-weight:500;color:var(--cds-muted);line-height:1.25;}
 
   /* Figuras numeradas: título acima, fonte abaixo (ABNT). */
