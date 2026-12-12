@@ -61,7 +61,14 @@
   h3.sub-sec{font-size:15px;font-weight:750;color:var(--cds-forest);margin-top:6px;}
 
   /* Resumo + quadro-síntese. */
-  .abre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start;}
+  .abre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:16px;row-gap:10px;align-items:stretch;}
+  /* O Resumo e o Quadro 1 começam e terminam na mesma linha: o título do
+     quadro fica acima dos dois, e a fonte abaixo. */
+  .abre figure.tab{display:contents;}
+  .abre figure.tab > figcaption{grid-column:2;grid-row:1;}
+  .abre > .cds-hero{grid-column:1;grid-row:2;}
+  .abre figure.tab > .cds-card{grid-column:2;grid-row:2;}
+  .abre figure.tab > .fonte{grid-column:2;grid-row:3;}
   .abre .cds-hero{min-height:0;justify-content:flex-start;gap:12px;padding:22px 24px 24px;}
   .abre .cds-hero p{font-size:14.5px;line-height:1.6;color:#E6EBE7;}
   .abre .cds-hero p b{color:#fff;font-weight:700;}
@@ -187,6 +194,7 @@
     .corpo{padding:10px 16px 0;gap:26px;}
     .abre,.defs,.limites,.repro,.kpis,.hist{grid-template-columns:1fr;}
     .hist figure.tab > figcaption,.hist figure.tab > .cds-card,.hist figure.tab > .fonte,.hist > .docs{grid-column:1;grid-row:auto;}
+    .abre figure.tab > figcaption,.abre > .cds-hero,.abre figure.tab > .cds-card,.abre figure.tab > .fonte{grid-column:1;grid-row:auto;}
     .painel{grid-template-columns:repeat(2,minmax(0,1fr));}
     .painel .valor{font-size:26px;}
     .painel .pendente .valor{font-size:19px;}
