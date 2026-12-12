@@ -68,6 +68,41 @@
   .abre .palavras{font-size:12.5px;color:#C9D6CE;border-top:1px solid rgba(255,255,255,.18);padding-top:10px;}
   .abre .palavras b{color:var(--cds-gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px;margin-right:6px;}
 
+
+  /* Painel de abertura: quatro medidas, uma por cartão. */
+  .painel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+  .painel .cds-card{display:flex;flex-direction:column;gap:4px;justify-content:flex-start;}
+  .painel .rotulo{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cds-muted);}
+  .painel .valor{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--cds-green);font-variant-numeric:tabular-nums;}
+  .painel .nota{font-size:13px;color:var(--cds-muted);}
+  .painel .pendente{background:#FBF8EE;border-color:var(--cds-sand);}
+  .painel .pendente .valor{font-size:24px;line-height:1.5;color:var(--cds-warning);letter-spacing:-.01em;}
+
+  /* Figura 1 (histórico) e lista de documentos. */
+  .hist{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start;}
+  .hist > *{min-width:0;}
+  .graf{position:relative;}
+  .graf svg{display:block;width:100%;height:auto;overflow:visible;}
+  .graf .eixo{font:500 11.5px var(--cds-font-ui);fill:var(--cds-muted);}
+  .graf .grade{stroke:var(--cds-sub);stroke-width:1;}
+  .graf .linha{fill:none;stroke:var(--cds-green);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+  .graf .ponto{fill:var(--cds-green);stroke:#fff;stroke-width:2;}
+  .graf .mira{stroke:var(--cds-muted);stroke-width:1;stroke-dasharray:3 3;visibility:hidden;}
+  .graf .foco{fill:var(--cds-forest);stroke:#fff;stroke-width:2;visibility:hidden;}
+  .graf .ultimo{font:700 12.5px var(--cds-font-ui);fill:var(--cds-forest);}
+  .dica{position:absolute;top:0;transform:translate(-50%,-100%);background:var(--cds-forest);color:#fff;border-radius:5px;padding:7px 10px;font-size:12.5px;line-height:1.4;white-space:nowrap;pointer-events:none;visibility:hidden;z-index:2;}
+  .dica b{font-weight:700;}
+  .dica .d{color:#C9D6CE;font-size:11.5px;}
+  details.numeros{font-size:13px;color:var(--cds-muted);}
+  details.numeros summary{cursor:pointer;font-weight:600;color:var(--cds-green);}
+  details.numeros table.med{font-size:13px;margin-top:8px;min-width:0;}
+  .docs{display:flex;flex-direction:column;gap:2px;}
+  .docs h3{font-size:15.5px;font-weight:750;color:var(--cds-forest);margin-bottom:6px;}
+  .docs a{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid var(--cds-sub);text-decoration:none;color:var(--cds-ink);font-size:14.5px;font-weight:600;}
+  .docs a:hover{color:var(--cds-green);}
+  .docs a svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--cds-green);}
+  .docs a span{display:block;font-size:12.5px;font-weight:500;color:var(--cds-muted);}
+
   /* Figuras numeradas: título acima, fonte abaixo (ABNT). */
   figure.tab{display:flex;flex-direction:column;gap:10px;min-width:0;}
   .abre > *,.defs > *,.limites > *,.repro > *{min-width:0;}
@@ -144,7 +179,10 @@
     .capa-in{padding:12px 16px 6px;}
     .capa h1{font-size:22px;}
     .corpo{padding:10px 16px 0;gap:26px;}
-    .abre,.defs,.limites,.repro,.kpis{grid-template-columns:1fr;}
+    .abre,.defs,.limites,.repro,.kpis,.hist{grid-template-columns:1fr;}
+    .painel{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .painel .valor{font-size:26px;}
+    .painel .pendente .valor{font-size:19px;}
     .sec-head h2{font-size:22px;}
     table.med{font-size:13.5px;min-width:600px;}
     table.med .rot{white-space:normal;}
@@ -188,6 +226,16 @@
 
   <div class="corpo">
 
+    <!-- PAINEL DE ABERTURA -->
+    <section id="s-painel" aria-label="Medidas principais">
+      <div class="painel">
+        <div class="cds-card"><div class="rotulo">Cobertura da leitura</div><div class="valor" id="pCob">—</div><div class="nota" id="pCobN">ações lidas, das que o SIGAA devolve</div></div>
+        <div class="cds-card"><div class="rotulo">Preenchimento dos campos</div><div class="valor" id="pCampo">—</div><div class="nota" id="pCampoN">no campo menos preenchido</div></div>
+        <div class="cds-card"><div class="rotulo">Regras descumpridas</div><div class="valor" id="pRegras">—</div><div class="nota" id="pRegrasN">regras de conformidade e plausibilidade</div></div>
+        <div class="cds-card pendente"><div class="rotulo">Acerto da leitura</div><div class="valor" id="pAcerto">Não medido</div><div class="nota" id="pAcertoN">depende da conferência por amostra, ainda não realizada</div></div>
+      </div>
+    </section>
+
     <!-- RESUMO E QUADRO-SÍNTESE -->
     <section id="s-resumo">
       <div class="abre">
@@ -207,6 +255,30 @@
           </div>
           <div class="fonte">Fonte: elaboração própria, com dados do SIGAA lidos até <span class="dataDados">—</span>. Dimensões conforme Kahn <i>et al.</i> (2016).</div>
         </figure>
+      </div>
+    </section>
+
+    <!-- HISTÓRICO E <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>UMENTOS -->
+    <section id="s-historico">
+      <div class="hist">
+        <figure class="tab">
+          <figcaption><b>Figura 1</b> — Cobertura da leitura em cada versão publicada dos dados</figcaption>
+          <div class="cds-card">
+            <div class="graf" id="graf"><div class="dica" id="grafDica"></div></div>
+            <details class="numeros"><summary>Ver os números</summary>
+              <div class="cartao-rola"><table class="med" id="tabHist"><thead><tr><th>Versão de</th><th class="n">Devolvidas pela busca</th><th class="n">Lidas</th><th class="n">Cobertura</th></tr></thead><tbody></tbody></table></div>
+            </details>
+          </div>
+          <div class="fonte">Fonte: elaboração própria. A medida de hoje foi aplicada a cada versão já publicada, uma por dia. O eixo vertical começa em 99,6% para que a variação apareça. Não há série de acerto da leitura, porque ele ainda não foi medido.</div>
+        </figure>
+        <div class="cds-card docs">
+          <h3>Documentos</h3>
+          <a href="#s-validacao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><div>Protocolo de validação<span>desenho da conferência por amostra</span></div></a>
+          <a href="#s-completude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><div>Como cada medida é calculada<span>fórmulas e tabelas, por dimensão</span></div></a>
+          <a href="#s-limites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><div>Limites e ameaças à validade<span>o que estas medidas não provam</span></div></a>
+          <a href="#s-repro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><div>Dados e código abertos<span>para refazer as contas e citar a página</span></div></a>
+          <a href="#s-referencias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><div>Referências científicas<span>oito trabalhos, com DOI</span></div></a>
+        </div>
       </div>
     </section>
 
@@ -414,6 +486,12 @@
     txt('rMax', pct(max));
     txt('rRegras', fTot ? 'as ' + num(q.regras.length) + ' regras de conformidade e plausibilidade registram ' + int(fTot) + ' descumprimentos'
                         : 'nenhuma das ' + num(q.regras.length) + ' regras de conformidade e plausibilidade é descumprida');
+    txt('pCob', pct(cob));
+    txt('pCobN', int(lidas) + ' ações lidas, das ' + int(achadas) + ' que o SIGAA devolve');
+    txt('pCampo', pct(min));
+    txt('pCampoN', 'no campo menos preenchido, entre ' + num(q.campos.length));
+    txt('pRegras', int(fTot));
+    txt('pRegrasN', 'em ' + num(q.regras.length) + ' regras de conformidade e plausibilidade');
     txt('vN', int(q.total));
     txt('vAnos', q.anos.length ? q.anos[0].ano + ' a ' + q.anos[q.anos.length - 1].ano : '—');
 
@@ -469,6 +547,9 @@
     var k = v.concordancia && v.concordancia.kappa;
     var quando = esc(v.conferidoEm || v.rodada);
     document.getElementById('sVal').textContent = pct(v.geral.taxa) + ' de ' + int(v.geral.conferidos) + ' campos' + (v.geral.intervalo ? ' (IC 95%: ' + ic(v.geral.intervalo) + ')' : '');
+    txt('pAcerto', pct(v.geral.taxa));
+    txt('pAcertoN', 'dos ' + int(v.geral.conferidos) + ' campos conferidos por duas pessoas conferem com o SIGAA');
+    document.getElementById('pAcerto').parentNode.classList.remove('pendente');
     var selo = document.getElementById('sValSelo');
     selo.textContent = 'Validação'; selo.className = 'selo ok';
     document.getElementById('rVal').textContent = 'foi realizada em ' + (v.conferidoEm || v.rodada) + ' e encontrou ' + pct(v.geral.taxa) + ' de campos conferentes';
@@ -488,10 +569,89 @@
       '<div class="fonte">Fonte: elaboração própria. Conferência concluída em ' + quando + '; sorteio com semente ' + esc(v.semente) + (v.capturadoEm ? '; páginas do SIGAA guardadas em ' + esc(v.capturadoEm) : '') + '.</div></figure>';
   }
 
+  // Figura 1: uma série só (cobertura), um eixo só.
+  function desenharHistorico(pontos) {
+    var caixa = document.getElementById('graf');
+    if (!pontos || pontos.length < 2) { document.getElementById('s-historico').querySelector('figure').style.display = 'none'; return; }
+    var meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    var dia = function (iso) { var p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); };
+    var rotuloData = function (iso) { var p = iso.split('-'); return p[2] + ' ' + meses[+p[1] - 1] + ' ' + p[0]; };
+    var pc = function (v) { return v === 1 ? '100%' : (v * 100).toFixed(2).replace('.', ',') + '%'; };
+    var L = 760, A = 300, m = { e: 52, d: 52, c: 16, b: 30 };
+    var t0 = dia(pontos[0].data), t1 = dia(pontos[pontos.length - 1].data);
+    var y0 = 0.996, y1 = 1;
+    var X = function (iso) { return m.e + (dia(iso) - t0) / (t1 - t0) * (L - m.e - m.d); };
+    var Y = function (v) { return m.c + (y1 - Math.max(v, y0)) / (y1 - y0) * (A - m.c - m.b); };
+    var pts = pontos.map(function (p) { return { p: p, v: p.lidas / p.achadas, x: X(p.data), y: Y(p.lidas / p.achadas) }; });
+    var h = '';
+    [0.996, 0.997, 0.998, 0.999, 1].forEach(function (v) {
+      h += '<line class="grade" x1="' + m.e + '" x2="' + (L - m.d) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/>' +
+           '<text class="eixo" x="' + (m.e - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + (v === 1 ? '100%' : (v * 100).toFixed(1).replace('.', ',') + '%') + '</text>';
+    });
+    var d = new Date(t0); d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1));
+    for (; d.getTime() <= t1; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) {
+      var x = m.e + (d.getTime() - t0) / (t1 - t0) * (L - m.e - m.d);
+      h += '<text class="eixo" x="' + x + '" y="' + (A - 8) + '" text-anchor="middle">' + maiuscula(meses[d.getUTCMonth()]) + '</text>';
+    }
+    h += '<line class="mira" id="grafMira" y1="' + m.c + '" y2="' + (A - m.b) + '"/>';
+    h += '<path class="linha" d="' + pts.map(function (q, i) { return (i ? 'L' : 'M') + q.x.toFixed(1) + ' ' + q.y.toFixed(1); }).join('') + '"/>';
+    pts.forEach(function (q) { h += '<circle class="ponto" cx="' + q.x.toFixed(1) + '" cy="' + q.y.toFixed(1) + '" r="4"/>'; });
+    var u = pts[pts.length - 1];
+    h += '<text class="ultimo" x="' + (u.x + 9) + '" y="' + (u.y + 4) + '">' + pc(u.v) + '</text>';
+    h += '<circle class="foco" id="grafFoco" r="5.5"/>';
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + L + ' ' + A);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Cobertura da leitura de ' + rotuloData(pontos[0].data) + ' a ' + rotuloData(u.p.data) + ': de ' + pc(pts[0].v) + ' a ' + pc(u.v) + '. Os números estão na tabela logo abaixo.');
+    svg.innerHTML = h;
+    caixa.appendChild(svg);
+
+    var dica = document.getElementById('grafDica'), mira = svg.querySelector('#grafMira'), foco = svg.querySelector('#grafFoco');
+    var mostrar = function (q) {
+      mira.setAttribute('x1', q.x); mira.setAttribute('x2', q.x);
+      foco.setAttribute('cx', q.x); foco.setAttribute('cy', q.y);
+      mira.style.visibility = foco.style.visibility = dica.style.visibility = 'visible';
+      dica.innerHTML = '<div class="d">' + rotuloData(q.p.data) + '</div><b>' + pc(q.v) + '</b> · ' + int(q.p.lidas) + ' de ' + int(q.p.achadas);
+      var fx = Math.min(Math.max(q.x / L, 0.17), 0.83);
+      dica.style.left = (fx * 100) + '%';
+      dica.style.top = ((q.y - 12) / A * 100) + '%';
+    };
+    var esconder = function () { mira.style.visibility = foco.style.visibility = dica.style.visibility = 'hidden'; };
+    var mover = function (ev) {
+      var r = svg.getBoundingClientRect();
+      var cx = (ev.touches ? ev.touches[0].clientX : ev.clientX);
+      var x = (cx - r.left) / r.width * L, melhor = pts[0];
+      pts.forEach(function (q) { if (Math.abs(q.x - x) < Math.abs(melhor.x - x)) melhor = q; });
+      mostrar(melhor);
+    };
+    svg.addEventListener('mousemove', mover);
+    svg.addEventListener('touchstart', mover, { passive: true });
+    svg.addEventListener('touchmove', mover, { passive: true });
+    svg.addEventListener('mouseleave', esconder);
+
+    document.querySelector('#tabHist tbody').innerHTML = pts.slice().reverse().map(function (q) {
+      return '<tr><td>' + rotuloData(q.p.data) + '</td><td class="n">' + int(q.p.achadas) + '</td><td class="n">' + int(q.p.lidas) + '</td><td class="n forte">' + pc(q.v) + '</td></tr>';
+    }).join('');
+  }
+
+  // O histórico guardado pode estar um passo atrás dos dados: a versão de hoje entra como último ponto.
+  function comHoje(hist, dados, q) {
+    var pontos = (hist && hist.pontos) ? hist.pontos.slice() : [];
+    var lidas = 0, achadas = 0;
+    q.anos.forEach(function (a) { lidas += a.acoes.certos; achadas += a.acoes.avaliados; });
+    var hoje = String(dados.geradoEm || '').slice(0, 10);
+    var ult = pontos[pontos.length - 1];
+    if (/^\d{4}-\d{2}-\d{2}$/.test(hoje) && achadas && (!ult || hoje > ult.data)) pontos.push({ data: hoje, total: q.total, lidas: lidas, achadas: achadas });
+    return pontos;
+  }
+
   fetch('dados.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (dados) {
-      desenhar(window.Qualidade.calcularQualidade(dados));
+      var q = window.Qualidade.calcularQualidade(dados);
+      desenhar(q);
+      fetch('qualidade-historico.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        .then(function (hist) { desenharHistorico(comHoje(hist, dados, q)); });
       document.body.classList.remove('carregando');
       // qualidade.json sem rodada é o estado normal até a primeira conferência.
       return fetch('qualidade.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(desenharValidacao).catch(function () {});

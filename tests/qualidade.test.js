@@ -83,3 +83,17 @@ test('a página carrega a conta e o menu aponta para ela', () => {
   assert.ok(html.includes('src="qualidade.js"') && html.includes('src="menu-lateral.js"') && html.includes('src="escala-painel.js"'));
   assert.ok(fs.readFileSync(path.join(dir, 'menu-lateral.js'), 'utf8').includes("item('qualidade.html'"));
 });
+
+const fs = require('node:fs');
+
+test('o histórico da cobertura está em ordem de data e nenhuma versão leu mais do que a busca devolveu', () => {
+  const hist = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site', 'observatorio', 'qualidade-historico.json'), 'utf8'));
+  assert.ok(hist.pontos.length >= 2);
+  hist.pontos.forEach((p, i) => {
+    assert.match(p.data, /^\d{4}-\d{2}-\d{2}$/);
+    if (i) assert.ok(p.data > hist.pontos[i - 1].data, 'datas em ordem e sem repetição');
+    assert.ok(p.achadas > 0 && p.lidas <= p.achadas, 'cobertura nunca passa de 100% em ' + p.data);
+  });
+  const html = fs.readFileSync(path.join(__dirname, '..', 'site', 'observatorio', 'qualidade.html'), 'utf8');
+  assert.ok(html.includes('qualidade-historico.json'));
+});
