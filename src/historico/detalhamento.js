@@ -2,7 +2,6 @@ const crypto = require('crypto');
 
 const { login } = require('../automation/login');
 const storage   = require('./storage');
-const { parsearTurmasCurricularizacao } = require('./parsear-turmas');
 const { parsearPlanoCurso, cursoPorCodigoComponente } = require('./parsear-plano-curso');
 const { parsearVersaoImpressao } = require('./parsear-impressao');
 const { guardarAmostra } = require('./amostras-ficha');

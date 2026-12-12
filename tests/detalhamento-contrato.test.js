@@ -53,3 +53,15 @@ test('o arquivo grande está encolhendo, e o que saiu não ficou duplicado', () 
     assert.ok(!original.includes(`function ${nome}`), `${nome} saiu daqui: não pode ter ficado uma cópia`);
   }
 });
+
+// Em 01/12/2026 a lupa saiu de detalhamento.js para um arquivo próprio e a
+// função que lê as turmas ficou para trás: toda ficha passou a falhar na
+// leitura da lupa. O arquivo que usa a função tem de ser o que a traz.
+test('cada arquivo da coleta traz as funções de fora que ele mesmo usa', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dir = path.join(__dirname, '..', 'src', 'historico');
+  const lupa = fs.readFileSync(path.join(dir, 'detalhamento-lupa.js'), 'utf8');
+  assert.ok(/parsearTurmasCurricularizacao\(/.test(lupa), 'a lupa usa o leitor de turmas');
+  assert.ok(/require\('\.\/parsear-turmas'\)/.test(lupa), 'e por isso precisa trazê-lo');
+});

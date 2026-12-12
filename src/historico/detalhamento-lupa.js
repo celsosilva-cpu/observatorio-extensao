@@ -7,6 +7,8 @@
 // O que a lupa dá, e a página de impressão não: carga horária de turma,
 // atividade complementar e o público-alvo interno/externo.
 
+const { parsearTurmasCurricularizacao } = require('./parsear-turmas');
+
 // Espera estar na listagem de resultados (após busca por código).
 // Entra na lupa → tela de detalhes → extrai CH turma, atividade complementar
 // e público-alvo interno/externo. A CONTAGEM de participantes NÃO é mais feita

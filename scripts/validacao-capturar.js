@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Validação por amostra — passo 2: guardar a página do SIGAA de cada ação sorteada.
 //
-// Uso:  node scripts/validacao-capturar.js --rodada=2026-12 --abrir-sigaa
+// Uso:  node scripts/validacao-capturar.js --rodada=2026-12 --abrir-sigaa [--limite=3]
+//       --limite=N captura só as N primeiras que faltam (para testar antes da rodada inteira).
 //
 // ATENÇÃO — este passo ABRE O SIGAA e é uma coleta de verdade:
 //   · faz login com a conta do robô e ocupa a trava do SIGAA enquanto roda;
@@ -44,10 +45,12 @@ fs.mkdirSync(bruto, { recursive: true });
 
 const todos = fs.readFileSync(arqCodigos, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
 const jaTem = new Set(fs.readdirSync(bruto).filter((n) => n.endsWith('.txt')).map((n) => n.replace(/\.txt$/, '')));
-const faltam = todos.filter((c) => !jaTem.has(c));
+const LIMITE = parseInt(arg('limite', '0'), 10) || 0;
+const faltamTodas = todos.filter((c) => !jaTem.has(c));
+const faltam = LIMITE ? faltamTodas.slice(0, LIMITE) : faltamTodas;
 
 console.log(`=== Captura da rodada ${RODADA} ===`);
-console.log(`Sorteadas: ${todos.length} · já guardadas: ${todos.length - faltam.length} · faltam: ${faltam.length}`);
+console.log(`Sorteadas: ${todos.length} · já guardadas: ${todos.length - faltamTodas.length} · faltam: ${faltamTodas.length}${LIMITE ? ` · nesta passada: ${faltam.length}` : ''}`);
 if (!faltam.length) { console.log('Nada a capturar.'); process.exit(0); }
 
 if (!process.argv.includes('--abrir-sigaa')) {
@@ -62,10 +65,25 @@ process.env.AMOSTRAS_FICHA_LIMITE = String(todos.length + 10);
 process.env.AMOSTRAS_FICHA_INDICE = '1';
 require('dotenv').config();
 const detalhamento = require('../src/historico/detalhamento');
+const trava = require('../src/automation/trava-sigaa');
 
 (async () => {
+  // A chave do SIGAA fica com este processo do começo ao fim. Sem isso ela
+  // seria devolvida a cada renovação de sessão, e outro robô poderia entrar
+  // no meio. Não espera: se o SIGAA está ocupado, avisa e sai.
+  const chave = await trava.adquirir('validação por amostra', { esperarMs: 0 });
+  if (!chave.ok) {
+    console.error(`SIGAA ocupado por outro robô ("${chave.ocupadaPor}"). Nada foi aberto. Tente de novo quando ele terminar.`);
+    process.exit(2);
+  }
+  if (chave.semGarantia) console.log('Aviso: o banco não respondeu ao pedido da chave; sigo sem a garantia de exclusividade.');
   const t0 = Date.now();
-  const det = await detalhamento.executar({ codigos: faltam });
+  let det;
+  try {
+    det = await detalhamento.executar({ codigos: faltam });
+  } finally {
+    await trava.liberar();
+  }
   const agora = fs.readdirSync(bruto).filter((n) => n.endsWith('.txt')).length;
   console.log(`\nColeta: ${det.total} processadas, ${det.erros} erros · páginas guardadas: ${agora} de ${todos.length} · ${((Date.now() - t0) / 60000).toFixed(0)} min`);
   if (agora < todos.length) console.log('Ficaram ações sem página guardada: rode de novo para completar.');
