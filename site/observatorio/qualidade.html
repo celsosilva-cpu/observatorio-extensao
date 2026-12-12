@@ -232,7 +232,7 @@
         <div class="cds-card pendente" id="cAcerto"><div class="rotulo">Acurácia dos dados</div><div class="valor" id="pAcerto">Não medida</div><div class="nota" id="pAcertoN">sai da conferência por amostra, ainda não realizada</div></div>
         <div class="cds-card"><div class="rotulo">Cobertura da extração</div><div class="valor" id="pCob">—</div><div class="nota" id="pCobN">registros recuperados</div></div>
         <div class="cds-card"><div class="rotulo">Integridade referencial</div><div class="valor" id="pInt">—</div><div class="nota" id="pIntN">vínculos consistentes</div></div>
-        <div class="cds-card pendente"><div class="rotulo">F1-Score</div><div class="valor">Não medido</div><div class="nota">desempenho da extração: depende da mesma conferência por amostra</div></div>
+        <div class="cds-card pendente" id="cF1"><div class="rotulo">F1-Score</div><div class="valor" id="pF1">Não medido</div><div class="nota" id="pF1N">desempenho da extração: depende da mesma conferência por amostra</div></div>
       </div>
     </section>
 
@@ -277,7 +277,7 @@
           <a href="#s-completude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><div>Como cada medida é calculada<span>fórmulas e tabelas, por dimensão</span></div></a>
           <a href="#s-limites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><div>Limites e ameaças à validade<span>o que estas medidas não provam</span></div></a>
           <a href="#s-repro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><div>Dados e código abertos<span>para refazer as contas e citar a página</span></div></a>
-          <a href="#s-referencias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><div>Referências científicas<span>oito trabalhos, com DOI</span></div></a>
+          <a href="#s-referencias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><div>Referências científicas<span>onze trabalhos</span></div></a>
         </div>
       </div>
     </section>
@@ -370,12 +370,14 @@
             <tbody>
               <tr><td class="rot">População</td><td>As <span id="vN">—</span> ações publicadas, de <span id="vAnos">—</span>.</td></tr>
               <tr><td class="rot">Amostra</td><td>300 ações, por sorteio estratificado proporcional a ano e modalidade, com ao menos uma ação por estrato. A semente do sorteio é registrada, de modo que a amostra pode ser reconstituída por terceiros.</td></tr>
-              <tr><td class="rot">Unidade de análise</td><td>O campo. São dez por ação (título, coordenação, modalidade, situação, área temática, campus, carga horária, municípios, ODS e equipe por categoria), ou 3.000 conferências por avaliadora.</td></tr>
+              <tr><td class="rot">Unidade de análise</td><td>O campo. São dez por ação (título, coordenação, modalidade, situação, área temática, campus, carga horária, municípios, ODS e equipe por categoria), ou 3.000 conferências por avaliador.</td></tr>
               <tr><td class="rot">Referência</td><td>A página da ação no SIGAA, guardada na data da leitura, para que alteração posterior na fonte não seja contada como erro de leitura (Boegershausen <i>et al.</i>, 2022).</td></tr>
-              <tr><td class="rot">Avaliação</td><td>Duas pessoas, de forma independente. Divergências são resolvidas por uma terceira leitura antes do cálculo. O gabarito é completo dentro da amostra: rodada com campo sem resposta não é publicada.</td></tr>
+              <tr><td class="rot">Avaliação</td><td>Dois avaliadores, servidores que usam o SIGAA na rotina e não participaram da construção do sistema. Cada um confere sozinho, com instruções escritas e fixadas antes do início, sem consultar o outro (Krippendorff, 2004; Lombard; Snyder-Duch; Bracken, 2002). O autor do sistema não avalia (Neuendorf, 2017). O gabarito é completo dentro da amostra: rodada com campo sem resposta não é publicada.</td></tr>
+              <tr><td class="rot">Divergências</td><td>O campo em que os dois avaliadores discordam recebe uma terceira leitura, feita pelo autor do sistema contra a mesma página guardada. A concordância é calculada antes dessa leitura, que não a altera.</td></tr>
               <tr><td class="rot">Critério de acerto</td><td>Definido por campo antes da conferência: igualdade para códigos, categorias e números; mesmo texto, desconsideradas maiúsculas e espaços, para títulos; mesmos itens, em qualquer ordem, para listas (Jiménez; Corchuelo, 2022).</td></tr>
               <tr><td class="rot">Estimador</td><td>Proporção de campos que conferem, geral e por campo, com intervalo de confiança de 95% pelo método de Wilson (1927).</td></tr>
-              <tr><td class="rot">Concordância</td><td>Percentual de concordância entre as avaliadoras e coeficiente kappa (Cohen, 1960).</td></tr>
+              <tr><td class="rot">Concordância</td><td>Percentual de concordância entre os dois avaliadores e alfa de Krippendorff, que trata os avaliadores como intercambiáveis (Hayes; Krippendorff, 2007). Referência habitual: alfa de 0,80 ou mais (Krippendorff, 2004).</td></tr>
+              <tr><td class="rot">Desempenho da extração</td><td>Precisão (do que foi publicado, quanto confere), revocação (do que há no SIGAA, quanto foi publicado) e F1, a média harmônica das duas (Jiménez; Corchuelo, 2022). Valor trocado conta contra as duas.</td></tr>
               <tr><td class="rot">Precisão esperada</td><td>Se as 300 ações forem conferidas sem erro, o limite inferior do intervalo é 98,7%.</td></tr>
             </tbody>
           </table>
@@ -393,6 +395,7 @@
         <div class="cds-card"><span class="tipo">Validade de construto</span><h3>Fidelidade à fonte não é fidelidade ao fato</h3><p>Todas as medidas desta página tomam o SIGAA como verdade. Um público informado com erro por quem cadastrou a ação é reproduzido com exatidão. A qualidade do registro de origem não é objeto desta avaliação.</p></div>
         <div class="cds-card"><span class="tipo">Referência interna</span><h3>A cobertura é medida contra a própria busca</h3><p>Uma ação que a busca do SIGAA não devolve não entra no denominador e, portanto, não aparece como falta. A completude da população é um limite superior, e não uma prova de exaustividade.</p></div>
         <div class="cds-card"><span class="tipo">Inferência não validada</span><h3>A categoria de cada pessoa é dedução</h3><p>Classificar um participante como discente, servidor ou externo resulta do cruzamento do CPF com cadastros da Universidade, e não da cópia de um campo. Essa inferência exige validação própria, ainda não desenhada em detalhe, e está fora da amostra da seção 04.</p></div>
+        <div class="cds-card"><span class="tipo">Confiabilidade</span><h3>São dois avaliadores, e o autor desempata</h3><p>Krippendorff recomenda três ou mais avaliadores; aqui são dois. Nos campos em que eles discordam, a terceira leitura é do autor do sistema, que conhece o propósito do estudo. Por isso a página informa quantos campos passaram por desempate, para que o leitor avalie o peso deles.</p></div>
         <div class="cds-card"><span class="tipo">Validade temporal</span><h3>Os números são um retrato datado</h3><p>O SIGAA é alterado continuamente. As medidas valem para a data indicada no alto da página; ações concluídas ou corrigidas depois só são refletidas na atualização seguinte.</p></div>
       </div>
     </section>
@@ -427,10 +430,13 @@
       <div class="cds-card">
         <ul class="refs">
           <li>BOEGERSHAUSEN, J.; DATTA, H.; BORAH, A.; STEPHEN, A. T. Fields of gold: scraping web data for marketing insights. <b>Journal of Marketing</b>, v. 86, n. 5, p. 1-20, 2022. DOI: <a href="https://doi.org/10.1177/00222429221100750" rel="noopener">10.1177/00222429221100750</a>.</li>
-          <li>COHEN, J. A coefficient of agreement for nominal scales. <b>Educational and Psychological Measurement</b>, v. 20, n. 1, p. 37-46, 1960. DOI: <a href="https://doi.org/10.1177/001316446002000104" rel="noopener">10.1177/001316446002000104</a>.</li>
+          <li>HAYES, A. F.; KRIPPENDORFF, K. Answering the call for a standard reliability measure for coding data. <b>Communication Methods and Measures</b>, v. 1, n. 1, p. 77-89, 2007. DOI: <a href="https://doi.org/10.1080/19312450709336664" rel="noopener">10.1080/19312450709336664</a>.</li>
           <li>HEVNER, A. R.; MARCH, S. T.; PARK, J.; RAM, S. Design science in information systems research. <b>MIS Quarterly</b>, v. 28, n. 1, p. 75-105, 2004. DOI: <a href="https://doi.org/10.2307/25148625" rel="noopener">10.2307/25148625</a>.</li>
           <li>JIMÉNEZ, P.; CORCHUELO, R. On validating web information extraction proposals. <b>Expert Systems with Applications</b>, v. 199, 116700, 2022. DOI: <a href="https://doi.org/10.1016/j.eswa.2022.116700" rel="noopener">10.1016/j.eswa.2022.116700</a>.</li>
           <li>KAHN, M. G. <i>et al.</i> A harmonized data quality assessment terminology and framework for the secondary use of electronic health record data. <b>eGEMs</b>, v. 4, n. 1, 1244, 2016. DOI: <a href="https://doi.org/10.13063/2327-9214.1244" rel="noopener">10.13063/2327-9214.1244</a>.</li>
+          <li>KRIPPENDORFF, K. Reliability in content analysis: some common misconceptions and recommendations. <b>Human Communication Research</b>, v. 30, n. 3, p. 411-433, 2004. DOI: <a href="https://doi.org/10.1111/j.1468-2958.2004.tb00738.x" rel="noopener">10.1111/j.1468-2958.2004.tb00738.x</a>.</li>
+          <li>LOMBARD, M.; SNYDER-DUCH, J.; BRACKEN, C. C. Content analysis in mass communication: assessment and reporting of intercoder reliability. <b>Human Communication Research</b>, v. 28, n. 4, p. 587-604, 2002. DOI: <a href="https://doi.org/10.1111/j.1468-2958.2002.tb00826.x" rel="noopener">10.1111/j.1468-2958.2002.tb00826.x</a>.</li>
+          <li>NEUENDORF, K. A. <b>The content analysis guidebook</b>. 2. ed. Los Angeles: Sage, 2017.</li>
           <li>PEFFERS, K.; TUUNANEN, T.; ROTHENBERGER, M. A.; CHATTERJEE, S. A design science research methodology for information systems research. <b>Journal of Management Information Systems</b>, v. 24, n. 3, p. 45-77, 2007. DOI: <a href="https://doi.org/10.2753/MIS0742-1222240302" rel="noopener">10.2753/MIS0742-1222240302</a>.</li>
           <li>PIPINO, L. L.; LEE, Y. W.; WANG, R. Y. Data quality assessment. <b>Communications of the ACM</b>, v. 45, n. 4, p. 211-218, 2002. DOI: <a href="https://doi.org/10.1145/505248.506010" rel="noopener">10.1145/505248.506010</a>.</li>
           <li>WILSON, E. B. Probable inference, the law of succession, and statistical inference. <b>Journal of the American Statistical Association</b>, v. 22, n. 158, p. 209-212, 1927. DOI: <a href="https://doi.org/10.1080/01621459.1927.10502953" rel="noopener">10.1080/01621459.1927.10502953</a>.</li>
@@ -545,11 +551,17 @@
   function desenharValidacao(v) {
     if (!v || !v.geral || !v.porCampo || !v.declaracoes || !v.declaracoes.gabaritoCompleto) return;
     var ic = function (i) { return i ? pct(i.de) + ' a ' + pct(i.ate) : '—'; };
-    var k = v.concordancia && v.concordancia.kappa;
+    var k = v.concordancia && v.concordancia.alfa;
+    var d = v.desempenho;
+    if (d && d.f1 != null) {
+      txt('pF1', d.f1.toFixed(3).replace('.', ','));
+      txt('pF1N', 'precisão ' + pct(d.precisao) + ' · revocação ' + pct(d.revocacao));
+      document.getElementById('cF1').classList.remove('pendente');
+    }
     var quando = esc(v.conferidoEm || v.rodada);
     document.getElementById('sVal').textContent = pct(v.geral.taxa) + ' de ' + int(v.geral.conferidos) + ' campos' + (v.geral.intervalo ? ' (IC 95%: ' + ic(v.geral.intervalo) + ')' : '');
     txt('pAcerto', pct(v.geral.taxa));
-    txt('pAcertoN', 'dos ' + int(v.geral.conferidos) + ' campos conferidos por duas pessoas conferem com o SIGAA');
+    txt('pAcertoN', 'dos ' + int(v.geral.conferidos) + ' campos conferidos por dois avaliadores conferem com o SIGAA');
     document.getElementById('cAcerto').classList.remove('pendente');
     var selo = document.getElementById('sValSelo');
     selo.textContent = 'Validação'; selo.className = 'selo ok';
@@ -560,14 +572,14 @@
         '<div class="kpis">' +
           '<div><div class="cds-kpi">' + int(v.acoes.conferidasPorInteiro) + '</div><div class="cds-note">ações conferidas por duas pessoas</div></div>' +
           '<div><div class="cds-kpi">' + pct(v.geral.taxa) + '</div><div class="cds-note">dos ' + int(v.geral.conferidos) + ' campos conferem com o SIGAA</div></div>' +
-          '<div><div class="cds-kpi">' + pct(v.concordancia.taxa) + '</div><div class="cds-note">de concordância entre as avaliadoras' + (k == null ? '' : ' (kappa ' + k.toFixed(2).replace('.', ',') + ')') + '</div></div>' +
+          '<div><div class="cds-kpi">' + pct(v.concordancia.taxa) + '</div><div class="cds-note">de concordância entre os avaliadores' + (k == null ? '' : ' (alfa de Krippendorff ' + k.toFixed(2).replace('.', ',') + ')') + '</div></div>' +
         '</div>' +
         '<div class="cartao-rola"><table class="med"><thead><tr><th>Campo</th><th class="n">Conferem</th><th class="n">Conferidos</th><th class="n">Acerto</th><th class="n">IC 95% (Wilson)</th></tr></thead><tbody>' +
         v.porCampo.map(function (c) {
           return '<tr><td>' + esc(c.campo) + '</td><td class="n">' + int(c.certos) + '</td><td class="n">' + int(c.conferidos) + '</td><td class="n forte">' + pct(c.taxa) + '</td><td class="n">' + ic(c.intervalo) + '</td></tr>';
         }).join('') + '</tbody></table></div>' +
       '</div>' +
-      '<div class="fonte">Fonte: elaboração própria. Conferência concluída em ' + quando + '; sorteio com semente ' + esc(v.semente) + (v.capturadoEm ? '; páginas do SIGAA guardadas em ' + esc(v.capturadoEm) : '') + '.</div></figure>';
+      '<div class="fonte">Fonte: elaboração própria. Conferência concluída em ' + quando + (v.geral.desempatados != null ? '; ' + int(v.geral.desempatados) + ' campos decididos por terceira leitura' : '') + '; sorteio com semente ' + esc(v.semente) + (v.capturadoEm ? '; páginas do SIGAA guardadas em ' + esc(v.capturadoEm) : '') + '.</div></figure>';
   }
 
   // Figura 1: uma série só (cobertura), um eixo só.

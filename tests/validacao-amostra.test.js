@@ -159,3 +159,46 @@ test('o resultado público não leva código de ação nem valor de campo', () =
   assert.equal(pub.geral.erros, 1);
   assert.equal(pub.porCampo.length, CAMPOS.length);
 });
+
+test('alfa de Krippendorff: 1 quando concordam em tudo, menor quando discordam, nulo sem variação', () => {
+  const { alfa } = require('../src/historico/validacao-amostra');
+  assert.equal(alfa([['S', 'S'], ['N', 'N'], ['S', 'S']]), 1);
+  // 4 campos, 1 discordância, 5 "S" e 3 "N" em 8 marcações: 1 − 0,25 ÷ (30/56).
+  assert.ok(Math.abs(alfa([['S', 'S'], ['S', 'S'], ['N', 'N'], ['S', 'N']]) - (1 - 0.25 / (30 / 56))) < 1e-12);
+  assert.equal(alfa([['S', 'S'], ['S', 'S']]), null);
+  assert.equal(alfa([]), null);
+});
+
+test('F1: valor trocado pesa na precisão e na revocação; vazio dos dois lados não entra', () => {
+  const { desempenho } = require('../src/historico/validacao-amostra');
+  const d = desempenho([
+    { final: 'S', valorPublicado: 'Belém' },                               // certo
+    { final: 'S', valorPublicado: 'Belém' },                               // certo
+    { final: 'S', valorPublicado: '(vazio)' },                             // vazio dos dois lados: fora
+    { final: 'N', valorPublicado: 'Belém', valorCorreto: 'Castanhal' },    // trocado: sobra e falta
+    { final: 'N', valorPublicado: 'Belém', valorCorreto: '(vazio)' },      // sobra
+    { final: 'N', valorPublicado: '(vazio)', valorCorreto: 'Castanhal' },  // falta
+    { final: null, valorPublicado: 'Belém' },                              // sem decisão: fora
+  ]);
+  assert.deepEqual([d.certos, d.sobras, d.faltas], [2, 2, 2]);
+  assert.equal(d.precisao, 0.5);
+  assert.equal(d.revocacao, 0.5);
+  assert.equal(d.f1, 0.5);
+  assert.equal(desempenho([{ final: 'S', valorPublicado: 'x' }]).f1, 1);
+});
+
+test('a conta devolve alfa, F1 e o número de campos desempatados, e isso vai a público', () => {
+  const { calcular, resultadoPublico } = require('../src/historico/validacao-amostra');
+  const l = (cod, confere, valorCorreto = '') => ({ codigo: cod, campoId: 'titulo', campo: 'Título', valorPublicado: 'x', confere, valorCorreto });
+  const r = calcular({
+    avaliadoraA: [l('EV001-2025', 'S'), l('EV002-2025', 'S'), l('EV003-2025', 'N', 'y')],
+    avaliadoraB: [l('EV001-2025', 'S'), l('EV002-2025', 'N', 'y'), l('EV003-2025', 'N', 'y')],
+    desempate: [l('EV002-2025', 'S')],
+  });
+  assert.equal(r.geral.desempatados, 1);
+  assert.ok(r.concordancia.alfa < 1);
+  assert.deepEqual([r.desempenho.certos, r.desempenho.sobras, r.desempenho.faltas], [2, 1, 1]);
+  const pub = resultadoPublico(r, { rodada: 'teste' });
+  assert.equal(pub.geral.desempatados, 1);
+  assert.equal(pub.desempenho.f1, r.desempenho.f1);
+});

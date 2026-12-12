@@ -173,6 +173,48 @@ function kappa(pares) {
   return (po - pe) / (1 - pe);
 }
 
+// Alfa de Krippendorff (dados nominais, dois avaliadores, sem resposta em
+// falta). É a medida que Krippendorff (2004) e Hayes e Krippendorff (2007)
+// recomendam no lugar do kappa de Cohen: trata os avaliadores como
+// intercambiáveis e conta a mania de cada um como discordância, em vez de
+// descontá-la. alfa = 1 − discordância observada ÷ discordância esperada.
+function alfa(pares) {
+  const n = pares.length;
+  if (!n) return null;
+  let discordam = 0, nS = 0;
+  pares.forEach(([a, b]) => {
+    if (a !== b) discordam++;
+    if (a === 'S') nS++;
+    if (b === 'S') nS++;
+  });
+  const N = 2 * n, nN = N - nS;
+  const esperada = (2 * nS * nN) / (N * (N - 1));
+  if (!esperada) return null; // tudo de um tipo só: não há o que medir
+  return 1 - (discordam / n) / esperada;
+}
+
+// Precisão, revocação e F1 (Jiménez e Corchuelo, 2022), sobre os campos já
+// decididos. O erro tem dois tipos, e a coluna "valor correto no SIGAA" diz
+// qual: o Observatório trouxe um valor que o SIGAA não tem (sobra), ou deixou
+// de trazer um valor que o SIGAA tem (falta). Valor trocado é as duas coisas.
+const EM_BRANCO = ['(vazio)', 'vazio', 'em branco', 'sem valor', 'nao tem', '-'];
+const ehVazio = (v) => EM_BRANCO.includes(String(v ?? '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''));
+function desempenho(itens) {
+  let certos = 0, sobras = 0, faltas = 0;
+  itens.forEach((i) => {
+    if (!i.final) return;
+    const publicouVazio = ehVazio(i.valorPublicado);
+    if (i.final === 'S') { if (!publicouVazio) certos++; return; } // vazio dos dois lados não entra na conta
+    if (publicouVazio) { faltas++; return; }
+    sobras++;
+    if (!ehVazio(i.valorCorreto)) faltas++; // valor trocado: sobrou o errado e faltou o certo
+  });
+  const precisao = certos + sobras ? certos / (certos + sobras) : null;
+  const revocacao = certos + faltas ? certos / (certos + faltas) : null;
+  const f1 = precisao != null && revocacao != null && precisao + revocacao > 0 ? (2 * precisao * revocacao) / (precisao + revocacao) : null;
+  return { certos, sobras, faltas, precisao, revocacao, f1 };
+}
+
 function resumo(itens) {
   const conferidos = itens.filter((i) => i.final);
   const certos = conferidos.filter((i) => i.final === 'S').length;
@@ -183,6 +225,7 @@ function resumo(itens) {
     certos,
     erros: n - certos,
     pendentes: itens.filter((i) => i.estado === 'divergente').length,
+    desempatados: itens.filter((i) => i.estado === 'desempatado').length,
     semResposta: itens.filter((i) => i.estado === 'incompleto').length,
     taxa: n ? certos / n : null,
     intervalo: wilson(certos, n),
@@ -243,7 +286,9 @@ function calcular({ avaliadoraA, avaliadoraB, desempate = [] }) {
       iguais,
       taxa: pares.length ? iguais / pares.length : null,
       kappa: kappa(pares),
+      alfa: alfa(pares),
     },
+    desempenho: desempenho(itens),
     erros: itens.filter((i) => i.final === 'N'),
     divergentes: itens.filter((i) => i.estado === 'divergente'),
   };
@@ -253,7 +298,7 @@ function calcular({ avaliadoraA, avaliadoraB, desempate = [] }) {
 function resultadoPublico(r, { rodada, conferidoEm, semente, capturadoEm = null } = {}) {
   const enxuto = (x) => ({
     sorteados: x.sorteados, conferidos: x.conferidos, certos: x.certos, erros: x.erros,
-    pendentes: x.pendentes, semResposta: x.semResposta, taxa: x.taxa, intervalo: x.intervalo,
+    pendentes: x.pendentes, desempatados: x.desempatados, semResposta: x.semResposta, taxa: x.taxa, intervalo: x.intervalo,
   });
   return {
     rodada, conferidoEm, capturadoEm, semente,
@@ -267,7 +312,8 @@ function resultadoPublico(r, { rodada, conferidoEm, semente, capturadoEm = null 
     geral: enxuto(r.geral),
     porCampo: r.porCampo.map((c) => ({ campo: c.campo, ...enxuto(c) })),
     concordancia: r.concordancia,
+    desempenho: r.desempenho,
   };
 }
 
-module.exports = { geradorComSemente, sortear, CAMPOS, linhasDaPlanilha, lerJulgamento, wilson, kappa, calcular, resultadoPublico };
+module.exports = { geradorComSemente, sortear, CAMPOS, linhasDaPlanilha, lerJulgamento, wilson, kappa, alfa, desempenho, calcular, resultadoPublico };

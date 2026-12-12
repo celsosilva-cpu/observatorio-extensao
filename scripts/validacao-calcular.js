@@ -52,8 +52,10 @@ console.log(`Ações sorteadas: ${r.acoes.sorteadas} · conferidas por inteiro: 
 console.log(`Campos conferidos: ${r.geral.conferidos} de ${r.geral.sorteados} · certos: ${r.geral.certos} · erros: ${r.geral.erros} · pendentes: ${r.geral.pendentes} · em branco: ${r.geral.semResposta}`);
 console.log('\nPor campo (certos ÷ conferidos; margem de erro a 95%):');
 r.porCampo.forEach((c) => console.log(`  ${c.campo.padEnd(28)} ${String(c.certos).padStart(4)} / ${String(c.conferidos).padEnd(4)} ${pct(c.taxa).padStart(7)}   ${ic(c.intervalo)}${c.pendentes ? `   (${c.pendentes} pendentes)` : ''}`));
-const k = r.concordancia.kappa;
-console.log(`\nConcordância entre as avaliadoras: ${r.concordancia.iguais} de ${r.concordancia.comparados} (${pct(r.concordancia.taxa)}) · kappa ${k == null ? '—' : k.toFixed(2).replace('.', ',')}`);
+const dec = (v, casas = 2) => (v == null ? '—' : v.toFixed(casas).replace('.', ','));
+console.log(`\nConcordância entre os dois avaliadores (antes de qualquer desempate): ${r.concordancia.iguais} de ${r.concordancia.comparados} (${pct(r.concordancia.taxa)}) · alfa de Krippendorff ${dec(r.concordancia.alfa)} · kappa de Cohen ${dec(r.concordancia.kappa)}`);
+const d = r.desempenho;
+console.log(`Desempenho da extração: precisão ${pct(d.precisao)} · revocação ${pct(d.revocacao)} · F1 ${dec(d.f1, 3)}   (certos ${d.certos} · valores a mais ou trocados ${d.sobras} · valores que faltaram ou trocados ${d.faltas})`);
 
 const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Belem' });
 let capturadoEm = null;
@@ -72,7 +74,7 @@ if (r.divergentes.length) {
   XLSX.utils.book_append_sheet(wb, ws, 'Conferência');
   XLSX.writeFile(wb, path.join(pasta, 'divergencias.xlsx'));
   console.log(`\n${r.divergentes.length} linhas divergentes gravadas em divergencias.xlsx.`);
-  console.log('Uma terceira pessoa preenche as colunas D e E, salva como desempate.xlsx e a conta é refeita.');
+  console.log('Quem desempata preenche as colunas D e E, salva como desempate.xlsx e a conta é refeita.');
 }
 if (r.erros.length) {
   console.log(`\nErros confirmados (${r.erros.length}) — os primeiros:`);

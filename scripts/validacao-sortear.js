@@ -60,13 +60,14 @@ function planilha(quem) {
 
   const leia = [
     ['Conferência por amostra — Observatório da Extensão (UFRA/PROEX)'],
-    [`Rodada ${RODADA} · avaliadora ${quem} · ${amostra.length} ações · ${CAMPOS.length} campos por ação`],
+    [`Rodada ${RODADA} · planilha ${quem} · ${amostra.length} ações · ${CAMPOS.length} campos por ação`],
     [],
     ['1. Abra cada ação no SIGAA (Extensão > Buscar Ações > código) e compare campo por campo.'],
     ['2. Na coluna D escreva S se o valor publicado confere com a tela, N se não confere.'],
-    ['3. Se N, copie na coluna E o valor que está na tela do SIGAA.'],
+    ['3. Se N, copie na coluna E o valor que está na tela do SIGAA. Se no SIGAA o campo está em branco, escreva (vazio).'],
     ['4. A coluna G diz como decidir cada campo. Na dúvida, marque N e explique na coluna F.'],
-    ['5. Não combine respostas com a outra avaliadora: as duas planilhas são comparadas depois.'],
+    ['5. Não combine respostas com a outra pessoa que confere, nem tire dúvidas com ela: as duas planilhas são comparadas depois.'],
+    ['   Dúvida que as instruções não resolvem: marque N, explique na coluna F e siga adiante.'],
     ['6. Se a ação mudou no SIGAA depois da coleta (ex.: situação), a referência é a página guardada no dia da captura.'],
     [],
     ['Esta planilha fica em data-privado e não vai para o repositório.'],
