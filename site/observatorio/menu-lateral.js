@@ -86,7 +86,7 @@
         item('feed.html', 'smartphone', 'Feed da Extensão', 'disc') +
         '<div class="nav-cap">Gestão</div>' +
         item('relatorios.html', 'file-text', 'Relatórios') +
-        item('qualidade.html', 'shield-check', 'Qualidade dos Dados') +
+        item('qualidade.html', 'shield-check', 'Validade e Confiabilidade') +
         '<a class="nav-item fim" href="https://observatorio-extensao-production.up.railway.app/area/">' + ic('lock') + '<span>Área restrita</span></a>' +
       '</nav>' +
       '<div class="nav-foot"><img class="nav-marca" src="logo-proex-branco-horizontal.svg" width="773" height="259" alt="PROEX — Pró-Reitoria de Extensão da UFRA" /><div class="nav-inst">Universidade Federal Rural da Amazônia</div></div>' +

@@ -1,4 +1,4 @@
-// Página Qualidade dos Dados — as contas de verificação (site/observatorio/qualidade.js).
+// Página Validade e Confiabilidade (qualidade dos dados) — as contas de verificação (site/observatorio/qualidade.js).
 //
 // A página promete uma coisa: cada medida diz quantos foram avaliados e
 // quantos passaram, sem arredondar para cima. Estes testes guardam isso, e
