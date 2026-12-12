@@ -229,10 +229,10 @@
     <!-- PAINEL DE ABERTURA -->
     <section id="s-painel" aria-label="Medidas principais">
       <div class="painel">
-        <div class="cds-card"><div class="rotulo">Cobertura da leitura</div><div class="valor" id="pCob">—</div><div class="nota" id="pCobN">ações lidas, das que o SIGAA devolve</div></div>
-        <div class="cds-card"><div class="rotulo">Preenchimento dos campos</div><div class="valor" id="pCampo">—</div><div class="nota" id="pCampoN">no campo menos preenchido</div></div>
-        <div class="cds-card"><div class="rotulo">Regras descumpridas</div><div class="valor" id="pRegras">—</div><div class="nota" id="pRegrasN">regras de conformidade e plausibilidade</div></div>
-        <div class="cds-card pendente"><div class="rotulo">Acerto da leitura</div><div class="valor" id="pAcerto">Não medido</div><div class="nota" id="pAcertoN">depende da conferência por amostra, ainda não realizada</div></div>
+        <div class="cds-card pendente" id="cAcerto"><div class="rotulo">Acurácia dos dados</div><div class="valor" id="pAcerto">Não medida</div><div class="nota" id="pAcertoN">sai da conferência por amostra, ainda não realizada</div></div>
+        <div class="cds-card"><div class="rotulo">Cobertura da extração</div><div class="valor" id="pCob">—</div><div class="nota" id="pCobN">registros recuperados</div></div>
+        <div class="cds-card"><div class="rotulo">Integridade referencial</div><div class="valor" id="pInt">—</div><div class="nota" id="pIntN">vínculos consistentes</div></div>
+        <div class="cds-card pendente"><div class="rotulo">F1-Score</div><div class="valor">Não medido</div><div class="nota">desempenho da extração: depende da mesma conferência por amostra</div></div>
       </div>
     </section>
 
@@ -486,12 +486,12 @@
     txt('rMax', pct(max));
     txt('rRegras', fTot ? 'as ' + num(q.regras.length) + ' regras de conformidade e plausibilidade registram ' + int(fTot) + ' descumprimentos'
                         : 'nenhuma das ' + num(q.regras.length) + ' regras de conformidade e plausibilidade é descumprida');
-    txt('pCob', pct(cob));
-    txt('pCobN', int(lidas) + ' ações lidas, das ' + int(achadas) + ' que o SIGAA devolve');
-    txt('pCampo', pct(min));
-    txt('pCampoN', 'no campo menos preenchido, entre ' + num(q.campos.length));
-    txt('pRegras', int(fTot));
-    txt('pRegrasN', 'em ' + num(q.regras.length) + ' regras de conformidade e plausibilidade');
+    var pct2 = function (v) { return v == null ? '—' : v === 1 ? '100%' : (Math.floor(v * 10000) / 100).toFixed(2).replace('.', ',') + '%'; };
+    var ig = q.integridade;
+    txt('pCob', pct2(cob));
+    txt('pCobN', int(lidas) + ' de ' + int(achadas) + ' registros recuperados');
+    txt('pInt', pct2(ig.m.taxa));
+    txt('pIntN', int(ig.m.certos) + ' de ' + int(ig.m.avaliados) + ' vínculos consistentes');
     txt('vN', int(q.total));
     txt('vAnos', q.anos.length ? q.anos[0].ano + ' a ' + q.anos[q.anos.length - 1].ano : '—');
 
@@ -500,6 +500,7 @@
       ['Completude dos campos', 'Ações com valor ÷ ações em que o campo se aplica', pct(min) + ' a ' + pct(max) + ', em ' + num(q.campos.length) + ' campos', VERIF],
       ['Conformidade', 'Aderência a formato e a cálculo definidos', resultadoRegras(conf), VERIF],
       ['Plausibilidade', 'Coerência entre valores do mesmo registro', resultadoRegras(plaus), VERIF],
+      ['Integridade referencial', 'Vínculos que apontam para um registro publicado ÷ vínculos existentes', int(ig.m.certos) + ' de ' + int(ig.m.avaliados) + ' (' + pct2(ig.m.taxa) + '); os ' + int(ig.m.avaliados - ig.m.certos) + ' restantes são de programas que citam ações fora do recorte publicado', VERIF],
       ['Fidelidade à fonte', 'Campos que conferem com a tela do SIGAA ÷ campos conferidos, em amostra', '<span id="sVal">Não medida</span>', '<span class="selo falta" id="sValSelo">Validação pendente</span>'],
       ['Fidelidade ao fato', 'Correspondência entre o registro do SIGAA e o que ocorreu', 'Não avaliada', '<span class="selo fora">Fora do escopo</span>']
     ].map(function (l) {
@@ -549,7 +550,7 @@
     document.getElementById('sVal').textContent = pct(v.geral.taxa) + ' de ' + int(v.geral.conferidos) + ' campos' + (v.geral.intervalo ? ' (IC 95%: ' + ic(v.geral.intervalo) + ')' : '');
     txt('pAcerto', pct(v.geral.taxa));
     txt('pAcertoN', 'dos ' + int(v.geral.conferidos) + ' campos conferidos por duas pessoas conferem com o SIGAA');
-    document.getElementById('pAcerto').parentNode.classList.remove('pendente');
+    document.getElementById('cAcerto').classList.remove('pendente');
     var selo = document.getElementById('sValSelo');
     selo.textContent = 'Validação'; selo.className = 'selo ok';
     document.getElementById('rVal').textContent = 'foi realizada em ' + (v.conferidoEm || v.rodada) + ' e encontrou ' + pct(v.geral.taxa) + ' de campos conferentes';

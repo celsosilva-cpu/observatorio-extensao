@@ -76,7 +76,25 @@
         m: razao(contar(acoes, function (a) { return a.ch == null || a.ch >= 0; }), n) }
     ];
 
-    return { total: n, atualizado: dados.atualizado, anos: anos, campos: campos, regras: regras };
+    // 04 · Integridade referencial (conformidade relacional, em Kahn et al.):
+    // todo vínculo entre registros aponta para um registro que existe aqui?
+    var nPublicos = (dados.publicos || []).length;
+    var existentes = {};
+    acoes.concat(dados.producao || []).forEach(function (a) { existentes[a.cod] = true; });
+    var pubTot = 0, pubOk = 0, vincTot = 0, vincOk = 0;
+    acoes.forEach(function (a) {
+      (a.pubs || []).forEach(function (i) { pubTot++; if (typeof i === 'number' && i >= 0 && i < nPublicos) pubOk++; });
+      (a.vinc || []).forEach(function (c) { vincTot++; if (existentes[c]) vincOk++; });
+    });
+    var integridade = {
+      m: razao(pubOk + vincOk, pubTot + vincTot),
+      partes: [
+        { vinculo: 'Ação → público-alvo', m: razao(pubOk, pubTot) },
+        { vinculo: 'Programa → ação vinculada', nota: 'o que falta aponta para ação fora do recorte publicado', m: razao(vincOk, vincTot) }
+      ]
+    };
+
+    return { total: n, atualizado: dados.atualizado, anos: anos, campos: campos, regras: regras, integridade: integridade };
   }
 
   var api = { calcularQualidade: calcularQualidade };

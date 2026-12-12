@@ -97,3 +97,12 @@ test('o histórico da cobertura está em ordem de data e nenhuma versão leu mai
   const html = fs.readFileSync(path.join(__dirname, '..', 'site', 'observatorio', 'qualidade.html'), 'utf8');
   assert.ok(html.includes('qualidade-historico.json'));
 });
+
+test('integridade referencial: vínculo que aponta para fora é contado como inconsistente', () => {
+  const q = calcularQualidade({ anos: [], publicos: [{ nome: 'A' }], producao: [{ cod: 'PD001-2025' }], acoes: [
+    { cod: 'PG001-2025', pubs: [0, 3], vinc: ['EV001-2025', 'PD001-2025', 'EV999-2019'] },
+    { cod: 'EV001-2025', pubs: [0] }
+  ] });
+  assert.deepEqual([q.integridade.m.certos, q.integridade.m.avaliados], [4, 6]);
+  assert.deepEqual(q.integridade.partes.map((p) => [p.m.certos, p.m.avaliados]), [[2, 3], [2, 3]]);
+});
