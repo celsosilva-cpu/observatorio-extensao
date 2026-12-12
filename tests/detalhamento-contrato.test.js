@@ -61,7 +61,19 @@ test('cada arquivo da coleta traz as funções de fora que ele mesmo usa', () =>
   const fs = require('node:fs');
   const path = require('node:path');
   const dir = path.join(__dirname, '..', 'src', 'historico');
-  const lupa = fs.readFileSync(path.join(dir, 'detalhamento-lupa.js'), 'utf8');
-  assert.ok(/parsearTurmasCurricularizacao\(/.test(lupa), 'a lupa usa o leitor de turmas');
-  assert.ok(/require\('\.\/parsear-turmas'\)/.test(lupa), 'e por isso precisa trazê-lo');
+  const usos = [
+    ['detalhamento-lupa.js', 'parsearTurmasCurricularizacao', './parsear-turmas'],
+    ['detalhamento-lupa.js', 'parsearPlanoCurso', './parsear-plano-curso'],
+    ['detalhamento-lupa.js', 'cursoPorCodigoComponente', './parsear-plano-curso'],
+    ['detalhamento-membros.js', 'anoDoCodigo', './tipos-acao'],
+    ['detalhamento-membros.js', 'tipoDoCodigo', './tipos-acao'],
+    ['detalhamento-navegacao.js', 'anoDoCodigo', './tipos-acao'],
+    ['detalhamento-navegacao.js', 'tipoDoCodigo', './tipos-acao'],
+  ];
+  for (const [arquivo, nome, modulo] of usos) {
+    const texto = fs.readFileSync(path.join(dir, arquivo), 'utf8');
+    assert.ok(texto.includes(nome + '('), `${arquivo} usa ${nome}`);
+    const traz = texto.split(String.fromCharCode(10)).some((l) => l.includes(nome) && l.includes("require('" + modulo + "')"));
+    assert.ok(traz, `${arquivo} precisa trazer ${nome} de ${modulo}`);
+  }
 });

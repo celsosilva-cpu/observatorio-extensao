@@ -10,7 +10,7 @@
 // de conferência importam extrairContagensMembros e montarCamposParticipantes.
 
 const { tratarLinhas, completarNomes } = require('./participantes/linhas-equipe');
-const { tipoDoCodigo } = require('./tipos-acao');
+const { tipoDoCodigo, anoDoCodigo } = require('./tipos-acao');
 const { aplicarFiltroCodigo, aplicarFiltroAnoTipo, marcarLinkDaLinha, clicarAlvoMarcado }
   = require('./detalhamento-navegacao');
 

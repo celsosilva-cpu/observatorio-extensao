@@ -10,7 +10,7 @@
 // serviços, por exemplo): listar o ano e a modalidade inteiros e procurar a
 // linha certa no meio da listagem — é o que marcarLinkDaLinha faz.
 
-const { tipoDoCodigo } = require('./tipos-acao');
+const { tipoDoCodigo, anoDoCodigo } = require('./tipos-acao');
 
 const URL_PORTAL = 'https://sigaa.ufra.edu.br/sigaa/extensao/menu.jsf';
 

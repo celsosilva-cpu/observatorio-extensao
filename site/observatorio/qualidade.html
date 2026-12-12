@@ -79,7 +79,13 @@
   .painel .pendente .valor{font-size:24px;line-height:1.5;color:var(--cds-warning);letter-spacing:-.01em;}
 
   /* Figura 1 (histórico) e lista de documentos. */
-  .hist{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start;}
+  .hist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px;row-gap:10px;align-items:stretch;}
+  .hist figure.tab{display:contents;}
+  .hist figure.tab > figcaption{grid-column:1 / -1;grid-row:1;}
+  .hist figure.tab > .cds-card{grid-column:1 / 4;grid-row:2;}
+  .hist figure.tab > .fonte{grid-column:1 / 4;grid-row:3;}
+  .hist > .docs{grid-column:4;grid-row:2;}
+  #s-painel + #s-historico{margin-top:-14px;}
   .hist > *{min-width:0;}
   .graf{position:relative;}
   .graf svg{display:block;width:100%;height:auto;overflow:visible;}
@@ -180,6 +186,7 @@
     .capa h1{font-size:22px;}
     .corpo{padding:10px 16px 0;gap:26px;}
     .abre,.defs,.limites,.repro,.kpis,.hist{grid-template-columns:1fr;}
+    .hist figure.tab > figcaption,.hist figure.tab > .cds-card,.hist figure.tab > .fonte,.hist > .docs{grid-column:1;grid-row:auto;}
     .painel{grid-template-columns:repeat(2,minmax(0,1fr));}
     .painel .valor{font-size:26px;}
     .painel .pendente .valor{font-size:19px;}
@@ -236,29 +243,7 @@
       </div>
     </section>
 
-    <!-- RESUMO E QUADRO-SÍNTESE -->
-    <section id="s-resumo">
-      <div class="abre">
-        <div class="cds-card cds-hero">
-          <span class="cds-eyebrow">Resumo</span>
-          <p>Esta página avalia a qualidade dos dados que o Observatório publica, entendida como <b>fidelidade ao registro do SIGAA</b>. A avaliação separa a <b>verificação</b>, em que o dado é conferido contra si mesmo, da <b>validação</b>, em que é conferido contra uma referência externa (Kahn <i>et al.</i>, 2016), e usa medidas simples, uma por dimensão, sem índice agregado (Pipino; Lee; Wang, 2002).</p>
-          <p>Na verificação, as <b id="rN">—</b> ações publicadas correspondem a <b id="rCob">—</b> das que a busca do SIGAA devolve, o preenchimento dos campos varia de <b id="rMin">—</b> a <b id="rMax">—</b>, e <b id="rRegras">—</b>. A validação, por conferência humana de uma amostra de 300 ações, <b id="rVal">está desenhada e ainda não foi realizada</b>: até que seja, nenhuma taxa de acerto de leitura é afirmada.</p>
-          <p class="palavras"><b>Palavras-chave</b>qualidade de dados · verificação e validação · completude · plausibilidade · amostragem estratificada</p>
-        </div>
-        <figure class="tab">
-          <figcaption><b>Quadro 1</b> — Síntese da avaliação, por dimensão</figcaption>
-          <div class="cds-card cartao-rola">
-            <table class="med" id="tabSintese">
-              <thead><tr><th>Dimensão</th><th>O que mede</th><th>Resultado</th><th>Evidência</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <div class="fonte">Fonte: elaboração própria, com dados do SIGAA lidos até <span class="dataDados">—</span>. Dimensões conforme Kahn <i>et al.</i> (2016).</div>
-        </figure>
-      </div>
-    </section>
-
-    <!-- HISTÓRICO E <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>UMENTOS -->
+    <!-- HISTÓRICO E DOCUMENTOS -->
     <section id="s-historico">
       <div class="hist">
         <figure class="tab">
@@ -279,6 +264,28 @@
           <a href="#s-repro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><div>Dados e código abertos<span>para refazer as contas e citar a página</span></div></a>
           <a href="#s-referencias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><div>Referências científicas<span>onze trabalhos</span></div></a>
         </div>
+      </div>
+    </section>
+
+    <!-- RESUMO E QUADRO-SÍNTESE -->
+    <section id="s-resumo">
+      <div class="abre">
+        <div class="cds-card cds-hero">
+          <span class="cds-eyebrow">Resumo</span>
+          <p>Esta página avalia a qualidade dos dados que o Observatório publica, entendida como <b>fidelidade ao registro do SIGAA</b>. A avaliação separa a <b>verificação</b>, em que o dado é conferido contra si mesmo, da <b>validação</b>, em que é conferido contra uma referência externa (Kahn <i>et al.</i>, 2016), e usa medidas simples, uma por dimensão, sem índice agregado (Pipino; Lee; Wang, 2002).</p>
+          <p>Na verificação, as <b id="rN">—</b> ações publicadas correspondem a <b id="rCob">—</b> das que a busca do SIGAA devolve, o preenchimento dos campos varia de <b id="rMin">—</b> a <b id="rMax">—</b>, e <b id="rRegras">—</b>. A validação, por conferência humana de uma amostra de 300 ações, <b id="rVal">está desenhada e ainda não foi realizada</b>: até que seja, nenhuma taxa de acerto de leitura é afirmada.</p>
+          <p class="palavras"><b>Palavras-chave</b>qualidade de dados · verificação e validação · completude · plausibilidade · amostragem estratificada</p>
+        </div>
+        <figure class="tab">
+          <figcaption><b>Quadro 1</b> — Síntese da avaliação, por dimensão</figcaption>
+          <div class="cds-card cartao-rola">
+            <table class="med" id="tabSintese">
+              <thead><tr><th>Dimensão</th><th>O que mede</th><th>Resultado</th><th>Evidência</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="fonte">Fonte: elaboração própria, com dados do SIGAA lidos até <span class="dataDados">—</span>. Dimensões conforme Kahn <i>et al.</i> (2016).</div>
+        </figure>
       </div>
     </section>
 

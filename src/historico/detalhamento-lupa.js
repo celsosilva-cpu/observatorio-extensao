@@ -8,6 +8,7 @@
 // atividade complementar e o público-alvo interno/externo.
 
 const { parsearTurmasCurricularizacao } = require('./parsear-turmas');
+const { parsearPlanoCurso, cursoPorCodigoComponente } = require('./parsear-plano-curso');
 
 // Espera estar na listagem de resultados (após busca por código).
 // Entra na lupa → tela de detalhes → extrai CH turma, atividade complementar
